@@ -174,13 +174,14 @@
   footer{text-align:center;padding:26px 0 0;font-size:12px;color:#93a7b1;line-height:1.8}
   footer .b{color:#5f7c89;font-weight:800}
 
-  /* ---------- A~Z 포털(net.html) 돌아가기 ---------- */
-  .gnav{background:#fff;border-bottom:1px solid #e4eef3}
-  .gnav-in{max-width:720px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .gnav-t{font-size:11px;font-weight:800;letter-spacing:.04em;color:#71858f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .gnav-a{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:900;color:#1f6f96;background:#f2fafe;border:1px solid #d6ecf7;border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap;line-height:1.2}
-  .gnav-a:active{transform:scale(.98)}
-  .gnav-f{margin-top:14px}
+  /* ---------- 보호자용 인사 · A~Z 그물망 소개 ---------- */
+  .intro{padding-top:24px}
+  .intro .k{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.05em;color:#1f6f96;background:#f2fafe;border:1px solid #d6ecf7;border-radius:999px;padding:4px 12px}
+  .intro h2{margin:11px 0 0;font-size:19px}
+  .intro p{margin:8px 0 0}
+  .comb{margin:18px 0 2px;text-align:center}
+  .comb img{display:inline-block;width:100%;max-width:248px;height:auto}
+  .comb figcaption{margin-top:12px;font-size:12px;font-weight:700;color:var(--muted);line-height:1.6}
 
   @media (max-width:360px){
     .hero h1{font-size:27px}
@@ -189,13 +190,6 @@
 </style>
 </head>
 <body>
-
-<div class="gnav">
-  <div class="gnav-in">
-    <span class="gnav-t">굿모닝펫 A~Z 그물망 · G-시리즈</span>
-    <a class="gnav-a" href="net.html">🐝 A~Z 전체 보기</a>
-  </div>
-</div>
 
 <header class="hero">
   <span class="eyebrow">SINCE 2003 · 분당 굿모닝펫동물병원</span>
@@ -209,6 +203,17 @@
 </header>
 
 <div class="wrap">
+
+  <!-- 인사 · A~Z 그물망 소개 (보호자용) -->
+  <section class="intro" aria-labelledby="intro-h">
+    <span class="k">A~Z 그물망 케어</span>
+    <h2 id="intro-h">아이의 평생 건강을 잇는 그물망</h2>
+    <p>굿모닝펫동물병원은 <b>A부터 Z까지</b> 이어지는 그물망 케어 매뉴얼로 보호자분과 병원의 소통을 돕고, 아이들의 평생 건강관리를 위해 최선을 다합니다.</p>
+    <figure class="comb">
+      <img src="assets/gnet-comb.svg" alt="A부터 Z까지 26칸 벌집으로 이어지는 굿모닝펫 그물망 케어" width="266" height="289" decoding="async">
+      <figcaption>A부터 Z까지 26칸 · 진료·검진·미용·응급까지 한 그물로</figcaption>
+    </figure>
+  </section>
 
   <!-- 1. 진료시간 -->
   <section>
@@ -335,7 +340,6 @@
     <div class="b">굿모닝펫동물병원</div>
     장봉환 대표원장 · 진심경영멘토 유희진 경영부원장<br>
     © 2026 Goodmorning Pet Hospital. All rights reserved.
-    <div class="gnav-f"><a class="gnav-a" href="net.html">🐝 A~Z 전체 보기 · 26칸 벌집 포털</a></div>
   </footer>
 
 </div>
