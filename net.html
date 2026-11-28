@@ -316,6 +316,15 @@ html.sheet-open body{overflow:hidden}
 .letter-body .sign{margin:12px 0 0;text-align:right;font-size:12.5px;font-weight:900;color:var(--accent-d);letter-spacing:.01em}
 .letter-body .next{margin:14px 0 0;padding:11px 12px;border-radius:12px;background:#fff;border:1px solid var(--badge-line);font-size:12.5px;font-weight:900;color:var(--ink);line-height:1.5;text-align:center}
 .letter-body .next::before{content:"▸ ";color:var(--brand)}
+@media (min-width:760px){
+  .letter-body{padding:2px 20px 20px}
+  .letter-body .lp,.letter-body .sign,.letter-body .next{max-width:660px;margin-left:auto;margin-right:auto}
+  .letter-body .lp{margin-top:16px;font-size:14px}
+  .letter-body .lp.big{font-size:16px}
+  .letter-body .sign{text-align:right;max-width:660px}
+  .letter-sum{padding:13px 16px}
+  .ls-tx b{font-size:14.5px}
+}
 @media (max-width:360px){
   .ls-tx b{font-size:12.5px}
   .letter-body{padding:2px 13px 14px}
