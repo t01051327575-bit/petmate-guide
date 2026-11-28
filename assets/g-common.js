@@ -87,7 +87,7 @@ var G = (function () {
     var hay = hayOf(x);
     var nq = norm(raw);
     if (nq && hay.indexOf(nq) >= 0) return true;          /* "G-A-N" → "gan", "님 스" → "님스" */
-    var toks = raw.split(/[\s,]+/).map(norm).filter(Boolean);
+    var toks = raw.split(/[\s,]+/).map(norm).filter(function (t) { return t.length > 1; });
     if (toks.length > 1) {                                 /* "수술 마취" 처럼 여러 낱말 */
       for (var i = 0; i < toks.length; i++) { if (hay.indexOf(toks[i]) < 0) return false; }
       return true;
@@ -555,7 +555,7 @@ var G = (function () {
     }
     if (typeof GTIPS !== 'undefined') { paint(); return; }
     var s = document.createElement('script');
-    s.src = 'assets/g-tips.js?v=20261129c';
+    s.src = 'assets/g-tips.js?v=20261129d';
     s.onload = paint;
     s.onerror = function () {};
     document.head.appendChild(s);
