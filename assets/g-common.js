@@ -18,11 +18,11 @@ var G = (function () {
     { code:'GIN', letter:'I', eng:'Import',     ko:'자료·질문수첩', href:'gin.html',      grp:'진료·검사실' },
     { code:'GJN', letter:'J', eng:'Journey',    ko:'생일 엽서·선물', href:'gjn.html',     grp:'보호자·진료' },
     { code:'GKN', letter:'K', eng:'Kit',        ko:'처방·복약',     href:'gkn.html',      grp:'보호자·진료' },
-    { code:'GLN', letter:'L', eng:'Lab',        ko:'검사실 루틴',   href:'gln.html',      grp:'진료·검사실' },
+    { code:'GLN', letter:'L', eng:'Label',      ko:'라벨·재고',     href:'gln.html',      grp:'원무·운영' },
     { code:'GMN', letter:'M', eng:'Manual',     ko:'매뉴얼·온보딩', href:'gmn.html',      grp:'원무·운영' },
     { code:'GNN', letter:'N', eng:'Neural',     ko:'AI 자동화',     href:'gnn.html',      grp:'원무·운영' },
     { code:'GON', letter:'O', eng:'Origin',     ko:'개원 스토리',   href:'gon.html',      grp:'원무·운영' },
-    { code:'GPN', letter:'P', eng:'Position',   ko:'포지션·마감',   href:'gpn.html',      grp:'원무·운영' },
+    { code:'GPN', letter:'P', eng:'Position',   ko:'자리 지도',     href:'gpn.html',      grp:'원무·운영' },
     { code:'GQN', letter:'Q', eng:'Quiz',       ko:'보고 퀴즈',     href:'gqn.html',      grp:'원무·운영' },
     { code:'GRN', letter:'R', eng:'Recruit',    ko:'채용·면접',     href:'grn.html',      grp:'원무·운영' },
     { code:'GSN', letter:'S', eng:'Stock',      ko:'재구매·주문',   href:'rebuy.html',    grp:'보호자·진료' },
@@ -513,12 +513,16 @@ var G = (function () {
     var host = q('#g-top');
     if (!host) return;
     host.className = 'g-top';
+    /* 이 페이지가 포털(net.html)이면 '전체 보기' 단추는 넣지 않습니다. */
+    var onPortal = String(document.body.getAttribute('data-code') || '').toUpperCase() === 'NET';
     host.innerHTML =
       '<div class="bar">' +
         '<div class="g-logo" aria-hidden="true">🐾</div>' +
         '<div class="g-brand"><span class="n" id="g-hosp"></span><span class="s">G-시리즈 A~Z 그물망 · 직원도 편하고 보호자도 편한</span></div>' +
-        '<button class="g-icon-btn" id="g-map-btn" type="button" aria-expanded="false">▦ A~Z</button>' +
-        '<button class="g-icon-btn" id="g-set-btn" type="button" aria-expanded="false">⚙ 세팅</button>' +
+        (onPortal ? '' :
+          '<a class="g-icon-btn g-portal" href="net.html" aria-label="A~Z 전체 보기 — 26칸 벌집 포털로 돌아가기" title="A~Z 전체 보기 — 26칸 벌집 포털로 돌아가기">🐝 <span class="tx">A~Z 전체 보기</span></a>') +
+        '<button class="g-icon-btn g-map-btn" id="g-map-btn" type="button" aria-expanded="false" aria-label="A~Z 그물망 지도 열기">▦ <span class="tx">A~Z</span></button>' +
+        '<button class="g-icon-btn g-set-btn" id="g-set-btn" type="button" aria-expanded="false" aria-label="병원 세팅 열기">⚙ <span class="tx">세팅</span></button>' +
       '</div>' +
       '<div class="g-panel" id="g-map">' +
         '<div class="inner">' +
@@ -643,10 +647,12 @@ var G = (function () {
     var host = q('#g-footer');
     if (!host) return;
     var s = settings();
+    var onPortal = String(document.body.getAttribute('data-code') || '').toUpperCase() === 'NET';
     host.innerHTML =
       '<div class="b">' + esc(s.hospital) + ' · G-시리즈 A~Z 그물망</div>' +
       '<div class="mentor">진심경영멘토 유희진 · 경영부원장</div>' +
       '직원도 편하고 · 보호자도 편하고 · 병원에도 좋은 평생 주치의 시스템<br>' +
+      (onPortal ? '' : '<div class="portal-row"><a class="g-portal-foot" href="net.html">🐝 A~Z 전체 보기 · 26칸 벌집 포털</a></div>') +
       '<span class="small">G = Goodmorningpet · A~Z = 26개 연결 · N = Net(그물망)</span>';
   }
 
