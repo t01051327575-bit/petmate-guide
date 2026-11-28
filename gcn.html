@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GCN 진료보드 | 굿모닝펫 A~Z 그물망 시리즈</title>
-<meta name="description" content="굿모닝펫 GCN — 진료보드로 오늘 예약·내원·미내원·검사 대기를 한눈에 보고, 원장님께 드릴 진료 요약 문구를 만듭니다.">
+<meta name="description" content="굿모닝펫 GCN — 진료보드로 오늘 예약·내원·미내원·검사 대기를 한눈에 보고, 원장님께 드릴 진료 요약 문구를 만듭니다. 실제 병원 '안과 밖 소통' 사례 2건도 함께 봅니다.">
 <meta name="theme-color" content="#eaf6fb">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="굿모닝펫동물병원">
 <meta property="og:title" content="GCN · 진료보드 | 굿모닝펫 A~Z 그물망 시리즈">
-<meta property="og:description" content="굿모닝펫 GCN — 진료보드로 오늘 예약·내원·미내원·검사 대기를 한눈에 보고, 원장님께 드릴 진료 요약 문구를 만듭니다.">
+<meta property="og:description" content="굿모닝펫 GCN — 진료보드로 오늘 예약·내원·미내원·검사 대기를 한눈에 보고, 원장님께 드릴 진료 요약 문구를 만듭니다. 실제 병원 '안과 밖 소통' 사례 2건도 함께 봅니다.">
 <meta property="og:url" content="https://t01051327575-bit.github.io/petmate-guide/gcn.html">
 <meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
 <meta property="og:image:width" content="1200">
@@ -29,6 +29,30 @@
 .hoff{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .hoff .btn.wide{grid-column:1 / -1}
 @media (max-width:420px){.hoff{grid-template-columns:1fr}}
+
+/* 실제 '안과 밖 소통' 사례 */
+.case{margin-top:12px;border:1px solid var(--line);border-radius:16px;padding:14px 13px 12px;background:var(--card)}
+.case-top{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.case-no{font-size:11px;font-weight:900;letter-spacing:.06em;color:var(--accent-d);background:var(--soft2);border:1px solid var(--badge-line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.case-name{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.45}
+.case-name b{color:var(--accent-d)}
+.case-sum{margin:7px 0 0;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.55}
+.flow{list-style:none;margin:11px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+.flow li{border:1px solid var(--line);border-left:3px solid var(--line);border-radius:12px;padding:10px 12px 11px;background:var(--bg)}
+.flow li.out{border-left-color:var(--accent)}
+.flow li.link{border-left-color:var(--brand)}
+.flow li.in{border-left-color:var(--ok)}
+.st{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:11px;font-weight:900;letter-spacing:.04em;color:var(--muted)}
+.st i{font-style:normal;font-size:10.5px;font-weight:900;color:#fff;border-radius:999px;padding:2px 8px;letter-spacing:.02em}
+.out .st i{background:var(--accent)}
+.link .st i{background:var(--card);border:1px solid var(--brand);color:var(--brand-d)}
+.in .st i{background:var(--ok)}
+.flow p{margin:5px 0 0;font-size:13.5px;line-height:1.65;color:var(--ink-soft)}
+.flow p b{color:var(--ink)}
+.kq{display:block;margin-top:6px;padding:7px 10px;font-size:12.5px;line-height:1.6;color:var(--ink);background:var(--card);border:1px dashed var(--badge-line);border-radius:10px}
+.kq b{color:var(--accent-d)}
+.case-out{margin:10px 0 1px;padding-top:9px;border-top:1px dashed var(--line);font-size:12.5px;font-weight:800;color:var(--brand-d);line-height:1.55}
+.case-out b{color:var(--ink)}
 </style>
 </head>
 <body data-code="GCN">
@@ -42,7 +66,7 @@
     </div>
     <h1>진료보드</h1>
     <p>오늘 우리 병원의 진료 흐름을 한 화면에서 보고, 원장님께 드릴 요약까지 1분에 정리합니다.</p>
-    <div class="marks"><span>실시간 진료보드</span><span>오늘 요약</span><span>미내원·검사 대기</span></div>
+    <div class="marks"><span>실시간 진료보드</span><span>안과 밖 소통</span><span>오늘 요약</span><span>미내원·검사 대기</span></div>
   </header>
 
   <section class="card">
@@ -56,8 +80,59 @@
     <p class="note">GCN은 별도 앱으로 운영됩니다. 이 페이지는 GCN을 여는 입구와, 오늘 숫자를 <b>보고용 문구</b>로 바꿔 주는 보조 도구입니다.</p>
   </section>
 
+  <section class="card" id="cases">
+    <div class="sec-head"><span class="num">2</span><h2>실제 병원 '안과 밖 소통' 사례 2가지<small>보호자가 밖에서 보낸 한 장이 진료실까지 끊기지 않은 날</small></h2></div>
+    <p>진료보드의 힘은 <b>병원 밖에서 들어온 신호</b>가 병원 안 진료로 이어질 때 나옵니다. 실제 운영에서 있었던 두 장면을 그대로 옮겼습니다.</p>
+
+    <article class="case">
+      <div class="case-top"><span class="case-no">사례 1</span><span class="case-name">밤사이 혹이 커진 아이 <b>릴리</b></span></div>
+      <p class="case-sum">새벽 카톡 사진 2장 → 오전 8시 반 내원</p>
+      <ol class="flow">
+        <li class="out">
+          <span class="st"><i>밖</i> 보호자</span>
+          <p>새벽에 카톡으로 <b>딱지 뗀 자리 사진 2장</b>을 보내며 물었습니다.
+            <span class="kq">“갑자기 앞쪽에 혹이 더 커졌는데 약만 먹어도 될까요, 병원에 가야 할까요?”</span></p>
+        </li>
+        <li class="link">
+          <span class="st"><i>연결</i> GHN → GCN</span>
+          <p>카톡 사진과 <b>위치 그림(신규 GHN 위치 1번 · 등쪽)</b>, 직원이 적어 둔 메모가 <b>GCN 진료보드에 바로</b> 올라갔습니다.</p>
+        </li>
+        <li class="in">
+          <span class="st"><i>안</i> 원장님 답변·조치</span>
+          <p>사진과 기록을 본 원장님이 바로 안내했습니다.
+            <span class="kq">“10시 이후엔 수술이 있으니 <b>8시 반~10시 사이</b>에 오시는 게 좋습니다.”</span></p>
+        </li>
+      </ol>
+      <p class="case-out">결과 · 진료 누락·지연 없이 <b>당일 오전 내원 완료</b></p>
+    </article>
+
+    <article class="case">
+      <div class="case-top"><span class="case-no">사례 2</span><span class="case-name">다리 절뚝거림 + 기존 혹 추적 <b>호세아</b></span></div>
+      <p class="case-sum">보행 영상 3개 + 과거 혹 기록 → 한 카드에서 진료 시작</p>
+      <ol class="flow">
+        <li class="out">
+          <span class="st"><i>밖</i> 보호자</span>
+          <p>집에서 걷는 모습을 찍은 <b>보행 영상 3개</b>와 함께 카톡으로 메모를 남겼습니다.
+            <span class="kq">“일어날 때 절뚝거려요.”</span></p>
+        </li>
+        <li class="link">
+          <span class="st"><i>연결</i> GHN → GCN</span>
+          <p>예전에 쌓아 둔 <b>② 혹·이전 이상</b>(혹 위치·손글씨 기록·수술/세포검사 이력)과 이번 <b>보호자 문의·메모</b>, <b>보호자 보행 영상</b>이 <b>한 카드</b>에 나란히 모였습니다.</p>
+        </li>
+        <li class="in">
+          <span class="st"><i>안</i> 원무·진료</span>
+          <p>원무과가 <b>‘원무과 준비’ 체크박스</b>로 사전 확인을 끝냈고, 원장님은 진료 전에 <b>영상과 과거 혹 기록을 한 번에</b> 보고 진료를 시작했습니다.</p>
+        </li>
+      </ol>
+      <p class="case-out">결과 · “예전에 생긴 그 혹”을 다시 캐묻지 않아도 되는 진료</p>
+    </article>
+
+    <div class="callout"><b>두 사례의 공통점:</b> 보호자가 밖에서 보낸 <b>사진·영상·메모</b>가 GHN에 쌓이고, GCN 한 카드에서 원장님이 <b>진료 전에</b> 한 번에 봅니다. 직원은 같은 말을 두 번 하지 않고, “병원에 가야 할까요?”라는 질문에는 <b>몇 시간 안에</b> 답이 갑니다.</div>
+    <p class="note">보호자 실명·연락처는 빼고 <b>아이 이름만</b> 남겼습니다. 사진과 영상은 보호자가 카톡으로 보낸 그대로입니다.</p>
+  </section>
+
   <section class="card">
-    <div class="sec-head"><span class="num">2</span><h2>오늘 숫자 정리<small>GCN을 보면서 옮겨 적으면 됩니다</small></h2></div>
+    <div class="sec-head"><span class="num">3</span><h2>오늘 숫자 정리<small>GCN을 보면서 옮겨 적으면 됩니다</small></h2></div>
     <div class="field"><label>날짜</label><input id="date" type="date"></div>
     <div class="grid2">
       <div class="field"><label>오늘 예약</label><input id="book" type="number" inputmode="numeric" min="0" placeholder="0"></div>
@@ -99,7 +174,7 @@
   <div id="out"></div>
 
   <section class="card flat">
-    <div class="sec-head"><span class="num">4</span><h2>GCN을 오래 쓰는 법<small>2인 체제에서 지킬 것</small></h2></div>
+    <div class="sec-head"><span class="num">5</span><h2>GCN을 오래 쓰는 법<small>2인 체제에서 지킬 것</small></h2></div>
     <ul class="clean">
       <li>아침 9시 전에 <b>오늘 예약·검사 대기</b>를 한 번 맞춥니다.</li>
       <li>진료 중 메모는 <b>그 자리에서</b> 넣습니다. 퇴근 후 몰아 넣으면 빠집니다.</li>
@@ -136,7 +211,7 @@
   function n(id) { return parseInt(($('#' + id).value || '0'), 10) || 0; }
 
   var kit = G.outKit({
-    num: 3,
+    num: 4,
     title: '원장님께 드릴 오늘 요약',
     sub: '400자 이내 · 진료 마감 후 한 번에',
     build: function () {
