@@ -295,12 +295,59 @@ html.sheet-open body{overflow:hidden}
 .count{font-size:11.5px;font-weight:800;color:var(--muted)}
 .count b{color:var(--ok)}
 .count.over b{color:var(--danger)}
+
+/* ===== 오프닝 편지 (접었다 펴기) ===== */
+.letter{margin:0 0 14px}
+.letter-box{border:1px solid var(--badge-line);border-radius:16px;background:linear-gradient(165deg,var(--hero-a),var(--hero-b));box-shadow:var(--shadow);overflow:hidden}
+.letter-sum{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 13px;min-height:56px}
+.letter-sum::-webkit-details-marker{display:none}
+.letter-sum:active{transform:scale(.995)}
+.letter-sum:focus-visible{outline:none;box-shadow:inset 0 0 0 3px rgba(47,134,181,.2)}
+.ls-ic{flex:0 0 auto;width:32px;height:32px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;border:1px solid var(--badge-line)}
+.ls-tx{min-width:0;flex:1 1 auto}
+.ls-tx b{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.02em;line-height:1.35;color:var(--ink)}
+.ls-tx span{display:block;font-size:11.5px;font-weight:800;color:var(--muted);line-height:1.4;margin-top:2px}
+.ls-arr{font-style:normal;color:var(--accent-d)}
+.letter-box[open] .ls-arr{display:inline-block;transform:rotate(180deg)}
+.letter-body{padding:2px 16px 16px;border-top:1px dashed var(--badge-line)}
+.letter-body .lp{margin:14px 0 0;font-size:13.5px;line-height:1.85;color:var(--ink-soft);font-weight:600;letter-spacing:-.01em}
+.letter-body .lp:first-child{margin-top:14px;font-weight:900;color:var(--ink)}
+.letter-body .lp.big{font-size:15px;font-weight:900;color:var(--brand-d);letter-spacing:-.02em}
+.letter-body .sign{margin:12px 0 0;text-align:right;font-size:12.5px;font-weight:900;color:var(--accent-d);letter-spacing:.01em}
+.letter-body .next{margin:14px 0 0;padding:11px 12px;border-radius:12px;background:#fff;border:1px solid var(--badge-line);font-size:12.5px;font-weight:900;color:var(--ink);line-height:1.5;text-align:center}
+.letter-body .next::before{content:"▸ ";color:var(--brand)}
+@media (max-width:360px){
+  .ls-tx b{font-size:12.5px}
+  .letter-body{padding:2px 13px 14px}
+  .letter-body .lp{font-size:13px}
+}
 </style>
 </head>
 <body data-code="NET">
 <div id="g-top"></div>
 
 <div class="wrap netw">
+  <section class="letter" id="openLetter" aria-label="오프닝 편지">
+    <details class="letter-box">
+      <summary class="letter-sum">
+        <span class="ls-ic" aria-hidden="true">💌</span>
+        <span class="ls-tx">
+          <b>내 아이라면, 나라면 — 진심에서 시작한 26개의 그물망</b>
+          <span>시작은 진심에서 시작 · 편지 읽기 <i class="ls-arr" aria-hidden="true">▾</i></span>
+        </span>
+      </summary>
+      <div class="letter-body">
+        <p class="lp">시작은 진심에서 시작.</p>
+        <p class="lp">&ldquo;내 아이라면, 나라면&rdquo;이라는 생각으로 시작.</p>
+        <p class="lp">근무자도 편하고<br>보호자도 편하고<br>원장님도 편하고</p>
+        <p class="lp">아이의 건강에도 도움되고<br>병원에도 도움이 되는<br>평생주치의가 되는 G A-to-Z 시리즈.</p>
+        <p class="lp big">삶이 바뀝니다.</p>
+        <p class="sign">진심경영멘토 유희진</p>
+        <p class="next">오늘 우리 병원에 가장 급한 한 칸부터 눌러 보세요.</p>
+      </div>
+    </details>
+  </section>
+
   <header class="page-hero">
     <div class="hero-top">
       <span class="code-chip">G · NET</span>
