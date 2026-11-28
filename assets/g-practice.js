@@ -260,6 +260,8 @@
   }
 
   function mount() {
+    /* 보호자에게 그대로 보내는 엽서 카드(?card=) 화면에는 연습 문제를 붙이지 않습니다. */
+    if (document.body.classList.contains('cardmode')) return;
     var code = document.body.getAttribute('data-code') || '';
     var d = DATA[code];
     if (!d) return;
