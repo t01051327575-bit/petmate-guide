@@ -169,6 +169,8 @@ b,strong{color:var(--ink)}
 @media (max-width:340px){
   /* 가장 좁은 폰: 세 단추가 다 들어가기 어려워 그물망 지도(포털과 같은 일)를 숨깁니다 */
   .g-top .g-map-btn{display:none}
+  .g-top .bar{gap:6px;padding:8px 10px}
+  .g-top .g-brand .n{font-size:12.5px}
   .g-top .g-portal .tx{font-size:11px}
 }
 .g-panel{display:none;border-top:1px dashed var(--line);background:var(--card)}
