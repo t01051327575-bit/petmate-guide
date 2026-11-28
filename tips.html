@@ -17,7 +17,7 @@
 <meta property="og:description" content="26칸 각각의 특징 한 줄, 장점, 3가지 키워드, 실전 3가지 방법. 병원 이름만 바꾸면 그대로 쓰는 범용 정리본.">
 <meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/g-common.css?v=20261129b">
+<link rel="stylesheet" href="assets/g-common.css?v=20261129c">
 <style>
 .tipsw{max-width:1000px}
 .g-top .bar{max-width:1000px}
@@ -84,6 +84,12 @@
 .ttips li .n{flex:0 0 auto;width:19px;height:19px;border-radius:50%;background:#f0c96a;color:#5c4212;
   font-size:10.5px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .printhead{display:none}
+/* ---------- 신규 모듈 ---------- */
+.tsec-h{display:flex;align-items:baseline;gap:7px;margin:22px 2px 0;font-size:15px;letter-spacing:-.02em}
+.tsec-h small{font-size:11.5px;font-weight:900;color:var(--muted)}
+.tsec-h.hide{display:none}
+.tnew{display:inline-block;font-size:9.5px;font-weight:900;letter-spacing:.04em;color:#fff;background:var(--brand);border-radius:999px;padding:1px 6px;margin-right:5px;vertical-align:1px}
+.tcard[data-new="1"] .tcode{color:#8a4f0f;background:linear-gradient(150deg,#fffaf0,#fdf0d8);border-color:#ecd9b4}
 
 /* ---------- 인쇄 ---------- */
 @media print{
@@ -136,13 +142,13 @@
       <span class="eng-chip">A~Z · 한눈에</span>
     </div>
     <h1 id="heroTitle">굿모닝펫 A~Z 그물망 시리즈<span class="h1sub">26종 — 특징 · 장점 · 키워드 · 실전 3팁</span></h1>
-    <p id="heroCopy">26칸이 각각 무엇을 하는 도구인지, 어디에 좋은지, 다른 병원에서 어떻게 시작하면 되는지를 한 페이지에 담았습니다. 세미나에서 그대로 띄우거나 인쇄해 나눠 주세요.</p>
+    <p id="heroCopy">26칸이 각각 무엇을 하는 도구인지, 어디에 좋은지, 다른 병원에서 어떻게 시작하면 되는지를 한 페이지에 담았습니다. 새로 붙은 도구(마약류 보고·수술 기록·주간 홍보·신제품 학습)까지 함께 찾을 수 있습니다. 세미나에서 그대로 띄우거나 인쇄해 나눠 주세요.</p>
     <div class="marks"><span>특징 한 줄</span><span>3가지 키워드</span><span>실전 3가지 방법</span><span>인쇄 가능</span></div>
   </header>
 
   <section class="card tools no-print" aria-label="찾기와 인쇄">
     <div class="searchrow">
-      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="코드·이름·키워드로 찾기 (예: GKN, 처방, #재구매)" aria-label="26종 검색">
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="한글·영문 무엇이든 (예: 님스, nims, 재고, 사입, GKN)" aria-label="26종 검색">
       <button class="mini" id="qClear" type="button" aria-label="검색어 지우기">✕</button>
     </div>
     <div class="chips" id="chips" role="group" aria-label="역할별 필터">
@@ -161,11 +167,14 @@
 
   <section class="tlist" id="tlist" aria-label="26종 정리"></section>
 
+  <h2 class="tsec-h" id="extraHead">🧩 26칸 밖 · 새로 붙은 도구 <small id="extraNum"></small></h2>
+  <section class="tlist" id="tlistExtra" aria-label="신규 모듈 정리"></section>
+
   <div id="g-footer"></div>
 </div>
 
-<script src="assets/g-common.js?v=20261129a"></script>
-<script src="assets/g-tips.js?v=20261128e"></script>
+<script src="assets/g-common.js?v=20261129c"></script>
+<script src="assets/g-tips.js?v=20261129c"></script>
 <script>
 (function () {
   var $ = G.q;
@@ -176,6 +185,7 @@
 
   function settings() { return G.settings(); }
   function pageLink(x) {
+    if (/^https?:/i.test(x.href)) return x.href;   /* 다른 저장소(Gcn 수술 기록지 등) */
     return G.settingsUrl(settings(), x.href);
   }
   function esc(s) { return G.esc(s); }
@@ -188,10 +198,12 @@
       return '<li><b>' + BENICON[k] + ' ' + BENLABEL[k] + '</b><span>' + esc(t) + '</span></li>';
     }).join('');
     var words = (x.k || []).map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('');
-    return '<article class="tcard" data-code="' + x.code + '" data-cat="' + x.cat + '" id="card-' + x.code + '">' +
+    var sub = (x.tag ? '<span class="tnew">' + esc(x.tag) + '</span>' : '') +
+      (x.letter ? x.letter + ' · ' : '') + esc(x.eng) + ' · ' + esc(CATNAME[x.cat] || '');
+    return '<article class="tcard" data-code="' + x.code + '" data-cat="' + x.cat + '"' + (x.tag ? ' data-new="1"' : '') + ' id="card-' + x.code + '">' +
       '<div class="tch">' +
-        '<span class="tcode">' + x.code + '</span>' +
-        '<div class="tid"><h2>' + esc(x.ko) + '<small>' + x.letter + ' · ' + esc(x.eng) + ' · ' + esc(CATNAME[x.cat] || '') + '</small></h2>' +
+        '<span class="tcode">' + esc(x.mark || x.code) + '</span>' +
+        '<div class="tid"><h2>' + esc(x.ko) + '<small>' + sub + '</small></h2>' +
           '<p class="prog">프로그램 · ' + esc(x.program) + '</p></div>' +
         '<a class="topen" href="' + pageLink(x) + '" target="_blank" rel="noopener">열기 ›</a>' +
       '</div>' +
@@ -202,31 +214,36 @@
     '</article>';
   }
 
+  /* 검색 — 코드(G-A-N·gan) · 한글(사입) · 영문(Accounting) · 연관어(재고) 모두 G.hits가 맞춥니다 */
   function matches(x) {
     if (filterCat !== 'all' && x.cat !== filterCat) return false;
-    if (!query) return true;
-    var hay = [x.code, x.letter, x.eng, x.ko, x.short, x.program, x.f, (x.k || []).join(' '), (x.t || []).join(' '), (x.b || []).join(' ')]
-      .join(' ').toLowerCase().replace(/\s+/g, '');
-    return hay.indexOf(query) >= 0;
+    return G.hits(x, query);
   }
 
   function apply() {
     var shown = 0;
-    GTIPS.LIST.forEach(function (x) {
+    GTIPS.ALL.forEach(function (x) {
       var el = document.getElementById('card-' + x.code);
       if (!el) return;
       var ok = matches(x);
       el.classList.toggle('hide', !ok);
       if (ok) shown++;
     });
+    var extraShown = 0;
+    GTIPS.EXTRA.forEach(function (x) {
+      var el = document.getElementById('card-' + x.code);
+      if (el && !el.classList.contains('hide')) extraShown++;
+    });
+    var head = $('#extraHead');
+    if (head) head.classList.toggle('hide', extraShown === 0);
     var c = $('#tipCount');
     var h = esc(settings().hospital);
-    if (shown === GTIPS.LIST.length) {
-      c.innerHTML = '26종 전체 · 병원 이름은 <b>' + h + '</b> 기준으로 표시됩니다';
+    if (shown === GTIPS.ALL.length) {
+      c.innerHTML = GTIPS.ALL.length + '종 전체(26칸 + 새로 붙은 ' + GTIPS.EXTRA.length + ') · 병원 이름은 <b>' + h + '</b> 기준으로 표시됩니다';
     } else if (shown) {
-      c.innerHTML = '<b>' + shown + '종</b> 표시 중 · 병원 이름은 <b>' + h + '</b> 기준';
+      c.innerHTML = '<b>' + shown + '개</b> 표시 중 · 병원 이름은 <b>' + h + '</b> 기준';
     } else {
-      c.innerHTML = '조건에 맞는 항목이 없습니다 — 코드(GKN)나 키워드(#재구매)로 다시 찾아보세요';
+      c.innerHTML = '조건에 맞는 항목이 없습니다 — 코드(GKN·gkn), 한글(처방), 영문(Kit), 연관어(재고)로 다시 찾아보세요';
     }
   }
 
@@ -244,7 +261,7 @@
     var s = settings();
     var head = s.hospital + ' G-시리즈 26종 — 특징 · 장점 · 3가지 키워드 · 실전 3가지 방법\n' +
       '(다른 병원에서도 그대로 쓸 수 있는 범용 정리 · ' + G.today() + ')\n';
-    var body = GTIPS.LIST.map(function (x, i) {
+    var body = GTIPS.ALL.map(function (x, i) {
       if (!matches(x)) return '';
       return '\n' + (i + 1) + '. ' + x.code + ' ' + x.ko + ' (' + x.letter + ' · ' + x.eng + ')\n' +
         '특징 : ' + x.f + '\n' +
@@ -256,7 +273,7 @@
   }
 
   $('#q').addEventListener('input', function () {
-    query = $('#q').value.trim().toLowerCase().replace(/\s+/g, '');
+    query = $('#q').value;
     apply();
   });
   $('#qClear').addEventListener('click', function () { $('#q').value = ''; query = ''; apply(); $('#q').focus(); });
@@ -288,12 +305,22 @@
 
   function init() {
     $('#tlist').innerHTML = GTIPS.LIST.map(card).join('');
+    $('#tlistExtra').innerHTML = GTIPS.EXTRA.map(card).join('');
+    if ($('#extraNum')) $('#extraNum').textContent = GTIPS.EXTRA.length + '개';
+    /* 역할별 칩 숫자는 실제 데이터에서 다시 센다(전체 30 = 26칸 + 신규 4) */
+    var cnt = { all: GTIPS.ALL.length };
+    GTIPS.ALL.forEach(function (x) { cnt[x.cat] = (cnt[x.cat] || 0) + 1; });
+    G.qa('.chip', $('#chips')).forEach(function (b) {
+      var n = b.querySelector('.n'), c = b.getAttribute('data-cat');
+      if (n && cnt[c] != null) n.textContent = cnt[c];
+    });
     paint();
     apply();
     fromHash();
     document.addEventListener('g-settings', function () {
       paint();
       $('#tlist').innerHTML = GTIPS.LIST.map(card).join('');
+      $('#tlistExtra').innerHTML = GTIPS.EXTRA.map(card).join('');
       apply();
     });
   }

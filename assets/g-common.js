@@ -68,6 +68,33 @@ var G = (function () {
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
+  /* ---------- 검색 — 한글·영문·하이픈·띄어쓰기 모두 ----------
+     "G-A-N" · "g a n" · "GAN" · "gan" · "사입" · "Accounting" 이 모두 같은 칸을 찾습니다. */
+  function norm(s) {
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/[\s\u00a0\-\u2010\u2011\u2012\u2013\u2014\u2015_.,·•/\\()\[\]{}:;'"’“”~!?|@#$%^&*+=<>]+/g, '');
+  }
+  function hayOf(x) {
+    if (x && x._hay != null) return x._hay;
+    var p = [x.code, x.mark, x.letter, x.eng, x.ko, x.short, x.program, x.f, x.tag,
+             (x.k || []).join(' '), (x.syn || []).join(' ')];
+    x._hay = norm(p.join(' '));
+    return x._hay;
+  }
+  function hits(x, query) {
+    var raw = String(query == null ? '' : query).trim();
+    if (!raw) return true;
+    var hay = hayOf(x);
+    var nq = norm(raw);
+    if (nq && hay.indexOf(nq) >= 0) return true;          /* "G-A-N" → "gan", "님 스" → "님스" */
+    var toks = raw.split(/[\s,]+/).map(norm).filter(Boolean);
+    if (toks.length > 1) {                                 /* "수술 마취" 처럼 여러 낱말 */
+      for (var i = 0; i < toks.length; i++) { if (hay.indexOf(toks[i]) < 0) return false; }
+      return true;
+    }
+    return false;
+  }
+
   function load() {
     var out = {};
     for (var k in DEFAULTS) { if (Object.prototype.hasOwnProperty.call(DEFAULTS, k)) out[k] = DEFAULTS[k]; }
@@ -509,6 +536,31 @@ var G = (function () {
   }
 
   /* ---------- 상단 바 · 설정 패널 · 그물망 지도 ---------- */
+  /* 헥사 지도 아래 — 26칸 밖 신규 모듈 줄. g-tips.js는 필요할 때만 불러온다. */
+  function extrasRow(hm, code) {
+    if (!hm || !hm.parentNode) return;
+    function paint() {
+      var extra = (typeof GTIPS !== 'undefined' && GTIPS && GTIPS.EXTRA) ? GTIPS.EXTRA : [];
+      if (!extra.length || hm.parentNode.querySelector('.g-extras')) return;
+      var row = document.createElement('div');
+      row.className = 'g-extras';
+      row.innerHTML = '<span class="lb">26칸 밖 · 신규 모듈</span>' +
+        extra.map(function (x) {
+          var on = String(x.code) === code ? ' on' : '';
+          var ext = /^https?:/i.test(x.href) ? ' target="_blank" rel="noopener"' : '';
+          return '<a class="' + on + '" href="' + x.href + '"' + ext + ' title="' + esc(x.code + ' · ' + x.ko) + '">' +
+            '<b>' + esc(x.mark || x.code) + '</b>' + esc(x.ko) + '</a>';
+        }).join('');
+      hm.parentNode.insertBefore(row, hm.nextSibling);
+    }
+    if (typeof GTIPS !== 'undefined') { paint(); return; }
+    var s = document.createElement('script');
+    s.src = 'assets/g-tips.js?v=20261129c';
+    s.onload = paint;
+    s.onerror = function () {};
+    document.head.appendChild(s);
+  }
+
   function header() {
     var host = q('#g-top');
     if (!host) return;
@@ -629,6 +681,10 @@ var G = (function () {
         return '<a class="hex' + (x.code === code ? ' on' : '') + '" href="' + x.href + '" title="' + esc(x.code + ' · ' + x.ko) + '">' +
           '<span class="c">' + x.code + '</span><span class="l">' + esc(x.ko) + '</span></a>';
       }).join('');
+      /* 26칸 밖 신규 모듈 — 마약류 보고·수술 기록·주간 홍보·신제품 학습
+         (이미 g-tips.js가 있는 페이지는 바로, 아니면 지도를 열 때 한 번만 불러온다) */
+      if (typeof GTIPS !== 'undefined') extrasRow(hm, code);
+      else if (q('#g-map-btn')) q('#g-map-btn').addEventListener('click', function () { extrasRow(hm, code); });
     }
   }
 
@@ -734,6 +790,7 @@ var G = (function () {
     toast: toast, count: count, cut: cut,
     josa: josa, hasBatchim: hasBatchim,
     money: money, today: today, addDays: addDays, fmtDate: fmtDate, isoDate: isoDate, dday: dday,
+    norm: norm, hayOf: hayOf, hits: hits,
     copy: copy, share: share, shorten: shorten, baseUrl: baseUrl, prefill: prefill,
     msgKit: msgKit, outKit: outKit, relate: relate
   };
