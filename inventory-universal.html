@@ -2984,7 +2984,7 @@
       if (!kept.length) {
         setBar('#ocrTitle', '#ocrPct', '#ocrFill', 1, '표를 찾지 못했습니다');
         $('#ocrNote').innerHTML = '사진에서 품목 줄을 믿을 만큼 읽지 못했습니다. 명세서를 펴서 정면에서 밝게 다시 찍으면 잘 읽힙니다. 아래 <b>표</b>에 직접 적어 주세요 — 한 줄씩 엔터로 넘어갑니다.';
-        if (!ocrRows.length) ocrRows = [{ name: '', qty: '', price: '', amount: '' }];
+        ocrRows = [{ name: '', qty: '', price: '', amount: '' }];
         renderOcrRows();
         toast('읽은 줄이 없습니다 — 직접 입력으로 채워 주세요');
         scrollToEl('#step2');
