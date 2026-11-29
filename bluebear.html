@@ -4290,7 +4290,9 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
     current.linkShort = !!(linkTarget && SHORT[linkTarget]);
     current.profileUrl = SHORT[profTarget] || profTarget;
     current.profShort = !!(profTarget && SHORT[profTarget]);
-    current.cardUrl = (mode === 'blog' || mode === 'ig') ? '' : pick.card.u;
+    var rawCard = (mode === 'blog' || mode === 'ig') ? '' : pick.card.u;
+    if (rawCard) ensureShort(rawCard);
+    current.cardUrl = rawCard ? (SHORT[rawCard] || rawCard) : '';
 
     var body = tidyBody(stripNameLines(memo));
     if (body) body = '오늘 진료 결과 안내드립니다.\n' + body;
