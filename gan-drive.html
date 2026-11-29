@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>📁 G-A-N · 구글 드라이브 연결 안내 | 사입·정산 자동 누적</title>
+<meta name="description" content="G-A-N 사입·정산 ② 자동 누적·분석 방식의 구글 드라이브 연결 안내. 폴더 하나 만들고 직원 계정에 편집자로 공유하고, 피클 앱에서 한 번만 연결하면 직원은 사진만 올리면 끝. 설치 5단계·직원 안내 문구 복사까지.">
+<meta name="theme-color" content="#1E352F">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="굿모닝펫동물병원">
+<meta property="og:title" content="📁 G-A-N · 구글 드라이브 연결 안내 | 직원은 사진만 올리면 끝">
+<meta property="og:description" content="② 자동 누적·분석 — 구글 드라이브 연결 5단계. 폴더 하나 만들고 직원 계정에 공유, 피클 앱에서 한 번만 연결하면 정산·단가 비교·재고가 자동으로 쌓입니다.">
+<meta property="og:url" content="https://t01051327575-bit.github.io/petmate-guide/gan-drive.html">
+<meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/gan-drive-og.png">
+<meta property="og:image:secure_url" content="https://t01051327575-bit.github.io/petmate-guide/gan-drive-og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:image:alt" content="G-A-N 사입·정산 — 구글 드라이브 연결 안내 (② 자동 누적·분석)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="📁 G-A-N · 구글 드라이브 연결 안내">
+<meta name="twitter:description" content="② 자동 누적·분석 — 구글 드라이브 연결 5단계와 직원 안내 문구.">
+<meta name="twitter:image" content="https://t01051327575-bit.github.io/petmate-guide/gan-drive-og.png">
+
+<link rel="icon" href="assets/icon-192.png" sizes="192x192">
+<style>
+  :root{
+    --ink:#16241F;
+    --ink-soft:#3B4F46;
+    --muted:#6E7D74;
+    --line:#E1E0D2;
+    --line-2:#EFEEE2;
+    --forest:#1E352F;
+    --forest-2:#243F38;
+    --forest-3:#2C4F45;
+    --gold:#C8AC68;
+    --gold-d:#A98F4E;
+    --gold-l:#F3E8C9;
+    --cream:#FAF6EC;
+    --card:#ffffff;
+    --warn:#8A6A1E;
+    --warn-bg:#FBF3DF;
+    --shadow:0 1px 2px rgba(16,45,52,.05), 0 8px 24px rgba(16,45,52,.07);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  [hidden]{display:none!important}
+  body{
+    margin:0;
+    font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 460px at 6% -8%, #E8EEE4 0%, rgba(232,238,228,0) 62%),
+      radial-gradient(760px 400px at 100% 0%, #F6EDD6 0%, rgba(246,237,214,0) 58%),
+      var(--cream);
+    background-attachment:fixed;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    overflow-x:hidden;
+    padding-bottom:30px;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:18px 15px 76px}
+
+  /* ---------- hero ---------- */
+  header.hero{
+    background:linear-gradient(148deg,#1E352F 0%,#243F38 54%,#2F564A 100%);
+    color:#fff;border-radius:22px;padding:22px 19px 20px;
+    box-shadow:0 10px 30px rgba(30,53,47,.24);
+    position:relative;overflow:hidden;
+  }
+  header.hero::after{content:"";position:absolute;right:-52px;top:-62px;width:186px;height:186px;background:rgba(200,172,104,.12);border-radius:50%}
+  header.hero::before{content:"";position:absolute;right:26px;bottom:-74px;width:118px;height:118px;background:rgba(255,255,255,.05);border-radius:50%}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(200,172,104,.16);border:1px solid rgba(200,172,104,.55);
+    color:#F3E7C6;font-size:12.5px;font-weight:700;letter-spacing:.2px;
+    padding:4px 11px;border-radius:999px;position:relative;z-index:1;
+  }
+  .badge .gan{color:#E6D19A;font-weight:800;letter-spacing:.4px}
+  .hero .sub2{margin:10px 0 0;font-size:12.6px;color:rgba(255,255,255,.84);position:relative;z-index:1;font-weight:600;letter-spacing:-.1px}
+  .hero .sub2 b{color:#EFDFB4;font-weight:800}
+  h1{font-size:clamp(20px,5.3vw,28px);line-height:1.33;margin:6px 0 0;letter-spacing:-.5px;font-weight:800;position:relative;z-index:1}
+  h1 em{font-style:normal;color:#E8D49B}
+  .hero .sum{
+    position:relative;z-index:1;margin:13px 0 0;padding:12px 13px;
+    background:rgba(255,255,255,.10);border:1px solid rgba(200,172,104,.42);
+    border-radius:13px;font-size:13.4px;line-height:1.6;color:#F7F3E4;font-weight:600;letter-spacing:-.15px;
+  }
+  .hero .sum b{color:#F0DFB0;font-weight:800}
+
+  /* ---------- card / section ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:17px 15px 16px;margin-top:14px}
+  .sec-head{display:flex;align-items:flex-start;gap:10px}
+  .sec-num{
+    flex:0 0 auto;width:30px;height:30px;border-radius:10px;
+    background:var(--forest);color:var(--gold);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;
+  }
+  .sec-head h2{font-size:16.4px;margin:2px 0 0;letter-spacing:-.35px;font-weight:800;line-height:1.4}
+  .sec-head .hint{display:block;font-size:12.2px;color:var(--muted);font-weight:500;margin-top:3px;line-height:1.55;letter-spacing:-.1px}
+  .lead{margin:11px 0 0;font-size:13.8px;line-height:1.68;color:var(--ink-soft);letter-spacing:-.1px}
+  .lead b{color:var(--ink);font-weight:800}
+
+  /* ---------- compare table ---------- */
+  .cmp{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+  table.cmpt{width:100%;border-collapse:collapse;table-layout:fixed}
+  table.cmpt th,table.cmpt td{
+    border-bottom:1px solid var(--line-2);padding:9px 5px;vertical-align:top;
+    font-size:11.9px;line-height:1.5;text-align:left;letter-spacing:-.35px;overflow-wrap:anywhere;word-break:normal;
+  }
+  table.cmpt tr:last-child th,table.cmpt tr:last-child td{border-bottom:0}
+  table.cmpt col.c1{width:23%}
+  table.cmpt col.c2{width:38.5%}
+  table.cmpt col.c3{width:38.5%}
+  table.cmpt thead th{background:#F4F3E8;font-size:11.4px;font-weight:800;color:var(--muted);padding:8px 5px;letter-spacing:-.2px}
+  table.cmpt thead th.on{background:var(--forest);color:#F0E4C4}
+  table.cmpt thead th span{display:block;font-size:9.8px;font-weight:700;color:var(--muted);letter-spacing:0;margin-top:1px}
+  table.cmpt thead th.on span{color:rgba(240,228,196,.8)}
+  table.cmpt tbody th{background:#FBFAF2;font-weight:800;color:var(--ink);font-size:11.6px}
+  table.cmpt td.a{color:var(--muted)}
+  table.cmpt td.b{color:var(--ink);font-weight:700;background:#FCFBF3}
+  table.cmpt td .n{display:block;font-weight:800;color:var(--forest)}
+  @media (min-width:560px){
+    table.cmpt th,table.cmpt td{font-size:13px;padding:10px 11px;line-height:1.58}
+    table.cmpt thead th{font-size:12.4px}
+    table.cmpt thead th span{font-size:10.6px}
+    table.cmpt tbody th{font-size:12.6px}
+  }
+  .cmpnote{margin:9px 0 0;font-size:11.6px;color:var(--muted);font-weight:500;line-height:1.6}
+
+  /* ---------- one-line notice ---------- */
+  .oneline{
+    display:flex;gap:9px;align-items:flex-start;
+    margin-top:12px;background:var(--warn-bg);border:1px solid #E6D5A9;border-left:4px solid var(--gold);
+    border-radius:12px;padding:11px 12px;font-size:12.8px;line-height:1.62;color:#5E4A16;font-weight:700;letter-spacing:-.2px;
+  }
+  .oneline .ic{flex:0 0 auto;font-size:14px;line-height:1.45}
+
+  /* ---------- checklist ---------- */
+  .chkhead{display:flex;align-items:center;gap:8px;margin:13px 0 0;font-size:11.8px;font-weight:800;color:var(--muted)}
+  .chkhead .bar{flex:1 1 auto;height:5px;border-radius:99px;background:var(--line-2);overflow:hidden}
+  .chkhead .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+  .chkhead .cnt{font-variant-numeric:tabular-nums}
+  ol.checklist{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  ol.checklist li{
+    border:1px solid var(--line);border-radius:13px;background:#fff;padding:0;
+    transition:background .15s,border-color .15s;
+  }
+  ol.checklist li.done{background:#F6F8F0;border-color:#D9E3CE}
+  ol.checklist label{
+    display:flex;gap:10px;align-items:flex-start;padding:11px 12px;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  ol.checklist input{
+    position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;
+  }
+  ol.checklist .box{
+    flex:0 0 auto;width:20px;height:20px;margin-top:1px;border-radius:5px;
+    border:1.8px solid #BFC7B6;background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:900;color:#fff;line-height:1;
+  }
+  ol.checklist li.done .box{background:var(--forest);border-color:var(--forest)}
+  ol.checklist li.done .box::after{content:"✓"}
+  ol.checklist .tx{flex:1 1 auto;min-width:0}
+  ol.checklist .t{display:block;font-size:13.6px;font-weight:800;color:var(--ink);letter-spacing:-.3px;line-height:1.5}
+  ol.checklist li.done .t{color:var(--muted)}
+  ol.checklist .s{display:block;margin-top:3px;font-size:11.9px;line-height:1.62;color:var(--muted);font-weight:500;letter-spacing:-.15px}
+  ol.checklist .s b{color:var(--ink-soft);font-weight:700}
+  ol.checklist code{
+    background:#F1EFE2;border:1px solid #E6E3D2;border-radius:5px;padding:1px 5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:#4A4432;
+    white-space:nowrap;overflow-wrap:normal;
+  }
+  ol.checklist .path{
+    display:block;margin-top:5px;background:#F5F8F1;border:1px dashed #CBD8C4;border-radius:9px;
+    padding:7px 9px;font-size:11.8px;font-weight:700;color:var(--forest-2);line-height:1.55;letter-spacing:-.2px;
+    word-break:keep-all;overflow-wrap:normal;
+  }
+  ol.checklist .path i{font-style:normal;color:var(--gold-d);font-weight:900}
+
+  /* ---------- staff message ---------- */
+  .fieldlabel{display:block;font-size:11.6px;font-weight:800;color:var(--muted);margin:12px 0 5px;letter-spacing:-.1px}
+  input[type=url]{
+    width:100%;font:inherit;font-size:13.4px;font-weight:600;color:var(--ink);background:#fff;
+    border:1px solid #D9DCCB;border-radius:10px;padding:10px 11px;
+  }
+  input[type=url]:focus{outline:none;border-color:var(--gold-d);box-shadow:0 0 0 3px rgba(200,172,104,.22)}
+  .savehint{margin:5px 0 0;font-size:11.4px;font-weight:600;color:var(--muted);min-height:16px}
+  .savehint.ok{color:var(--forest-2)}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+  .btn{
+    font:inherit;font-size:13.2px;font-weight:800;border-radius:11px;padding:10px 13px;cursor:pointer;
+    border:1px solid #D9DCCB;background:#fff;color:var(--forest-2);
+    display:inline-flex;align-items:center;gap:6px;line-height:1.3;letter-spacing:-.2px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--forest);border-color:var(--forest);color:#fff;box-shadow:0 4px 12px rgba(30,53,47,.22)}
+  .btn.ghost{background:#F6F4E7;border-color:#E4E1CE;color:#6E6552}
+  .msgbox{
+    margin-top:11px;border:1px solid var(--line);border-radius:13px;background:#FBF8ED;padding:11px 12px;
+    font-size:12.6px;line-height:1.66;color:var(--ink-soft);white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;
+    font-weight:500;letter-spacing:-.15px;
+  }
+  .msgbox .ph{color:var(--gold-d);font-weight:800}
+  .msgfoot{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:11.5px;font-weight:700;color:var(--muted)}
+  .msgfoot .cc{font-variant-numeric:tabular-nums}
+  .msgfoot .cc.over{color:#A6402E}
+  .msgfoot .sp{flex:1 1 auto}
+
+  /* ---------- report sample ---------- */
+  .samples{display:grid;grid-template-columns:1fr;gap:8px;margin-top:11px}
+  @media (min-width:520px){.samples{grid-template-columns:repeat(3,1fr)}}
+  .smple{border:1px solid var(--line);border-radius:14px;background:#FBFAF2;padding:12px 13px}
+  .smple .k{display:block;font-size:11.3px;font-weight:800;color:var(--muted);letter-spacing:-.1px}
+  .smple .v{display:block;margin-top:3px;font-size:19px;font-weight:800;color:var(--forest);letter-spacing:-.6px;line-height:1.25;white-space:nowrap}
+  .smple .v small{font-size:12.5px;font-weight:700;color:var(--ink-soft);letter-spacing:0}
+  .smple .s{display:block;margin-top:3px;font-size:11.4px;color:var(--muted);font-weight:600;line-height:1.5}
+  .sampletag{
+    display:inline-block;margin-top:11px;font-size:11px;font-weight:800;color:#6E5316;
+    background:var(--warn-bg);border:1px solid #E6D5A9;border-radius:999px;padding:3px 9px;
+  }
+
+  /* ---------- privacy ---------- */
+  .privacy{
+    display:flex;gap:11px;align-items:flex-start;flex-wrap:wrap;
+    background:#F2F6EC;border:1px solid #D8E2D0;border-radius:16px;
+    padding:12px 13px;margin-top:14px;
+  }
+  .privacy .ptxt{flex:1 1 300px;min-width:0}
+  .privacy .ptitle{display:block;font-size:12.8px;font-weight:800;color:var(--forest);letter-spacing:-.2px;line-height:1.45}
+  .privacy .psub{display:block;margin-top:3px;font-size:11.5px;color:var(--ink-soft);font-weight:500;line-height:1.6;letter-spacing:-.1px}
+  .privacy .prule{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed #D8E2D0;font-size:11.1px;color:var(--muted);font-weight:600;line-height:1.6}
+
+  /* ---------- next / footer ---------- */
+  .next{
+    margin-top:15px;border-radius:18px;padding:16px 15px;
+    background:linear-gradient(140deg,#16241F 0%,#243F38 58%,#2C5346 100%);
+    color:#fff;box-shadow:0 10px 26px rgba(12,40,40,.22);position:relative;overflow:hidden;
+  }
+  .next::after{content:"";position:absolute;right:-40px;top:-50px;width:150px;height:150px;background:rgba(200,172,104,.13);border-radius:50%}
+  .next .nb{display:block;font-size:11.2px;font-weight:800;letter-spacing:.3px;color:#D9C58F;margin-bottom:4px}
+  .next h3{margin:0;font-size:15.6px;font-weight:800;letter-spacing:-.3px;line-height:1.4;position:relative;z-index:1}
+  .next p{margin:5px 0 0;font-size:12.2px;line-height:1.6;color:rgba(240,246,238,.85);font-weight:500}
+  .next .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;position:relative;z-index:1}
+  .next a{
+    display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+    background:#C8AC68;color:#1E352F;font-size:12.9px;font-weight:800;border-radius:10px;padding:9px 13px;letter-spacing:-.2px;
+  }
+  .next a.alt{background:rgba(255,255,255,.12);color:#F2E7C6;border:1px solid rgba(200,172,104,.5)}
+  footer.foot{margin-top:16px;text-align:center;font-size:11.6px;color:var(--muted);line-height:1.75;font-weight:500}
+  footer.foot b{color:var(--ink-soft);font-weight:800}
+  footer.foot .warn{color:#8A6A1E;font-weight:700}
+  #toast{
+    position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(12px);
+    background:rgba(22,36,31,.94);color:#fff;font-size:12.6px;font-weight:700;
+    padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
+    z-index:50;max-width:calc(100% - 32px);text-align:center;
+  }
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (max-width:400px){
+    .wrap{padding:14px 12px 70px}
+    header.hero{padding:19px 15px 17px;border-radius:18px}
+    .card{padding:15px 13px 14px;border-radius:16px}
+    table.cmpt th,table.cmpt td{font-size:11.4px;padding:8px 4px;letter-spacing:-.45px}
+    table.cmpt thead th{font-size:10.9px}
+    table.cmpt tbody th{font-size:11.1px}
+    ol.checklist .t{font-size:13px}
+    ol.checklist .s{font-size:11.6px}
+    .smple .v{font-size:17.5px}
+  }
+  @media print{body{background:#fff}.btn,#toast{display:none}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="badge"><span class="gan">G-A-N</span> · 사입·정산</div>
+    <p class="sub2"><b>② 자동 누적·분석</b> — 구글 드라이브 연결</p>
+    <h1>구글 드라이브만 연결하면,<br><em>사진 한 장</em>이 정산표가 됩니다</h1>
+    <p class="sum">직원은 <b>사진만 폴더에 올리면 끝</b>, 정산·단가 비교·재고는 <b>자동으로 쌓입니다.</b></p>
+  </header>
+
+  <!-- ===== 1. 비교 ===== -->
+  <section class="card" id="compare">
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <div>
+        <h2>① 간편 시작과 ② 자동 누적, 뭐가 다른가요</h2>
+        <span class="hint">둘 다 같은 정산표를 만듭니다. 지금은 ①로 쓰셔도 되고, ②는 한 번만 준비하면 그다음이 편해집니다.</span>
+      </div>
+    </div>
+
+    <div class="cmp">
+      <table class="cmpt">
+        <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>① 간편 시작<span>설치 없음</span></th>
+            <th class="on">② 자동 누적·분석<span>드라이브 + 피클</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>준비물</th>
+            <td class="a">이 페이지 하나</td>
+            <td class="b"><span class="n">드라이브 폴더 1개</span>+ 피클 연결 1회</td>
+          </tr>
+          <tr>
+            <th>직원이<br>하는 일</th>
+            <td class="a">사진·엑셀을 그때그때 화면에 올리기</td>
+            <td class="b"><span class="n">폴더에 사진만 올리기</span>그걸로 끝</td>
+          </tr>
+          <tr>
+            <th>원장님이<br>받는 것</th>
+            <td class="a">그때그때 정산표·카톡 문구</td>
+            <td class="b"><span class="n">주 1회·월 1회 보고</span>정산·단가·재고</td>
+          </tr>
+          <tr>
+            <th>누적·분석</th>
+            <td class="a">안 쌓임 (그날 자료만)</td>
+            <td class="b"><span class="n">계속 쌓임</span>단가 인상·재고 부족까지</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cmpnote">정산 방식·금액 계산은 두 가지가 똑같습니다. 달라지는 건 <b>자료가 쌓이는지</b> 하나뿐입니다.</p>
+  </section>
+
+  <!-- ===== 한 줄 주의 ===== -->
+  <p class="oneline"><span class="ic">🔑</span><span>구글 드라이브 연결은 <b>원장님 폰에서 한 번만</b> 하면 되고, <b>직원은 아무것도 설치하지 않습니다.</b></span></p>
+
+  <!-- ===== 2. 설치 순서 ===== -->
+  <section class="card" id="steps">
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <div>
+        <h2>설치 순서 5단계</h2>
+        <span class="hint">위에서부터 그대로 따라 하시면 됩니다. 한 칸에 한 가지씩만 했습니다.</span>
+      </div>
+    </div>
+
+    <div class="chkhead">
+      <span class="cnt" id="chkCnt">0 / 5</span>
+      <span class="bar"><i id="chkBar"></i></span>
+      <span style="font-weight:600">이 기기에만 저장</span>
+    </div>
+
+    <ol class="checklist" id="checklist">
+      <li>
+        <label>
+          <input type="checkbox" data-k="s1">
+          <span class="box" aria-hidden="true"></span>
+          <span class="tx">
+            <span class="t">1. 병원 구글 드라이브에 폴더 하나 만들기</span>
+            <span class="s">드라이브에서 <b>새로 만들기 → 폴더</b>, 이름은 예: <code>사입_정산_자동</code>. 이미 쓰는 폴더가 있으면 그 폴더를 그대로 써도 됩니다.</span>
+            <span class="path">이미 있는 폴더: <i>굿모닝펫_팀공유_AI작업실</i> › <i>04_정산_H총팀장_작업실</i> › <i>사입_명세서_이미지</i></span>
+          </span>
+        </label>
+      </li>
+      <li>
+        <label>
+          <input type="checkbox" data-k="s2">
+          <span class="box" aria-hidden="true"></span>
+          <span class="tx">
+            <span class="t">2. 그 폴더를 직원 구글 계정에 '편집자'로 공유</span>
+            <span class="s">폴더 우클릭 → <b>공유</b> → 사람 추가 → 아래 두 계정을 넣고 역할을 <b>편집자</b>로 → 보내기.<br><code>goodmpet.desk@gmail.com</code> <code>goodmpet.lab@gmail.com</code></span>
+          </span>
+        </label>
+      </li>
+      <li>
+        <label>
+          <input type="checkbox" data-k="s3">
+          <span class="box" aria-hidden="true"></span>
+          <span class="tx">
+            <span class="t">3. 원장님(또는 희진 님) 폰의 피클 앱에서 구글 드라이브 연결 승인</span>
+            <span class="s">피클 앱에서 한 번만 하면 됩니다. 폴더를 만든 <b>병원 구글 계정</b>으로 로그인해 <b>허용</b>을 누르면 끝.</span>
+            <span class="path"><i>나의 피클</i> 탭 › <i>H에 연결된 앱 및 서비스</i> › <i>Google Drive</i> › 연결 › 로그인 › 허용</span>
+          </span>
+        </label>
+      </li>
+      <li>
+        <label>
+          <input type="checkbox" data-k="s4">
+          <span class="box" aria-hidden="true"></span>
+          <span class="tx">
+            <span class="t">4. 직원은 거래명세서 사진·전산 엑셀을 그 폴더에 올리기만</span>
+            <span class="s">파일 이름 규칙 하나만 정해 주세요. 예: <code>2026-11-29_거래처명</code>. 환자 개인정보가 담긴 파일은 올리지 않습니다.</span>
+          </span>
+        </label>
+      </li>
+      <li>
+        <label>
+          <input type="checkbox" data-k="s5">
+          <span class="box" aria-hidden="true"></span>
+          <span class="tx">
+            <span class="t">5. 주 1회·월 1회, 쌓인 자료로 보고 받기</span>
+            <span class="s">이번 달 사입 총액·단가 인상 품목·재고 부족 건을 정리해 받습니다. 따로 시킬 필요 없이 정해 둔 날에 자동으로 쌓입니다.</span>
+          </span>
+        </label>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===== 3. 직원 안내 문구 ===== -->
+  <section class="card" id="staff">
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <div>
+        <h2>직원에게 보낼 안내 문구</h2>
+        <span class="hint">400자 이내 · 앞뒤 따옴표 없이 · 문단마다 한 줄 띄움. 카톡에 그대로 붙이면 됩니다.</span>
+      </div>
+    </div>
+
+    <label class="fieldlabel" for="folderUrl">📁 폴더 주소 (붙여 넣으면 위 문구에 들어갑니다)</label>
+    <input type="url" id="folderUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://drive.google.com/drive/folders/...">
+    <p class="savehint" id="saveHint">붙여 넣은 주소는 이 기기 브라우저에만 저장됩니다. 서버로 보내지 않습니다.</p>
+
+    <div class="btns">
+      <button type="button" class="btn primary" id="copyBtn">📋 직원 안내 문구 복사</button>
+      <button type="button" class="btn ghost" id="openBtn">↗ 폴더 열어 보기</button>
+    </div>
+
+    <div class="msgbox" id="msgBox"></div>
+    <div class="msgfoot">
+      <span class="cc" id="cc">0자</span><span>/ 400자</span>
+      <span class="sp"></span>
+      <span id="ccState">카톡 붙여넣기 OK</span>
+    </div>
+  </section>
+
+  <!-- ===== 4. 보고 예시 ===== -->
+  <section class="card" id="report">
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <div>
+        <h2>원장님께 이렇게 보고됩니다</h2>
+        <span class="hint">쌓인 자료로 주 1회·월 1회 정리합니다. 필요한 숫자만 남겨 카톡으로 바로 붙일 수 있게 드립니다.</span>
+      </div>
+    </div>
+
+    <div class="samples">
+      <div class="smple">
+        <span class="k">이번 달 사입 총액</span>
+        <span class="v">4,182,500<small>원</small></span>
+        <span class="s">거래처 6곳 · 지난달 대비 +3.1%</span>
+      </div>
+      <div class="smple">
+        <span class="k">단가 인상 품목</span>
+        <span class="v">3<small>건</small></span>
+        <span class="s">평균 +6.2% · 재협상 대상 표시</span>
+      </div>
+      <div class="smple">
+        <span class="k">재고 부족</span>
+        <span class="v">5<small>건</small></span>
+        <span class="s">7일 안에 발주할 품목</span>
+      </div>
+    </div>
+    <span class="sampletag">※ 위 숫자는 모양을 보여 드리려고 넣은 예시입니다. 실제 보고는 올라온 자료로 계산됩니다.</span>
+  </section>
+
+  <!-- ===== privacy ===== -->
+  <div class="privacy">
+    <div class="ptxt">
+      <strong class="ptitle">🔒 이 페이지는 서버로 아무것도 보내지 않습니다</strong>
+      <span class="psub">안내 문구 만들기와 체크 표시는 <b>이 브라우저 안에서만</b> 처리됩니다. 붙여 넣은 폴더 주소·체크 상태는 이 기기에만 남고, 다른 곳으로 전송되지 않습니다.</span>
+      <span class="prule">개인 정보가 포함된 자료입니다. 개인용으로만 사용하시고 외부 유출은 금합니다.</span>
+    </div>
+  </div>
+
+  <!-- ===== next ===== -->
+  <section class="next">
+    <span class="nb">📦 이어서</span>
+    <h3>정산이 끝나면 재고까지 한 화면에</h3>
+    <p>사입 정산표와 같은 방식으로, 남은 재고·유통기한·발주 시점을 보는 앱입니다.</p>
+    <div class="links">
+      <a href="purchase-universal.html">← G-A-N 사입·정산으로</a>
+      <a class="alt" href="inventory-universal.html">G-L-N 재고 관리 →</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <b>굿모닝펫동물병원</b> · 진심경영멘토 유희진 부원장 제작<br>
+    <span class="warn">이 자료에는 개인 정보가 포함되어 있습니다. 개인용으로만 사용하시고 외부 유출은 금합니다.</span>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+  var KEY = 'ganDrive.v1';
+  var MAX = 400;
+
+  var store = {};
+  try{ store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }catch(e){ store = {}; }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){}
+  }
+
+  /* ---------- toast ---------- */
+  var toastEl = $('#toast'), toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 2200);
+  }
+
+  /* ---------- checklist ---------- */
+  var boxes = [].slice.call(document.querySelectorAll('#checklist input[type=checkbox]'));
+  function paintProgress(){
+    var n = boxes.filter(function(b){ return b.checked; }).length;
+    $('#chkCnt').textContent = n + ' / ' + boxes.length;
+    $('#chkBar').style.width = (n / boxes.length * 100) + '%';
+  }
+  boxes.forEach(function(b){
+    var k = b.getAttribute('data-k');
+    if(store['chk_' + k]) b.checked = true;
+    b.closest('li').classList.toggle('done', b.checked);
+    b.addEventListener('change', function(){
+      store['chk_' + k] = b.checked;
+      save();
+      b.closest('li').classList.toggle('done', b.checked);
+      paintProgress();
+    });
+  });
+  paintProgress();
+
+  /* ---------- staff message ---------- */
+  function folderUrl(){ return ($('#folderUrl').value || '').trim(); }
+  function folderLabel(){
+    var u = folderUrl();
+    return u ? u : '(폴더 주소를 여기에 붙여 넣기)';
+  }
+  function staffMessage(){
+    return '[굿모닝펫동물병원] 사입 명세서 올리는 곳\n' +
+      '\n' +
+      '① 거래명세서 사진을 찍어 아래 폴더에 올려 주세요.\n' +
+      '② 전산 입고·판매 엑셀도 같은 폴더에 올려 주세요.\n' +
+      '③ 파일 이름은 날짜_거래처명 (예: 2026-11-29_이지웰)\n' +
+      '\n' +
+      '폴더: ' + folderLabel() + '\n' +
+      '\n' +
+      '설치할 것은 없습니다. 올려 주신 자료로 주간·월말 정산이 자동으로 정리됩니다.';
+  }
+  function paintMessage(){
+    var msg = staffMessage();
+    var box = $('#msgBox');
+    box.textContent = '';
+    // 폴더 주소 자리만 골드로 강조
+    var label = folderLabel();
+    var idx = msg.indexOf(label);
+    if(idx >= 0 && !folderUrl()){
+      box.appendChild(document.createTextNode(msg.slice(0, idx)));
+      var span = document.createElement('span');
+      span.className = 'ph';
+      span.textContent = label;
+      box.appendChild(span);
+      box.appendChild(document.createTextNode(msg.slice(idx + label.length)));
+    } else {
+      box.textContent = msg;
+    }
+    var n = msg.length;
+    $('#cc').textContent = n + '자';
+    $('#cc').classList.toggle('over', n > MAX);
+    $('#ccState').textContent = n > MAX ? '400자 넘음 — 줄여 주세요' : '카톡 붙여넣기 OK';
+  }
+  $('#folderUrl').value = store.folderUrl || '';
+  if(store.folderUrl) $('#saveHint').textContent = '✓ 이 기기에 저장된 주소입니다';
+  $('#folderUrl').addEventListener('input', function(){
+    store.folderUrl = folderUrl();
+    save();
+    $('#saveHint').textContent = store.folderUrl ? '✓ 이 기기에 저장했습니다' : '붙여 넣은 주소는 이 기기 브라우저에만 저장됩니다. 서버로 보내지 않습니다.';
+    $('#saveHint').classList.toggle('ok', !!store.folderUrl);
+    paintMessage();
+  });
+  paintMessage();
+
+  function copyText(text, okMsg){
+    var done = function(){ toast(okMsg); };
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done, function(){ legacyCopy(text, done); });
+    } else {
+      legacyCopy(text, done);
+    }
+  }
+  function legacyCopy(text, done){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); done(); }
+    catch(e){ toast('복사가 안 되면 문구를 길게 눌러 직접 복사해 주세요'); }
+    document.body.removeChild(ta);
+  }
+  $('#copyBtn').addEventListener('click', function(){
+    var msg = staffMessage();
+    if(msg.length > MAX){ toast('400자를 넘습니다. 폴더 주소를 짧게(is.gd) 바꿔 주세요'); return; }
+    copyText(msg, folderUrl() ? '직원 안내 문구를 복사했습니다' : '복사했습니다 — 폴더 주소 자리를 채워 주세요');
+  });
+  $('#openBtn').addEventListener('click', function(){
+    var u = folderUrl();
+    if(!/^https?:\/\//i.test(u)){ toast('폴더 주소(https://…)를 먼저 붙여 넣어 주세요'); return; }
+    window.open(u, '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>
