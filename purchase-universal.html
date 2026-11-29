@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>📦 G-A-N · 사입·정산 | 거래명세서 사진 한 장으로 정산·대조까지 (순천 오천동물의료센터)</title>
+<meta name="description" content="순천 오천동물의료센터 사입 정산 도구. 거래명세서 사진과 전산 입고·판매 엑셀만 있으면 품목·수량·단가를 자동 대조해 차액 0원을 확인하고, 정산표 엑셀과 400자 카톡 보고 문구까지 한 번에 만듭니다. 다른 병원은 이름만 바꾸면 그대로.">
+<meta name="theme-color" content="#2A5145">
+
+<!-- Open Graph (카카오톡 공유 카드) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="굿모닝펫동물병원">
+<meta property="og:title" content="📦 G-A-N · 사입·정산 | 거래명세서 사진 한 장으로, 정산·대조까지">
+<meta property="og:description" content="순천 오천동물의료센터 사입 정산 도구. 명세서 사진 + 전산 엑셀 → 품목·수량·단가 자동 대조, 차액 0원 확인, 정산표 엑셀·400자 카톡 보고 문구까지. 다른 병원은 이름만 바꾸면 그대로.">
+<meta property="og:url" content="https://t01051327575-bit.github.io/petmate-guide/purchase-universal.html">
+<meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/og-card.png">
+<meta property="og:image:secure_url" content="https://t01051327575-bit.github.io/petmate-guide/og-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="거래명세서 사입·정산 자동 대조">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="📦 G-A-N · 사입·정산 | 거래명세서 사진 한 장으로, 정산·대조까지">
+<meta name="twitter:description" content="명세서 사진 + 전산 엑셀 → 자동 대조, 차액 0원 확인, 정산표·카톡 보고까지.">
+<meta name="twitter:image" content="https://t01051327575-bit.github.io/petmate-guide/og-card.png">
+
+<link rel="icon" href="assets/icon-192.png" sizes="192x192">
+<style>
+  :root{
+    --ink:#16241F;
+    --ink-soft:#3E544C;
+    --muted:#6E7F76;
+    --line:#E3E7DC;
+    --line-2:#EEF1E9;
+    --mint:#2A5145;
+    --mint-d:#24483D;
+    --mint-l:#E9F1EA;
+    --mint-l2:#F4F8F1;
+    --cream:#FAF6EC;
+    --card:#ffffff;
+    --warn:#8A6A1E;
+    --warn-bg:#FBF3DF;
+    --danger:#A6402E;
+    --danger-bg:#fdeeec;
+    --shadow:0 1px 2px rgba(16,45,52,.05), 0 8px 24px rgba(16,45,52,.07);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  [hidden]{display:none!important}
+  body{
+    margin:0;
+    font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 520px at 8% -10%, #E5EEE4 0%, rgba(217,244,238,0) 62%),
+      radial-gradient(900px 460px at 100% 0%, #F4ECDA 0%, rgba(255,241,216,0) 55%),
+      #F7F6EF;
+    background-attachment:fixed;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    overflow-x:hidden;
+    padding-bottom:36px;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:22px 16px 92px}
+
+  /* ---------- header ---------- */
+  header.hero{
+    background:linear-gradient(150deg,#2A5145 0%,#355F51 52%,#4E8A76 100%);
+    color:#fff;border-radius:22px;padding:26px 22px 24px;
+    box-shadow:0 10px 30px rgba(42,81,69,.24);
+    position:relative;overflow:hidden;
+  }
+  header.hero::after{content:"";position:absolute;right:-46px;top:-58px;width:190px;height:190px;background:rgba(255,255,255,.13);border-radius:50%}
+  header.hero::before{content:"";position:absolute;right:34px;bottom:-72px;width:120px;height:120px;background:rgba(255,255,255,.10);border-radius:50%}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(200,172,104,.16);border:1px solid rgba(200,172,104,.55);
+    color:#F3E7C6;font-size:12.5px;font-weight:700;letter-spacing:.2px;
+    padding:5px 11px;border-radius:999px;margin-bottom:12px;position:relative;z-index:1;
+  }
+  .badge .gan{color:#E6D19A;font-weight:800;letter-spacing:.4px}
+  .hero .sub2{margin:8px 0 0;font-size:12.8px;color:rgba(255,255,255,.82);position:relative;z-index:1;font-weight:500}
+  .hero .sub2 b{color:#EFDFB4;font-weight:700}
+  h1{font-size:clamp(21px,5.4vw,29px);line-height:1.34;margin:0 0 8px;letter-spacing:-.4px;font-weight:800;position:relative;z-index:1}
+  .hero .sub{margin:0;font-size:14px;color:rgba(255,255,255,.94);position:relative;z-index:1}
+  .hero .sub strong{font-weight:700;color:#F0E0B4;border-bottom:none;padding-bottom:0}
+  h1 .brk{display:inline}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0 0;position:relative;z-index:1}
+  .flow div{
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    border-radius:12px;padding:9px 6px;text-align:center;
+    font-size:11.4px;font-weight:700;color:#fff;line-height:1.32;
+  }
+  .flow div span{display:block;font-size:15px;opacity:.95;margin-bottom:2px;color:#E6D19A}
+
+  /* ---------- privacy ---------- */
+  .privacy{
+    display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+    background:var(--mint-l2);border:1px solid #D7E3D8;border-radius:16px;
+    padding:13px 15px;margin-top:14px;
+  }
+  .privacy .ptxt{flex:1 1 320px;min-width:0}
+  .privacy .ptitle{display:block;font-size:13px;font-weight:800;color:var(--mint-d);letter-spacing:-.2px;line-height:1.45}
+  .privacy .psub{display:block;margin-top:3px;font-size:11.6px;color:var(--ink-soft);font-weight:500;line-height:1.55}
+  .privacy .prule{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed #D7E3D8;font-size:11.1px;color:var(--muted);font-weight:500;line-height:1.6}
+  .wipe{
+    flex:0 0 auto;font:inherit;font-size:12.4px;font-weight:700;color:#6E5316;
+    background:#FBF3DF;border:1px solid #E4D2A6;border-radius:11px;padding:9px 13px;cursor:pointer;
+  }
+  .wipe:active{transform:translateY(1px)}
+
+  /* ---------- step card ---------- */
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px;margin-top:16px}
+  .step-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}
+  .num{
+    flex:0 0 auto;width:34px;height:34px;border-radius:11px;
+    background:var(--mint-l);color:var(--mint-d);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;
+  }
+  .step-head h2{font-size:17.5px;margin:5px 0 0;letter-spacing:-.3px;font-weight:800;line-height:1.4}
+  .step-head .hint{display:block;font-size:12.5px;color:var(--muted);font-weight:500;margin-top:3px}
+  .step-body{margin-top:14px;font-size:14.5px;color:var(--ink-soft)}
+
+  /* ---------- operating mode ---------- */
+  .modes{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:17px 16px 15px;margin-top:14px}
+  .modes h2{font-size:15.6px;font-weight:800;margin:0;letter-spacing:-.3px;line-height:1.4;color:var(--ink)}
+  .modes .hint{display:block;font-size:12.3px;color:var(--muted);font-weight:500;margin-top:4px;line-height:1.6}
+  .modegrid{display:grid;grid-template-columns:1fr;gap:9px;margin-top:12px}
+  @media (min-width:620px){.modegrid{grid-template-columns:1fr 1fr}}
+  .mode{
+    position:relative;display:block;text-align:left;font:inherit;cursor:pointer;
+    border:1.5px solid var(--line);border-radius:14px;background:#FBFCF7;padding:13px 14px;
+  }
+  .mode:active{transform:translateY(1px)}
+  .mode.on{border-color:var(--mint);background:var(--mint-l2);box-shadow:0 0 0 3px rgba(42,81,69,.10)}
+  .mode .mt{display:block;font-size:14.2px;font-weight:800;color:var(--ink);letter-spacing:-.2px;padding-right:44px}
+  .mode .ms{display:block;font-size:12.1px;color:var(--ink-soft);margin-top:4px;line-height:1.58;font-weight:500}
+  .mode .pick{position:absolute;right:12px;top:11px;font-size:11px;font-weight:800;color:#A8B5AA}
+  .mode.on .pick{color:var(--mint-d)}
+  .mode .pillw{display:inline-block;margin-top:7px;font-size:10.8px;font-weight:800;border-radius:999px;padding:3px 8px;background:#EEF1E9;color:var(--muted)}
+  .mode.on .pillw{background:#E2EDE0;color:var(--mint-d)}
+  .mode-panel{margin-top:11px;border:1px solid #CFDFCF;border-radius:14px;background:#FBFCF6;padding:13px 14px}
+  .mode-panel .rowlabel{display:block;font-size:12.4px;font-weight:800;color:var(--mint-d);margin-bottom:5px}
+  .mode-panel input[type=url]{width:100%;font:inherit;font-size:13.2px;color:var(--ink);background:#fff;border:1px solid #D9E2D6;border-radius:10px;padding:9px 11px}
+  .mode-panel input[type=url]:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(42,81,69,.12)}
+  .mode-panel .save{font-size:11.4px;font-weight:700;color:var(--mint-d);margin-top:5px;min-height:16px}
+  .statsteps{margin:11px 0 0;padding:0;list-style:none;counter-reset:st}
+  .statsteps li{position:relative;padding-left:26px;font-size:12.2px;line-height:1.6;color:var(--ink-soft);font-weight:500;margin-bottom:5px}
+  .statsteps li::before{
+    counter-increment:st;content:counter(st);position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:6px;
+    background:#E2EDE0;color:var(--mint-d);font-size:10.8px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  }
+  .mode-note{margin:10px 0 0;font-size:11.4px;color:var(--muted);font-weight:600;line-height:1.6}
+
+  /* ---------- next step ---------- */
+  .next{
+    margin-top:16px;border-radius:18px;padding:18px 17px;
+    background:linear-gradient(140deg,#16241F 0%,#243F38 58%,#2C5346 100%);
+    color:#fff;box-shadow:0 10px 26px rgba(12,40,40,.22);position:relative;overflow:hidden;
+  }
+  .next::after{content:"";position:absolute;right:-40px;top:-50px;width:150px;height:150px;background:rgba(63,201,176,.13);border-radius:50%}
+  .next .nb{display:block;font-size:11.4px;font-weight:800;letter-spacing:.3px;color:#D9C58F;margin-bottom:5px}
+  .next h3{margin:0;font-size:16.4px;font-weight:800;letter-spacing:-.3px;line-height:1.4;position:relative;z-index:1}
+  .next p{margin:5px 0 0;font-size:12.4px;line-height:1.6;color:rgba(233,247,243,.86);font-weight:500}
+  .next a{
+    display:inline-flex;align-items:center;gap:7px;margin-top:11px;text-decoration:none;
+    background:#C8AC68;color:#1E352F;font-size:13.4px;font-weight:800;border-radius:11px;padding:10px 14px;position:relative;z-index:1;
+  }
+  .next .soon{display:inline-block;margin-left:7px;font-size:10.4px;font-weight:800;background:rgba(255,255,255,.16);color:#d8f5ee;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:2px 7px;vertical-align:middle}
+
+  /* ---------- hospital ---------- */
+  .hosp{background:var(--mint-l2);border:1px solid #D5E2D3;border-radius:14px;padding:13px 14px;margin-bottom:12px}
+  .hosp-label{display:block;font-size:13px;font-weight:800;color:var(--mint-d);letter-spacing:-.2px;margin-bottom:6px}
+  .hosp-label .opt{font-size:11.5px;font-weight:600;color:var(--muted)}
+  .hosp input[type=text]{
+    width:100%;font:inherit;font-size:16px;font-weight:700;color:var(--ink);
+    background:#fff;border:1px solid #CFDFCF;border-radius:11px;padding:11px 13px;
+  }
+  .hosp input[type=text]:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(42,81,69,.13)}
+  .hosp-hint{margin:7px 0 0;font-size:11.8px;line-height:1.6;color:var(--muted);font-weight:500}
+  .hosp-hint b{color:var(--ink-soft);font-weight:700}
+  .hosp-note{margin:7px 0 0;font-size:11.8px;color:#6E5316;background:#FBF3DF;border:1px solid #E4D2A6;border-radius:9px;padding:6px 9px;font-weight:600}
+
+  /* ---------- material card ---------- */
+  .mat{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:#FBFCF7;margin-bottom:12px}
+  .mat:last-child{margin-bottom:0}
+  .mat-top{display:flex;gap:9px;align-items:flex-start}
+  .tag{
+    flex:0 0 auto;width:26px;height:26px;border-radius:9px;background:var(--mint);
+    color:#fff;font-size:12.6px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;
+  }
+  .tag.gray{background:#8FA396}
+  .mat b.title{display:block;font-size:14.4px;font-weight:800;color:var(--ink);letter-spacing:-.2px;line-height:1.45}
+  .mat p{margin:4px 0 0;font-size:13px;line-height:1.62;color:var(--ink-soft)}
+  .mat p b{font-size:inherit;display:inline;color:var(--ink)}
+
+  /* ---------- buttons ---------- */
+  .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+  .btn{
+    font:inherit;font-size:13.4px;font-weight:700;border-radius:11px;padding:10px 13px;cursor:pointer;
+    border:1px solid #CFDFCF;background:#fff;color:var(--mint-d);display:inline-flex;align-items:center;gap:6px;
+    line-height:1.3;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--mint);border-color:var(--mint);color:#fff;box-shadow:0 4px 12px rgba(42,81,69,.22)}
+  .btn.ghost{background:#F2F6EF;border-color:#DDE6D9;color:var(--ink-soft)}
+  .btn.wide{width:100%;justify-content:center}
+  .btn .small{font-size:11px;font-weight:600;opacity:.85}
+  .status{margin-top:9px;font-size:12.2px;font-weight:600;color:var(--muted);line-height:1.55}
+  .status.ok{color:var(--mint-d)}
+  .status.warn{color:#6E5316}
+  .status.err{color:var(--danger)}
+
+  /* ---------- photo grid ---------- */
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:11px}
+  .ph{position:relative;margin:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff;cursor:zoom-in}
+  .ph .imwrap{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:#EEF1E9;overflow:hidden}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .18s}
+  .ph figcaption{font-size:10.6px;font-weight:700;color:var(--muted);text-align:center;padding:3px 2px 4px;background:#fff}
+  .ph .phdel{
+    position:absolute;right:3px;top:3px;width:23px;height:23px;border-radius:50%;border:none;
+    background:rgba(18,36,42,.62);color:#fff;font-size:12px;line-height:1;cursor:pointer;
+  }
+  .empty-photo{border:1.5px dashed #D6E0D5;border-radius:12px;padding:14px;text-align:center;font-size:12.6px;color:var(--muted);font-weight:600;background:#FBFCF6;margin-top:11px}
+
+  /* ---------- prompt ---------- */
+  details.promptbox{margin-top:11px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+  details.promptbox summary{
+    cursor:pointer;padding:10px 13px;font-size:12.8px;font-weight:700;color:var(--mint-d);
+    list-style:none;display:flex;align-items:center;gap:6px;background:#F6FAF2;
+  }
+  details.promptbox summary::-webkit-details-marker{display:none}
+  details.promptbox summary::after{content:"▾";margin-left:auto;font-size:11px;color:var(--muted)}
+  details.promptbox[open] summary::after{content:"▴"}
+  pre.prompt{
+    margin:0;padding:12px 13px 14px;background:#14231E;color:#E7EFE2;
+    font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size:11.9px;line-height:1.66;white-space:pre-wrap;word-break:break-all;
+    max-height:280px;overflow:auto;
+  }
+
+  /* ---------- paste / file ---------- */
+  .pasterow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:11px}
+  textarea.paste{
+    width:100%;min-height:104px;font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size:12.4px;line-height:1.6;color:var(--ink);background:#fff;border:1px solid #D9E2D6;
+    border-radius:11px;padding:11px 12px;resize:vertical;
+  }
+  textarea.paste:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(42,81,69,.12)}
+  .paste-hint{font-size:11.6px;color:var(--muted);font-weight:500;margin-top:5px}
+  .paste-hint code{background:#EEF1E9;border-radius:4px;padding:1px 4px;font-size:11px}
+
+  /* ---------- step2 ---------- */
+  .venrow{display:grid;grid-template-columns:1fr;gap:9px}
+  @media (min-width:560px){.venrow{grid-template-columns:1.15fr 1fr}}
+  .field label{display:block;font-size:11.8px;font-weight:800;color:var(--muted);margin-bottom:4px;letter-spacing:-.1px}
+  .field input{
+    width:100%;font:inherit;font-size:15.5px;font-weight:700;color:var(--ink);background:#fff;
+    border:1px solid #D9E2D6;border-radius:11px;padding:10px 12px;
+  }
+  .field input:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(42,81,69,.12)}
+  .field .unit{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:3px}
+
+  .diffbar{
+    margin-top:11px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;
+    border-radius:13px;padding:12px 14px;background:var(--mint-l);border:1px solid #D7E3D8;
+  }
+  .diffbar.zero{background:#EDF4EA;border-color:#C8DFCA}
+  .diffbar.ng{background:var(--danger-bg);border-color:#f3cfca}
+  .diffbar .dlb{font-size:12.2px;font-weight:700;color:var(--ink-soft)}
+  .diffbar .vl{font-size:19px;font-weight:800;letter-spacing:-.4px;color:var(--mint-d)}
+  .diffbar.ng .vl{color:var(--danger)}
+  .diffbar .calc{font-size:12.2px;font-weight:600;color:var(--ink-soft);margin-left:auto}
+
+  .sumgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+  @media (min-width:560px){.sumgrid{grid-template-columns:repeat(4,1fr)}}
+  .sumcard{background:#FBFCF7;border:1px solid var(--line);border-radius:13px;padding:11px 12px;min-width:0}
+  .sumcard .k{display:block;font-size:11.4px;font-weight:700;color:var(--muted);letter-spacing:-.1px}
+  .sumcard .v{display:block;margin-top:2px;font-size:16.5px;font-weight:800;color:var(--ink);letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sumcard .v.mint{color:var(--mint-d)}
+  .sumcard .v.red{color:var(--danger)}
+  .sumcard .s{display:block;font-size:10.8px;font-weight:600;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .ledgernote{margin-top:9px;font-size:11.8px;font-weight:600;color:var(--muted);line-height:1.55}
+  .ledgernote b{color:var(--warn)}
+
+  /* ---------- rows ---------- */
+  .rowshead{display:flex;align-items:center;gap:8px;margin:16px 0 8px}
+  .rowshead h3{font-size:13.4px;font-weight:800;margin:0;color:var(--ink);letter-spacing:-.2px}
+  .rowshead .cnt{font-size:11.6px;font-weight:700;color:var(--muted)}
+  .rowshead .spacer{flex:1 1 auto}
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .row{border:1px solid var(--line);border-radius:13px;padding:9px 10px 10px;background:#fff}
+  .row.miss{border-color:#f0cfc9;background:#fffbfa}
+  .row.diff{border-color:#f0e0bd;background:#fffdf7}
+  .r-top{display:flex;gap:7px;align-items:center;min-width:0}
+  .chk{
+    flex:0 0 auto;font:inherit;font-size:11.4px;font-weight:800;border-radius:9px;padding:6px 9px;cursor:pointer;
+    border:1px solid #D7E3D8;background:var(--mint);color:#fff;white-space:nowrap;
+  }
+  .chk.off{background:#fff3f1;border-color:#f3cfca;color:#9C3C2C}
+  .r-name{
+    flex:1 1 auto;min-width:0;font:inherit;font-size:14.2px;font-weight:700;color:var(--ink);
+    border:none;background:transparent;padding:4px 2px;border-bottom:1px dashed transparent;
+  }
+  .r-name:focus{outline:none;border-bottom-color:var(--mint);background:#F6FAF2;border-radius:6px;padding:4px 6px}
+  .del{
+    flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid var(--line);
+    background:#fff;color:#9AA79C;font-size:12.5px;line-height:1;cursor:pointer;
+  }
+  .r-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;margin-top:7px}
+  @media (min-width:520px){.r-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .r-grid label{display:block;min-width:0}
+  .r-grid label span{display:block;font-size:10.6px;font-weight:700;color:var(--muted);margin-bottom:2px}
+  .r-grid input{
+    width:100%;min-width:0;font:inherit;font-size:13.6px;font-weight:700;color:var(--ink);
+    border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff;text-align:right;
+  }
+  .r-grid input:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 2px rgba(42,81,69,.12)}
+  .r-grid input::placeholder{color:#B6BFB4;font-weight:500;font-size:12px}
+  .amount{display:block;font-size:13.6px;font-weight:800;color:var(--ink);border:1px solid #EEF1E9;background:#F6F9F2;border-radius:8px;padding:6px 8px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .r-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;min-height:0}
+  .r-badges:empty{display:none}
+  .bdg{font-size:10.9px;font-weight:800;border-radius:999px;padding:3px 8px;letter-spacing:-.1px;white-space:nowrap}
+  .bdg.ok{background:var(--mint-l);color:var(--mint-d);border:1px solid #D0E2D2}
+  .bdg.diff{background:var(--warn-bg);color:var(--warn);border:1px solid #f0dfb6}
+  .bdg.miss{background:var(--danger-bg);color:var(--danger);border:1px solid #f3cfca}
+  .bdg.up{background:#FBF3DF;color:#7C5A18;border:1px solid #f0dfb6}
+  .bdg.down{background:#EDF4EA;color:#24483D;border:1px solid #D0E2D2}
+  .bdg.plain{background:#F1F3EA;color:#6E7F76;border:1px solid var(--line)}
+
+  /* ---------- step3 ---------- */
+  .exportrow{display:flex;flex-wrap:wrap;gap:8px}
+  .report{position:relative;margin-top:12px}
+  .report textarea{
+    width:100%;min-height:252px;font:inherit;font-size:13.6px;line-height:1.7;color:var(--ink);
+    background:#fff;border:1px solid #D9E2D6;border-radius:12px;padding:13px 13px;resize:vertical;white-space:pre-wrap;
+  }
+  .report textarea:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(42,81,69,.12)}
+  .reportfoot{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+  .charinfo{font-size:11.8px;font-weight:700;color:var(--muted)}
+  .charinfo.over{color:var(--danger)}
+  .reportfoot .spacer{flex:1 1 auto}
+
+  .tip{
+    margin-top:14px;border:1px dashed #D6E0D5;border-radius:12px;background:#FBFCF6;
+    padding:11px 13px;font-size:12.2px;line-height:1.62;color:var(--ink-soft);font-weight:500;
+  }
+  .tip b{color:var(--mint-d)}
+
+  footer.foot{margin-top:20px;padding:0 4px;font-size:11.6px;line-height:1.7;color:-var(--muted);color:var(--muted);font-weight:500}
+  footer.foot b{color:var(--ink-soft)}
+
+  .fixednotice{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:rgba(18,36,42,.92);color:#EFEFE4;font-size:10.6px;font-weight:600;
+    text-align:center;padding:7px 12px;padding-bottom:calc(7px + env(safe-area-inset-bottom));
+    backdrop-filter:blur(6px);line-height:1.4;
+  }
+
+  /* ---------- toast ---------- */
+  #toast{
+    position:fixed;left:50%;bottom:64px;transform:translate(-50%,12px);z-index:60;
+    background:#16241F;color:#fff;font-size:13px;font-weight:700;border-radius:12px;
+    padding:10px 16px;max-width:calc(100vw - 32px);text-align:center;
+    opacity:0;pointer-events:none;transition:opacity .18s, transform .18s;
+    box-shadow:0 10px 28px rgba(10,30,36,.28);
+  }
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- lightbox ---------- */
+  .lb{position:fixed;inset:0;z-index:80;background:rgba(8,20,24,.94);display:flex;flex-direction:column}
+  .lb-bar{display:flex;gap:8px;padding:12px;justify-content:center;flex-wrap:wrap}
+  .lb-bar button{
+    font:inherit;font-size:13px;font-weight:700;border-radius:10px;padding:9px 13px;cursor:pointer;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;
+  }
+  .lb-img{flex:1 1 auto;display:flex;align-items:center;justify-content:center;padding:0 12px 16px;overflow:hidden;min-height:0}
+  .lb-img img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .18s;border-radius:6px;background:#fff}
+
+  @media (max-width:400px){
+    .wrap{padding:14px 12px 92px}
+    .privacy{padding:12px;gap:9px}
+    .wipe{width:100%;text-align:center}
+    header.hero{padding:22px 17px 20px;border-radius:18px}
+    .step{padding:17px 14px;border-radius:16px}
+    .step-head h2{font-size:16.5px}
+    .flow div{font-size:11px;padding:8px 5px}
+    .sumcard .v{font-size:15.5px}
+    .r-name{font-size:13.6px}
+  }
+  @media print{
+    body{background:#fff}
+    .btn,.wipe,#toast,.fixednotice,.del,.phdel{display:none}
+    .step{break-inside:avoid;box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="badge"><span class="gan">G-A-N</span> · 사입·정산</div>
+    <h1>거래명세서 사진 한 장으로,<br class="brk"> 사입 정산·대조까지 한 번에</h1>
+    <p class="sub"><strong>순천 오천동물의료센터</strong> 사입 정산 — 다른 병원은 이름만 바꾸면 그대로 쓰는 도구입니다.</p>
+    <p class="sub2">사진 + 전산 엑셀만 있으면 <b>차액 0원 확인</b>부터 <b>400자 카톡 보고</b>까지 3분</p>
+    <div class="flow">
+      <div><span>①</span>명세서 사진·파일<br>올리기</div>
+      <div><span>②</span>전산 입고·판매<br>엑셀 대조</div>
+      <div><span>③</span>차액 0원<br>·단가 확인</div>
+      <div><span>④</span>정산표 저장<br>·보고 복사</div>
+    </div>
+  </header>
+
+  <div class="privacy">
+    <div class="ptxt">
+      <strong class="ptitle" id="confidTitle">🔒 우리 병원 내부 전용 · 서버 전송 없음</strong>
+      <span class="psub">올린 명세서 사진·엑셀·붙여넣은 내용은 <b>이 브라우저 안에서만</b> 처리되고 서버로 전송되지 않습니다. 기기에 남는 건 병원 이름과 품목별 지난 단가뿐이고, 사진과 표는 창을 닫으면 사라집니다.</span>
+      <span class="prule">개인 정보가 포함된 자료입니다. 개인용으로만 사용하고 외부 유출은 금합니다.</span>
+    </div>
+    <button type="button" class="wipe" id="wipeBtn">🗑️ 이 기기 저장 정보 모두 지우기</button>
+  </div>
+
+  <!-- ================= 운영 방식 선택 ================= -->
+  <section class="modes" id="modes">
+    <h2>운영 방식 선택 <span style="font-size:12px;font-weight:700;color:var(--muted)">— 지금은 ①로 바로 쓰셔도 됩니다</span></h2>
+    <span class="hint">둘 다 같은 정산표를 만듭니다. ①은 설치 없이 오늘 바로, ②는 직원들이 올린 명세서가 자동으로 쌓여 주간·월말 분석까지 이어집니다.</span>
+    <div class="modegrid" role="group" aria-label="운영 방식 선택">
+      <button type="button" class="mode on" data-mode="easy" aria-pressed="true">
+        <span class="pick">✓ 선택</span>
+        <span class="mt">① 간편 시작 <span style="font-size:12px;font-weight:700;color:var(--muted)">(설치 없음)</span></span>
+        <span class="ms">지금 이 브라우저에서 사진·엑셀을 바로 정산합니다. 만든 정산표와 카톡 보고 문구를 원장님·멘토에게 보내 코칭받으면 끝.</span>
+        <span class="pillw">오늘 바로 · 기본</span>
+      </button>
+      <button type="button" class="mode" data-mode="auto" aria-pressed="false">
+        <span class="pick">선택</span>
+        <span class="mt">② 자동 누적·분석 <span style="font-size:12px;font-weight:700;color:var(--muted)">(드라이브 + 피클)</span></span>
+        <span class="ms">직원들이 지정된 구글 드라이브 폴더에 명세서 사진·입고 파일을 올리면, 원장님 피클이 주간·월말 정산과 다빈도 품목 분석까지 자동으로 모읍니다.</span>
+        <span class="pillw">구글 드라이브 + 원장님 피클 1분 연결</span>
+      </button>
+    </div>
+
+    <div class="mode-panel" id="autoPanel" hidden>
+      <span class="rowlabel">📁 우리 병원 구글 드라이브 폴더 URL</span>
+      <input type="url" id="folderUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://drive.google.com/drive/folders/...">
+      <div class="save" id="folderSave">붙여 넣으면 이 기기에 저장됩니다. 아래 문구에 그대로 들어가요.</div>
+      <div class="btnrow">
+        <button type="button" class="btn primary" id="staffCopyBtn">📋 직원 안내 문구 복사</button>
+        <button type="button" class="btn ghost" id="driveOpenBtn">↗ 폴더 열어 보기</button>
+      </div>
+      <ol class="statsteps">
+        <li>직원에게는 위 폴더 주소와 <b>파일 이름 규칙</b>(예: <code style="font-size:11px">2026-11-28_거래처명</code>)만 알려 주세요.</li>
+        <li>원장님(또는 대표) 피클에서 <b>구글 드라이브를 연결</b>하고, 이 폴더를 공유 대상으로 지정하면 1분이면 끝납니다.</li>
+        <li>그다음부터는 폴더에 올라온 명세서만으로 <b>주간·월말 정산</b>과 <b>다빈도 품목 분석</b>이 자동으로 쌓입니다.</li>
+      </ol>
+      <p class="mode-note">지금 이 화면은 안내용입니다. 실제 연결은 원장님 피클에서 하시면 되고, 그전까지는 ① 간편 시작으로 그대로 쓰시면 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= STEP 1 ================= -->
+  <section class="step" id="step1">
+    <div class="step-head">
+      <div class="num">1</div>
+      <div>
+        <h2>우리 병원 정보 &amp; 자료 올리기</h2>
+        <span class="hint">병원 이름만 적고, 명세서와 전산 엑셀만 올리면 됩니다. 사진은 AI로 1초 만에 표로 뽑아요.</span>
+      </div>
+    </div>
+    <div class="step-body">
+
+      <div class="hosp">
+        <label class="hosp-label" for="hospitalName">🏥 우리 병원 이름 <span class="opt">여기만 바꾸면 병원별 완성</span></label>
+        <input type="text" id="hospitalName" maxlength="40" autocomplete="off" spellcheck="false" value="순천 오천동물의료센터" placeholder="예: 굿모닝펫동물병원">
+        <p class="hosp-hint">적은 이름이 <b>정산표 파일 이름</b>과 <b>카톡 보고 첫 줄</b>에 그대로 들어갑니다. <b>병원 이름을 바꾸면 올린 사진·표는 즉시 비워집니다</b>(다른 병원 자료가 섞이지 않도록).</p>
+        <p class="hosp-note" id="hospNote" hidden></p>
+      </div>
+
+      <!-- ① statement -->
+      <div class="mat">
+        <div class="mat-top">
+          <div class="tag">①</div>
+          <div>
+            <b class="title">거래명세서 사진·파일 올리기 <span class="opt" style="font-size:11.5px;font-weight:600;color:var(--muted)">(여러 장 가능)</span></b>
+            <p>카메라로 찍거나 갤러리 사진을 올리세요. 사진 속 표는 아래 <b>「명세서 판독 AI 지시문」</b>을 복사해 클로드·ChatGPT에 사진과 함께 붙이면 <b>1초 만에 표</b>로 뽑힙니다.</p>
+          </div>
+        </div>
+
+        <div class="btnrow">
+          <button type="button" class="btn primary" id="camBtn">📷 사진 찍어 올리기</button>
+          <button type="button" class="btn" id="galBtn">🖼️ 갤러리에서 고르기</button>
+          <button type="button" class="btn ghost" id="sampleBtn">🎬 샘플로 체험하기</button>
+        </div>
+        <input type="file" id="camInput" accept="image/*" capture="environment" multiple hidden>
+        <input type="file" id="galInput" accept="image/*" multiple hidden>
+
+        <div class="empty-photo" id="photoEmpty">아직 올린 명세서 사진이 없습니다 · 사진은 이 기기 안에서만 보입니다</div>
+        <div class="pgrid" id="photoGrid" hidden></div>
+
+        <details class="promptbox" id="promptBox">
+          <summary>📋 명세서 판독 AI 지시문 (클로드·ChatGPT에 사진과 함께 붙여넣기)</summary>
+          <pre class="prompt" id="aiPrompt"></pre>
+        </details>
+        <div class="btnrow">
+          <button type="button" class="btn primary" id="aiCopyBtn">📋 명세서 판독 AI 지시문 복사</button>
+        </div>
+
+        <div class="pasterow">
+          <textarea class="paste" id="stmtPaste" spellcheck="false" placeholder="뽑아온 표를 여기에 붙여넣기&#10;날짜 | 품목명 | 수량 | 단가 | 금액 | 비고&#10;(탭·쉼표·| 어느 것으로 구분해도 됩니다)"></textarea>
+        </div>
+        <div class="pasterow">
+          <button type="button" class="btn" id="stmtFileBtn">📄 엑셀·CSV 파일 올리기</button>
+          <button type="button" class="btn ghost" id="stmtPasteBtn">⬇️ 붙여넣은 표 읽기</button>
+          <button type="button" class="btn ghost" id="stmtClearBtn" hidden>표 비우기</button>
+        </div>
+        <input type="file" id="stmtFile" accept=".xlsx,.xls,.csv,.tsv,.txt" hidden>
+        <div class="status" id="stmtStatus">명세서를 올리면 품목 표가 아래 2단계에 자동으로 채워집니다.</div>
+      </div>
+
+      <!-- ② ledger -->
+      <div class="mat">
+        <div class="mat-top">
+          <div class="tag gray">②</div>
+          <div>
+            <b class="title">우리 병원 전산 입고·판매 엑셀 <span class="opt" style="font-size:11.5px;font-weight:600;color:var(--muted)">(선택)</span></b>
+            <p>인투펫·이프로 등 전산에서 내려받은 입고(또는 판매) 엑셀을 올리면, 명세서 품목과 자동으로 맞춰 <b>일치 ✅ · 차이 ⚠️ · 전산 미등록 ❌</b>을 표시합니다. 안 올려도 정산표는 그대로 만들 수 있어요.</p>
+          </div>
+        </div>
+        <div class="pasterow">
+          <button type="button" class="btn" id="ledgerFileBtn">📊 전산 엑셀(.xlsx/.csv) 올리기</button>
+          <button type="button" class="btn ghost" id="ledgerPasteBtn">⬇️ 붙여넣은 전산 표 읽기</button>
+          <button type="button" class="btn ghost" id="ledgerClearBtn" hidden>대조 비우기</button>
+        </div>
+        <textarea class="paste" id="ledgerPaste" style="min-height:78px;margin-top:9px" spellcheck="false" placeholder="전산 표를 붙여넣어도 됩니다&#10;품목명 | 수량 | 단가 &#10;(예: 캣잇 참치 80g | 44 | 900)"></textarea>
+        <input type="file" id="ledgerFile" accept=".xlsx,.xls,.csv,.tsv,.txt" hidden>
+        <div class="status" id="ledgerStatus">전산 엑셀을 올리면 품목별 ✅ / ⚠️ / ❌ 가 자동으로 표시됩니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STEP 2 ================= -->
+  <section class="step" id="step2">
+    <div class="step-head">
+      <div class="num">2</div>
+      <div>
+        <h2>자동 정산 &amp; 대조 표</h2>
+        <span class="hint">명세서 합계를 적으면 차액이 바로 보입니다. 품목·수량·단가는 그 자리에서 고치세요.</span>
+      </div>
+    </div>
+    <div class="step-body">
+
+      <div class="venrow">
+        <div class="field">
+          <label for="vendorName">거래처명</label>
+          <input type="text" id="vendorName" maxlength="40" autocomplete="off" placeholder="예: 펫메이트 사입">
+        </div>
+        <div class="field">
+          <label for="declaredTotal">명세서 합계 금액 (원)</label>
+          <input type="text" id="declaredTotal" inputmode="numeric" autocomplete="off" placeholder="예: 1,031,000">
+          <div class="unit" id="declaredHint">&nbsp;</div>
+        </div>
+      </div>
+
+      <div class="diffbar zero" id="diffBar">
+        <div>
+          <div class="dlb">명세서와 차액</div>
+          <div class="vl" id="diffVal">—</div>
+        </div>
+        <div class="calc" id="diffCalc">계산 합계 0원</div>
+      </div>
+
+      <div class="sumgrid">
+        <div class="sumcard">
+          <span class="k">총 품목 수</span>
+          <span class="v" id="sumCount">0건</span>
+          <span class="s" id="sumCountSub">미입고 0건</span>
+        </div>
+        <div class="sumcard">
+          <span class="k">계산 합계</span>
+          <span class="v mint" id="sumTotal">0원</span>
+          <span class="s" id="sumTotalSub">수량 × 입고단가</span>
+        </div>
+        <div class="sumcard">
+          <span class="k">명세서 차액</span>
+          <span class="v" id="sumDiff">—</span>
+          <span class="s" id="sumDiffSub">합계 금액을 적어 주세요</span>
+        </div>
+        <div class="sumcard">
+          <span class="k">확인 필요</span>
+          <span class="v" id="sumNeed">0건</span>
+          <span class="s" id="sumNeedSub">대조 결과</span>
+        </div>
+      </div>
+
+      <div class="ledgernote" id="ledgerNote" hidden></div>
+
+      <div class="rowshead">
+        <h3>품목별 정산표</h3>
+        <span class="cnt" id="rowsCnt"></span>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" id="addRowBtn" style="padding:7px 11px;font-size:12.4px">＋ 품목 추가</button>
+      </div>
+
+      <div class="rows" id="rowsHost"></div>
+
+      <div class="tip">
+        <b>단가 변동</b>은 이전단가를 적으면 자동으로 <b>%</b>가 붙습니다. 지난번에 쓴 단가는 이 기기에 기억해 두었다가 다음 명세서에 <b>자동으로 채워</b> 드립니다(병원별로 따로).
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STEP 3 ================= -->
+  <section class="step" id="step3">
+    <div class="step-head">
+      <div class="num">3</div>
+      <div>
+        <h2>정산표 저장 &amp; 원장님 보고 복사</h2>
+        <span class="hint">엑셀로 열리는 CSV와 400자 이내 카톡 문구를 한 번에 만듭니다.</span>
+      </div>
+    </div>
+    <div class="step-body">
+      <div class="exportrow">
+        <button type="button" class="btn primary" id="csvBtn">📥 정산표 CSV 다운로드 (엑셀로 열림)</button>
+        <button type="button" class="btn" id="reportBtn">🔄 보고 문구 새로 만들기</button>
+      </div>
+
+      <div class="report">
+        <textarea id="reportText" spellcheck="false" placeholder="2단계에서 품목을 올리면 여기에 카톡 보고 문구가 자동으로 만들어집니다."></textarea>
+        <div class="reportfoot">
+          <span class="charinfo" id="charInfo">0 / 400자</span>
+          <span class="spacer"></span>
+          <button type="button" class="btn primary" id="copyBtn">📋 카톡 보고 문구 복사</button>
+        </div>
+      </div>
+
+      <div class="tip">
+        <b>이렇게 보고됩니다.</b> 거래처·합계·차액·확인 필요 건만 남겨 카톡에 그대로 붙일 수 있게 만들었습니다. 문구는 직접 고쳐도 되고, <b>400자를 넘으면 화면이 먼저 알려</b> 드립니다.
+      </div>
+    </div>
+  </section>
+
+  <section class="next" id="nextStep">
+    <span class="nb">📦 다음 단계</span>
+    <h3>범용 재고 관리 가이드 앱 <span class="soon">곧 열립니다</span></h3>
+    <p>사입 정산이 끝난 뒤, 남은 재고와 유통기한·발주 시점까지 한 화면에서 보는 앱입니다. 이 정산표와 같은 방식으로 이어집니다.</p>
+    <a href="inventory-universal.html" target="_blank" rel="noopener">inventory-universal.html 열기 →</a>
+  </section>
+
+  <footer class="foot">
+    <b>굿모닝펫동물병원</b> · 진심경영멘토 유희진 부원장이 만든 자료입니다.<br>
+    이 자료에는 개인 정보가 포함되어 있습니다. 개인용으로만 사용하시고 외부 유출은 금합니다.
+  </footer>
+</div>
+
+<div class="fixednotice">🔒 이 자료에는 개인 정보가 포함되어 있습니다. 개인용으로만 사용하시고 외부 유출은 금합니다.</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="lb" id="lb" hidden>
+  <div class="lb-bar">
+    <button type="button" data-lb="rot">↻ 90° 회전</button>
+    <button type="button" data-lb="del">🗑️ 이 사진 지우기</button>
+    <button type="button" data-lb="close">✕ 닫기</button>
+  </div>
+  <div class="lb-img"><img id="lbImg" alt="거래명세서 사진 확대"></div>
+</div>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" onerror="window.__noXLSX=1"></script>
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(s){ return document.querySelector(s); };
+  var KEY = 'gmPetPurchase.v1';
+  var MAX_CHARS = 400;
+
+  /* ---------------- state ---------------- */
+  var S = {
+    hospital: '',
+    vendor: '',
+    declared: '',
+    rows: [],
+    ledger: [],
+    ledgerLabel: '',
+    photos: []
+  };
+  var uid = 1;
+  var store = loadStore();
+  var lbIndex = -1;
+
+  function loadStore(){
+    try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; }
+  }
+  function saveStore(){
+    try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){}
+  }
+  function hospKey(){
+    return (S.hospital || '').trim() || '_default';
+  }
+  function prevMap(){
+    if(!store.prev) store.prev = {};
+    if(!store.prev[hospKey()]) store.prev[hospKey()] = {};
+    return store.prev[hospKey()];
+  }
+
+  /* ---------------- helpers ---------------- */
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function fmt(n){
+    if(n == null || n === '' || isNaN(n)) return '0';
+    var neg = n < 0;
+    var v = Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + v;
+  }
+  function toNum(x){
+    if(x == null) return null;
+    var s = String(x).replace(/[₩원,\s]/g, '');
+    if(!s) return null;
+    s = s.replace(/^\+/, '');
+    if(!/^-?\d+(\.\d+)?$/.test(s)) return null;
+    return Number(s);
+  }
+  function key(s){
+    return String(s || '').toLowerCase()
+      .replace(/[\s()\[\]{}·・.,\-_\/\\'"~!@#$%^&*+=|:;<>?]/g, '');
+  }
+  function today(){
+    var d = new Date();
+    var p = function(x){ return (x < 10 ? '0' : '') + x; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function toast(msg){
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove('on'); }, 2100);
+  }
+  function copyText(text, okMsg){
+    var done = function(){ toast(okMsg || '복사했습니다'); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.setAttribute('readonly', '');
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); done(); }
+      catch(e){ toast('복사가 안 되면 직접 선택해 주세요'); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* ---------------- parsing ---------------- */
+  function splitLine(line, d){
+    if(d === '\t') return line.split('\t');
+    var out = [], cur = '', q = false;
+    for(var i = 0; i < line.length; i++){
+      var ch = line.charAt(i);
+      if(q){
+        if(ch === '"'){
+          if(line.charAt(i + 1) === '"'){ cur += '"'; i++; }
+          else q = false;
+        } else cur += ch;
+      } else {
+        if(ch === '"') q = true;
+        else if(ch === d){ out.push(cur); cur = ''; }
+        else cur += ch;
+      }
+    }
+    out.push(cur);
+    return out;
+  }
+  function detectDelim(lines){
+    var cands = ['\t', ',', '|', ';'];
+    var best = '\t', bestScore = -1;
+    cands.forEach(function(d){
+      var counts = lines.slice(0, 8).map(function(l){
+        return l.split(d).length - 1;
+      }).filter(function(c){ return c > 0; });
+      if(!counts.length) return;
+      var avg = counts.reduce(function(a, b){ return a + b; }, 0) / counts.length;
+      var consistent = counts.filter(function(c){ return c === Math.round(avg); }).length / counts.length;
+      var score = avg * consistent;
+      if(score > bestScore){ bestScore = score; best = d; }
+    });
+    return best;
+  }
+  function parseTable(text){
+    var raw = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+    var lines = [];
+    for(var i = 0; i < raw.length; i++){
+      if(raw[i].trim()) lines.push(raw[i]);
+    }
+    if(!lines.length) return { rows: [], total: null };
+    var d = detectDelim(lines);
+    var cells = lines.map(function(l){ return splitLine(l, d).map(function(c){ return c.trim(); }); });
+
+    var headerIdx = -1;
+    for(var h = 0; h < Math.min(cells.length, 6); h++){
+      if(cells[h].some(function(x){ return /품\s*목|품\s*명|상\s*품|제품\s*명|item/i.test(x); })){ headerIdx = h; break; }
+    }
+    var map = { date: 0, name: 1, qty: 2, price: 3, amount: 4, note: 5 };
+    var start = 0;
+    if(headerIdx >= 0){
+      var hd = cells[headerIdx].map(function(x){ return x.replace(/\s/g, ''); });
+      var find = function(re){ for(var k = 0; k < hd.length; k++){ if(re.test(hd[k])) return k; } return -1; };
+      map = {
+        date: find(/날짜|일자|거래일|납품일|출고일/),
+        name: find(/품목|품명|상품|제품|item/i),
+        qty: find(/수량|qty|개수|입고수/),
+        price: find(/단가|공급단가|입고단가/),
+        amount: find(/금액|합계금액|공급가/),
+        note: find(/비고|메모|적요/)
+      };
+      start = headerIdx + 1;
+    }
+
+    var rows = [], total = null;
+    for(var r = start; r < cells.length; r++){
+      var c = cells[r];
+      if(!c.length) continue;
+      var joined = c.join(' ');
+      if(/^(합\s*계|총\s*계|총\s*액|계|total)/i.test(joined.replace(/^[\s|]+/, ''))){
+        for(var k2 = c.length - 1; k2 >= 0; k2--){
+          var tv = toNum(c[k2]);
+          if(tv != null && tv > 0){ total = tv; break; }
+        }
+        continue;
+      }
+      var name = map.name >= 0 && map.name < c.length ? c[map.name] : '';
+      var qty = map.qty >= 0 && map.qty < c.length ? toNum(c[map.qty]) : null;
+      var price = map.price >= 0 && map.price < c.length ? toNum(c[map.price]) : null;
+      var amount = map.amount >= 0 && map.amount < c.length ? toNum(c[map.amount]) : null;
+      var date = map.date >= 0 && map.date < c.length ? c[map.date] : '';
+      var note = map.note >= 0 && map.note < c.length ? c[map.note] : '';
+
+      if(!name || /^[-–—]+$/.test(name) || toNum(name) != null){
+        // fallback heuristic for header-less rows
+        var nums = [];
+        for(var q = 0; q < c.length; q++){
+          var nv = toNum(c[q]);
+          if(nv != null) nums.push({ i: q, v: nv });
+        }
+        var nameCell = '';
+        for(var q2 = 0; q2 < c.length; q2++){
+          var cellv = c[q2];
+          if(!cellv) continue;
+          if(toNum(cellv) != null) continue;
+          if(/^\d{4}[-./]\d{1,2}[-./]\d{1,2}$/.test(cellv)) continue;
+          nameCell = cellv; break;
+        }
+        name = nameCell;
+        if(nums.length >= 3){
+          amount = nums[nums.length - 1].v;
+          price = nums[nums.length - 2].v;
+          qty = nums[nums.length - 3].v;
+        } else if(nums.length === 2){
+          // 전산·명세서 모두에서 흔한 순서는 (수량, 단가)
+          qty = nums[0].v; price = nums[1].v;
+          amount = qty * price;
+        } else if(nums.length === 1){
+          amount = nums[0].v;
+        }
+      }
+      if(!name) continue;
+      if(qty == null && amount == null) continue;
+
+      if(price == null && amount != null && qty){ price = Math.round(amount / qty); }
+      if(amount == null && qty != null && price != null){ amount = qty * price; }
+      if(qty == null) qty = 0;
+      if(price == null) price = 0;
+
+      rows.push({
+        id: uid++,
+        name: name.replace(/\s+/g, ' ').trim(),
+        qty: qty,
+        price: price,
+        prev: 0,
+        checked: true,
+        note: note || '',
+        date: date || ''
+      });
+    }
+    return { rows: rows, total: total };
+  }
+
+  /* ---------------- ledger matching ---------------- */
+  function matchRow(row){
+    if(!S.ledger.length) return { st: 'none', txt: '' };
+    var k = key(row.name);
+    var hit = null, fuzzy = false;
+    for(var i = 0; i < S.ledger.length; i++){
+      if(key(S.ledger[i].name) === k){ hit = S.ledger[i]; break; }
+    }
+    if(!hit){
+      for(var j = 0; j < S.ledger.length; j++){
+        var lk = key(S.ledger[j].name);
+        if(lk.length > 4 && k.length > 4 && (lk.indexOf(k) >= 0 || k.indexOf(lk) >= 0)){
+          hit = S.ledger[j]; fuzzy = true; break;
+        }
+      }
+    }
+    if(!hit) return { st: 'miss', txt: '전산 미등록' };
+    var dq = (row.qty || 0) - (hit.qty || 0);
+    var dp = (row.price || 0) - (hit.price || 0);
+    var amtDiff = (row.qty * row.price) - (hit.qty * hit.price);
+    if(dq === 0 && dp === 0) return { st: 'ok', txt: '일치' };
+    var parts = [];
+    if(dq) parts.push('수량 ' + (dq > 0 ? '+' : '') + fmt(dq));
+    if(dp) parts.push('단가 ' + (dp > 0 ? '+' : '') + fmt(dp));
+    if(!parts.length && amtDiff) parts.push('금액 ' + (amtDiff > 0 ? '+' : '') + fmt(amtDiff));
+    return { st: 'diff', txt: (fuzzy ? '비슷한 이름 · ' : '차이 · ') + parts.join(' · ') };
+  }
+
+  function ledgerOnly(){
+    if(!S.ledger.length || !S.rows.length) return [];
+    var used = {};
+    S.ledger.forEach(function(l){
+      var lk = key(l.name);
+      var found = S.rows.some(function(r){
+        var rk = key(r.name);
+        if(rk === lk) return true;
+        return lk.length > 4 && rk.length > 4 && (lk.indexOf(rk) >= 0 || rk.indexOf(lk) >= 0);
+      });
+      if(!found) used[l.name] = true;
+    });
+    return Object.keys(used);
+  }
+
+  /* ---------------- totals ---------------- */
+  function totals(){
+    var t = 0, need = 0, off = 0;
+    S.rows.forEach(function(r){
+      t += (r.qty || 0) * (r.price || 0);
+      if(!r.checked) off++;
+      var m = matchRow(r);
+      if(!r.checked || m.st === 'diff' || m.st === 'miss') need++;
+    });
+    var decl = toNum(S.declared);
+    return {
+      total: t,
+      count: S.rows.length,
+      off: off,
+      need: need,
+      declared: decl,
+      diff: decl == null ? null : decl - t
+    };
+  }
+
+  /* ---------------- render: rows ---------------- */
+  function rowHTML(r, i){
+    var m = matchRow(r);
+    var cls = '';
+    if(m.st === 'miss') cls = ' miss';
+    else if(m.st === 'diff') cls = ' diff';
+    return '' +
+      '<div class="row' + cls + '" data-i="' + i + '">' +
+        '<div class="r-top">' +
+          '<button type="button" class="chk' + (r.checked ? '' : ' off') + '" data-act="check">' +
+            (r.checked ? '입고완료' : '미입고') + '</button>' +
+          '<input class="r-name" data-f="name" value="' + esc(r.name) + '" placeholder="품목명" autocomplete="off" spellcheck="false">' +
+          '<button type="button" class="del" data-act="del" aria-label="이 품목 지우기">✕</button>' +
+        '</div>' +
+        '<div class="r-grid">' +
+          '<label><span>수량</span><input data-f="qty" inputmode="numeric" value="' + (r.qty === 0 ? '0' : (r.qty || '')) + '"></label>' +
+          '<label><span>입고단가</span><input data-f="price" inputmode="numeric" value="' + (r.price === 0 ? '0' : (r.price || '')) + '"></label>' +
+          '<label><span>이전단가</span><input data-f="prev" inputmode="numeric" value="' + (r.prev ? r.prev : '') + '" placeholder="지난 단가"></label>' +
+          '<label><span>금액</span><b class="amount" data-out="amount">0원</b></label>' +
+        '</div>' +
+        '<div class="r-badges" data-out="badges"></div>' +
+      '</div>';
+  }
+
+  function paintRow(card, r){
+    var amt = (r.qty || 0) * (r.price || 0);
+    var out = card.querySelector('[data-out="amount"]');
+    if(out) out.textContent = fmt(amt) + '원';
+
+    var box = card.querySelector('[data-out="badges"]');
+    if(box){
+      var html = '';
+      var m = matchRow(r);
+      if(m.st === 'ok') html += '<span class="bdg ok">✅ 일치</span>';
+      else if(m.st === 'diff') html += '<span class="bdg diff">⚠️ ' + esc(m.txt) + '</span>';
+      else if(m.st === 'miss') html += '<span class="bdg miss">❌ 전산 미등록</span>';
+      if(r.prev > 0 && r.price > 0){
+        var pct = (r.price - r.prev) / r.prev * 100;
+        if(Math.abs(pct) >= 0.05){
+          var up = pct > 0;
+          html += '<span class="bdg ' + (up ? 'up' : 'down') + '">' +
+            (up ? '▲' : '▼') + ' ' + Math.abs(pct).toFixed(1) + '% ' +
+            (up ? '인상' : '인하') + ' (' + fmt(r.prev) + ' → ' + fmt(r.price) + ')</span>';
+        } else {
+          html += '<span class="bdg plain">단가 변동 없음</span>';
+        }
+      }
+      if(!r.checked) html += '<span class="bdg plain">사입 미입고</span>';
+      if(r.note) html += '<span class="bdg plain">' + esc(r.note) + '</span>';
+      box.innerHTML = html;
+    }
+    var m2 = matchRow(r);
+    card.classList.toggle('miss', m2.st === 'miss');
+    card.classList.toggle('diff', m2.st === 'diff');
+
+    var chk = card.querySelector('[data-act="check"]');
+    if(chk){
+      chk.classList.toggle('off', !r.checked);
+      chk.textContent = r.checked ? '입고완료' : '미입고';
+    }
+  }
+
+  function renderRows(){
+    var host = $('#rowsHost');
+    if(!S.rows.length){
+      host.innerHTML = '<div class="empty-photo">아직 품목이 없습니다 · 1단계에서 명세서를 올리거나 <b>「🎬 샘플로 체험하기」</b>를 눌러 보세요</div>';
+      $('#rowsCnt').textContent = '';
+      return;
+    }
+    host.innerHTML = S.rows.map(rowHTML).join('');
+    $('#rowsCnt').textContent = S.rows.length + '건';
+    var cards = host.querySelectorAll('.row');
+    for(var i = 0; i < cards.length; i++) paintRow(cards[i], S.rows[i]);
+  }
+
+  /* ---------------- render: summary ---------------- */
+  function updateSummary(){
+    var t = totals();
+    $('#sumCount').textContent = t.count + '건';
+    $('#sumCountSub').textContent = '미입고 ' + t.off + '건';
+    $('#sumTotal').textContent = fmt(t.total) + '원';
+    $('#sumNeed').textContent = t.need + '건';
+    $('#sumNeedSub').textContent = S.ledger.length ? '전산 대조 결과' : '미입고·차이';
+
+    var bar = $('#diffBar'), dv = $('#diffVal');
+    if(t.diff == null){
+      bar.className = 'diffbar';
+      dv.textContent = '—';
+      $('#sumDiff').textContent = '—';
+      $('#sumDiff').className = 'v';
+      $('#sumDiffSub').textContent = '합계 금액을 적어 주세요';
+      $('#diffCalc').textContent = '계산 합계 ' + fmt(t.total) + '원';
+    } else if(Math.abs(t.diff) < 0.5){
+      bar.className = 'diffbar zero';
+      dv.textContent = '✅ 0원';
+      $('#sumDiff').textContent = '0원';
+      $('#sumDiff').className = 'v mint';
+      $('#sumDiffSub').textContent = '명세서와 일치';
+      $('#diffCalc').textContent = '계산 합계 ' + fmt(t.total) + '원';
+    } else {
+      bar.className = 'diffbar ng';
+      dv.textContent = (t.diff > 0 ? '+' : '') + fmt(t.diff) + '원';
+      $('#sumDiff').textContent = (t.diff > 0 ? '+' : '') + fmt(t.diff) + '원';
+      $('#sumDiff').className = 'v red';
+      $('#sumDiffSub').textContent = t.diff > 0 ? '명세서가 더 큽니다' : '계산이 더 큽니다';
+      $('#diffCalc').textContent = '계산 합계 ' + fmt(t.total) + '원';
+    }
+
+    var ln = $('#ledgerNote');
+    if(S.ledger.length){
+      var extra = ledgerOnly();
+      var okCnt = 0, difCnt = 0, missCnt = 0;
+      S.rows.forEach(function(r){
+        var m = matchRow(r);
+        if(m.st === 'ok') okCnt++;
+        else if(m.st === 'diff') difCnt++;
+        else if(m.st === 'miss') missCnt++;
+      });
+      ln.hidden = false;
+      ln.innerHTML = '전산 대조: ✅ 일치 <b style="color:#24483D">' + okCnt + '건</b> · ⚠️ 차이 <b>' + difCnt +
+        '건</b> · ❌ 미등록 <b style="color:#A6402E">' + missCnt + '건</b>' +
+        (extra.length ? ' · 전산에만 있는 품목 ' + extra.length + '건 (' + esc(extra.slice(0, 3).join(', ')) + (extra.length > 3 ? ' 외' : '') + ')' : '');
+    } else {
+      ln.hidden = true;
+    }
+    updateReport();
+  }
+
+  /* ---------------- report ---------------- */
+  function buildReport(){
+    var t = totals();
+    var hosp = (S.hospital || '').trim() || '우리 병원';
+    var vendor = (S.vendor || '').trim() || '거래처 미입력';
+    var p1 = '[' + hosp + '] 거래명세서 정산 보고';
+
+    var line2 = '· 거래처: ' + vendor + ' / 총 ' + t.count + '건';
+    var line3 = '· 계산 합계 ' + fmt(t.total) + '원 · 명세서 ' +
+      (t.diff == null ? '합계 미입력' : (Math.abs(t.diff) < 0.5 ? '차액 0원 확인' : '차액 ' + (t.diff > 0 ? '+' : '') + fmt(t.diff) + '원'));
+    var line4 = '· 사입 체크: 입고완료 ' + (t.count - t.off) + '건 / 미입고 ' + t.off + '건';
+    var p2 = [line2, line3, line4].join('\n');
+
+    var need = [];
+    S.rows.forEach(function(r){
+      var why = [];
+      if(!r.checked) why.push('미입고');
+      var m = matchRow(r);
+      if(m.st === 'diff') why.push(m.txt.replace('차이 · ', ''));
+      else if(m.st === 'miss') why.push('전산 미등록');
+      if(why.length) need.push(r.name + ' — ' + why.join(' · '));
+    });
+
+    var paras = [p1, p2];
+    if(need.length){
+      var head = '확인 필요 ' + need.length + '건';
+      var list = need.map(function(x){ return '· ' + x; });
+      paras.push([head].concat(list).join('\n'));
+    }
+    paras.push('진심경영멘토 유희진 부원장');
+
+    var text = paras.join('\n\n');
+    // 400자 제한: 확인 필요 목록부터 줄여 나감
+    if(text.length > MAX_CHARS && need.length){
+      for(var keep = need.length - 1; keep >= 0; keep--){
+        var tail = keep ? ['확인 필요 ' + need.length + '건'].concat(need.slice(0, keep).map(function(x){ return '· ' + x; })).concat(['· 외 ' + (need.length - keep) + '건']).join('\n')
+                        : '확인 필요 ' + need.length + '건 (정산표 참고)';
+        var cand = [p1, p2, tail, '진심경영멘토 유희진 부원장'].join('\n\n');
+        if(cand.length <= MAX_CHARS){ text = cand; break; }
+        text = cand;
+      }
+    }
+    if(text.length > MAX_CHARS){
+      text = text.slice(0, MAX_CHARS - 1).replace(/\s+$/, '') + '…';
+    }
+    return text;
+  }
+
+  function updateReport(){
+    var ta = $('#reportText');
+    if(document.activeElement === ta) return; // 사용자가 직접 고치는 중이면 건드리지 않음
+    var text = (S.rows.length || S.vendor || S.declared) ? buildReport() : '';
+    ta.value = text;
+    updateCharInfo();
+  }
+
+  function updateCharInfo(){
+    var ta = $('#reportText');
+    var n = ta.value.length;
+    var el = $('#charInfo');
+    el.textContent = n + ' / ' + MAX_CHARS + '자';
+    el.classList.toggle('over', n > MAX_CHARS);
+  }
+
+  /* ---------------- photos ---------------- */
+  function renderPhotos(){
+    var grid = $('#photoGrid');
+    var empty = $('#photoEmpty');
+    if(!S.photos.length){
+      grid.hidden = true;
+      grid.innerHTML = '';
+      empty.hidden = false;
+      empty.textContent = '아직 올린 명세서 사진이 없습니다 · 사진은 이 기기 안에서만 보입니다';
+      return;
+    }
+    empty.hidden = true;
+    grid.hidden = false;
+    grid.innerHTML = S.photos.map(function(p, i){
+      return '<figure class="ph" data-id="' + p.id + '">' +
+        '<div class="imwrap"><img src="' + p.url + '" alt="명세서 사진 ' + (i + 1) + '" style="transform:rotate(' + (p.rot || 0) + 'deg)"></div>' +
+        '<button type="button" class="phdel" data-act="delphoto" aria-label="이 사진 지우기">✕</button>' +
+        '<figcaption>사진 ' + (i + 1) + '</figcaption>' +
+      '</figure>';
+    }).join('');
+  }
+
+  function addPhotoFiles(files){
+    var list = Array.prototype.slice.call(files || []).filter(function(f){
+      return /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|heic)$/i.test(f.name);
+    });
+    if(!list.length){ toast('이미지 파일만 올릴 수 있습니다'); return; }
+    var pending = list.length;
+    list.forEach(function(f){
+      var rd = new FileReader();
+      rd.onload = function(){
+        S.photos.push({ id: uid++, url: rd.result, rot: 0, name: f.name });
+        if(--pending === 0){ renderPhotos(); toast(list.length + '장을 올렸습니다'); }
+      };
+      rd.onerror = function(){ if(--pending === 0) renderPhotos(); };
+      rd.readAsDataURL(f);
+    });
+  }
+
+  function openLightbox(i){
+    lbIndex = i;
+    var p = S.photos[i];
+    if(!p) return;
+    $('#lbImg').src = p.url;
+    $('#lbImg').style.transform = 'rotate(' + (p.rot || 0) + 'deg)';
+    $('#lb').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(){
+    $('#lb').hidden = true;
+    lbIndex = -1;
+    document.body.style.overflow = '';
+  }
+
+  /* ---------------- statement / ledger ---------- */
+  function applyStatement(text, label){
+    var res = parseTable(text);
+    if(!res.rows.length){
+      $('#stmtStatus').className = 'status err';
+      $('#stmtStatus').textContent = '표를 읽지 못했습니다. 머리글(품목명·수량·단가)이 있는 표인지 확인해 주세요.';
+      return false;
+    }
+    S.rows = res.rows;
+    var pm = prevMap();
+    S.rows.forEach(function(r){
+      var pv = pm[key(r.name)];
+      if(pv) r.prev = pv;
+    });
+    if(res.total != null){
+      S.declared = String(res.total);
+      $('#declaredTotal').value = fmt(res.total);
+    } else {
+      S.declared = '';
+      $('#declaredTotal').value = '';
+    }
+    var st = $('#stmtStatus');
+    st.className = 'status ok';
+    st.textContent = '✅ ' + (label || '명세서') + '에서 ' + res.rows.length + '개 품목을 읽었습니다' +
+      (res.total != null ? ' · 명세서 합계 ' + fmt(res.total) + '원' : '') + '.';
+    renderRows();
+    updateSummary();
+    updateDeclaredHint();
+    return true;
+  }
+
+  function applyLedger(text, label){
+    var res = parseTable(text);
+    if(!res.rows.length){
+      $('#ledgerStatus').className = 'status err';
+      $('#ledgerStatus').textContent = '전산 표를 읽지 못했습니다. 품목명·수량·단가 열이 있는지 확인해 주세요.';
+      return false;
+    }
+    S.ledger = res.rows.map(function(r){ return { name: r.name, qty: r.qty || 0, price: r.price || 0 }; });
+    S.ledgerLabel = label || '전산 엑셀';
+    var st = $('#ledgerStatus');
+    st.className = 'status ok';
+    st.textContent = '✅ ' + S.ledgerLabel + '에서 ' + S.ledger.length + '개 품목을 읽었습니다. 아래 표에 ✅ / ⚠️ / ❌ 가 붙었습니다.';
+    $('#ledgerClearBtn').hidden = false;
+    renderRows();
+    updateSummary();
+    return true;
+  }
+
+  function readFile(file, cb){
+    var name = (file.name || '').toLowerCase();
+    if(/\.(xlsx|xls)$/.test(name) || /sheet|excel/.test(file.type || '')){
+      if(!window.XLSX){
+        toast('엑셀을 읽으려면 인터넷 연결이 필요합니다. CSV로 저장해 올려 주세요.');
+        return;
+      }
+      var rd = new FileReader();
+      rd.onload = function(){
+        try{
+          var wb = XLSX.read(new Uint8Array(rd.result), { type: 'array' });
+          var ws = wb.Sheets[wb.SheetNames[0]];
+          var aoa = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '' });
+          var txt = aoa.map(function(row){
+            return row.map(function(c){ return c == null ? '' : String(c); }).join('\t');
+          }).join('\n');
+          cb(txt);
+        }catch(e){
+          toast('엑셀을 읽지 못했습니다. CSV로 저장해 올려 주세요.');
+        }
+      };
+      rd.readAsArrayBuffer(file);
+      return;
+    }
+    var rd2 = new FileReader();
+    rd2.onload = function(){ cb(String(rd2.result)); };
+    rd2.readAsText(file, 'utf-8');
+  }
+
+  /* ---------------- CSV export ---------------- */
+  function csvCell(v){
+    var s = String(v == null ? '' : v);
+    if(/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function downloadCSV(){
+    if(!S.rows.length){ toast('먼저 명세서를 올려 품목을 채워 주세요'); return; }
+    var t = totals();
+    var head = ['사입체크', '품목명', '수량', '입고단가', '이전단가', '단가변동(%)', '금액', '전산대조', '비고'];
+    var lines = [head.map(csvCell).join(',')];
+    S.rows.forEach(function(r){
+      var m = matchRow(r);
+      var pct = (r.prev > 0 && r.price > 0) ? ((r.price - r.prev) / r.prev * 100).toFixed(1) : '';
+      lines.push([
+        r.checked ? '입고완료' : '미입고',
+        r.name,
+        r.qty || 0,
+        r.price || 0,
+        r.prev || '',
+        pct,
+        (r.qty || 0) * (r.price || 0),
+        m.st === 'ok' ? '일치' : (m.st === 'diff' ? '차이 ' + m.txt.replace('차이 · ', '') : (m.st === 'miss' ? '전산 미등록' : '대조 안 함')),
+        r.note || ''
+      ].map(csvCell).join(','));
+    });
+    lines.push('');
+    lines.push(['', '합계', '', '', '', '', t.total, '', ''].join(','));
+    if(t.declared != null) lines.push(['', '명세서 합계', '', '', '', '', t.declared, '', ''].join(','));
+    if(t.diff != null) lines.push(['', '차액', '', '', '', '', t.diff, '', ''].join(','));
+
+    var csv = '\ufeff' + lines.join('\r\n');
+    var hosp = (S.hospital || '우리병원').replace(/[\\\/:*?"<>|\s]/g, '');
+    var vendor = (S.vendor || '거래처').replace(/[\\\/:*?"<>|\s]/g, '');
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '사입정산_' + hosp + '_' + vendor + '_' + today() + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+    rememberPrices();
+    toast('정산표 CSV를 저장했습니다');
+  }
+
+  function rememberPrices(){
+    if(!S.rows.length) return;
+    var pm = prevMap();
+    S.rows.forEach(function(r){
+      if(r.price > 0) pm[key(r.name)] = r.price;
+    });
+    saveStore();
+  }
+
+  /* ---------------- sample ---------------- */
+  var SAMPLE_STMT = [
+    ['2026-11-28','로얄캐닌 유리너리 S/O 2kg','6','34,500','207,000',''],
+    ['2026-11-28','힐스 처방 c/d 1.5kg','4','31,000','124,000',''],
+    ['2026-11-28','로얄캐닌 리커버리 195g','24','2,800','67,200',''],
+    ['2026-11-28','푸리나 프로플랜 어덜트 3kg','5','28,900','144,500',''],
+    ['2026-11-28','뉴트리나 우유 180ml','30','1,250','37,500',''],
+    ['2026-11-28','캣잇 참치 80g','48','900','43,200',''],
+    ['2026-11-28','이지웰 펫 구강세정제','6','8,900','53,400',''],
+    ['2026-11-28','버박 EPI-OTIC 60ml','3','14,200','42,600',''],
+    ['2026-11-28','펫메이트 저자극 샴푸 500ml','4','12,500','50,000',''],
+    ['2026-11-28','마이뷰 렌즈 세정액','2','9,800','19,600',''],
+    ['2026-11-28','오리젠 독 2kg','3','41,000','123,000',''],
+    ['2026-11-28','그린테크 배변패드 100매','10','11,900','119,000','']
+  ];
+  var SAMPLE_LEDGER = [
+    ['로얄캐닌 유리너리 S/O 2kg','6','34,500','207,000'],
+    ['힐스 처방 c/d 1.5kg','4','31,000','124,000'],
+    ['로얄캐닌 리커버리 195g','24','2,800','67,200'],
+    ['푸리나 프로플랜 어덜트 3kg','5','28,900','144,500'],
+    ['뉴트리나 우유 180ml','30','1,250','37,500'],
+    ['캣잇 참치 80g','44','900','39,600'],
+    ['이지웰 펫 구강세정제','6','8,900','53,400'],
+    ['버박 EPI-OTIC 60ml','3','14,200','42,600'],
+    ['펫메이트 저자극 샴푸 500ml','4','12,500','50,000'],
+    ['오리젠 독 2kg','3','41,000','123,000'],
+    ['그린테크 배변패드 100매','10','11,500','115,000'],
+    ['펫메이트 덴탈껌 10개','2','6,000','12,000']
+  ];
+
+  function sampleStatementText(){
+    var head = ['날짜','품목명','수량','단가','금액','비고'].join('\t');
+    var body = SAMPLE_STMT.map(function(r){ return r.join('\t'); }).join('\n');
+    var total = SAMPLE_STMT.reduce(function(a, r){ return a + Number(r[2].replace(/,/g,'')) * Number(r[3].replace(/,/g,'')); }, 0);
+    return head + '\n' + body + '\n' + ['','합계','','','' + total,''].join('\t');
+  }
+  function sampleLedgerText(){
+    var head = ['품목명','수량','단가','금액'].join('\t');
+    var body = SAMPLE_LEDGER.map(function(r){ return r.join('\t'); }).join('\n');
+    return head + '\n' + body;
+  }
+
+  function samplePhotoURL(){
+    var c = document.createElement('canvas');
+    c.width = 900; c.height = 1240;
+    var g = c.getContext('2d');
+    g.fillStyle = '#fdfcf7'; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = '#e9e3d2'; g.fillRect(0, 0, c.width, 130);
+    g.fillStyle = '#2c2a22';
+    g.font = 'bold 46px "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+    g.fillText('거래명세서', 56, 82);
+    g.font = '24px "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+    g.fillText('펫메이트 사입 · 2026-11-28', 56, 190);
+    g.fillText('공급받는자: 굿모닝펫동물병원', 56, 226);
+    var y = 300;
+    g.fillStyle = '#efeadb'; g.fillRect(40, y - 44, 820, 54);
+    g.fillStyle = '#3a372c'; g.font = 'bold 22px "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+    g.fillText('품목명', 60, y - 8); g.fillText('수량', 560, y - 8); g.fillText('단가', 650, y - 8); g.fillText('금액', 760, y - 8);
+    g.font = '21px "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+    SAMPLE_STMT.forEach(function(r, i){
+      var yy = y + 34 + i * 52;
+      g.fillStyle = i % 2 ? '#faf8f1' : '#ffffff';
+      g.fillRect(40, yy - 30, 820, 52);
+      g.fillStyle = '#33302a';
+      g.fillText(String(r[1]).slice(0, 22), 60, yy + 6);
+      g.fillText(r[2], 560, yy + 6);
+      g.fillText(r[3], 650, yy + 6);
+      g.fillText(r[4], 760, yy + 6);
+    });
+    var total = SAMPLE_STMT.reduce(function(a, r){ return a + Number(r[2].replace(/,/g,'')) * Number(r[3].replace(/,/g,'')); }, 0);
+    g.fillStyle = '#2c2a22'; g.font = 'bold 28px "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+    g.fillText('합계', 60, y + 34 + SAMPLE_STMT.length * 52 + 26);
+    g.textAlign = 'right';
+    g.fillText(total.toLocaleString('ko-KR') + '원', 860, y + 34 + SAMPLE_STMT.length * 52 + 26);
+    g.textAlign = 'left';
+    g.fillStyle = '#9a9384'; g.font = '18px "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+    g.fillText('샘플 이미지 · 실제 명세서로 바꿔 사용하세요', 56, 1180);
+    return c.toDataURL('image/jpeg', 0.9);
+  }
+
+  function runSample(){
+    if(!$('#hospitalName').value.trim()){
+      $('#hospitalName').value = '우리 병원';
+      S.hospital = '우리 병원';
+      store.hospital = S.hospital;
+      saveStore();
+    }
+    $('#stmtPaste').value = sampleStatementText();
+    $('#ledgerPaste').value = sampleLedgerText();
+    var ok1 = applyStatement(sampleStatementText(), '샘플 명세서');
+    var ok2 = applyLedger(sampleLedgerText(), '샘플 전산 엑셀');
+    S.vendor = '펫메이트 사입';
+    $('#vendorName').value = S.vendor;
+    if(ok1){
+      S.rows[10].prev = 39000;   // 오리젠 독: 39,000 → 41,000 (+5.1%)
+      S.rows[5].checked = false; // 캣잇 참치: 미입고 표시 예시
+      S.rows[0].prev = 34500;
+      renderRows();
+      updateSummary();
+      updateDeclaredHint();
+    }
+    if(!S.photos.length){
+      S.photos.push({ id: uid++, url: samplePhotoURL(), rot: 0, name: 'sample-statement.jpg' });
+      renderPhotos();
+    }
+    document.getElementById('step2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    toast(ok1 ? '샘플 데이터로 채웠습니다' : '샘플을 읽지 못했습니다');
+  }
+
+  /* ---------------- reset ---------------- */
+  function resetData(reason){
+    S.rows = [];
+    S.ledger = [];
+    S.ledgerLabel = '';
+    S.photos = [];
+    S.vendor = '';
+    S.declared = '';
+    $('#vendorName').value = '';
+    $('#declaredTotal').value = '';
+    $('#stmtPaste').value = '';
+    $('#ledgerPaste').value = '';
+    $('#stmtStatus').className = 'status';
+    $('#stmtStatus').textContent = '명세서를 올리면 품목 표가 아래 2단계에 자동으로 채워집니다.';
+    $('#ledgerStatus').className = 'status';
+    $('#ledgerStatus').textContent = '전산 엑셀을 올리면 품목별 ✅ / ⚠️ / ❌ 가 자동으로 표시됩니다.';
+    $('#ledgerClearBtn').hidden = true;
+    $('#stmtClearBtn').hidden = true;
+    $('#reportText').value = '';
+    renderRows();
+    renderPhotos();
+    updateSummary();
+    updateCharInfo();
+    updateDeclaredHint();
+    if(reason) toast(reason);
+  }
+
+  function updateDeclaredHint(){
+    var d = $('#declaredHint');
+    var t = totals();
+    if(toNum(S.declared) == null){ d.textContent = '계산 합계 ' + fmt(t.total) + '원'; }
+    else if(Math.abs(t.diff) < 0.5){ d.textContent = '✅ 계산 합계와 일치합니다'; }
+    else { d.textContent = '계산 합계 ' + fmt(t.total) + '원 · 차액 ' + (t.diff > 0 ? '+' : '') + fmt(t.diff) + '원'; }
+  }
+
+  /* ---------------- AI prompt ---------------- */
+  var AI_PROMPT = [
+    '첨부한 거래명세서 사진의 표를 아래 형식 그대로 정확히 옮겨 주세요.',
+    '',
+    '지킬 것',
+    '1) 사진에 보이는 글자만 옮기고, 없는 품목이나 숫자를 만들지 마세요.',
+    '2) 품목명은 줄이거나 바꾸지 말고 사진에 적힌 그대로 적어 주세요.',
+    '3) 숫자는 쉼표와 "원"을 빼고 숫자만 적어 주세요. (예: 34,500원 → 34500)',
+    '4) 수량·단가·금액이 흐리면 추측하지 말고 "확인"이라고 적어 주세요.',
+    '5) 표가 여러 장이면 한 표로 이어 붙여 주세요.',
+    '',
+    '출력 형식 (탭으로 구분, 첫 줄은 머리글, 다른 설명은 쓰지 말 것)',
+    '날짜\t품목명\t수량\t단가\t금액\t비고',
+    '2026-11-28\t예시 품목\t6\t34500\t207000\t',
+    '',
+    '마지막 줄에 합계를 한 줄 추가',
+    '\t합계\t\t\t1031000\t'
+  ].join('\n');
+
+  /* ---------------- init ---------------- */
+  function staffMessage(){
+    var hosp = (S.hospital || '').trim() || '우리 병원';
+    var url = ($('#folderUrl').value || '').trim() || '(폴더 주소를 먼저 붙여 넣어 주세요)';
+    return '[' + hosp + '] 사입 명세서 올리는 곳\n\n' +
+      '① 거래명세서 사진을 찍어 아래 폴더에 올려 주세요.\n' +
+      '② 전산 입고·판매 엑셀도 같은 폴더에 올려 주세요.\n' +
+      '③ 파일 이름: 2026-11-28_거래처명\n\n' +
+      '폴더: ' + url + '\n\n' +
+      '올려 주신 자료로 주간·월말 정산과 다빈도 품목이 자동으로 정리됩니다.';
+  }
+
+  function setMode(m){
+    store.mode = m;
+    saveStore();
+    var btns = document.querySelectorAll('.mode');
+    for(var i = 0; i < btns.length; i++){
+      var on = btns[i].getAttribute('data-mode') === m;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      var pick = btns[i].querySelector('.pick');
+      if(pick) pick.textContent = on ? '✓ 선택' : '선택';
+    }
+    $('#autoPanel').hidden = (m !== 'auto');
+  }
+
+  function init(){
+    $('#aiPrompt').textContent = AI_PROMPT;
+
+    // 운영 방식
+    setMode(store.mode === 'auto' ? 'auto' : 'easy');
+    var btns = document.querySelectorAll('.mode');
+    for(var b = 0; b < btns.length; b++){
+      btns[b].addEventListener('click', function(){
+        setMode(this.getAttribute('data-mode'));
+        if(this.getAttribute('data-mode') === 'auto'){
+          $('#autoPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    }
+    var fu = $('#folderUrl');
+    if(store.folderUrl) fu.value = store.folderUrl;
+    fu.addEventListener('input', function(){
+      store.folderUrl = fu.value.trim();
+      saveStore();
+      $('#folderSave').textContent = store.folderUrl ? '✓ 이 기기에 저장했습니다' : '붙여 넣으면 이 기기에 저장됩니다. 아래 문구에 그대로 들어가요.';
+    });
+    $('#staffCopyBtn').addEventListener('click', function(){
+      var msg = staffMessage();
+      if(!($('#folderUrl').value || '').trim()){
+        toast('먼저 우리 병원 폴더 주소를 붙여 넣어 주세요');
+        return;
+      }
+      if(msg.length > 400){ toast('400자를 넘습니다. 폴더 주소를 짧게(is.gd) 바꿔 주세요'); return; }
+      copyText(msg, '직원 안내 문구를 복사했습니다');
+    });
+    $('#driveOpenBtn').addEventListener('click', function(){
+      var u = ($('#folderUrl').value || '').trim();
+      if(!/^https?:\/\//i.test(u)){ toast('폴더 주소(https://…)를 먼저 붙여 넣어 주세요'); return; }
+      window.open(u, '_blank', 'noopener');
+    });
+
+    if(store.hospital){
+      S.hospital = store.hospital;
+      $('#hospitalName').value = S.hospital;
+      $('#confidTitle').textContent = '🔒 ' + S.hospital + ' 내부 전용 · 서버 전송 없음';
+    } else {
+      var defHosp = ($('#hospitalName').value || '').trim();
+      if(defHosp){
+        S.hospital = defHosp;
+        $('#confidTitle').textContent = '🔒 ' + defHosp + ' 내부 전용 · 서버 전송 없음';
+      }
+    }
+
+    renderRows();
+    renderPhotos();
+    updateSummary();
+    updateCharInfo();
+    updateDeclaredHint();
+
+    // hospital name
+    var hn = $('#hospitalName');
+    var lastHosp = S.hospital;
+    var noteEl = $('#hospNote');
+    hn.addEventListener('input', function(){
+      var v = hn.value.trim();
+      if(v === S.hospital) return;
+      var had = S.rows.length || S.photos.length || S.ledger.length || S.vendor;
+      S.hospital = v;
+      store.hospital = v;
+      saveStore();
+      $('#confidTitle').textContent = '🔒 ' + (v || '우리 병원') + ' 내부 전용 · 서버 전송 없음';
+      if(had){
+        resetData('병원 이름이 바뀌어 입력한 자료를 비웠습니다');
+        noteEl.hidden = false;
+        noteEl.textContent = '병원 이름이 바뀌어 올린 사진·표를 비웠습니다. 새 병원 자료를 올려 주세요.';
+        clearTimeout(hn._t);
+        hn._t = setTimeout(function(){ noteEl.hidden = true; }, 4200);
+      }
+      updateSummary();
+    });
+
+    // photos
+    $('#camBtn').addEventListener('click', function(){ $('#camInput').click(); });
+    $('#galBtn').addEventListener('click', function(){ $('#galInput').click(); });
+    $('#camInput').addEventListener('change', function(e){ addPhotoFiles(e.target.files); e.target.value = ''; });
+    $('#galInput').addEventListener('change', function(e){ addPhotoFiles(e.target.files); e.target.value = ''; });
+
+    $('#photoGrid').addEventListener('click', function(e){
+      var fig = e.target.closest('.ph');
+      if(!fig) return;
+      var id = Number(fig.dataset.id);
+      var idx = S.photos.findIndex(function(p){ return p.id === id; });
+      if(idx < 0) return;
+      if(e.target.closest('[data-act="delphoto"]')){
+        S.photos.splice(idx, 1);
+        renderPhotos();
+        toast('사진을 지웠습니다');
+        return;
+      }
+      openLightbox(idx);
+    });
+
+    $('#lb').addEventListener('click', function(e){
+      var act = e.target.getAttribute('data-lb');
+      if(!act){ if(e.target.id === 'lb') closeLightbox(); return; }
+      if(act === 'close'){ closeLightbox(); return; }
+      if(lbIndex < 0) return;
+      if(act === 'rot'){
+        S.photos[lbIndex].rot = ((S.photos[lbIndex].rot || 0) + 90) % 360;
+        $('#lbImg').style.transform = 'rotate(' + S.photos[lbIndex].rot + 'deg)';
+        renderPhotos();
+      }
+      if(act === 'del'){
+        S.photos.splice(lbIndex, 1);
+        closeLightbox();
+        renderPhotos();
+        toast('사진을 지웠습니다');
+      }
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && !$('#lb').hidden) closeLightbox();
+    });
+
+    // AI prompt copy
+    $('#aiCopyBtn').addEventListener('click', function(){
+      copyText(AI_PROMPT, '판독 지시문을 복사했습니다 · 클로드·ChatGPT에 사진과 함께 붙여넣으세요');
+    });
+    $('#promptBox').addEventListener('toggle', function(){
+      if($('#promptBox').open){ /* noop */ }
+    });
+
+    // statement paste / file
+    $('#stmtPasteBtn').addEventListener('click', function(){
+      var v = $('#stmtPaste').value;
+      if(!v.trim()){ toast('먼저 표를 붙여넣어 주세요'); return; }
+      if(applyStatement(v, '붙여넣은 표')) $('#stmtClearBtn').hidden = false;
+    });
+    $('#stmtFileBtn').addEventListener('click', function(){ $('#stmtFile').click(); });
+    $('#stmtFile').addEventListener('change', function(e){
+      var f = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if(!f) return;
+      readFile(f, function(txt){
+        if(applyStatement(txt, f.name)) $('#stmtClearBtn').hidden = false;
+      });
+    });
+    $('#stmtClearBtn').addEventListener('click', function(){
+      S.rows = [];
+      S.declared = '';
+      $('#declaredTotal').value = '';
+      $('#stmtPaste').value = '';
+      $('#stmtClearBtn').hidden = true;
+      $('#stmtStatus').className = 'status';
+      $('#stmtStatus').textContent = '명세서를 올리면 품목 표가 아래 2단계에 자동으로 채워집니다.';
+      renderRows(); updateSummary(); updateDeclaredHint();
+      toast('정산표를 비웠습니다');
+    });
+
+    // ledger
+    $('#ledgerFileBtn').addEventListener('click', function(){ $('#ledgerFile').click(); });
+    $('#ledgerFile').addEventListener('change', function(e){
+      var f = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if(!f) return;
+      readFile(f, function(txt){ applyLedger(txt, f.name); });
+    });
+    $('#ledgerPasteBtn').addEventListener('click', function(){
+      var v = $('#ledgerPaste').value;
+      if(!v.trim()){ toast('먼저 전산 표를 붙여넣어 주세요'); return; }
+      applyLedger(v, '붙여넣은 전산 표');
+    });
+    $('#ledgerClearBtn').addEventListener('click', function(){
+      S.ledger = [];
+      S.ledgerLabel = '';
+      $('#ledgerPaste').value = '';
+      $('#ledgerClearBtn').hidden = true;
+      $('#ledgerStatus').className = 'status';
+      $('#ledgerStatus').textContent = '전산 엑셀을 올리면 품목별 ✅ / ⚠️ / ❌ 가 자동으로 표시됩니다.';
+      renderRows(); updateSummary();
+      toast('전산 대조를 비웠습니다');
+    });
+
+    // sample
+    $('#sampleBtn').addEventListener('click', runSample);
+
+    // step2 fields
+    $('#vendorName').addEventListener('input', function(e){
+      S.vendor = e.target.value;
+      updateReport();
+    });
+    $('#declaredTotal').addEventListener('input', function(e){
+      var raw = e.target.value;
+      var n = toNum(raw);
+      S.declared = n == null ? '' : String(n);
+      updateSummary();
+      updateDeclaredHint();
+    });
+    $('#declaredTotal').addEventListener('blur', function(e){
+      var n = toNum(e.target.value);
+      e.target.value = n == null ? '' : fmt(n);
+    });
+
+    // rows events
+    var host = $('#rowsHost');
+    host.addEventListener('input', function(e){
+      var card = e.target.closest('.row');
+      if(!card) return;
+      var i = Number(card.dataset.i);
+      var r = S.rows[i];
+      if(!r) return;
+      var f = e.target.getAttribute('data-f');
+      if(f === 'name'){ r.name = e.target.value; }
+      else if(f === 'qty'){ r.qty = toNum(e.target.value) || 0; }
+      else if(f === 'price'){ r.price = toNum(e.target.value) || 0; }
+      else if(f === 'prev'){ r.prev = toNum(e.target.value) || 0; }
+      else return;
+      paintRow(card, r);
+      updateSummary();
+      updateDeclaredHint();
+    });
+    host.addEventListener('click', function(e){
+      var btn = e.target.closest('[data-act]');
+      if(!btn) return;
+      var card = e.target.closest('.row');
+      if(!card) return;
+      var i = Number(card.dataset.i);
+      var r = S.rows[i];
+      if(!r) return;
+      if(btn.getAttribute('data-act') === 'check'){
+        r.checked = !r.checked;
+        paintRow(card, r);
+        updateSummary();
+      } else if(btn.getAttribute('data-act') === 'del'){
+        S.rows.splice(i, 1);
+        renderRows();
+        updateSummary();
+        updateDeclaredHint();
+      }
+    });
+    host.addEventListener('blur', function(e){
+      var f = e.target.getAttribute && e.target.getAttribute('data-f');
+      if(f === 'qty' || f === 'price' || f === 'prev'){
+        var n = toNum(e.target.value);
+        if(n != null) e.target.value = fmt(n);
+      }
+    }, true);
+
+    $('#addRowBtn').addEventListener('click', function(){
+      S.rows.push({ id: uid++, name: '', qty: 1, price: 0, prev: 0, checked: true, note: '' });
+      renderRows();
+      updateSummary();
+      var cards = document.querySelectorAll('#rowsHost .row');
+      var last = cards[cards.length - 1];
+      if(last){
+        last.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        var inp = last.querySelector('.r-name');
+        if(inp) inp.focus();
+      }
+    });
+
+    // step3
+    $('#csvBtn').addEventListener('click', downloadCSV);
+    $('#reportBtn').addEventListener('click', function(){
+      $('#reportText').value = buildReport();
+      updateCharInfo();
+      toast('보고 문구를 새로 만들었습니다');
+    });
+    $('#copyBtn').addEventListener('click', function(){
+      var ta = $('#reportText');
+      if(!ta.value.trim()){ toast('먼저 2단계에서 품목을 채워 주세요'); return; }
+      var t = ta.value;
+      if(t.length > MAX_CHARS){
+        toast('400자를 넘어 복사하지 않았습니다. 문구를 줄여 주세요.');
+        return;
+      }
+      copyText(t, '카톡 보고 문구를 복사했습니다');
+      rememberPrices();
+    });
+    $('#reportText').addEventListener('input', function(){
+      updateCharInfo();
+    });
+
+    // wipe
+    $('#wipeBtn').addEventListener('click', function(){
+      try{ localStorage.removeItem(KEY); }catch(e){}
+      store = {};
+      S.hospital = '';
+      $('#hospitalName').value = '';
+      $('#folderUrl').value = '';
+      $('#folderSave').textContent = '붙여 넣으면 이 기기에 저장됩니다. 아래 문구에 그대로 들어가요.';
+      setMode('easy');
+      $('#confidTitle').textContent = '🔒 우리 병원 내부 전용 · 서버 전송 없음';
+      resetData('이 기기에 저장된 정보를 모두 지웠습니다');
+    });
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
