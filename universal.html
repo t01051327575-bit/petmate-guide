@@ -441,6 +441,11 @@
   }
   .mat.blogmat{background:linear-gradient(180deg,#fbfdfd,#f8fcfb)}
   .blogrow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:9px}
+  .blogrow.two{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .blogrow.two .xlsxbtn{justify-content:center}
+  #blogLoadBtn{flex:1 1 auto;justify-content:center}
+  .blogrow.end{justify-content:flex-end;margin-top:6px}
+  .blogrow.end .reset{margin-left:0}
   #blogInput{
     flex:1 1 190px;min-width:0;font-family:inherit;font-size:13.4px;font-weight:700;color:var(--ink);
     background:#fff;border:1.5px solid #d8e7e7;border-radius:11px;padding:9px 11px;outline:none;
@@ -497,6 +502,7 @@
   .wipe:active{transform:translateY(1px)}
 
   @media (max-width:430px){
+    .blogrow.two{grid-template-columns:1fr}
     .privacy{padding:12px 12px 11px 13px}
     .privacy .ptitle{font-size:12.4px}
     .wipe{margin-left:0;width:100%;text-align:center;padding:9px 11px}
@@ -626,9 +632,11 @@
                    placeholder="blog.naver.com/아이디  또는  아이디만" aria-label="우리 병원 네이버 블로그 주소 또는 아이디">
             <button type="button" class="xlsxbtn" id="blogLoadBtn">🔄 글 목록 불러오기</button>
           </div>
-          <div class="blogrow">
+          <div class="blogrow two">
             <button type="button" class="xlsxbtn" id="blogPasteBtn">📋 목록 붙여넣기</button>
             <button type="button" class="xlsxbtn" id="blogFileBtn">📄 파일 올리기 <span class="opt">(.xlsx·.txt)</span></button>
+          </div>
+          <div class="blogrow end">
             <button type="button" class="reset" id="blogReset" hidden>연결 해제</button>
           </div>
           <div class="xlsxstatus" id="blogStatus"></div>
@@ -3276,8 +3284,9 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
                (o.hospital || hospitalLine());
     var linkLine = '💛 ' + (o.pet ? o.pet + '에게 ' : '') + '도움이 되는 건강 정보도 함께 보내드려요 👇';
     var blogLine = '📝 ' + (o.pet ? o.pet + '에게 ' : '') + '도움이 될 만한 우리 병원 블로그 글도 있어요 👇';
+    var blogLineShort = '📝 우리 병원 블로그 글 👇';
     var tail;
-    if (o.url && o.blogUrl) tail = linkLine + '\n' + o.url + '\n\n' + blogLine + '\n' + o.blogUrl;
+    if (o.url && o.blogUrl) tail = linkLine + '\n' + o.url + '\n\n' + blogLineShort + '\n' + o.blogUrl;
     else if (o.blogUrl) tail = blogLine + '\n' + o.blogUrl;
     else tail = linkLine + '\n' + (o.url || '');
     var closing = '궁금하신 점은 언제든 편하게 연락 주세요.';
