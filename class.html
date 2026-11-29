@@ -477,6 +477,16 @@ blockquote footer b{color:var(--mint);font-weight:500}
   border-top:1px solid rgba(255,255,255,.12);padding-top:16px;position:relative;z-index:1;
 }
 .apply-foot b{color:#DCE6EE;font-weight:500}
+.way-brief{
+  margin-top:clamp(22px,3vw,30px);padding:20px 20px 18px;position:relative;z-index:1;
+  border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.05);
+}
+.way-brief .k{font-size:11px;letter-spacing:.2em;color:#8FC3B6;text-transform:uppercase}
+.way-brief h3{font-family:var(--serif);font-weight:600;color:#fff;font-size:1.1rem;letter-spacing:-.02em;margin:6px 0 10px}
+.way-brief ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.way-brief li{font-size:13.2px;line-height:1.7;color:#C6D3DE;padding-left:13px;position:relative}
+.way-brief li::before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:#8FC3B6}
+.way-brief li b{color:#fff;font-weight:600}
 
 /* ── footer ── */
 footer.site{padding:clamp(30px,4vw,48px) 0 40px}
@@ -1056,6 +1066,19 @@ html[data-theme="pink"] .theme-switch{border-color:rgba(42,126,166,.22);backgrou
           <div class="step"><b>STEP 1</b><span>카카오톡으로 아이 이름·나이·희망 클래스를 보냅니다.</span></div>
           <div class="step"><b>STEP 2</b><span>정원이 적은 클래스는 추첨으로 선발합니다.</span></div>
           <div class="step"><b>STEP 3</b><span>확정되면 일정·준비물을 개별로 안내드립니다.</span></div>
+        </div>
+
+        <div class="way-brief">
+          <span class="k">Location</span>
+          <h3>오시는 길</h3>
+          <ul>
+            <li><b>위치</b> 경기도 성남시 분당구 정자일로 55, 분당두산위브 108동 1층 110호 (금곡동)</li>
+            <li><b>대중교통</b> 지하철 신분당선·수인분당선 미금역 7·8번 출구, 걸어서 약 10분 (약 0.9km)</li>
+            <li><b>SRT</b> 수서역 → 수인분당선 미금역 직통 약 25분</li>
+            <li><b>KTX</b> 서울역·용산역 → 지하철 환승 → 미금역</li>
+            <li><b>자가용</b> 경부고속도로 판교IC 또는 분당수서로 금곡IC → 5~10분 (내비게이션: ‘굿모닝펫동물병원’ 또는 ‘분당두산위브 상가주차장’)</li>
+            <li><b>주차</b> 분당두산위브 단지 내 상가 주차장 이용 가능 (무료 주차 3시간까지)</li>
+          </ul>
         </div>
 
         <p class="apply-foot">
