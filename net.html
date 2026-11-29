@@ -41,41 +41,65 @@
 .netw #g-footer{margin:24px 0 6px;text-align:center;font-size:11.5px;line-height:1.75;color:var(--muted)}
 .netw #g-footer .b{font-weight:800;color:var(--ink-soft);font-size:12.5px;margin-bottom:2px}
 
-/* ===== 4대 핵심 바로가기 ===== */
-.qk{padding:13px 13px 12px}
-.qk-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 9px;padding:0 2px}
-.qk-head h2{margin:0;font-size:14.5px;letter-spacing:-.02em}
-.qk-head h2 b{color:var(--brand-d)}
-.qk-head span{font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}
-.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.qb{position:relative;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit;
-  border:1px solid var(--line);border-radius:15px;padding:11px 11px 10px;background:#fff;min-height:78px;
-  transition:transform .14s ease,border-color .14s ease}
-.qb:active{transform:scale(.985)}
-.qb:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(47,134,181,.18)}
-.qb .qc{font-size:11px;font-weight:900;letter-spacing:.03em;color:var(--brand-d)}
-.qb .qn{font-size:14.5px;font-weight:900;line-height:1.3;color:var(--ink);letter-spacing:-.02em;margin-top:1px}
-.qb .qd{font-size:11px;font-weight:700;color:var(--muted);line-height:1.42;margin-top:2px}
-.qb .qem{position:absolute;right:10px;top:9px;font-size:16px;opacity:.9}
-.qb.ghn{background:linear-gradient(160deg,#f7fcff,#e9f5fd);border-color:#cfe6f3}
-.qb.gcn{background:linear-gradient(160deg,#f5fdfa,#e3f6f0);border-color:#c8e9dd}
-.qb.gsn{background:linear-gradient(160deg,#fffcf3,#fbf0d9);border-color:#eee0bf}
-.qb.gkn{background:linear-gradient(160deg,#faf8fe,#efeafb);border-color:#ddd5f0}
-.qwide{margin-top:7px;display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff;
-  background:linear-gradient(140deg,#2f86b5 0%,#3f9ecb 58%,#56b2d8 100%);
-  border-radius:15px;padding:12px 13px;box-shadow:0 6px 18px rgba(47,134,181,.22)}
-.qwide:active{transform:scale(.99)}
-.qwide .wi{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.2);
-  display:flex;align-items:center;justify-content:center;font-size:17px}
-.qwide .wt{min-width:0;flex:1 1 auto}
-.qwide .wt b{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.01em}
-.qwide .wt span{display:block;font-size:11px;line-height:1.42;color:rgba(255,255,255,.9);margin-top:1px}
-.qwide .wg{flex:0 0 auto;font-size:16px;font-weight:900;opacity:.85}
-.qk-note{margin:8px 2px 0;font-size:11px;color:var(--muted);font-weight:700;line-height:1.5}
+/* ===== 핵심 메인 3개 (G-A-N · G-H-N · G-C-N) ===== */
+.main3{padding:13px 11px 12px}
+.m3-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 3px 4px}
+.m3-head h2{margin:0;font-size:15px;letter-spacing:-.02em}
+.m3-head h2 b{color:var(--brand-d)}
+.m3-head span{font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}
+.m3-sub{margin:0 3px 10px;font-size:11.5px;font-weight:800;color:var(--muted);line-height:1.45;letter-spacing:-.01em}
+.m3grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-items:start}
+.m3h{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;
+  -webkit-tap-highlight-color:transparent}
+.m3h:focus-visible{outline:none}
+.m3h:focus-visible .m3ring{background:var(--brand)}
+.m3hex{position:relative;display:block;width:100%;aspect-ratio:1 / 1.1547;transition:transform .14s ease}
+.m3ring,.m3face{position:absolute;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  -webkit-clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%)}
+.m3ring{inset:0;background:#c6e3f2}
+.m3face{inset:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 3px;text-align:center}
+.m3c{display:flex;align-items:baseline;justify-content:center;line-height:1;white-space:nowrap;font-weight:900;
+  font-size:clamp(17px,6.2vw,24px)}
+.m3c i{font-style:normal;font-size:.5em;font-weight:800;color:#9db2bd;letter-spacing:.03em}
+.m3c b{font-size:1em;font-weight:900;letter-spacing:-.01em;color:#0e5a80;margin:0 .02em}
+.m3e{font-weight:800;font-size:clamp(7.5px,2.2vw,10px);letter-spacing:.02em;color:#7d939e;margin-top:3px;
+  max-width:97%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m3k{font-weight:900;font-size:clamp(10px,2.85vw,12.5px);letter-spacing:-.02em;color:#41565f;margin-top:2px;
+  max-width:99%;line-height:1.18;overflow:hidden}
+.m3d{font-size:10.5px;font-weight:800;color:var(--muted);text-align:center;line-height:1.35;letter-spacing:-.01em}
+.m3h:active .m3hex{transform:scale(.97)}
+.m3h.t-stock .m3face{background:linear-gradient(160deg,#fffcf3 0%,#fbf0d9 100%)}
+.m3h.t-stock .m3ring{background:#ecdcb8}
+.m3h.t-stock .m3c b{color:#7a5410}
+.m3h.t-care .m3face{background:linear-gradient(160deg,#f7fcff 0%,#e8f5fd 100%)}
+.m3h.t-care .m3ring{background:#c6e3f2}
+.m3h.t-clinic .m3face{background:linear-gradient(160deg,#f5fdfa 0%,#e2f6f0 100%)}
+.m3h.t-clinic .m3ring{background:#bfe6da}
+.m3h.t-clinic .m3c b{color:#0a5c4c}
+.m3-note{margin:9px 2px 0;font-size:11px;font-weight:700;color:var(--muted);line-height:1.5;text-align:center}
+.m3-note b{color:var(--brand-d);font-weight:900}
 @media (min-width:700px){
-  .qgrid{grid-template-columns:repeat(4,1fr)}
-  .qb{min-height:86px}
+  .m3grid{max-width:520px;margin:0 auto;gap:12px}
+  .m3c{font-size:24px}
+  .m3e{font-size:10px}
+  .m3k{font-size:13px}
+  .m3d{font-size:11.5px}
 }
+
+/* ===== 전체 A~Z 접기 · 펼치기 ===== */
+.allbar{margin-top:10px}
+.allToggle{appearance:none;width:100%;font-family:inherit;cursor:pointer;display:flex;align-items:center;
+  justify-content:space-between;gap:9px;background:linear-gradient(140deg,#fffdf5,#fff6dd);
+  border:1px solid #f0d9a2;border-radius:14px;padding:12px 13px;min-height:50px;
+  box-shadow:0 3px 12px rgba(190,150,60,.10);transition:transform .14s ease}
+.allToggle:active{transform:scale(.99)}
+.allToggle:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(47,134,181,.18)}
+.allToggle .at{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:900;letter-spacing:-.02em;color:#7a5716}
+.allToggle .at b{font-size:11.5px;font-weight:900;color:#a98545}
+.allToggle .aa{font-size:15px;font-weight:900;color:#b89348;transition:transform .2s ease}
+.allToggle[aria-expanded="true"] .aa{transform:rotate(180deg)}
+.allbody{display:none}
+.allbody.open{display:block;margin-top:12px;padding-top:12px;border-top:1px dashed var(--badge-line)}
 
 /* 필터 · 검색 */
 .honey-card{padding:16px 13px 14px}
@@ -393,6 +417,70 @@ html.sheet-open body{overflow:hidden}
     <div class="marks"><span>진심경영멘토 유희진</span><span>26칸 벌집</span><span>한 번 눌러 바로 열기</span><span>병원 이름만 바꿔 그대로</span></div>
   </header>
 
+  <section class="card main3" id="main3" aria-labelledby="main3Title">
+    <div class="m3-head"><h2 id="main3Title">동물병원 운영의 <b>'핵(H-A-C)'</b></h2></div>
+    <p class="m3-sub">A부터 Z까지 다 있지만, 병원 운영의 핵심은 이 세 가지입니다</p>
+    <div class="m3grid" id="m3grid">
+      <a class="m3h t-care" data-code="GHN" href="ghn.html" aria-label="G-H-N 내원 전 건강관리표 바로 열기">
+        <span class="m3hex"><span class="m3ring"></span><span class="m3face">
+          <span class="m3c"><i>G</i><b>H</b><i>N</i></span>
+          <span class="m3e">HEALTH</span>
+          <span class="m3k">건강관리표</span>
+        </span></span>
+        <span class="m3d">내원 전 상태·질문</span>
+      </a>
+      <a class="m3h t-stock" data-code="GAN" href="gan.html" aria-label="G-A-N 사입·정산 바로 열기">
+        <span class="m3hex"><span class="m3ring"></span><span class="m3face">
+          <span class="m3c"><i>G</i><b>A</b><i>N</i></span>
+          <span class="m3e">ACCOUNTING</span>
+          <span class="m3k">사입·정산<br>재고관리</span>
+        </span></span>
+        <span class="m3d">사입·청구·재고·정산</span>
+      </a>
+      <a class="m3h t-clinic" data-code="GCN" href="gcn.html" aria-label="G-C-N 진료보드 바로 열기">
+        <span class="m3hex"><span class="m3ring"></span><span class="m3face">
+          <span class="m3c"><i>G</i><b>C</b><i>N</i></span>
+          <span class="m3e">CARE</span>
+          <span class="m3k">진료보드</span>
+        </span></span>
+        <span class="m3d">진료·검사 경과 공유</span>
+      </a>
+    </div>
+    <p class="m3-note">나머지 A~Z는 아래 <b>전체 A~Z 펼쳐보기</b>에서 · 검색은 언제나 바로 됩니다</p>
+  </section>
+
+  <section class="card honey-card" id="honey">
+    <div class="searchrow">
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="찾는 칸 바로 검색 (예: 사입, 건강관리표, gcn)" aria-label="A~Z 26칸 검색">
+      <button class="mini" id="qClear" type="button" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="hits" id="hits" aria-live="polite"></div>
+    <div class="allbar">
+      <button class="allToggle" id="allToggle" type="button" aria-expanded="false" aria-controls="allBody">
+        <span class="at"><span aria-hidden="true">🍯</span> 전체 A~Z 펼쳐보기 <b>(26종)</b></span>
+        <span class="aa" aria-hidden="true">▾</span>
+      </button>
+    </div>
+    <div class="allbody" id="allBody">
+      <div class="chips" id="chips" role="group" aria-label="역할별 필터">
+        <button class="chip" type="button" data-cat="all" aria-pressed="true">전체 <span class="n">26</span>종</button>
+        <button class="chip" type="button" data-cat="guardian" aria-pressed="false">보호자용 <span class="n">13</span></button>
+        <button class="chip" type="button" data-cat="clinic" aria-pressed="false">진료·검사 <span class="n">5</span></button>
+        <button class="chip" type="button" data-cat="admin" aria-pressed="false">원무·운영 <span class="n">8</span></button>
+      </div>
+      <div class="legend">
+        <span><i class="d-care"></i>보호자 케어·접점</span>
+        <span><i class="d-clinic"></i>진료·검사·처방</span>
+        <span><i class="d-stock"></i>재고·재구매·사입</span>
+        <span><i class="d-admin"></i>원무·매뉴얼·운영</span>
+      </div>
+      <div class="comb" id="comb" role="group" aria-label="G-시리즈 26칸 벌집 그물망"></div>
+      <p class="comb-note" id="combNote">26칸 전체</p>
+      <div class="mods" id="mods" aria-label="26칸 밖 신규 모듈"></div>
+      <p class="setline">지금 세팅 · <b id="setText">—</b> <button class="linkbtn" id="setOpen" type="button">바꾸기</button></p>
+    </div>
+  </section>
+
   <section class="card setcard" id="setCard" aria-labelledby="setCardTitle">
     <h2 id="setCardTitle">🏥 우리 병원 이름으로 바꾸기</h2>
     <p class="lead">병원 이름만 넣으면 이 포털과 26개 페이지의 제목·카톡 문구·공유 링크에 모두 반영됩니다. 처음 한 번만 하면 됩니다.</p>
@@ -426,52 +514,11 @@ html.sheet-open body{overflow:hidden}
     <span class="go" aria-hidden="true">›</span>
   </a>
 
-  <section class="card qk" id="quick" aria-label="4대 핵심 바로가기">
-    <div class="qk-head"><h2>오늘 가장 많이 쓰는 <b>4대 핵심</b></h2><span>한 번 눌러 바로</span></div>
-    <div class="qgrid">
-      <a class="qb ghn" href="ghn.html" id="qkGhn"><span class="qem">📋</span><span class="qc">GHN</span><span class="qn">건강관리표</span><span class="qd">내원 전 8항목 · 표 복사</span></a>
-      <a class="qb gcn" href="gcn.html" id="qkGcn"><span class="qem">🩺</span><span class="qc">GCN</span><span class="qn">진료보드</span><span class="qd">오늘 예약·내원·검사 대기</span></a>
-      <a class="qb gsn" href="rebuy.html" id="qkGsn"><span class="qem">🛒</span><span class="qc">GSN</span><span class="qn">재구매 수첩</span><span class="qd">구매이력 · 체크 주문</span></a>
-      <a class="qb gkn" href="gkn.html" id="qkGkn"><span class="qem">💊</span><span class="qc">GKN</span><span class="qn">처방·복약</span><span class="qd">복약 안내 · 상비약 주의</span></a>
-    </div>
-    <a class="qwide" href="gtn.html" id="qkGtn">
-      <span class="wi">✨</span>
-      <span class="wt"><b>진료 코멘트 3종 생성기 (GTN)</b><span>코멘트 하나로 결과·검사 해설·급여 안내 + 영양제·간식·밥 Best 1·2·3</span></span>
-      <span class="wg">›</span>
-    </a>
-    <p class="qk-note">진료가 끝나면 <b>3종 생성기</b> → 결과 코멘트 복사 → 급여·재구매 안내 복사. 보호자는 링크로 바로 주문합니다.</p>
-  </section>
-
-  <section class="card honey-card">
-    <div class="chips" id="chips" role="group" aria-label="역할별 필터">
-      <button class="chip" type="button" data-cat="all" aria-pressed="true">전체 <span class="n">26</span>종</button>
-      <button class="chip" type="button" data-cat="guardian" aria-pressed="false">보호자용 <span class="n">13</span></button>
-      <button class="chip" type="button" data-cat="clinic" aria-pressed="false">진료·검사 <span class="n">5</span></button>
-      <button class="chip" type="button" data-cat="admin" aria-pressed="false">원무·운영 <span class="n">8</span></button>
-    </div>
-    <div class="searchrow">
-      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="한글·영문 무엇이든 (예: 님스, nims, 재고, 사입, gan)" aria-label="26칸 검색">
-      <button class="mini" id="qClear" type="button" aria-label="검색어 지우기">✕</button>
-    </div>
-    <div class="hits" id="hits" aria-live="polite"></div>
-    <div class="legend">
-      <span><i class="d-care"></i>보호자 케어·접점</span>
-      <span><i class="d-clinic"></i>진료·검사·처방</span>
-      <span><i class="d-stock"></i>재고·재구매·사입</span>
-      <span><i class="d-admin"></i>원무·매뉴얼·운영</span>
-    </div>
-    <p class="setline">지금 세팅 · <b id="setText">—</b> <button class="linkbtn" id="setOpen" type="button">바꾸기</button></p>
-
-    <div class="comb" id="comb" role="group" aria-label="G-시리즈 26칸 벌집 그물망"></div>
-    <p class="comb-note" id="combNote">26칸 전체</p>
-    <div class="mods" id="mods" aria-label="26칸 밖 신규 모듈"></div>
-  </section>
-
   <section class="card">
     <div class="sec-head"><span class="num">1</span><h2>쓰는 방법은 세 가지뿐<small>세팅 한 번 → 벌집 한 번 → 문구 복사</small></h2></div>
     <div class="how">
       <div><b>① 🏥 이름 넣기</b><p>위의 <b>우리 병원 이름으로 바꾸기</b>에 병원명·슬로건·카톡 주소·전화를 한 번 저장하면 26칸 전부와 400자 문구·페이지 제목에 그대로 적용됩니다.</p></div>
-      <div><b>② 벌집 클릭</b><p>칸을 누르면 <b>특징·키워드·범용 3팁</b>과 3단계가 뜨고, 🚀 페이지 열기로 바로 넘어갑니다.</p></div>
+      <div><b>② 펼쳐서 벌집 클릭</b><p><b>전체 A~Z 펼쳐보기</b>를 눌러 26칸을 펼치고, 칸을 누르면 <b>특징·키워드·범용 3팁</b>과 3단계가 뜹니다. 🚀 페이지 열기로 바로 넘어갑니다.</p></div>
       <div><b>③ 문구 복사</b><p>각 페이지가 만든 400자 카톡 문구를 붙여넣기만 하면 끝. 링크는 자동으로 짧게 줄어듭니다.</p></div>
     </div>
   </section>
@@ -529,14 +576,14 @@ html.sheet-open body{overflow:hidden}
 </section>
 
 <script src="assets/g-common.js?v=20261129d"></script>
-<script src="assets/g-tips.js?v=20261129d"></script>
+<script src="assets/g-tips.js?v=20261129e"></script>
 <script>
 (function () {
   var $ = G.q;
 
   /* ---------- 26칸 데이터 ---------- */
   var HEXES = [
-    { code:'GAN', letter:'A', eng:'Accounting', ko:'사입·정산', short:'사입정산', program:'사입·정산 계산기', cat:'admin', tint:'stock', href:'gan.html',
+    { code:'GAN', letter:'A', eng:'Accounting', ko:'사입·정산', short:'사입정산', program:'사입·정산·재고관리 계산기', cat:'admin', tint:'stock', href:'gan.html',
       b:['품목·수량·단가만 넣으면 사입액·판매액·마진이 바로 계산됩니다.','정확한 가격 기준이 잡혀 안내가 흔들리지 않습니다.','마진율이 보여 손해 보는 사입품이 바로 드러납니다.'],
       s:['품목·수량·사입단가·판매단가 입력','계산을 누르면 사입액·판매액·마진율 표시','거래처 발주 문구를 복사해 전달'] },
     { code:'GBN', letter:'B', eng:'Beauty', ko:'미용·피부', short:'미용피부', program:'미용 전 피부 체크 → 진료 연결', cat:'guardian', tint:'care', href:'gbn.html',
@@ -768,6 +815,27 @@ html.sheet-open body{overflow:hidden}
     else noteEl.textContent = '조건에 맞는 칸이 없습니다 — 코드(GJN)나 이름(생일)으로 다시 찾아보세요';
   }
 
+  /* ---------- 전체 A~Z 접기 · 펼치기 ---------- */
+  var allBody = $('#allBody'), allToggle = $('#allToggle');
+  var openAll = false, userOpen = false, forcedOpen = false;
+  function allLabel(open) {
+    var at = allToggle ? allToggle.querySelector('.at') : null;
+    if (at) at.innerHTML = '<span aria-hidden="true">🍯</span> ' +
+      (open ? '전체 A~Z 접기' : '전체 A~Z 펼쳐보기') + ' <b>(' + HEXES.length + '종)</b>';
+  }
+  function setAll(open) {
+    openAll = !!open;
+    if (allBody) allBody.classList.toggle('open', openAll);
+    if (allToggle) allToggle.setAttribute('aria-expanded', openAll ? 'true' : 'false');
+    allLabel(openAll);
+    if (openAll) build();   /* 접혀 있으면 폭이 0이라 펼친 뒤에 그린다 */
+  }
+  if (allToggle) allToggle.addEventListener('click', function () {
+    userOpen = !openAll; forcedOpen = false;
+    setAll(userOpen);
+  });
+  function labelAll() { allLabel(false); }
+
   /* ---------- 필터 · 검색 ---------- */
   G.qa('.chip', chips).forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -778,6 +846,10 @@ html.sheet-open body{overflow:hidden}
   });
   qEl.addEventListener('input', function () {
     query = qEl.value;
+    var has = query.replace(/\s+/g, '').length > 0;
+    /* 접혀 있어도 검색하면 그 자리에서 펼쳐 보여 준다 */
+    if (has && !openAll) { forcedOpen = true; setAll(true); }
+    else if (!has && forcedOpen && !userOpen) { forcedOpen = false; setAll(false); }
     applyFilter();
   });
   if (hitsEl) hitsEl.addEventListener('click', function (e) {
@@ -785,7 +857,9 @@ html.sheet-open body{overflow:hidden}
     if (el) openSheet(el.getAttribute('data-code'));
   });
   $('#qClear').addEventListener('click', function () {
-    qEl.value = ''; query = ''; applyFilter(); qEl.focus();
+    qEl.value = ''; query = '';
+    if (forcedOpen && !userOpen) { forcedOpen = false; setAll(false); }
+    applyFilter(); qEl.focus();
   });
 
   /* ---------- 상세 시트 ---------- */
@@ -889,6 +963,11 @@ html.sheet-open body{overflow:hidden}
       $('#setLinkText').textContent = readableLink(s);
       $('#setLinkText').title = customLink(s);
     }
+    /* 핵심 메인 3개 — 지금 세팅이 주소에 담겨 열린다 */
+    G.qa('.m3h').forEach(function (el) {
+      var x = byCode(el.getAttribute('data-code'));
+      if (x) el.setAttribute('href', pageHref(x));
+    });
     var tipsUrl = G.settingsUrl(s, 'tips.html');
     if ($('#tipsCta')) $('#tipsCta').href = tipsUrl;
     if ($('#shAll')) $('#shAll').href = tipsUrl;
@@ -1004,7 +1083,8 @@ html.sheet-open body{overflow:hidden}
   /* ---------- 시작 ---------- */
   function init() {
     paint();
-    build();
+    labelAll();
+    build();          /* 펼친 상태에서만 그려진다 */
     kit.refresh();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

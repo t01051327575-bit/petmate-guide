@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GAN 사입·정산 계산기 | 굿모닝펫 A~Z 그물망 시리즈</title>
-<meta name="description" content="굿모닝펫 GAN — 사입 품목·수량·단가를 넣으면 사입액·판매액·마진율을 계산하고, 이전 단가와 비교해 오른 품목을 표시하며, 거래처에 보낼 발주 문구를 만들어 줍니다. 실제 원무과·진료검사과 매뉴얼 규칙 그대로.">
+<title>GAN 사입·정산·재고관리 계산기 | 굿모닝펫 A~Z 그물망 시리즈</title>
+<meta name="description" content="굿모닝펫 GAN — 사입 품목·수량·단가를 넣으면 사입액·판매액·마진율을 계산하고, 이전 단가와 비교해 오른 품목을 표시하며, 입고·유통기한·재고 확인과 거래처에 보낼 발주 문구까지 한 칸에서 정리합니다. 실제 원무과·진료검사과 매뉴얼 규칙 그대로.">
 <meta name="theme-color" content="#eaf6fb">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -14,15 +14,15 @@
 <meta name="apple-mobile-web-app-title" content="굿모닝펫">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="굿모닝펫동물병원">
-<meta property="og:title" content="GAN · 사입·정산 계산기 | 굿모닝펫 A~Z 그물망 시리즈">
-<meta property="og:description" content="명세서가 오면 이름을 맞추고, 단가를 비교하고, 마진을 확정하고, 발주 문구까지. 사입의 6단계를 한 칸에서.">
+<meta property="og:title" content="GAN · 사입·정산·재고관리 계산기 | 굿모닝펫 A~Z 그물망 시리즈">
+<meta property="og:description" content="명세서가 오면 이름을 맞추고, 단가를 비교하고, 마진을 확정하고, 입고·재고와 발주 문구까지. 사입·정산·재고관리의 6단계를 한 칸에서.">
 <meta property="og:url" content="https://t01051327575-bit.github.io/petmate-guide/gan.html">
 <meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GAN · 사입·정산 계산기">
-<meta name="twitter:description" content="명세서가 오면 이름을 맞추고, 단가를 비교하고, 마진을 확정하고, 발주 문구까지. 사입의 6단계를 한 칸에서.">
+<meta name="twitter:title" content="GAN · 사입·정산·재고관리 계산기">
+<meta name="twitter:description" content="명세서가 오면 이름을 맞추고, 단가를 비교하고, 마진을 확정하고, 입고·재고와 발주 문구까지. 사입·정산·재고관리의 6단계를 한 칸에서.">
 <meta name="twitter:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
 <link rel="stylesheet" href="assets/g-common.css?v=20261129d">
 <style>
@@ -75,13 +75,13 @@
       <span class="code-chip">GAN</span>
       <span class="eng-chip">A · Accounting</span>
     </div>
-    <h1>사입·정산 계산기</h1>
-    <p>명세서가 오면 이름을 맞추고, 단가를 비교하고, 마진을 확정하고, 발주 문구까지 — 사입의 6단계를 한 칸에서.</p>
-    <div class="marks"><span>단가 비교</span><span>마진율 자동</span><span>명세서 대조</span><span>발주 문구</span></div>
+    <h1>사입·정산·재고관리 계산기</h1>
+    <p>명세서가 오면 이름을 맞추고, 단가를 비교하고, 마진을 확정하고, 입고·유통기한·재고와 발주 문구까지 — 사입·정산·재고관리의 6단계를 한 칸에서.</p>
+    <div class="marks"><span>단가 비교</span><span>마진율 자동</span><span>명세서 대조</span><span>재고·유통기한</span><span>발주 문구</span></div>
   </header>
 
   <section class="card">
-    <div class="sec-head"><span class="num">1</span><h2>이 칸이 하는 일<small>A · Accounting — 사입과 정산이 틀어지지 않게</small></h2></div>
+    <div class="sec-head"><span class="num">1</span><h2>이 칸이 하는 일<small>A · Accounting — 사입·정산·재고가 틀어지지 않게</small></h2></div>
     <p>사입은 <b>단가 하나만 틀려도 마진이 사라집니다</b>. 이 칸은 세 가지를 합니다.</p>
     <ul class="clean">
       <li>품목·수량·이번 단가·판매가를 넣으면 <b>사입액·판매액·마진율</b>이 바로 나옵니다.</li>
