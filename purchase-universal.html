@@ -226,6 +226,73 @@
   }
   .empty-photo{border:1.5px dashed #D6E0D5;border-radius:12px;padding:14px;text-align:center;font-size:12.6px;color:var(--muted);font-weight:600;background:#FBFCF6;margin-top:11px}
 
+  /* ---------- OCR 진행 ---------- */
+  .ocrbar{margin-top:11px;border:1px solid #E4D2A6;background:var(--warn-bg);border-radius:12px;padding:11px 12px}
+  .ocrbar-t{display:flex;align-items:baseline;gap:8px;font-size:12.4px;font-weight:800;color:#6E5316}
+  .ocrbar-t span{margin-left:auto;font-size:12px;font-weight:800;color:#8A6B2C}
+  .bar{height:8px;border-radius:999px;background:#fff;border:1px solid #E4D2A6;margin-top:7px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#D6BC7E,#B08B3E);transition:width .25s}
+  .ocrbar-note{margin:7px 0 0;font-size:11.2px;font-weight:600;color:#7A5F27;line-height:1.55}
+
+  /* ---------- 판독 확인·수정 ---------- */
+  .review{margin-top:12px;border:1px solid #D7E3D8;border-radius:14px;background:#fff;padding:12px}
+  .revgrid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media (min-width:820px){.revgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:14px}}
+  .revphoto{min-width:0}
+  .strip{display:flex;gap:8px;overflow-x:auto;padding:1px 1px 4px;-webkit-overflow-scrolling:touch}
+  .strip figure{flex:0 0 100%;margin:0;position:relative;border:1px solid var(--line);border-radius:11px;overflow:hidden;cursor:zoom-in;background:#F4F6EF}
+  .strip img{width:100%;max-height:62vh;object-fit:contain;display:block;background:#fff}
+  @media (min-width:820px){.strip{flex-wrap:wrap}.strip figure{flex:0 0 100%}.strip img{max-height:74vh}}
+  .strip figcaption{font-size:10.6px;font-weight:700;color:var(--muted);text-align:center;padding:3px 2px;background:#fff}
+  .strip .stempty{flex:0 0 100%;border:1.5px dashed #D6E0D5;border-radius:11px;padding:22px 12px;text-align:center;font-size:12px;color:var(--muted);font-weight:600;background:#FBFCF6}
+  .revhint{margin:6px 0 0;font-size:11px;color:var(--muted);font-weight:600;line-height:1.5}
+  .revhead{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .revhead b{font-size:13px}
+  .revhead .spacer{flex:1 1 auto}
+  .btn.sm{padding:6px 10px;font-size:11.8px;border-radius:9px}
+  .revnote{margin:8px 0 0;font-size:11.2px;color:var(--muted);font-weight:600;line-height:1.55}
+  .revsum{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+  .revsum label{display:block;font-size:10.6px;font-weight:800;color:var(--muted);line-height:1.35}
+  .revsum input{width:100%;min-width:0;font:inherit;font-size:13.2px;font-weight:700;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:2px;color:var(--ink);text-align:right}
+  .revsum input:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 2px rgba(42,81,69,.12)}
+  .revcut{margin-top:8px;border-top:1px dashed #E3E7DC;padding-top:8px;font-size:11.2px;font-weight:600;color:var(--ink-soft);line-height:1.55}
+  .revcut b{color:var(--mint-d)}
+  .revcut .bad{color:var(--danger);font-weight:800}
+  .orow{border:1px solid var(--line);border-radius:11px;padding:8px 9px 7px;margin-top:7px;background:#FBFCF7}
+  .orow-top{display:flex;gap:6px;align-items:center}
+  .orow-top input{flex:1 1 auto;min-width:0;font:inherit;font-size:13.2px;font-weight:700;padding:8px 9px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+  .orow-top input:focus{outline:none;border-color:var(--mint)}
+  .odel{flex:0 0 auto;font:inherit;font-size:11.4px;font-weight:800;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;cursor:pointer}
+  .odel:hover{color:var(--danger);border-color:#f2d3cf;background:var(--danger-bg)}
+  .orow-num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+  .orow-num label{display:block;font-size:10.4px;font-weight:800;color:var(--muted);line-height:1.3}
+  .orow-num input{width:100%;min-width:0;font:inherit;font-size:13px;font-weight:700;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:2px;color:var(--ink);text-align:right}
+  .orow-num input:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 2px rgba(42,81,69,.12)}
+
+  /* ---------- 제품 정보 패널 ---------- */
+  .rinfo{
+    flex:0 0 auto;font:inherit;font-size:12px;line-height:1;font-weight:800;color:var(--mint-d);
+    background:var(--mint-l);border:1px solid #D0E2D2;border-radius:8px;padding:7px 8px;cursor:pointer;
+  }
+  .rinfo.on{background:var(--mint);color:#fff;border-color:var(--mint)}
+  .pinfo{margin-top:9px;border:1px solid #D7E3D8;border-radius:12px;background:#F4F8F1;padding:10px 11px}
+  .pinfo-h{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.4px;font-weight:800;color:var(--mint-d);line-height:1.4}
+  .pinfo-tag{font-size:10.6px;font-weight:800;border-radius:999px;padding:2px 8px;background:#fff;border:1px solid #D0E2D2;color:var(--mint-d);white-space:nowrap}
+  .pinfo-tag.cold{background:#E8F2FA;border-color:#C3DBEE;color:#1E5C86}
+  .pinfo-tag.room{background:#FBF3DF;border-color:#E4D2A6;color:#6E5316}
+  .pinfo-tag.cool{background:#EFF6EC;border-color:#CFE2C9;color:#3E6B40}
+  .pinfo-tag.na{background:#F1F3EA;border-color:#DDE4D6;color:#6E7F76}
+  .pinfo-row{display:grid;grid-template-columns:38px minmax(0,1fr);gap:6px;margin-top:5px;font-size:11.9px;line-height:1.55;color:var(--ink-soft);font-weight:600}
+  .pinfo-row b{color:var(--muted);font-weight:800;font-size:11.2px;padding-top:1px}
+  .pinfo-memo{margin-top:9px;border-top:1px dashed #D7E3D8;padding-top:8px}
+  .pinfo-memo label{display:block;font-size:11.2px;font-weight:800;color:var(--mint-d);margin-bottom:3px}
+  .pinfo-memo input{width:100%;font:inherit;font-size:12.6px;font-weight:600;padding:7px 9px;border:1px solid #CFDFCF;border-radius:9px;background:#fff;color:var(--ink)}
+  .pinfo-memo input:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 2px rgba(42,81,69,.12)}
+  .pinfo-memo .sm{display:block;font-size:10.8px;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.5}
+  .pinfo-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .pinfo-btns .btn{padding:6px 10px;font-size:11.7px;border-radius:9px}
+  .pinfo-note{margin:8px 0 0;font-size:10.8px;color:var(--muted);font-weight:600;line-height:1.5}
+
   /* ---------- prompt ---------- */
   details.promptbox{margin-top:11px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
   details.promptbox summary{
@@ -482,7 +549,7 @@
       <div class="num">1</div>
       <div>
         <h2>우리 병원 정보 &amp; 자료 올리기</h2>
-        <span class="hint">병원 이름만 적고, 명세서와 전산 엑셀만 올리면 됩니다. 사진은 AI로 1초 만에 표로 뽑아요.</span>
+        <span class="hint">병원 이름만 적고, 명세서 사진과 전산 엑셀만 올리면 됩니다. 사진을 올리면 앱이 바로 읽어 표로 만듭니다.</span>
       </div>
     </div>
     <div class="step-body">
@@ -499,8 +566,8 @@
         <div class="mat-top">
           <div class="tag">①</div>
           <div>
-            <b class="title">거래명세서 사진·파일 올리기 <span class="opt" style="font-size:11.5px;font-weight:600;color:var(--muted)">(여러 장 가능)</span></b>
-            <p>카메라로 찍거나 갤러리 사진을 올리세요. 사진 속 표는 아래 <b>「명세서 판독 AI 지시문」</b>을 복사해 클로드·ChatGPT에 사진과 함께 붙이면 <b>1초 만에 표</b>로 뽑힙니다.</p>
+            <b class="title">거래명세서 사진 올리기 <span class="opt" style="font-size:11.5px;font-weight:600;color:var(--muted)">(여러 장 가능)</span></b>
+            <p><b>사진을 올리면 이 링크 안에서 앱이 바로 글자를 읽어</b> 품목·수량·단가·금액 표로 만들어 드립니다. 피클·클로드·GPT에 사진을 보낼 필요 없이 여기서 끝납니다. 사진 원본은 서버로 가지 않고 <b>이 기기 안에서만</b> 읽힙니다.</p>
           </div>
         </div>
 
@@ -508,6 +575,7 @@
           <button type="button" class="btn primary" id="camBtn">📷 사진 찍어 올리기</button>
           <button type="button" class="btn" id="galBtn">🖼️ 갤러리에서 고르기</button>
           <button type="button" class="btn ghost" id="sampleBtn">🎬 샘플로 체험하기</button>
+          <button type="button" class="btn ghost" id="ocrRereadBtn" hidden>🔍 올린 사진 다시 읽기</button>
         </div>
         <input type="file" id="camInput" accept="image/*" capture="environment" multiple hidden>
         <input type="file" id="galInput" accept="image/*" multiple hidden>
@@ -515,13 +583,51 @@
         <div class="empty-photo" id="photoEmpty">아직 올린 명세서 사진이 없습니다 · 사진은 이 기기 안에서만 보입니다</div>
         <div class="pgrid" id="photoGrid" hidden></div>
 
-        <details class="promptbox" id="promptBox">
-          <summary>📋 명세서 판독 AI 지시문 (클로드·ChatGPT에 사진과 함께 붙여넣기)</summary>
-          <pre class="prompt" id="aiPrompt"></pre>
-        </details>
-        <div class="btnrow">
-          <button type="button" class="btn primary" id="aiCopyBtn">📋 명세서 판독 AI 지시문 복사</button>
+        <div class="ocrbar" id="ocrBar" hidden>
+          <div class="ocrbar-t"><b id="ocrTitle">사진을 읽는 중…</b><span id="ocrPct">0%</span></div>
+          <div class="bar"><i id="ocrFill"></i></div>
+          <p class="ocrbar-note" id="ocrNote">사진은 서버로 가지 않고 이 기기 안에서만 읽습니다. 처음 한 번은 읽기 부품을 내려받아 조금 걸립니다(10~30초).</p>
         </div>
+
+        <!-- 사진을 크게 띄운 확인·수정 화면 -->
+        <div class="review" id="review" hidden>
+          <div class="revgrid">
+            <div class="revphoto">
+              <div class="strip" id="photoStrip"></div>
+              <p class="revhint" id="revStripHint">사진을 누르면 크게 보입니다 · 사진과 표를 나란히 두고 숫자를 대조하세요</p>
+            </div>
+            <div class="revtable">
+              <div class="revhead">
+                <b>읽은 표 <span id="ocrCount">0</span>줄</b>
+                <span class="spacer"></span>
+                <button type="button" class="btn ghost sm" id="addOcrRow">＋ 줄 추가</button>
+                <button type="button" class="btn ghost sm" id="manualBtn">✍️ 직접 입력</button>
+              </div>
+              <div id="ocrRows"></div>
+              <div class="revsum">
+                <label>거래일자<input type="date" id="revDate"></label>
+                <label>명세서 합계 금액(원)<input type="text" id="revDeclared" inputmode="numeric" autocomplete="off" placeholder="예: 81,986"></label>
+              </div>
+              <div class="revcut" id="revCut"></div>
+              <p class="revnote">판독은 <b>100% 정확하지 않습니다</b>. 사진을 보며 품목명·숫자를 고치고, 빠진 줄은 <b>＋ 줄 추가</b>로 채우세요. 엔터로 다음 줄 품목명으로 넘어갑니다.</p>
+              <div class="btnrow">
+                <button type="button" class="btn primary" id="applyOcrBtn">⬇️ 이 표를 2단계 대조표에 반영</button>
+                <button type="button" class="btn ghost" id="discardOcrBtn">결과 버리기</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details class="promptbox" id="promptBox">
+          <summary>▸ 사진이 잘 안 읽힐 때만 (선택)</summary>
+          <div style="padding:11px 13px 13px">
+            <p style="margin:0;font-size:11.8px;line-height:1.6;color:var(--ink-soft);font-weight:500">글씨가 흐리거나 기울어 자동 판독이 어려울 때, 다른 AI(클로드·ChatGPT)에 사진과 함께 붙여넣어 표를 받는 지시문입니다. 평소에는 필요 없습니다. 받은 표는 아래 붙여넣기 칸에 넣으면 그대로 읽힙니다.</p>
+            <pre class="prompt" id="aiPrompt"></pre>
+            <div class="btnrow" style="margin-top:9px">
+              <button type="button" class="btn ghost" id="aiCopyBtn">📋 판독 지시문 복사</button>
+            </div>
+          </div>
+        </details>
 
         <div class="pasterow">
           <textarea class="paste" id="stmtPaste" spellcheck="false" placeholder="뽑아온 표를 여기에 붙여넣기&#10;날짜 | 품목명 | 수량 | 단가 | 금액 | 비고&#10;(탭·쉼표·| 어느 것으로 구분해도 됩니다)"></textarea>
@@ -632,7 +738,8 @@
       <div class="rows" id="rowsHost"></div>
 
       <div class="tip">
-        <b>단가 변동</b>은 이전단가를 적으면 자동으로 <b>%</b>가 붙습니다. 지난번에 쓴 단가는 이 기기에 기억해 두었다가 다음 명세서에 <b>자동으로 채워</b> 드립니다(병원별로 따로).
+        <b>단가 변동</b>은 이전단가를 적으면 자동으로 <b>%</b>가 붙습니다. 지난번에 쓴 단가는 이 기기에 기억해 두었다가 다음 명세서에 <b>자동으로 채워</b> 드립니다(병원별로 따로).<br>
+        <b>ℹ️ 제품 정보</b> — 품목명 옆 버튼을 누르면 그 제품의 <b>분류·용도·보관(실온/냉장)</b>과 <b>우리 병원 메모</b>(예: 진료실 2번 서랍)를 볼 수 있습니다. 모르는 제품은 <b>🔍 제품 검색</b>으로 바로 찾아봅니다.
       </div>
     </div>
   </section>
@@ -717,6 +824,8 @@
   var uid = 1;
   var store = loadStore();
   var lbIndex = -1;
+  /* 사진 판독(OCR) 상태 */
+  var tessWorker = null, ocrBusy = false, ocrRows = [], ocrSource = '', lastOcrError = '';
 
   function loadStore(){
     try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; }
@@ -731,6 +840,11 @@
     if(!store.prev) store.prev = {};
     if(!store.prev[hospKey()]) store.prev[hospKey()] = {};
     return store.prev[hospKey()];
+  }
+  function memoMap(){
+    if(!store.memo) store.memo = {};
+    if(!store.memo[hospKey()]) store.memo[hospKey()] = {};
+    return store.memo[hospKey()];
   }
 
   /* ---------------- helpers ---------------- */
@@ -1220,6 +1334,169 @@
     };
   }
 
+  /* ---------------- 제품 정보 사전 (동물병원 다빈도 사입 품목) ---------------- */
+  var PRODUCT_KB = [
+    { k: ['테올란', '테오필린', 'theolan'], n: '테올란 (테오필린 서방캡슐)', cat: '호흡기 · 기관지', st: 'room',
+      use: '기관지 확장 — 만성 기관지염·기침(심장성 기침 보조)에 쓰는 약입니다.',
+      keep: '실온(15~25℃) · 습기·직사광선을 피해 원 포장째',
+      care: '서방형은 쪼개거나 갈지 않습니다. 심장·위장 질환 환자는 수의사 판단.' },
+    { k: ['가바펜틴', 'gabapentin', '병순가바'], n: '가바펜틴 캡슐', cat: '신경 · 진통 · 진정', st: 'room',
+      use: '신경병성 통증·경련 보조, 수술 전후 진정 보조에 쓰는 약입니다.',
+      keep: '실온 · 습기 피함 · 캡슐은 개봉하지 않고 병째',
+      care: '사람 약 오남용 대상이라 병 단위로 세어 두고, 졸림·비틀거림이 있으면 알립니다.' },
+    { k: ['sst', '혈청분리', '정맥류브'], n: 'SST 튜브 (혈청분리 채혈관)', cat: '채혈 · 검사 소모품', st: 'room',
+      use: '혈액을 원심분리해 혈청을 분리할 때 쓰는 채혈관입니다(응고촉진제 + 분리겔).',
+      keep: '실온 · 직사광선·고온 피함 · 유효기간 먼저 확인',
+      care: '뚜껑을 열어 둔 채 보관하지 말고, 채혈 후 충분히 굴려 섞습니다.' },
+    { k: ['에탄올', 'ethanol', '소독용에탄올'], n: '소독용 에탄올 83%', cat: '소독 · 위생', st: 'room',
+      use: '기구·손·시술 부위 주변의 외용 소독에 씁니다.',
+      keep: '실온 밀폐 · 화기 염금 · 환기 잘 되는 곳',
+      care: '음용 금지. 눈·점막·상처 안쪽에 닿지 않게 하고, 용도별로 라벨을 붙여 둡니다.' },
+    { k: ['유리너리', 'urinary', '요로'], n: '로얄캐닌 유리너리 (처방식)', cat: '처방식 · 비뇨기', st: 'room',
+      use: '요로결석·방광염 관리용 처방 사료입니다(struvite/oxalate 등 종류 구분).',
+      keep: '실온 서늘한 곳 · 개봉 후 밀봉 · 습기 피함',
+      care: '처방식이라 수의사 지시 없이 바꾸지 않습니다. 다른 사료·간식과 섞으면 효과가 떨어집니다.' },
+    { k: ['리커버리', 'recovery'], n: '로얄캐닌 리커버리 (처방식)', cat: '처방식 · 회복기', st: 'room',
+      use: '수술·질병 후 회복기 고열량·고소화 사료입니다.',
+      keep: '실온 · 개봉 후 밀봉',
+      care: '급여량은 수의사 지시에 따릅니다. 습식은 개봉 후 냉장·당일 사용.' },
+    { k: ['레날', 'renal', '신장'], n: '신장 처방식 (레날·k/d 등)', cat: '처방식 · 신장', st: 'room',
+      use: '만성 신장질환 관리용 저인·저단백 처방 사료입니다.',
+      keep: '실온 · 개봉 후 밀봉',
+      care: '처방식은 단계(IRIS stage)에 맞춰 고릅니다. 급여량은 수의사 지시.' },
+    { k: ['힐스', 'hill', 'c/d', 'cd'], n: '힐스 처방식 (c/d 등)', cat: '처방식 · 비뇨기', st: 'room',
+      use: '요로 관리·결석 예방용 처방 사료입니다.', keep: '실온 · 개봉 후 밀봉',
+      care: '처방식이라 일반 사료와 섞지 않습니다. 물 섭취량을 함께 봅니다.' },
+    { k: ['k/d', 'kd'], n: '힐스 k/d (신장 처방식)', cat: '처방식 · 신장', st: 'room',
+      use: '신장질환 관리용 처방 사료입니다.', keep: '실온 · 개봉 후 밀봉',
+      care: '처방식 · 급여량·전환 시기는 수의사 지시.' },
+    { k: ['푸리나', '프로플랜', 'purina'], n: '푸리나 프로플랜', cat: '일반 사료', st: 'room',
+      use: '일반 급여용 사료입니다(강아지·고양이·연령별 구분).', keep: '실온 · 개봉 후 밀봉 · 습기 피함',
+      care: '유통기한과 연령·체형 표기를 확인해 진열합니다.' },
+    { k: ['뉴트리나', 'nutrena'], n: '뉴트리나', cat: '일반 사료', st: 'room',
+      use: '일반 급여용 사료입니다.', keep: '실온 · 개봉 후 밀봉', care: '유통기한 순으로 진열(선입선출).' },
+    { k: ['오리젠', 'orijen'], n: '오리젠 (고단백 사료)', cat: '일반 사료', st: 'room',
+      use: '고단백·무곡물 계열 일반 사료입니다.', keep: '실온 · 개봉 후 밀봉',
+      care: '고단백이라 신장·췌장 질환 환자에게는 수의사 확인 후 권합니다.' },
+    { k: ['캣잇', 'catit'], n: '캣잇 (습식·간식)', cat: '일반 사료 · 습식', st: 'room',
+      use: '고양이 습식·간식용 제품입니다.', keep: '실온(개봉 전) · 개봉 후 냉장·당일 사용',
+      care: '개봉 후 실온에 두지 않습니다.' },
+    { k: ['배변패드', '그린테크', '패드'], n: '배변패드 (그린테크 등)', cat: '위생 소모품', st: 'room',
+      use: '입원·대기 공간 위생용 배변패드입니다.', keep: '실온 · 습기 피함 · 낱장 낱장 확인',
+      care: '포장 개봉 후 먼지·습기 주의. 진료실·입원실 비치 위치를 메모에 적어 두면 편합니다.' },
+    { k: ['이지웰', '구강세정'], n: '이지웰 (구강 관리)', cat: '구강 · 위생', st: 'room',
+      use: '구강 세정·치아 관리용 제품입니다.', keep: '실온 · 개봉 후 뚜껑 닫아 보관',
+      care: '보호자에게 사용법을 안내하고, 잇몸 출혈·구취가 심하면 진료를 권합니다.' },
+    { k: ['버박', 'epi-otic', '이비오틱', '귀세정'], n: '버박 (귀 세정·외용)', cat: '외용 · 이비인후', st: 'room',
+      use: '외이도 세정·귀 관리용 외용제입니다.', keep: '실온 · 직사광선 피함',
+      care: '고막 손상이 있으면 쓰지 않습니다. 눈에 들어가지 않게 합니다.' },
+    { k: ['샴푸', '펫메이트', '목욕'], n: '반려동물 샴푸·목욕용품', cat: '피부 · 미용', st: 'room',
+      use: '목욕·피부 관리용 제품입니다(약용·일반 구분).', keep: '실온 · 직사광선 피함',
+      care: '약용 샴푸는 접촉 시간을 지키고, 피부 병변 부위는 진료 후 사용.' },
+    { k: ['마이뷰', '렌즈세정', '렌즈'], n: '마이뷰 렌즈 세정액', cat: '안과 소모품', st: 'room',
+      use: '콘택트렌즈·안과 기구 세정용액입니다.', keep: '실온 · 개봉 후 라벨의 사용기한 준수',
+      care: '개봉 후 오래된 용액은 버립니다. 눈에 직접 넣는 약과 구분해 둡니다.' },
+    { k: ['아포퀠', 'apoquel'], n: '아포퀠', cat: '구충 · 기생충', st: 'room',
+      use: '벼룩 성충 구제(경구)에 쓰는 약입니다.', keep: '실온 · 습기 피함 · 원 포장',
+      care: '체중별 용량이 달라 수의사 지시대로만. 처방 기록을 남깁니다.' },
+    { k: ['심파리카', 'simparica'], n: '심파리카', cat: '구충 · 기생충', st: 'room',
+      use: '벼룩·진드기 구제(경구)에 쓰는 약입니다.', keep: '실온 · 습기 피함',
+      care: '월 1회 급여 주기를 보호자에게 안내. 체중 구간 확인.' },
+    { k: ['넥스가드', 'nexgard'], n: '넥스가드', cat: '구충 · 기생충', st: 'room',
+      use: '벼룩·진드기 구제(경구)에 쓰는 약입니다.', keep: '실온 · 습기 피함',
+      care: '체중별 제품 구분. 급여 후 구토 시 재급여 여부는 수의사 판단.' },
+    { k: ['브라벡토', 'bravecto'], n: '브라벡토', cat: '구충 · 기생충', st: 'room',
+      use: '벼룩·진드기 장기 지속 구제(경구·스팟온)입니다.', keep: '실온 · 습기 피함',
+      care: '지속 기간이 길어 다음 구제 시기를 메모에 적어 두면 좋습니다.' },
+    { k: ['레볼루션', 'revolution'], n: '레볼루션 (스팟온)', cat: '구충 · 기생충', st: 'room',
+      use: '벼룩·심장사상충 예방(스팟온)에 쓰는 약입니다.', keep: '실온 · 직사광선 피함',
+      care: '목 뒤 피부에 바르고, 바른 부위를 만지지 않게 안내. 목욕 시기 확인.' },
+    { k: ['백신', 'vaccine', '노바백', '래비'], n: '백신 (냉장)', cat: '예방접종', st: 'cold',
+      use: '종합백신·광견병 등 예방접종에 쓰는 약입니다.', keep: '냉장 2~8℃ · 냉동 금지 · 냉장고 온도 기록',
+      care: '냉장고 문 자주 여는 칸을 피하고, 유효기간·콜드체인 이탈 여부를 확인합니다.' },
+    { k: ['인슐린', 'insulin', '란투스'], n: '인슐린 (냉장)', cat: '내분비', st: 'cold',
+      use: '당뇨 환자의 혈당 조절에 쓰는 약입니다.', keep: '냉장 2~8℃ · 냉동 금지 · 개봉 후 라벨 기준',
+      care: '개봉 후 사용기간과 보관온도가 제품마다 다릅니다. 라벨을 먼저 확인.' },
+    { k: ['수액', '생리식염수', '하트만', 'ringer', 'nacl'], n: '수액 (생리식염수·하트만)', cat: '수액 · 주사', st: 'room',
+      use: '수액 요법·세척에 쓰는 기본 수액입니다.', keep: '실온 · 직사광선 피함 · 유효기간 확인',
+      care: '포장 파손·혼탁이 있으면 쓰지 않습니다. 종류별로 칸을 나눠 둡니다.' },
+    { k: ['프로포폴', 'propofol'], n: '프로포폴 (마취)', cat: '마취 · 진정', st: 'room',
+      use: '유도·유지 마취에 쓰는 주사제입니다.', keep: '실온 · 차광 · 개봉 후 정해진 시간 내 사용',
+      care: '개봉 후 보관·폐기 기준을 지키고, 마약류·향정 관리 대상 여부를 확인합니다.' },
+    { k: ['프레드니솔론', '솔론', 'predni'], n: '프레드니솔론 (스테로이드)', cat: '항염 · 스테로이드', st: 'room',
+      use: '알레르기·염증 질환의 항염 치료에 쓰는 약입니다.', keep: '실온 · 습기 피함',
+      care: '장기 투여 시 감량이 필요합니다. 임의 중단 금지, 수의사 지시.' },
+    { k: ['멜록시캠', '메타캠', 'meloxi'], n: '멜록시캠 (소염진통)', cat: '진통 · 소염', st: 'room',
+      use: '수술 후·관절 통증의 소염진통에 쓰는 약입니다.', keep: '실온 · 차광',
+      care: '신장·위장 질환, 탈수 환자에게는 주의. 다른 소염제와 중복 금지.' },
+    { k: ['세파졸린', '항생제', '암피실린'], n: '항생제 (세파졸린 등)', cat: '항생제', st: 'room',
+      use: '세균 감염 치료·수술 전 예방에 쓰는 주사 항생제입니다.', keep: '실온 · 분말은 재수화 후 라벨 기준(냉장 여부 확인)',
+      care: '재수화 후 사용기한을 라벨에 적어 두고, 항생제 사용 기록을 남깁니다.' },
+    { k: ['블루벳', '포인트'], n: '블루벳 포인트 (정산 조정 줄)', cat: '정산 조정 · 실물 아님', st: 'na',
+      use: '거래처 포인트·반품 조정으로 금액이 음수로 찍히는 줄입니다(실제 물건 아님).',
+      keep: '보관 대상 아님',
+      care: '미입고로 돌리지 말고 금액을 그대로 두어야 명세서 합계와 차액 0원이 맞습니다.' }
+  ];
+  var STORE_TXT = { room: '실온', cold: '냉장 2~8℃', cool: '서늘한 곳', na: '보관 대상 아님' };
+
+  function normProdName(s){
+    return String(s || '').toLowerCase()
+      .replace(/[\uFF01-\uFF5E]/g, function(ch){ return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0); })
+      .replace(/[\s\-_/()\[\]{}·.,]/g, '');
+  }
+  function findProduct(name){
+    var q = normProdName(name);
+    if(!q) return null;
+    var best = null, bestLen = 0;
+    for(var i = 0; i < PRODUCT_KB.length; i++){
+      var e = PRODUCT_KB[i];
+      for(var j = 0; j < e.k.length; j++){
+        var kw = normProdName(e.k[j]);
+        if(kw && kw.length > bestLen && q.indexOf(kw) >= 0){ best = e; bestLen = kw.length; }
+      }
+    }
+    return best;
+  }
+  function storeTag(st){
+    var cls = st === 'cold' ? 'cold' : (st === 'room' ? 'room' : (st === 'cool' ? 'cool' : 'na'));
+    return '<span class="pinfo-tag ' + cls + '">' + esc(STORE_TXT[st] || '실온') + '</span>';
+  }
+  function openSearch(engine, name){
+    var q = String(name || '').trim();
+    if(!q){ toast('품목명을 먼저 적어 주세요'); return; }
+    var url = engine === 'naver'
+      ? 'https://search.naver.com/search.naver?where=nexearch&query=' + encodeURIComponent(q)
+      : 'https://www.google.com/search?q=' + encodeURIComponent(q);
+    window.open(url, '_blank', 'noopener');
+  }
+  function infoHTML(name, i){
+    var p = findProduct(name);
+    var memo = (memoMap()[key(name)] || '').trim();
+    var body;
+    if(p){
+      body = '<div class="pinfo-h">' + esc(p.n) + storeTag(p.st) + '<span class="pinfo-tag">' + esc(p.cat) + '</span></div>' +
+        '<div class="pinfo-row"><b>용도</b><span>' + esc(p.use) + '</span></div>' +
+        '<div class="pinfo-row"><b>보관</b><span>' + esc(p.keep) + '</span></div>' +
+        '<div class="pinfo-row"><b>주의</b><span>' + esc(p.care) + '</span></div>';
+    } else {
+      body = '<div class="pinfo-h">' + (String(name).trim() ? esc(String(name).trim()) : '품목명 없음') +
+        '<span class="pinfo-tag na">내장 정보 없음</span></div>' +
+        '<div class="pinfo-row"><b>안내</b><span>이 앱에 등록된 정보가 없는 제품입니다. 아래 <b>🔍 제품 검색</b>으로 제품명을 확인하고, <b>우리 병원 메모</b>에 보관 위치를 적어 두면 다음 사입 때 바로 떠요.</span></div>';
+    }
+    return '<div class="pinfo" data-i="' + i + '">' + body +
+      '<div class="pinfo-memo">' +
+        '<label for="pinfoMemo' + i + '">📝 우리 병원 메모 <span style="font-weight:600;color:var(--muted)">(이 기기에만 저장)</span></label>' +
+        '<input id="pinfoMemo' + i + '" type="text" data-memo="1" value="' + esc(memo) + '" maxlength="80" autocomplete="off" placeholder="예: 진료실 2번 서랍 · 냉장고 2층 · 카운터 앞">' +
+        '<span class="sm" data-memoout="1">' + (memo ? '✓ 저장됨 · 다음 사입 때도 자동으로 뜸니다' : '적어 두면 다음 사입 때도 자동으로 뜸니다') + '</span>' +
+      '</div>' +
+      '<div class="pinfo-btns">' +
+        '<button type="button" class="btn ghost" data-act="naver">🔍 네이버에서 제품 검색</button>' +
+        '<button type="button" class="btn ghost" data-act="google">🔍 구글에서 검색</button>' +
+      '</div>' +
+      '<p class="pinfo-note">참고용 정보입니다. 제품 라벨·첨부문서와 병원 내규를 먼저 확인하고, 용량·투약은 수의사 지시에 따릅니다.</p>' +
+    '</div>';
+  }
+
   /* ---------------- render: rows ---------------- */
   function rowHTML(r, i){
     var m = matchRow(r);
@@ -1232,6 +1509,7 @@
           '<button type="button" class="chk' + (r.checked ? '' : ' off') + '" data-act="check">' +
             (r.checked ? '입고완료' : '미입고') + '</button>' +
           '<input class="r-name" data-f="name" value="' + esc(r.name) + '" placeholder="품목명" autocomplete="off" spellcheck="false">' +
+          '<button type="button" class="rinfo' + (r._infoOpen ? ' on' : '') + '" data-act="info" aria-label="제품 정보 보기" title="제품 정보">ℹ️</button>' +
           '<button type="button" class="del" data-act="del" aria-label="이 품목 지우기">✕</button>' +
         '</div>' +
         '<div class="r-grid">' +
@@ -1241,6 +1519,7 @@
           '<label><span>금액</span><b class="amount" data-out="amount">0원</b></label>' +
         '</div>' +
         '<div class="r-badges" data-out="badges"></div>' +
+        '<div data-out="info"></div>' +
       '</div>';
   }
 
@@ -1272,6 +1551,7 @@
       }
       if(!r.checked) html += '<span class="bdg plain">사입 미입고</span>';
       if(r.note) html += '<span class="bdg plain">' + esc(r.note) + '</span>';
+      if((memoMap()[key(r.name)] || '').trim()) html += '<span class="bdg src" data-memo-badge="1">📝 우리 병원 메모</span>';
       box.innerHTML = html;
     }
     var m2 = matchRow(r);
@@ -1283,6 +1563,10 @@
       chk.classList.toggle('off', !r.checked);
       chk.textContent = r.checked ? '입고완료' : '미입고';
     }
+    var ib = card.querySelector('[data-act="info"]');
+    if(ib) ib.classList.toggle('on', !!r._infoOpen);
+    var slot = card.querySelector('[data-out="info"]');
+    if(slot) slot.innerHTML = r._infoOpen ? infoHTML(r.name, Number(card.dataset.i)) : '';
   }
 
   function renderRows(){
@@ -1433,6 +1717,8 @@
   function renderPhotos(){
     var grid = $('#photoGrid');
     var empty = $('#photoEmpty');
+    renderStrip();
+    $('#ocrRereadBtn').hidden = !S.photos.length;
     if(!S.photos.length){
       grid.hidden = true;
       grid.innerHTML = '';
@@ -1456,12 +1742,18 @@
       return /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|heic)$/i.test(f.name);
     });
     if(!list.length){ toast('이미지 파일만 올릴 수 있습니다'); return; }
-    var pending = list.length;
+    var pending = list.length, added = [];
     list.forEach(function(f){
       var rd = new FileReader();
       rd.onload = function(){
-        S.photos.push({ id: uid++, url: rd.result, rot: 0, name: f.name });
-        if(--pending === 0){ renderPhotos(); toast(list.length + '장을 올렸습니다'); }
+        var ph = { id: uid++, url: rd.result, rot: 0, name: f.name };
+        S.photos.push(ph);
+        added.push(ph);
+        if(--pending === 0){
+          renderPhotos();
+          toast(list.length + '장을 올렸습니다 · 사진을 바로 읽습니다');
+          runOcr(added);
+        }
       };
       rd.onerror = function(){ if(--pending === 0) renderPhotos(); };
       rd.readAsDataURL(f);
@@ -1481,6 +1773,478 @@
     $('#lb').hidden = true;
     lbIndex = -1;
     document.body.style.overflow = '';
+  }
+
+  /* ================= 사진 판독(OCR) — 이 기기 안에서만 ================= */
+  function loadTesseract(){
+    if(window.Tesseract) return Promise.resolve(window.Tesseract);
+    if(window.__tessLoading) return window.__tessLoading;
+    window.__tessLoading = new Promise(function(res, rej){
+      var s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+      s.onload = function(){
+        if(window.Tesseract) res(window.Tesseract);
+        else { window.__tessLoading = null; rej(new Error('판독 부품을 불러오지 못했습니다')); }
+      };
+      s.onerror = function(){ window.__tessLoading = null; rej(new Error('판독 부품을 불러오지 못했습니다')); };
+      document.head.appendChild(s);
+      setTimeout(function(){
+        if(!window.Tesseract && window.__tessLoading){
+          window.__tessLoading = null;
+          rej(new Error('판독 부품을 불러오는 시간이 초과되었습니다'));
+        }
+      }, 25000);
+    });
+    return window.__tessLoading;
+  }
+  function getWorker(prog){
+    if(tessWorker){ tessWorker.__prog = prog; return Promise.resolve(tessWorker); }
+    return loadTesseract().then(function(T){
+      return T.createWorker('kor+eng', 1, {
+        logger: function(m){
+          if(m && m.status === 'recognizing text' && tessWorker && tessWorker.__prog) tessWorker.__prog(m.progress || 0);
+        }
+      });
+    }).then(function(w){
+      // PSM 4(가변 글자 크기 한 단일 열) + 칸 사이 빈칸 보존 — 표 판독에 훨씬 낫습니다
+      var ready = w.setParameters ? w.setParameters({ tessedit_pageseg_mode: '4', preserve_interword_spaces: '1' }) : Promise.resolve();
+      return Promise.resolve(ready).then(function(){ w.__prog = prog; tessWorker = w; return w; });
+    });
+  }
+  function prepImage(url){
+    return new Promise(function(res){
+      var im = new Image();
+      im.onload = function(){
+        try{
+          var w = im.naturalWidth, h = im.naturalHeight;
+          var longest = Math.max(w, h);
+          var sc = longest > 2200 ? 2200 / longest : (longest < 1200 ? Math.min(2.2, 1200 / longest) : 1);
+          var cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
+          var cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          var ctx = cv.getContext('2d');
+          ctx.drawImage(im, 0, 0, cw, ch);
+          var d = ctx.getImageData(0, 0, cw, ch), p = d.data, i;
+          for(i = 0; i < p.length; i += 4){
+            var g = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2];
+            g = (g - 128) * 1.25 + 128;
+            p[i] = p[i + 1] = p[i + 2] = g < 0 ? 0 : (g > 255 ? 255 : g);
+          }
+          ctx.putImageData(d, 0, 0);
+          res(cv.toDataURL('image/jpeg', 0.92));
+        }catch(e){ res(url); }
+      };
+      im.onerror = function(){ res(url); };
+      im.src = url;
+    });
+  }
+  function parseNumTok(tok){
+    var s = String(tok).replace(/[₩￦,\s]/g, '').trim();
+    if(/^\d{1,3}\.\d{3}$/.test(s)) s = s.replace('.', '');   // 9.800 → 9800 (쉼표를 점으로 잘못 읽은 경우)
+    s = s.replace(/[^0-9.\-]/g, '');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : null;
+  }
+  var OCR_NUM = /^-?[\d,]+(\.\d+)?(원|개|EA|ea|Box|BOX)?$/;
+  var OCR_DATE = /(20\d{2})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})/;
+  /* 품목이 아닌 줄 — 머리글·합계·사업자·계좌 */
+  var OCR_SKIP = /합\s*계|총\s*계|총\s*액|소\s*계|부가세|세액|공급\s*가|거래\s*명세|명세표|명세서|청구서|영수증|사업자|등록\s*번호|일련\s*번호|대표자|법인|상\s*호|성\s*명|주\s*소|전화|팩스|계좌|은행|예금주|품\s*목\s*코드|제조\s*번호|유효\s*기간|비\s*고|공급자|공급받는|수량\s*단가|단가\s*금액|인수|서명|입금|결제|발행|만원단위|담당자|연락처|TEL|FAX|VAT|전\s*미수|미수금|일금|금\s*액\s*:/i;
+  /* 주소·연락처·계좌가 섞인 줄 — 품목으로 오인하지 않도록 */
+  var OCR_ADDR = /경기도|서울\s*[가-힣]*구|부산|대구|인천|광주|대전|울산|세종|강원|충[북남]|전[북남]|경[북남]|제주|성남시|분당구|수지구|기흥구|번\s*길|빌딩|아파트|\d+\s*동\s*\d+\s*호|예금주|은행|계좌|☎|\d{2,4}-\d{3,4}-\d{4}/;
+
+  /* 숫자들을 칸 순서(왼쪽→오른쪽)로 받아 수량·단가·금액을 정합니다 */
+  function pickAmount(q, p, a, nums){
+    if(a == null && p != null && q) return q * p;
+    if(!q || !p || a == null) return a;
+    if(Math.abs(q * p - a) <= Math.max(Math.abs(a) * 0.03, 5)) return a;
+    for(var i = 0; i < nums.length; i++){
+      var n = nums[i];
+      if(n && Math.abs(q * p - n) <= Math.max(Math.abs(n) * 0.03, 5)) return n;   // 제조번호·유효기간이 섞여도 금액을 다시 찾음
+    }
+    return a;                                                                       // 반품·조정 라인의 음수 금액은 그대로
+  }
+  /* 수량 × 단가 = 금액이 맞아떨어지는 숫자 세 개를 찾습니다 (OCR이 엉뚱한 숫자를 섮어도) */
+  function bestTriple(nums){
+    var n = nums.length;
+    for(var i = 0; i < n - 2; i++){
+      for(var j = i + 1; j < n - 1; j++){
+        for(var k = j + 1; k < n; k++){
+          var q = nums[i], p = Math.abs(nums[j]), a = nums[k];
+          if(!(q > 0) || q > 99999 || !(p > 0)) continue;
+          if(Math.abs(q * p - Math.abs(a)) <= Math.max(Math.abs(a) * 0.02, 3)) return { qty: q, price: p, amount: a };
+        }
+      }
+    }
+    return null;
+  }
+  function assignNums(nums){
+    var qty = '', price = '', amount = '';
+    nums = (nums || []).filter(function(v){ return v != null; });
+    var t = bestTriple(nums);
+    if(t) return t;
+    if(nums.length >= 3){
+      qty = nums[0]; price = Math.abs(nums[1]); amount = nums[2];
+      amount = pickAmount(qty, price, amount, nums);
+      if(qty > 0 && price > 0 && amount > 0 && Math.abs(qty * price - amount) > Math.max(amount * 0.05, 10)){
+        price = Math.round(amount / qty);
+      }
+    } else if(nums.length === 2){
+      qty = nums[0];
+      if(Math.abs(nums[1]) >= 1000){ price = Math.abs(nums[1]); amount = qty * price; }
+      else amount = nums[1];
+    } else if(nums.length === 1){
+      if(Math.abs(nums[0]) <= 999) qty = nums[0];
+      else amount = nums[0];
+    }
+    /* 수량이 999를 넘으면 수량이 아니라 금액·단가를 잘못 잡은 것 → 수량은 비워 둡니다 */
+    if(qty !== '' && qty > 999){
+      if(nums.length >= 2){ price = Math.abs(nums[0]); amount = nums[1]; }
+      else amount = qty;
+      qty = '';
+    }
+    if(amount === '' && price !== '' && qty !== '') amount = price * qty;
+    if(price === '' && amount !== '' && qty !== '' && amount > 0) price = Math.round(amount / qty);
+    return { qty: qty, price: price, amount: amount };
+  }
+
+  function ocrRowFromLine(line){
+    var s = String(line).replace(/[|│┃]/g, ' ').replace(/\t/g, ' ').replace(/\s+/g, ' ').trim();
+    if(!s) return null;
+    if(OCR_SKIP.test(s) || OCR_ADDR.test(s)) return null;
+    var toks = s.split(' '), nameToks = [], nums = [], seen = false, i;
+    for(i = 0; i < toks.length; i++){
+      var t = toks[i].replace(/[₩￦]/g, '');
+      if(OCR_DATE.test(t) && t.replace(/[^\d.\-\/]/g, '').length >= 8) continue;    // 날짜는 숫자로 세지 않음
+      var cl = t.replace(/[()]/g, '');
+      if(OCR_NUM.test(cl) && /\d/.test(cl)){
+        var v = parseNumTok(cl);
+        if(v != null){ nums.push(v); seen = true; continue; }
+      }
+      if(!seen) nameToks.push(t);                                                 // 첫 숫자 뒤의 글자(단위·제조번호)는 버림
+    }
+    var name = nameToks.join(' ')
+      .replace(/^\d{1,4}\s*[.\-\/]\s*\d{1,2}(\s+\d{1,2})?\s+/, '')                // 앞에 붙은 11/10 같은 일자
+      .replace(/^[\s\d.)·*\-]+/, '')
+      .replace(/[\s|·*\-]+$/, '')
+      .trim();
+    if(name.length < 2 || !/[가-힣a-zA-Z]/.test(name)) return null;
+    if(/^[\d,.\-]+$/.test(name)) return null;
+    if(!nums.length) return null;
+    var a = assignNums(nums);
+    return { name: name.slice(0, 80), qty: a.qty, price: a.price, amount: a.amount };
+  }
+
+  function mergeInto(base, add, strict){
+    add.forEach(function(r){
+      var k = key(r.name), hit = null;
+      for(var i = 0; i < base.length; i++){
+        if(key(base[i].name) !== k) continue;
+        if(strict && !(String(base[i].qty) === String(r.qty) && String(base[i].price) === String(r.price))) continue;
+        hit = base[i]; break;
+      }
+      if(!hit){ base.push(r); return; }
+      var q = (Number(hit.qty) || 0) + (Number(r.qty) || 0);
+      var a = (Number(hit.amount) || 0) + (Number(r.amount) || 0);
+      if(q) hit.qty = q;
+      if(a) hit.amount = a;
+      if(Number(r.price)) hit.price = r.price;
+    });
+    return base;
+  }
+
+  /* 표 영역: 머리글줄(품목+수량) 다음부터 합계·공급가액·예금주 앞까지만 품목으로 읽는다 */
+  function tableRegion(lines){
+    var start = 0, end = lines.length;
+    for(var i = 0; i < lines.length; i++){
+      var l = lines[i];
+      if(/품\s*목/.test(l) && /수\s*량|단\s*가/.test(l)){ start = i + 1; break; }
+    }
+    for(var j = start; j < lines.length; j++){
+      if(/합\s*계|공급\s*가\s*액|공급\s*가|예금주|전\s*미수|미수금/.test(lines[j])){ end = j; break; }
+    }
+    return { start: start, end: end };
+  }
+
+  function rowsFromOcr(text){
+    var out = [], pending = '';
+    var all = String(text || '').replace(/\r/g, '').split('\n').map(function(raw){
+      return raw.replace(/[|│┃]/g, ' ').replace(/\t/g, '  ').replace(/\s+/g, ' ').trim();
+    });
+    var reg = tableRegion(all);
+    for(var li = reg.start; li < reg.end; li++){
+      var line = all[li];
+      if(line.replace(/[\s\-–—.☆★·|]/g, '').length < 2){ pending = ''; continue; }
+      if(OCR_SKIP.test(line) || OCR_ADDR.test(line)){ pending = ''; continue; }
+      var row = ocrRowFromLine(line);
+      if(!row){
+        // 숫자가 없는 줄: 다음 줄로 내려온 품목명 조각일 수 있어 이어 붙입니다
+        var frag = line.replace(/[^가-힣a-zA-Z0-9()\[\]\/.+%\- ]/g, '').trim();
+        if(frag.length >= 2 && frag.length <= 40 && /[가-힣a-zA-Z]/.test(frag)) pending = (pending + frag).slice(0, 80);
+        else pending = '';
+        continue;
+      }
+      if(pending){ row.name = (pending + row.name).slice(0, 80); pending = ''; }
+      out.push(row);
+    }
+    return out;
+  }
+
+  function totalFromOcrText(text){
+    var best = null;
+    String(text || '').split('\n').forEach(function(raw){
+      var line = raw.replace(/[|│┃]/g, ' ').replace(/\s+/g, ' ');
+      if(!/합\s*계|총\s*액|총\s*계/.test(line)) return;
+      if(/공급\s*가|부가세|세액|VAT/i.test(line)) return;
+      var nums = line.match(/-?[\d,]{2,}/g) || [];
+      nums.forEach(function(n){
+        var v = parseNumTok(n.replace(/,/g, ''));
+        if(v != null && Math.abs(v) >= 100 && (best == null || Math.abs(v) > Math.abs(best))) best = v;
+      });
+    });
+    return best;
+  }
+  function dateFromOcrText(text){
+    var lines = String(text || '').replace(/\r/g, '').split('\n').map(function(l){ return l.trim(); }).filter(function(l){ return l; });
+    for(var i = 0; i < Math.min(lines.length, 6); i++){
+      var m = lines[i].match(OCR_DATE);
+      if(m) return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+    }
+    return '';
+  }
+
+  /* 판독한 줄이 표의 한 줄로 믿을 만한지 — 숫자가 맞아떨어지는 줄만 남깁니다 */
+  function plausibleRow(r){
+    var n = String((r && r.name) || '').trim();
+    if(n.length < 2 || n.length > 60) return false;
+    var letters = (n.match(/[가-힣a-zA-Z]/g) || []).length;
+    var korean = (n.match(/[가-힣]/g) || []).length;
+    var digits = (n.match(/\d/g) || []).length;
+    if(letters < 2) return false;                         // 글자가 거의 없는 줄
+    if(korean === 0 && letters < 3) return false;         // 'ad' 같은 짧은 영문 조각
+    if(n.length > 40) return false;                       // 여러 줄이 붙어 버린 줄
+    if(/\d{1,2}\s*:\s*\d{2}/.test(n)) return false;      // 시각(22:11:26)이 섮인 줄
+    if(letters / n.length < 0.25) return false;           // 기호·숫자가 압도적인 줄
+    if(digits > letters + 8) return false;
+    var q = Number(r.qty), p = Number(r.price), a = Number(r.amount);
+    if(Math.abs(p) < 100 && Math.abs(a) < 100) return false;   // 1원·4원 같은 숫자는 표의 금액이 아님
+    if(Math.abs(p - Math.round(p)) > 0.001 || Math.abs(a - Math.round(a)) > 0.001) return false;  // 금액에 소수점이 붙는 건 오독
+    var score = 0;
+    if(q > 0 && p > 0 && a !== 0 && isFinite(q) && isFinite(p) && isFinite(a) && Math.abs(q * p - a) <= Math.max(Math.abs(a) * 0.03, 5)) score += 2;
+    if(korean >= 2) score += 1;
+    if(Math.abs(p) >= 100 || Math.abs(a) >= 100) score += 1;
+    return score >= 3;
+  }
+
+  function ocrPhotos(list, prog, psm){
+    var out = [], i = 0, fails = 0, texts = [];
+    function step(){
+      if(i >= list.length){
+        out.__fails = fails;
+        out.__text = texts.join('\n');
+        return Promise.resolve(out);
+      }
+      var idx = i++;
+      prog(idx / list.length, '사진 ' + (idx + 1) + '/' + list.length + ' 읽는 중…');
+      return prepImage(list[idx].url).then(function(img){
+        return getWorker(function(p){ prog((idx + p) / list.length, '사진 ' + (idx + 1) + '/' + list.length + ' 읽는 중…'); })
+          .then(function(w){
+            var ready = (psm && w.setParameters) ? Promise.resolve(w.setParameters({ tessedit_pageseg_mode: psm, preserve_interword_spaces: '1' })) : Promise.resolve();
+            return ready.then(function(){ return w.recognize(img); });
+          });
+      }).then(function(r){
+        var d = (r && r.data) || {};
+        texts.push(d.text || '');
+        mergeInto(out, rowsFromOcr(d.text || ''), true);
+        return step();
+      }, function(err){
+        fails++;
+        lastOcrError = String((err && err.message) || err);
+        if(window.console) console.warn('[ocr]', lastOcrError);
+        return step();
+      });
+    }
+    return step();
+  }
+
+  function setBar(titleSel, pctSel, fillSel, p, label){
+    var t = $(titleSel), pc = $(pctSel), f = $(fillSel);
+    if(label && t) t.textContent = label;
+    var v = Math.max(0, Math.min(100, Math.round((p || 0) * 100)));
+    if(pc) pc.textContent = v + '%';
+    if(f) f.style.width = v + '%';
+  }
+
+  /* ---------------- 판독 결과 확인·수정 ---------------- */
+  function emptyOcrRow(){ return { name: '', qty: '', price: '', amount: '' }; }
+  function ocrRowHTML(r, i){
+    return '<div class="orow" data-i="' + i + '">' +
+      '<div class="orow-top">' +
+        '<input class="oname" type="text" data-f="name" value="' + esc(r.name) + '" placeholder="품목명 (사진과 대조)" autocomplete="off" spellcheck="false" aria-label="품목명">' +
+        '<button type="button" class="odel" data-act="delrow" aria-label="이 줄 지우기">✕</button>' +
+      '</div>' +
+      '<div class="orow-num">' +
+        '<label>수량<input data-f="qty" type="text" inputmode="numeric" value="' + (r.qty === '' ? '' : esc(r.qty)) + '"></label>' +
+        '<label>단가(원)<input data-f="price" type="text" inputmode="numeric" value="' + (r.price === '' ? '' : esc(r.price)) + '"></label>' +
+        '<label>금액(원)<input data-f="amount" type="text" inputmode="numeric" value="' + (r.amount === '' ? '' : esc(r.amount)) + '"></label>' +
+      '</div>' +
+    '</div>';
+  }
+  function renderOcrRows(){
+    var host = $('#ocrRows');
+    if(!ocrRows.length){
+      host.innerHTML = '<p class="revnote">아직 읽은 줄이 없습니다. 위에서 사진을 올리면 앱이 바로 읽습니다. 손으로 적을 때는 <b>✍️ 직접 입력</b>을 누르세요.</p>';
+    } else {
+      host.innerHTML = ocrRows.map(ocrRowHTML).join('');
+    }
+    $('#ocrCount').textContent = ocrRows.length;
+    refreshRevCut();
+  }
+  function ocrSum(){
+    var s = 0;
+    ocrRows.forEach(function(r){
+      var q = Number(r.qty), p = Number(r.price), a = Number(r.amount);
+      if(r.amount !== '' && isFinite(a)) s += a;
+      else if(isFinite(q) && isFinite(p)) s += q * p;
+    });
+    return s;
+  }
+  function refreshRevCut(){
+    var box = $('#revCut');
+    if(!box) return;
+    var sum = ocrSum();
+    var decl = toNum($('#revDeclared').value);
+    var html = '읽은 줄 <b>' + ocrRows.filter(function(r){ return String(r.name).trim(); }).length + '개</b> · 읽은 금액 합계 <b>' + fmt(sum) + '원</b>';
+    if(decl != null){
+      var d = decl - sum;
+      html += ' · 명세서와 ' + (Math.abs(d) < 0.5 ? '<b>차액 0원</b>' : '<span class="bad">차액 ' + (d > 0 ? '+' : '') + fmt(d) + '원</span>');
+    } else {
+      html += ' · 명세서 합계를 적으면 차액을 바로 보여 드립니다';
+    }
+    box.innerHTML = html;
+  }
+  function renderStrip(){
+    var host = $('#photoStrip');
+    if(!host) return;
+    if(!S.photos.length){
+      host.innerHTML = '<div class="stempty">사진을 올리면 여기에 크게 떠서 표와 나란히 볼 수 있습니다</div>';
+      return;
+    }
+    host.innerHTML = S.photos.map(function(p, i){
+      return '<figure data-id="' + p.id + '">' +
+        '<img src="' + p.url + '" alt="명세서 사진 ' + (i + 1) + '" style="transform:rotate(' + (p.rot || 0) + 'deg)">' +
+        '<figcaption>사진 ' + (i + 1) + (S.photos.length > 1 ? ' / ' + S.photos.length : '') + ' · 누르면 확대</figcaption>' +
+      '</figure>';
+    }).join('');
+  }
+
+  function runOcr(list){
+    if(ocrBusy){ toast('사진을 읽는 중입니다'); return; }
+    var batch = (list && list.length) ? list.slice() : S.photos.slice();
+    if(!batch.length){ toast('먼저 명세서 사진을 올려 주세요'); return; }
+    ocrBusy = true;
+    $('#ocrBar').hidden = false;
+    $('#review').hidden = false;
+    setBar('#ocrTitle', '#ocrPct', '#ocrFill', 0, '사진 읽는 준비 중…');
+    $('#ocrNote').innerHTML = '사진은 서버로 가지 않고 이 기기 안에서만 읽습니다. 처음 한 번은 읽기 부품을 내려받아 조금 걸립니다(10~30초).';
+    ocrSource = '사진 ' + batch.length + '장';
+    var prog = function(p, label){ setBar('#ocrTitle', '#ocrPct', '#ocrFill', p, label); };
+
+    function finish(rows, text, retried, rawCount){
+      ocrBusy = false;
+      window.__ganOcrText = text;
+      if(rows.length){
+        ocrRows = rows;
+        renderOcrRows();
+        var tot = totalFromOcrText(text);
+        var dt = dateFromOcrText(text);
+        if(dt && !$('#revDate').value) $('#revDate').value = dt;
+        refreshRevCut();
+        var strict = 0;
+        rows.forEach(function(r){
+          var q = Number(r.qty), p = Number(r.price), a = Number(r.amount);
+          if(q > 0 && p > 0 && a !== 0 && Math.abs(q * p - a) <= Math.max(Math.abs(a) * 0.02, 3)) strict++;
+        });
+        var sumNow = rows.reduce(function(s, r){ var a = Number(r.amount); return s + (isFinite(a) ? a : 0); }, 0);
+        var totalOff = (tot != null && Math.abs(tot - sumNow) > Math.max(Math.abs(tot) * 0.02, 10));
+        var keptLow = (rawCount >= 4 && rows.length / rawCount < 0.5);
+        var lowConf = (strict / rows.length < 0.6) || totalOff || keptLow;
+        // 믿기 어려운 판독값으로 합계·금액을 자동으로 채우지 않음
+        if(tot != null && !lowConf && !$('#revDeclared').value.trim()) $('#revDeclared').value = fmt(tot);
+        refreshRevCut();
+        setBar('#ocrTitle', '#ocrPct', '#ocrFill', 1, '사진 판독 완료 · ' + rows.length + '줄' + (lowConf ? ' · 신뢰도 낮음' : ''));
+        $('#ocrNote').innerHTML = (lowConf
+          ? '<b>⚠️ 읽은 숫자가 명세서와 맞지 않을 수 있습니다</b>' + (totalOff ? '(읽은 금액 합계와 명세서 합계가 다릅니다)' : (keptLow ? '(읽힌 줄이 적습니다)' : '')) +
+            '. 명세서를 펌친 채 정면에서 밝게 다시 촬영하면 훨씬 잘 읽힙니다. 지금 표는 옆 사진과 꼭 대조해 주세요.<br>'
+          : '') +
+          '읽은 결과는 <b>100% 정확하지 않습니다</b>. 옆 사진과 대조해 품목명·숫자를 고친 뒤 <b>2단계 대조표에 반영</b>을 눌러 주세요.' +
+          (retried ? ' <br>이 사진은 글자를 찾기 어려워 <b>두 번 방식으로 다시 읽었습니다</b> — 빠진 줄이 있는지 사진과 꼭 대조해 주세요.' : '');
+        toast(rows.length + '줄을 읽었습니다 — 사진과 대조해 주세요');
+      } else {
+        setBar('#ocrTitle', '#ocrPct', '#ocrFill', 1, '표를 찾지 못했습니다');
+        $('#ocrNote').innerHTML = lastOcrError
+          ? '판독 중 문제가 생겼습니다(' + esc(lastOcrError) + '). 옆 사진을 보며 아래 표에 직접 적어 주세요 — 한 줄씩 엔터로 넘어갑니다.'
+          : '사진이 흐리거나 기울어 <b>표를 믿을 만큼 읽지 못했습니다</b>. 명세서를 <b>펌친 채로 정면에서 밝게 다시 촬영</b>하면 잘 읽힙니다. 지금은 옆 사진을 보며 아래 표에 직접 적어 주세요.';
+        if(!ocrRows.length) ocrRows = [emptyOcrRow()];
+        renderOcrRows();
+        toast('읽은 줄이 없습니다 — 사진을 다시 찍거나 직접 입력해 주세요');
+      }
+      $('#review').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    ocrPhotos(batch, prog, '4').then(function(rows){
+      var good = rows.filter(plausibleRow);
+      if(good.length) return finish(good, rows.__text || '', false, rows.length);
+      // 한 번에 못 읽었으면 표 전체를 한 덩어리로 보는 방식(PSM 6)으로 한 번 더
+      setBar('#ocrTitle', '#ocrPct', '#ocrFill', 0.02, '다시 읽는 중…');
+      return ocrPhotos(batch, prog, '6').then(function(rows2){
+        finish(rows2.filter(plausibleRow), (rows.__text || '') + '\n' + (rows2.__text || ''), true, rows.length + rows2.length);
+      });
+    }).catch(function(err){
+      ocrBusy = false;
+      lastOcrError = String((err && err.message) || err);
+      setBar('#ocrTitle', '#ocrPct', '#ocrFill', 0, '자동 판독을 쓸 수 없습니다');
+      $('#ocrNote').innerHTML = '판독 부품을 불러오지 못했습니다(인터넷 연결 필요). 아래 표에 직접 적어 주시면 그대로 쓸 수 있습니다.';
+      $('#review').hidden = false;
+      if(!ocrRows.length) ocrRows = [emptyOcrRow()];
+      renderOcrRows();
+      toast('자동 판독 실패 — 직접 입력으로 채워 주세요');
+    });
+  }
+
+  function applyOcr(){
+    var rows = ocrRows.filter(function(r){ return String(r.name).trim(); });
+    if(!rows.length){ toast('반영할 줄이 없습니다 — 품목명을 채워 주세요'); return; }
+    var pm = prevMap();
+    S.rows = rows.map(function(r){
+      var q = Number(r.qty), p = Number(r.price), a = Number(r.amount);
+      if(!isFinite(q)) q = 0;
+      if(!isFinite(p)) p = 0;
+      if(r.amount === '' || !isFinite(a)) a = q * p;
+      var nm = String(r.name).trim().replace(/\s+/g, ' ').slice(0, 80);
+      // 반품·조정 줄(금액 음수)은 수량을 음수로 두어 계산이 장부와 맞게 합니다
+      if(a < 0 && q > 0 && Math.abs(Math.abs(a) - q * p) < 1) q = -q;
+      return { id: uid++, name: nm, qty: q, price: p, amount: a, prev: pm[key(nm)] || 0, checked: true, note: '', date: '' };
+    });
+    var dv = $('#revDate').value;
+    if(/^\d{4}-\d{2}-\d{2}$/.test(dv)){
+      S.txnDate = dv;
+      $('#txnDate').value = dv;
+      $('#txnDateHint').textContent = '사진에서 읽은 거래일자입니다';
+      S.rows.forEach(function(r){ if(!r.date) r.date = dv; });
+    }
+    var decl = toNum($('#revDeclared').value);
+    if(decl != null){ S.declared = String(decl); $('#declaredTotal').value = fmt(decl); }
+    bumpMatch();
+    renderRows();
+    updateSummary();
+    updateDeclaredHint();
+    $('#stmtClearBtn').hidden = false;
+    var st = $('#stmtStatus');
+    st.className = 'status ok';
+    st.textContent = '✅ 사진에서 읽은 ' + S.rows.length + '개 품목을 2단계 대조표에 반영했습니다' +
+      (decl != null ? ' · 명세서 합계 ' + fmt(decl) + '원' : '') + '.';
+    document.getElementById('step2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    toast(S.rows.length + '줄을 2단계 대조표에 반영했습니다');
   }
 
   /* ---------------- statement / ledger ---------- */
@@ -1797,6 +2561,14 @@
     S.ledgerLabel = '';
     S.ledgerMeta = null;
     S.photos = [];
+    ocrRows = [];
+    ocrSource = '';
+    lastOcrError = '';
+    $('#review').hidden = true;
+    $('#ocrBar').hidden = true;
+    $('#revDeclared').value = '';
+    $('#revDate').value = '';
+    renderOcrRows();
     S.vendor = '';
     S.declared = '';
     S.txnDate = '';
@@ -2003,6 +2775,96 @@
       if(e.key === 'Escape' && !$('#lb').hidden) closeLightbox();
     });
 
+    // 사진 판독 · 확인·수정
+    $('#ocrRereadBtn').addEventListener('click', function(){ runOcr(); });
+    $('#photoStrip').addEventListener('click', function(e){
+      var fig = e.target.closest('figure');
+      if(!fig) return;
+      var id = Number(fig.dataset.id);
+      var idx = S.photos.findIndex(function(p){ return p.id === id; });
+      if(idx >= 0) openLightbox(idx);
+    });
+    $('#addOcrRow').addEventListener('click', function(){
+      ocrRows.push(emptyOcrRow());
+      renderOcrRows();
+      var names = document.querySelectorAll('#ocrRows .oname');
+      var last = names[names.length - 1];
+      if(last){ last.scrollIntoView({ behavior: 'smooth', block: 'center' }); last.focus(); }
+    });
+    $('#manualBtn').addEventListener('click', function(){
+      ocrSource = '직접 입력';
+      if(!ocrRows.length) ocrRows.push(emptyOcrRow());
+      renderOcrRows();
+      $('#review').hidden = false;
+      var first = document.querySelector('#ocrRows .oname');
+      if(first){ $('#review').scrollIntoView({ behavior: 'smooth', block: 'start' }); first.focus(); }
+    });
+    $('#ocrRows').addEventListener('input', function(e){
+      var row = e.target.closest('.orow');
+      if(!row) return;
+      var i = Number(row.dataset.i), r = ocrRows[i];
+      if(!r) return;
+      var f = e.target.getAttribute('data-f');
+      if(f === 'name') r.name = e.target.value;
+      else if(f === 'qty' || f === 'price' || f === 'amount'){
+        var n = toNum(e.target.value);
+        r[f] = (n == null || e.target.value === '') ? '' : n;
+        if(f === 'qty' || f === 'price'){
+          var q = Number(r.qty), p = Number(r.price);
+          if(r.qty !== '' && r.price !== '' && isFinite(q) && isFinite(p)){
+            r.amount = q * p;
+            var amtInp = row.querySelector('[data-f="amount"]');
+            if(amtInp) amtInp.value = fmt(r.amount);
+          }
+        }
+      }
+      refreshRevCut();
+    });
+    $('#ocrRows').addEventListener('keydown', function(e){
+      if(e.key !== 'Enter') return;
+      var inp = e.target.closest('.oname');
+      if(!inp) return;
+      e.preventDefault();
+      var row = inp.closest('.orow');
+      var i = Number(row.dataset.i);
+      var next = row.nextElementSibling;
+      if(!next){
+        ocrRows.push(emptyOcrRow());
+        renderOcrRows();
+        var names = document.querySelectorAll('#ocrRows .oname');
+        next = names[names.length - 1];
+        if(next) next.focus();
+        return;
+      }
+      var nx = next.querySelector('.oname');
+      if(nx) nx.focus();
+    });
+    $('#ocrRows').addEventListener('click', function(e){
+      var b = e.target.closest('[data-act="delrow"]');
+      if(!b) return;
+      var row = e.target.closest('.orow');
+      if(!row) return;
+      ocrRows.splice(Number(row.dataset.i), 1);
+      renderOcrRows();
+      if(!ocrRows.length) toast('줄을 모두 지웠습니다 — ＋ 줄 추가로 채우세요');
+    });
+    $('#revDeclared').addEventListener('input', refreshRevCut);
+    $('#revDeclared').addEventListener('blur', function(e){
+      var n = toNum(e.target.value);
+      e.target.value = n == null ? '' : fmt(n);
+      refreshRevCut();
+    });
+    $('#revDate').addEventListener('input', refreshRevCut);
+    $('#applyOcrBtn').addEventListener('click', applyOcr);
+    $('#discardOcrBtn').addEventListener('click', function(){
+      ocrRows = [];
+      $('#revDeclared').value = '';
+      $('#revDate').value = '';
+      renderOcrRows();
+      $('#review').hidden = true;
+      toast('판독 결과를 버렸습니다');
+    });
+
     // AI prompt copy
     $('#aiCopyBtn').addEventListener('click', function(){
       copyText(AI_PROMPT, '판독 지시문을 복사했습니다 · 클로드·ChatGPT에 사진과 함께 붙여넣으세요');
@@ -2124,6 +2986,29 @@
       var i = Number(card.dataset.i);
       var r = S.rows[i];
       if(!r) return;
+      if(e.target.getAttribute('data-memo')){
+        var mm = memoMap();
+        var vv = e.target.value;
+        var mk = key(r.name);
+        if(!mk) return;
+        if(vv.trim()) mm[mk] = vv.trim();
+        else delete mm[mk];
+        saveStore();
+        var out = card.querySelector('[data-memoout]');
+        if(out) out.textContent = vv.trim() ? '✓ 저장됨 · 다음 사입 때도 자동으로 뜸니다' : '적어 두면 다음 사입 때도 자동으로 뜸니다';
+        var bxs = card.querySelector('[data-out="badges"]');
+        if(bxs){
+          var mb = bxs.querySelector('[data-memo-badge]');
+          if(vv.trim() && !mb){
+            var sp = document.createElement('span');
+            sp.className = 'bdg src';
+            sp.setAttribute('data-memo-badge', '1');
+            sp.textContent = '📝 우리 병원 메모';
+            bxs.appendChild(sp);
+          } else if(!vv.trim() && mb) mb.parentNode.removeChild(mb);
+        }
+        return;
+      }
       var f = e.target.getAttribute('data-f');
       if(f === 'name'){ r.name = e.target.value; }
       else if(f === 'qty'){ r.qty = toNum(e.target.value) || 0; }
@@ -2143,7 +3028,12 @@
       var i = Number(card.dataset.i);
       var r = S.rows[i];
       if(!r) return;
-      if(btn.getAttribute('data-act') === 'check'){
+      if(btn.getAttribute('data-act') === 'info'){
+        r._infoOpen = !r._infoOpen;
+        paintRow(card, r);
+      } else if(btn.getAttribute('data-act') === 'naver' || btn.getAttribute('data-act') === 'google'){
+        openSearch(btn.getAttribute('data-act'), r.name);
+      } else if(btn.getAttribute('data-act') === 'check'){
         r.checked = !r.checked;
         paintRow(card, r);
         updateSummary();
@@ -2213,6 +3103,10 @@
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+
+  /* 검증·유지보수용 (화면에는 영향 없음) */
+  window.GAN = { parse: function(t){ return rowsFromOcr(t); }, total: totalFromOcrText, date: dateFromOcrText,
+    keep: function(t){ return rowsFromOcr(t).filter(plausibleRow); } };
 })();
 </script>
 </body>
