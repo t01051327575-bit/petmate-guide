@@ -808,6 +808,7 @@
         <div class="histlist" id="histList"></div>
         <div class="btnrow">
           <button type="button" class="btn" id="xlsxBtn">📊 엑셀(.xlsx)로 내려받기 — 사입이력·단가비교·주간판매</button>
+          <button type="button" class="btn ghost" id="histCsvBtn">📥 사입이력 CSV</button>
         </div>
         <p class="revnote">이 기기 이력만 담깁니다. 서버로는 아무것도 보내지 않습니다.</p>
       </div>
@@ -2532,6 +2533,29 @@
     });
   }
 
+  function downloadHistCSV() {
+    var l = histList();
+    if (!l.length) { toast('먼저 사진을 판독해 표를 반영해 주세요'); return; }
+    var rows = [['날짜', '출처', '품목명', '수량', '단가(원)', '금액(원)']];
+    l.forEach(function (rec) {
+      (rec.items || []).forEach(function (it) {
+        var q = Number(it.qty) || 0, p = Number(it.price) || 0;
+        rows.push([rec.date, rec.source || '', it.name, q || '', p || '', (q && p) ? q * p : '']);
+      });
+    });
+    var csv = '\ufeff' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = safeFileBase() + '_사입이력_' + ymd(today()) + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2500);
+    toast('사입이력 CSV를 저장했습니다');
+  }
+
   /* ---------------- 주간 판매 분석 ---------------- */
   var WKROWS = [];
   var WEEK_SYN = {
@@ -3021,6 +3045,7 @@
       toast('사입 이력을 지웠습니다');
     });
     $('#xlsxBtn').addEventListener('click', downloadXLSX);
+    $('#histCsvBtn').addEventListener('click', downloadHistCSV);
 
     /* ---------- 주간 판매 ---------- */
     $('#wkFileBtn').addEventListener('click', function () { $('#wkFileInput').click(); });
