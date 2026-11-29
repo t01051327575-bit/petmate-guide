@@ -2137,9 +2137,14 @@
     return Math.max(1, Math.round(out));
   }
 
+  /* OCR이 쉼표(,)를 마침표(.)로 읽은 천단위 금액 보정 — 41,030 → 41.03 → 41030.
+     원화 명세서의 수량·단가·금액은 정수이므로, 복원 뒤에도 소수점이 남는 값은 쓰지 않습니다. */
   function parseNumTok(tok) {
     var s = String(tok).replace(/[^0-9.\-]/g, '');
-    var n = parseFloat(s);
+    if (!s || !/\d/.test(s)) return null;
+    s = s.replace(/(\d)\.(?=\d{3}(?!\d))/g, '$1');   /* 1~3자리 + . + 세자리 = 천단위 (41.030→41030, 1.234.567→1234567) */
+    if (s.indexOf('.') >= 0) return null;             /* 41.03처럼 남는 소수점 금액은 버립니다 */
+    var n = parseInt(s, 10);
     return isFinite(n) ? n : null;
   }
   function numOnly(s) {
@@ -2150,24 +2155,43 @@
   var OCR_NUM = /^[\d,]+(\.\d+)?(원|개|EA|ea|Box|BOX)?$/;
   var OCR_STATS = { junk: 0 };
 
-  /* 품목이 아닌 줄 — 머리글·사업자 정보·합계/부가세·계좌 안내 */
-  var OCR_INFO = /(사\s*업\s*자|등록\s*번\s*호|법인\s*번\s*호|TEL|FAX|전\s*화\s*번\s*호|연\s*락\s*처|담\s*당\s*자?|대\s*표\s*자?|성\s*명|상\s*호|주\s*소|예\s*금\s*주|은\s*행|계\s*좌\s*번\s*호|전\s*미\s*수|미\s*수\s*금|합\s*계|총\s*액|총\s*계|소\s*계|부\s*가\s*세|세\s*액|공\s*급\s*가\s*액?|VAT|일\s*금|거\s*래\s*명\s*세|명\s*세\s*서|청\s*구\s*서|영\s*수\s*증|일\s*련\s*번\s*호|입\s*금|잔\s*액|승\s*인\s*번\s*호|품\s*목\s*명?|품\s*명|상\s*품\s*명|수\s*량|단\s*가|규\s*격|단\s*위|비\s*고|금\s*액|회\s*전|지\s*우\s*기|닫\s*기|올\s*리\s*기|판\s*독|검\s*색|메\s*뉴|뒤\s*로|공\s*유|다\s*운\s*로\s*드|사\s*진\s*올)/;
+  /* 품목이 아닌 줄 — 머리글·사업자 정보·합계/부가세·계좌·공급자 정보 (모든 거래명세서 공통) */
+  var OCR_INFO = /(사\s*업\s*자|등록\s*번\s*호|법인\s*번\s*호|TEL|FAX|전\s*화\s*번\s*호|연\s*락\s*처|담\s*당\s*자?|당\s*당\s*자|당\s*담\s*자|대\s*표\s*자?|성\s*명|상\s*호|주\s*소|예\s*금\s*주|은\s*행|계\s*좌\s*번\s*호|계\s*좌|전\s*미\s*수|미\s*수\s*[금액]|합\s*계|총\s*액|총\s*계|소\s*계|부\s*가\s*세|세\s*액|공\s*급\s*가\s*액?|공\s*급\s*자|공\s*급\s*받\s*는\s*자|VAT|일\s*금|거\s*래\s*명\s*세|명\s*세\s*서|청\s*구\s*서|영\s*수\s*증|일\s*련\s*번\s*호|입\s*금\s*액?|당\s*일\s*거\s*래|잔\s*액|승\s*인\s*번\s*호|인\s*수\s*자|서\s*명|업\s*태|종\s*목|납\s*품|증\s*빙|품\s*목\s*명?|품\s*명|상\s*품\s*명|제\s*품\s*명|수\s*량|단\s*가|규\s*격|단\s*위|비\s*고|금\s*액|회\s*전|지\s*우\s*기|닫\s*기|올\s*리\s*기|판\s*독|검\s*색|메\s*뉴|뒤\s*로|공\s*유|다\s*운\s*로\s*드|사\s*진\s*올)/;
+  /* 하단 요약·꼬리글 — 이 줄이 나오면 그 아래는 품목이 아닙니다(계좌·담당자·인수자·미수액) */
+  var OCR_TAIL = /(총\s*합\s*계|총\s*계|합\s*계|소\s*계|비\s*고|전\s*미\s*수|당\s*일\s*거\s*래|입\s*금\s*액|미\s*수\s*액|인\s*수\s*자|서\s*명|담\s*당\s*자|당\s*당\s*자|당\s*담\s*자|은\s*행|계\s*좌|TEL|FAX)/;
   /* '일심오만구천오백원'처럼 한글로 적힌 금액(합계 줄) */
   var OCR_AMT_WORD = /[일이삼사오육칠팔구십백천만억]{2,}\s*원/;
   var OCR_PLACE = /^[가-힣A-Za-z]{1,7}(특별시|광역시|도|시|군|구|읍|면|동|리|로|길|번길|대로|아파트|빌딩|오피스텔|층|호)$/;
 
+  /* 주소에 늘 붙는 말 — 병원 이름이 아니라 '구조'로 거릅니다(어느 명세서든 상단 주소 블록에 나옴) */
+  var OCR_ADDR_KW = /(아파트|빌딩|오피스텔|특별시|광역시|자치도|번길|\d{1,3}\s*동\s*\d{1,4}\s*[호(]|\d{2,4}\s*로\s|\d{2,4}\s*길\s)/;
   /* 시/도·구·로·동 이 두 개 이상이면 주소 줄로 봅니다 — '정자일로 55'의 55를 수량으로 잡지 않도록 */
   function isAddressLine(t) {
     var s = String(t || '');
     if (/\d{2,4}\s*-\s*\d{3,4}\s*-\s*\d{4}/.test(s)) return true;   /* 전화·팩스 */
     if (/\d{3}\s*-\s*\d{2}\s*-\s*\d{5}/.test(s)) return true;       /* 사업자등록번호 */
+    if (OCR_ADDR_KW.test(s)) return true;                            /* 아파트·번길·00동 00호 같은 주소 구조 */
     if (/(아파트|빌딩|오피스텔)\s*[\d(]/.test(s)) return true;
     var toks = s.split(/[\s,()\[\]{}<>·:;"']+/), n = 0, i, w;
     for (i = 0; i < toks.length; i++) {
       w = toks[i].replace(/[^가-힣A-Za-z]/g, '');
       if (w && OCR_PLACE.test(w)) n++;
+      else if (/^[가-힣]{1,10}(아파트|빌딩|오피스텔)$/.test(w)) n++;   /* 분당두산위브아파트처럼 긴 이름 */
     }
     return n >= 2;
+  }
+  /* 표 머리글 줄인지 — 품명·규격·수량·단가·공급가액이 한 줄에 모인 줄 */
+  function isHeaderLine(t) {
+    var s = String(t || '');
+    if (OCR_HDR_A.test(s) && OCR_HDR_B.test(s)) return true;
+    var hits = 0;
+    if (/수\s*량/.test(s)) hits++;
+    if (/단\s*가/.test(s)) hits++;
+    if (/공\s*급\s*가\s*액?/.test(s)) hits++;
+    if (/(부\s*가\s*세|세\s*액|VAT)/i.test(s)) hits++;
+    if (/규\s*격/.test(s)) hits++;
+    if (/단\s*위/.test(s)) hits++;
+    return hits >= 2;
   }
   function isJunkLine(t) {
     var s = String(t || '');
@@ -2388,7 +2412,7 @@
     var sales = (mode === 'sales');
     var groups = linesOf(d);
     if (!groups.length) return rowsFromOcrText((d && d.text) || '', mode);
-    var cand = [], li, i, ws, txt, t, val, nums, toks, nameToks, name, maxX = 1, hdrIdx = -1;
+    var cand = [], li, i, ws, txt, t, val, nums, toks, nameToks, name, maxX = 1, hdrIdx = -1, tailAt = -1;
     for (li = 0; li < groups.length; li++) {
       for (i = 0; i < groups[li].length; i++) maxX = Math.max(maxX, groups[li][i].bbox.x1 || 0);
     }
@@ -2404,17 +2428,24 @@
       }
     }
     for (li = 0; li < groups.length; li++) {
-      if (hdrIdx >= 0 && li <= hdrIdx) continue;
+      if (hdrIdx >= 0 && li <= hdrIdx) continue;   /* 머리글 위(상호·주소·업태)는 품목이 아닙니다 */
       ws = groups[li].slice().sort(function (a, b) { return (a.bbox.x0 || 0) - (b.bbox.x0 || 0); });
       txt = lineTextOf(ws);
+      /* 총합계·비고·전미수·계좌·담당자 줄이 나오면 그 아래는 품목 스캔에서 뺍니다 */
+      if (tailAt < 0 && (hdrIdx >= 0 || cand.length) && OCR_TAIL.test(txt)) { tailAt = li; OCR_STATS.junk++; }
+      if (tailAt >= 0) continue;
       if (isJunkLine(txt)) { if (/\d/.test(txt)) OCR_STATS.junk++; continue; }
       if (!/\d/.test(txt)) continue;
       nums = []; toks = [];
       for (i = 0; i < ws.length; i++) {
         t = String(ws[i].text).trim().replace(/[₩￦]/g, '');
-        val = (OCR_NUM.test(t) && /\d/.test(t)) ? parseNumTok(t) : null;
-        if (val != null) nums.push({ v: val, x: ws[i].bbox.x0 || 0, x1: ws[i].bbox.x1 || 0 });
-        else toks.push({ t: t, x: ws[i].bbox.x0 || 0 });
+        if (OCR_NUM.test(t) && /\d/.test(t)) {
+          val = parseNumTok(t);
+          /* 소수점으로 잘못 읽힌 금액(41.03)은 숫자에도 이름에도 넣지 않습니다 */
+          if (val != null) nums.push({ v: val, x: ws[i].bbox.x0 || 0, x1: ws[i].bbox.x1 || 0 });
+          continue;
+        }
+        toks.push({ t: t, x: ws[i].bbox.x0 || 0 });
       }
       if (!nums.length) continue;
       /* 맨 왼쪽에 하나만 떨어진 숫자는 날짜 칸으로 봅니다 (11/10이 1170으로 읽혀도 수량으로 잡지 않도록) */
@@ -2471,10 +2502,18 @@
   function rowsFromOcrText(text, mode) {
     var sales = (mode === 'sales');
     var out = [];
-    String(text || '').replace(/\r/g, '').split('\n').forEach(function (raw) {
+    var lines = String(text || '').replace(/\r/g, '').split('\n'), i, hdr = -1, tail = false;
+    /* 머리글(품명·수량·단가)을 찾아 그 위쪽 상호·주소·업태 줄은 품목으로 보지 않습니다 */
+    for (i = 0; i < lines.length && hdr < 0; i++) { if (isHeaderLine(lines[i])) hdr = i; }
+    for (i = 0; i < lines.length; i++) {
+      if (hdr >= 0 && i <= hdr) continue;
+      var raw = lines[i];
       var line = raw.replace(/[|│┃¦]/g, ' ').replace(/\t/g, '  ').replace(/ {3,}/g, '  ').trim();
-      if (line.replace(/\s/g, '').length < 3) return;
-      if (isJunkLine(line)) { if (/\d/.test(line)) OCR_STATS.junk++; return; }
+      if (line.replace(/\s/g, '').length < 3) continue;
+      /* 총합계·비고·전미수·계좌·담당자 줄부터는 그 아래 전부 품목이 아닙니다 */
+      if (!tail && (hdr >= 0 || out.length) && OCR_TAIL.test(line)) { tail = true; OCR_STATS.junk++; }
+      if (tail) continue;
+      if (isJunkLine(line)) { if (/\d/.test(line)) OCR_STATS.junk++; continue; }
       var name = '', nums = [];
       var cells = line.split(/\s{2,}/).map(function (c) { return c.trim(); }).filter(function (c) { return c !== ''; });
       if (cells.length >= 3) {
@@ -2491,17 +2530,19 @@
           var clean = tk.replace(/[₩￦]/g, '');
           if (OCR_NUM.test(clean) && /\d/.test(clean)) {
             var n = parseNumTok(clean);
-            if (n != null) { nums.push(n); seenNum = true; return; }
+            /* 소수점으로 잘못 읽힌 금액(41.03)은 숫자에도 이름에도 넣지 않습니다 */
+            if (n != null) { nums.push(n); seenNum = true; }
+            return;
           }
           if (!seenNum) nameToks.push(tk);
         });
         name = nameToks.join(' ');
       }
       name = cleanName(name);
-      if (!goodName(name) || !nums.length) return;
+      if (!goodName(name) || !nums.length) continue;
       var a = assignNums(nums, sales);
       out.push({ name: name.slice(0, 60), qty: a.qty, price: a.price, amount: a.amount });
-    });
+    }
     return out;
   }
 
@@ -2567,6 +2608,31 @@
     var a = (s.match(/[A-Za-z]/g) || []).length;
     var junk = (s.match(/[^0-9A-Za-z가-힣\s\[\]()\/.,%×&+-]/g) || []).length;
     return hr * 4 + h + Math.min(a, 12) * 0.5 - junk * 1.5;
+  }
+
+  /* 읽은 줄이 표의 한 줄로 믿을 만한지 — 날짜·합계·금액 없는 조각처럼 잡음 줄을 걸러냅니다 */
+  function plausibleRow(r) {
+    var n = String((r && r.name) || '').trim();
+    if (n.length < 2 || n.length > 60) return false;
+    var letters = (n.match(/[가-힣A-Za-z]/g) || []).length;
+    var digits = (n.match(/\d/g) || []).length;
+    if (letters < 2) return false;
+    if (letters / n.length < 0.25) return false;      /* 기호·숫자가 압도적인 줄 */
+    if (digits > letters + 8) return false;
+    /* 표 머리글·전산 화면 낱말이 이름에 남은 줄(날짜 시간 코드 상품명 …)은 품목이 아닙니다 */
+    if (/(상\s*품\s*명|품\s*목\s*명|거\s*래\s*처|유\s*효\s*기\s*간|입\s*고\s*단\s*가|총\s*입\s*고|박\s*스\s*입\s*고|코\s*드|시\s*간|날\s*짜)/.test(n)) return false;
+    /* 글자가 조각조각 흩어져 읽힌 줄(we py a 3 mom …) */
+    var tk = n.split(/\s+/), short = 0, k2;
+    for (k2 = 0; k2 < tk.length; k2++) if (tk[k2].replace(/[^0-9A-Za-z가-힣]/g, '').length <= 2) short++;
+    if (tk.length >= 4 && short >= 4 && short * 2 >= tk.length) return false;
+    var p = Math.abs(Number(r.price) || 0), a = Math.abs(Number(r.amount) || 0), q = Math.abs(Number(r.qty) || 0);
+    if (p > 5000000 || a > 50000000) return false;     /* 단가 5백만·줄금액 5천만 초과는 오독 */
+    if (p < 100 && a < 100) return false;              /* 원화 금액이 100원 미만인 품목 줄은 없음(날짜·수량만 읽힌 줄) */
+    /* 금액 칸 하나만 읽혔는데 그게 연도·날짜(2026, 2025-11-26)면 품목 줄이 아닙니다 */
+    if (p === 0 && q === 0 && ((a >= 1900 && a <= 2100) || /^20\d{6}$/.test(String(Math.round(a))))) return false;
+    /* 단가 하나만 1,000원 미만으로 읽힌 줄은 조각입니다 */
+    if (p > 0 && q === 0 && a === 0 && p < 1000) return false;
+    return true;
   }
 
   /* 품목명이 잘 안 읽혔을 때: 이름 칸만 모아 크게 다시 읽어 줄마다 붙입니다 */
@@ -2912,10 +2978,26 @@
         scrollToEl('#step2');
         return;
       }
+      /* 잡음 줄은 마지막에 걸러 냅니다 — 날짜·합계·화면 글자가 품목처럼 잡힌 줄 */
+      var kept = rows.filter(plausibleRow);
+      var dropped = rows.length - kept.length;
+      if (!kept.length) {
+        setBar('#ocrTitle', '#ocrPct', '#ocrFill', 1, '표를 찾지 못했습니다');
+        $('#ocrNote').innerHTML = '사진에서 품목 줄을 믿을 만큼 읽지 못했습니다. 명세서를 펴서 정면에서 밝게 다시 찍으면 잘 읽힙니다. 아래 <b>표</b>에 직접 적어 주세요 — 한 줄씩 엔터로 넘어갑니다.';
+        if (!ocrRows.length) ocrRows = [{ name: '', qty: '', price: '', amount: '' }];
+        renderOcrRows();
+        toast('읽은 줄이 없습니다 — 직접 입력으로 채워 주세요');
+        scrollToEl('#step2');
+        return;
+      }
+      window.__glanOcrText = rows.__text || '';   /* 판독 원문 — 앱 밖에서 원인을 확인할 때 씁니다(G-A-N과 같음) */
+      kept.__text = rows.__text;
+      kept.__junk = rows.__junk;
+      rows = kept;
       ocrRows = rows;
       renderOcrRows();
       setBar('#ocrTitle', '#ocrPct', '#ocrFill', 1, '사진 판독 완료 · ' + rows.length + '줄');
-      var junk = rows.__junk || 0;
+      var junk = (rows.__junk || 0) + dropped;
       var weak = rows.filter(function (r) { return !/[가-힣]{2,}/.test(String(r.name || '')); }).length;
       $('#ocrNote').innerHTML = '읽은 결과는 <b>100% 정확하지 않습니다</b>. 사진과 대조해 숫자만 고쳐 주세요.' +
         (junk ? ' <b>주소·사업자·합계 줄 ' + junk + '개는 품목에서 뺐습니다.</b>' : '') +
