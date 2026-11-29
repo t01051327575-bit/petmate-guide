@@ -163,10 +163,11 @@
       var body = '· 일시: ' + date + ' ' + ($('#time').value || '09:00') + '\n' +
         '· 인원: ' + ($('#people').value || 1) + '명\n' +
         '· 목적: ' + $('#purpose').value + '\n' +
-        '· 장소: 성남시 분당구 정자일로 55 분당두산위브 108동 110호\n\n' +
+        '· 장소: 경기도 성남시 분당구 정자일로 55, 분당두산위브 108동 110호 (금곡동)\n' +
+        '· 오시는 길: 미금역 7·8번 출구에서 걸어서 약 10분(0.9km)\n\n' +
         '준비물: 신분증, 필기 도구, 편한 복장. 촬영은 어렵고, 10분 전에 도착해 주세요.' +
         (extra ? '\n' + extra : '') + '\n';
-      var tail = '\n주차는 건물 1층, 3시간 무료입니다.\n문의: ' + (d.phone || '') + '\n- ' + d.hospital;
+      var tail = '\n주차는 분당두산위브 단지 내 상가 주차장, 3시간까지 무료입니다.\n문의: ' + (d.phone || '') + '\n- ' + d.hospital;
       var text = head + body + tail;
       return G.count(text) > 400 ? G.cut(head + body, 400 - G.count(tail) - 2) + tail : text;
     },
