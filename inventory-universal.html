@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>🚦 G-L-N 라벨·재고관리 · 재고 신호등으로 발주·유통기한 한눈에</title>
-<meta name="description" content="사입·정산 앱의 정산표나 전산 재고 엑셀만 올리면 재고 2개 이하·유통기한 30/60일·과잉 재고를 신호등으로 자동 분류하고, 거래처 발주 문구와 재고 점검표까지 한 번에 만듭니다. 어느 동물병원이나 그대로 쓰는 실전 도구.">
+<title>🚦 G-L-N 라벨·재고관리 · 사진 한 장으로 재고·단가·주간 판매까지</title>
+<meta name="description" content="거래명세서·재고표 사진을 올리면 이 링크 안에서 표로 바꿔 주고, 지난 사입 단가와 비교해 ▲▼로 보여 줍니다. 재고 2개 이하·유통기한 30/60일·과잉 재고는 신호등으로, 주간 판매는 발주 신호까지. 엑셀(.xlsx)·CSV로 내려받고 어느 동물병원이나 그대로 쓰는 실전 도구. 사진은 서버로 가지 않습니다.">
 <meta name="theme-color" content="#1B3238">
 
 <!-- Open Graph (카카오톡 공유 카드) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="굿모닝펫동물병원">
-<meta property="og:title" content="🚦 G-L-N 라벨·재고관리 — 재고 신호등 하나로, 발주·유통기한·과잉까지 한눈에">
-<meta property="og:description" content="정산표나 전산 재고 엑셀만 올리면 재고 2개 이하·유통기한 30/60일·과잉 재고를 자동 분류. 거래처 발주 문구와 재고 점검표까지. 어느 동물병원이나 그대로 쓰는 실전 도구.">
+<meta property="og:title" content="🚦 G-L-N 라벨·재고관리 — 사진 한 장으로 재고·단가 비교·주간 판매까지">
+<meta property="og:description" content="거래명세서 사진 → 표 자동 변환 → 지난 단가와 비교(▲▼) → 재고 신호등 → 주간 판매·발주 신호 → 엑셀. 사진은 기기 안에서만 처리. 어느 동물병원이나 그대로 쓰는 실전 도구.">
 <meta property="og:url" content="https://t01051327575-bit.github.io/petmate-guide/inventory-universal.html">
 <meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/og-card.png">
 <meta property="og:image:secure_url" content="https://t01051327575-bit.github.io/petmate-guide/og-card.png">
@@ -20,8 +20,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="동물병원 재고 관리 가이드 — 재고 신호등">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="🚦 G-L-N 라벨·재고관리 — 재고 신호등 하나로, 발주·유통기한·과잉까지 한눈에">
-<meta name="twitter:description" content="정산표·전산 재고 엑셀 → 신호등 자동 분류 → 발주 문구·점검표까지 한 번에.">
+<meta name="twitter:title" content="🚦 G-L-N 라벨·재고관리 — 사진 한 장으로 재고·단가 비교·주간 판매까지">
+<meta name="twitter:description" content="명세서 사진 → 표 자동 변환 → 지난 단가 비교 → 신호등 → 발주 신호 → 엑셀. 사진은 기기 안에서만.">
 <meta name="twitter:image" content="https://t01051327575-bit.github.io/petmate-guide/og-card.png">
 
 <link rel="icon" href="assets/icon-192.png" sizes="192x192">
@@ -259,6 +259,180 @@
   .status.bad{background:var(--danger-bg);border-color:#f4d5d1;color:#8e2f25}
   .status b{color:inherit}
 
+  /* ---------- photo upload ---------- */
+  .tag.ph{background:var(--gold);color:#fff;font-size:13px}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:11px}
+  .ph{position:relative;margin:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff;cursor:zoom-in}
+  .ph .imwrap{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:#EEF2F3;overflow:hidden}
+  .ph img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+  .ph figcaption{font-size:10.6px;font-weight:700;color:var(--muted);text-align:center;padding:3px 2px 4px;background:#fff}
+  .ph .phdel{
+    position:absolute;right:3px;top:3px;width:23px;height:23px;border-radius:50%;border:none;
+    background:rgba(21,38,43,.62);color:#fff;font-size:12px;line-height:1;cursor:pointer;
+  }
+  .empty-photo{
+    border:1.5px dashed #D6DEE0;border-radius:12px;padding:14px;text-align:center;
+    font-size:12.2px;color:var(--muted);font-weight:600;background:#FBFCFC;margin-top:11px;line-height:1.55;
+  }
+  .ph-count{margin:8px 0 0;font-size:11.6px;font-weight:700;color:var(--ink-soft)}
+  .photosteps{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .photosteps li{
+    display:flex;gap:8px;align-items:flex-start;background:#F7F9F9;border:1px solid var(--line-2);
+    border-radius:10px;padding:9px 11px;font-size:11.9px;font-weight:600;color:var(--ink-soft);line-height:1.6;
+  }
+  .photosteps li b{color:var(--ink)}
+  .photosteps .n{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--slate)}
+
+  details.promptbox{margin-top:10px;border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden}
+  details.promptbox summary{
+    cursor:pointer;padding:9px 12px;font-size:11.5px;font-weight:700;color:var(--muted);
+    list-style:none;display:flex;align-items:center;gap:5px;background:#FBFCFC;
+  }
+  details.promptbox summary::-webkit-details-marker{display:none}
+  details.promptbox[open] summary{color:var(--ink-soft);border-bottom:1px solid var(--line-2)}
+  details.promptbox .pbody{padding:10px 12px 12px}
+  details.promptbox .pbody p{margin:0;font-size:11.4px;color:var(--ink-soft);font-weight:500;line-height:1.6}
+  pre.prompt{
+    margin:9px 0 0;padding:10px 11px;background:#15262B;color:#E7EFEF;border-radius:9px;
+    font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size:11px;line-height:1.6;white-space:pre-wrap;word-break:break-all;max-height:240px;overflow:auto;
+  }
+
+  /* ---------- lightbox ---------- */
+  .lbx{position:fixed;inset:0;z-index:80;background:rgba(8,20,24,.94);display:flex;flex-direction:column}
+  .lbx-bar{display:flex;gap:8px;padding:12px;justify-content:center;flex-wrap:wrap}
+  .lbx-bar button{
+    font:inherit;font-size:13px;font-weight:700;border-radius:10px;padding:9px 13px;cursor:pointer;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;
+  }
+  .lbx-img{flex:1 1 auto;display:flex;align-items:center;justify-content:center;padding:0 12px 16px;overflow:hidden;min-height:0}
+  .lbx-img img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;background:#fff}
+
+  /* ---------- review / ocr ---------- */
+  .ocrbar{margin-top:11px;border:1px solid var(--gold-line);background:var(--gold-l);border-radius:12px;padding:11px 12px}
+  .ocrbar-t{display:flex;align-items:baseline;gap:8px;font-size:12.2px;font-weight:800;color:#5E4713}
+  .ocrbar-t span{margin-left:auto;font-size:12px;font-weight:800;color:#8A6B2C}
+  .bar{height:8px;border-radius:999px;background:#fff;border:1px solid var(--gold-line);margin-top:7px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C9A75E,#A9843C);transition:width .25s}
+  .ocrbar-note{margin:7px 0 0;font-size:11.1px;font-weight:600;color:#7A5F27;line-height:1.5}
+  .review{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px}
+  .revgrid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media (min-width:760px){.revgrid{grid-template-columns:230px 1fr;align-items:start}}
+  .strip{display:flex;gap:7px;overflow-x:auto;padding:1px 1px 3px}
+  .strip figure{flex:0 0 92px;margin:0;position:relative;border:1px solid var(--line);border-radius:9px;overflow:hidden;cursor:zoom-in;background:#fff}
+  .strip img{width:100%;aspect-ratio:3/4;object-fit:contain;display:block;background:#fff}
+  @media (min-width:760px){.strip{flex-wrap:wrap}.strip figure{flex:0 0 calc(50% - 4px)}}
+  .strip figcaption{font-size:10px;font-weight:700;color:var(--muted);text-align:center;padding:2px;background:#fff}
+  .revhint{margin:6px 0 0;font-size:10.9px;color:var(--muted);font-weight:600;line-height:1.5}
+  .revhead{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .revhead b{font-size:12.8px}
+  .revhead .spacer{flex:1 1 auto}
+  .btn.sm{padding:6px 10px;font-size:11.6px;border-radius:9px}
+  .revnote{margin:8px 0 0;font-size:11.2px;color:var(--muted);font-weight:600;line-height:1.55}
+  .orow{border:1px solid var(--line);border-radius:11px;padding:8px 9px 7px;margin-top:7px;background:#FCFDFD}
+  .orow.flag{border-color:#f0d8b4;background:#FFFDF7}
+  .orow-top{display:flex;gap:6px;align-items:center}
+  .orow-top input{flex:1 1 auto;min-width:0;font:inherit;font-size:13.2px;font-weight:700;padding:8px 9px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+  .orow-top input:focus{outline:none;border-color:var(--slate)}
+  .odel{flex:0 0 auto;font:inherit;font-size:11.4px;font-weight:800;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;cursor:pointer}
+  .odel:hover{color:var(--danger);border-color:#f2d3cf;background:var(--danger-bg)}
+  .orow-num{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+  .orow-num label{display:block;font-size:10.4px;font-weight:800;color:var(--muted);line-height:1.3}
+  .orow-num input{width:100%;min-width:0;font:inherit;font-size:13px;font-weight:700;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:2px;color:var(--ink)}
+  .orow-num input:focus{outline:none;border-color:var(--slate)}
+  .ocmp{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:11.2px;font-weight:700;color:var(--ink-soft);line-height:1.45}
+  .ocmp .up{color:#b03a2e}
+  .ocmp .down{color:#1e7d4f}
+  .ocmp .same{color:var(--muted)}
+  .ocmp .new{color:#7C5F22;background:var(--gold-l);border:1px solid var(--gold-line);border-radius:999px;padding:0 7px;font-size:10.6px}
+  .ocmp .trail{color:var(--muted);font-weight:600;font-size:10.8px}
+  .stockchk{display:flex;gap:7px;align-items:flex-start;margin-top:9px;font-size:11.8px;font-weight:700;color:var(--ink-soft);cursor:pointer;line-height:1.45}
+  .stockchk input{margin:2px 0 0;accent-color:var(--slate);width:15px;height:15px;flex:0 0 auto}
+  .stockchk span{font-weight:600;color:var(--muted);font-size:11px}
+
+  /* ---------- compare card ---------- */
+  .cmpcard{margin-top:12px;border:1px solid var(--gold-line);border-radius:14px;background:var(--gold-l);padding:12px 13px}
+  .cmp-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cmp-head b{font-size:13px;color:#5E4713}
+  .cmp-head .spacer{flex:1 1 auto}
+  .cmp-sub{font-size:11px;font-weight:700;color:#8A6B2C}
+  .cmp-sum{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .cmp-sum span{font-size:11.6px;font-weight:800;background:#fff;border:1px solid var(--gold-line);border-radius:999px;padding:3px 10px;color:#5E4713}
+  .cmp-sum span.up{color:#a8352a;border-color:#f0cfc9;background:#fff8f6}
+  .cmp-sum span.down{color:#16603d;border-color:#cdeada;background:#f6fdf9}
+  .cmplist{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+  .cmpline{display:flex;gap:7px;align-items:baseline;font-size:11.7px;font-weight:700;color:var(--ink-soft);background:#fff;border:1px solid #EFE5CE;border-radius:9px;padding:6px 9px}
+  .cmpline .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+  .cmpline .d{font-weight:800;white-space:nowrap}
+  .cmpline .d.up{color:#b03a2e}
+  .cmpline .d.down{color:#1e7d4f}
+  .cmpline .d.new{color:#7C5F22}
+
+  /* ---------- history ---------- */
+  .histcard{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px 13px}
+  .hist-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .hist-head b{font-size:12.9px}
+  .hist-head .spacer{flex:1 1 auto}
+  .hist-sub{font-size:11.2px;font-weight:700;color:var(--muted)}
+  .histlist{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+  .histline{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:11.5px;font-weight:600;color:var(--ink-soft);background:#F8FAFA;border:1px solid var(--line-2);border-radius:9px;padding:6px 9px}
+  .histline b{color:var(--ink);font-size:11.8px}
+  .histline .sp{flex:1 1 auto}
+  .histline .amt{font-weight:800;color:var(--ink)}
+  .histline .u{font-weight:700;color:#a8352a;font-size:11px}
+  .histline .d{font-weight:700;color:#16603d;font-size:11px}
+  .histempty{margin-top:8px;font-size:11.5px;font-weight:600;color:var(--muted)}
+
+  /* ---------- weekly ---------- */
+  .wkperiod{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+  .wkperiod label{display:block;font-size:11px;font-weight:800;color:var(--muted)}
+  .wkperiod input{width:100%;font:inherit;font-size:13px;font-weight:700;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;margin-top:3px;color:var(--ink)}
+  .wksum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  @media (min-width:560px){.wksum{grid-template-columns:repeat(4,1fr)}}
+  .wkcard{background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:10px 11px;min-width:0}
+  .wkcard .k{display:block;font-size:11px;font-weight:800;color:var(--muted)}
+  .wkcard .v{display:block;margin-top:2px;font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wkcard .v small{font-size:10.6px;font-weight:700;color:var(--muted);margin-left:1px}
+  .wkcard .v.up{color:#b03a2e}
+  .wkcard .v.down{color:#1e7d4f}
+  .wkcard .s{display:block;font-size:10.4px;font-weight:600;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wklist{margin-top:11px;display:flex;flex-direction:column;gap:7px}
+  .wkrow{border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;background:#fff}
+  .wkrow.red{border-color:#f0cbc6;background:#fffbfa}
+  .wkrow.yellow{border-color:#f2dcb5;background:#fffdf7}
+  .wkrow.green{border-color:#d9ebe2;background:#fbfefc}
+  .wkrow .wt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .wkrow .dot{font-size:13px}
+  .wkrow .nm2{flex:1 1 120px;min-width:0;font:inherit;font-size:13px;font-weight:800;color:var(--ink);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .wkrow .nm2:focus{outline:none;border-color:var(--slate)}
+  .wkrow .wnum{display:grid;grid-template-columns:1fr 1.35fr;gap:7px;margin-top:7px}
+  .wkrow .wnum label{display:block;font-size:10.4px;font-weight:800;color:var(--muted);line-height:1.3}
+  .wkrow .wnum input{width:100%;min-width:0;font:inherit;font-size:13px;font-weight:700;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:2px;color:var(--ink);text-align:right}
+  .wkrow .wnum input:focus{outline:none;border-color:var(--slate)}
+  .wkrow .wmeta{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;margin-top:6px;font-size:11.2px;font-weight:700;color:var(--ink-soft)}
+  .wkrow .badge2{font-size:10.6px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .wkrow .badge2.red{background:var(--danger);color:#fff}
+  .wkrow .badge2.yellow{background:#e0a13a;color:#fff}
+  .wkrow .badge2.green{background:#2f9e6a;color:#fff}
+  .wkrow .badge2.gray{background:#EDF1F1;color:var(--ink-soft);border:1px solid var(--line)}
+  .wkrow .rank{font-size:10.6px;font-weight:800}
+  .wkrow .rank.up{color:#b03a2e}
+  .wkrow .rank.down{color:#16603d}
+  .wkfoot{margin-top:11px;display:flex;flex-direction:column;gap:9px}
+  .wktrend{margin-top:12px;border:1px solid var(--line);border-radius:13px;background:#fff;padding:11px 12px}
+  .wktrend b{font-size:12.4px}
+  .spark{display:flex;align-items:flex-end;gap:5px;height:58px;margin-top:8px}
+  .spark i{flex:1 1 auto;background:linear-gradient(180deg,#3D6B75,#1B3238);border-radius:4px 4px 2px 2px;min-height:3px;position:relative}
+  .spark i.hi{background:linear-gradient(180deg,#C9A75E,#A9843C)}
+  .wkcheck{margin-top:12px;border:1px solid var(--line);border-radius:13px;background:#fff;padding:11px 12px}
+  .wkcheck> b{font-size:12.6px}
+  .wkcheck .ck{display:flex;gap:8px;align-items:flex-start;padding:8px 2px;border-bottom:1px dashed var(--line-2);font-size:12.2px;font-weight:600;color:var(--ink);cursor:pointer;line-height:1.45}
+  .wkcheck .ck:last-of-type{border-bottom:none}
+  .wkcheck .ck input{margin:2px 0 0;width:16px;height:16px;accent-color:var(--slate);flex:0 0 auto;cursor:pointer}
+  .wkcheck .ck.on span{color:var(--muted);text-decoration:line-through;text-decoration-color:#C9D6D9}
+  .wkprog{margin-top:7px;font-size:11.4px;font-weight:700;color:var(--muted)}
+  .wkprog span{color:var(--slate);font-weight:800}
+
   /* ---------- summary ---------- */
   .sumgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
   .sumcard{
@@ -433,12 +607,12 @@
   <header class="hero">
     <div class="badge">🏷️ G-L-N · 라벨·재고관리</div>
     <h1>재고 신호등 하나로,<br class="brk"> 발주·유통기한·과잉까지 한눈에</h1>
-    <p class="sub">정산표나 전산 재고 엑셀만 올리면 <strong>재고 2개 이하</strong>·<strong>유통기한 30/60일</strong>·<strong>과잉 재고</strong>를 10초 만에 갈라 드립니다.</p>
+    <p class="sub">사진 한 장이면 <strong>재고 2개 이하</strong>·<strong>유통기한 30/60일</strong>·<strong>과잉 재고</strong>를 신호등으로 갈라 드립니다. 지난 단가와 비교하고 주간 판매까지 한 번에.</p>
     <div class="flow">
-      <div><span>①</span>재고·사입 자료<br>올리기</div>
-      <div><span>②</span>신호등으로<br>자동 분류</div>
-      <div><span>③</span>4대 원칙<br>실무 가이드</div>
-      <div><span>④</span>발주 문구<br>·점검표 내보내기</div>
+      <div><span>①</span>사진·엑셀<br>올리기</div>
+      <div><span>②</span>판독 확인<br>·수정</div>
+      <div><span>③</span>단가 비교<br>·엑셀</div>
+      <div><span>④</span>주간 판매<br>·발주 문구</div>
     </div>
   </header>
 
@@ -447,7 +621,7 @@
   <div class="privacy">
     <div class="ptxt">
       <strong class="ptitle" id="confidTitle">🔒 서버 전송 없음 · 우리 병원 기기 안에서만 처리</strong>
-      <span class="psub">올린 엑셀·CSV·붙여넣은 표는 <b>이 브라우저 안에서만</b> 계산되고 서버로 전송되지 않습니다. 기기에 남는 건 병원 이름·운영 방식·재고 표뿐입니다.</span>
+      <span class="psub">올린 사진·엑셀·CSV·붙여넣은 표는 <b>이 브라우저 안에서만</b> 처리되고 서버로 전송되지 않습니다. 기기에 남는 건 병원 이름·운영 방식·재고 표·사입 이력·주간 요약뿐이고, 사진 원본은 창을 닫으면 사라집니다.</span>
       <span class="prule">개인 정보가 포함된 자료입니다. 개인용으로만 사용하고 외부 유출은 금합니다.</span>
     </div>
     <button type="button" class="wipe" id="wipeBtn">🗑️ 이 기기 저장 정보 모두 지우기</button>
@@ -495,7 +669,7 @@
       <div class="num">1</div>
       <div>
         <h2>재고·사입 데이터 올리기</h2>
-        <span class="hint">사입·정산 앱에서 내려받은 정산 CSV, 전산 재고 엑셀, 또는 표 복사 붙여넣기 — 무엇이든 됩니다.</span>
+        <span class="hint">종이 재고표·거래명세서는 <b>사진</b>으로, 전산 재고는 <b>엑셀</b>로, 이미 있는 표는 <b>복사·붙여넣기</b>로 — 무엇이든 됩니다.</span>
       </div>
     </div>
     <div class="step-body">
@@ -505,6 +679,50 @@
         <input type="text" id="hospitalName" maxlength="40" autocomplete="off" spellcheck="false" value="순천 오천동물의료센터" placeholder="예: 순천 오천동물의료센터">
         <p class="hosp-hint">적은 이름이 <b>점검표 파일 이름</b>과 <b>발주·보고 문구 첫 줄</b>에 그대로 들어갑니다. <b>병원 이름을 바꾸면 재고 표는 비워집니다</b>(다른 병원 자료가 섞이지 않도록).</p>
         <p class="hosp-note" id="hospNote" hidden></p>
+      </div>
+
+      <!-- 사진으로 올리기 -->
+      <div class="mat">
+        <div class="mat-top">
+          <div class="tag ph">📷</div>
+          <div>
+            <b class="title">거래명세서·재고표 사진 올리기 <span class="opt" style="font-size:11.2px;font-weight:700;color:var(--muted)">(여러 장)</span></b>
+            <p>종이에 적힌 재고표·거래명세서를 그냥 찍어 올리세요. 이 링크 안에서 <b>사진을 바로 읽어 표로</b> 바꿔 드립니다. <b>사진 원본은 서버로 가지 않고 이 기기 안에서만</b> 보입니다.</p>
+          </div>
+        </div>
+
+        <div class="btnrow">
+          <button type="button" class="btn primary" id="photoBtn">📷 사진으로 올리기 (여러 장)</button>
+          <button type="button" class="btn" id="camBtn">📸 카메라로 바로 찍기</button>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" multiple hidden>
+        <input type="file" id="camInput" accept="image/*" capture="environment" multiple hidden>
+
+        <div class="empty-photo" id="photoEmpty">아직 올린 사진이 없습니다 · 사진 원본은 서버로 가지 않고 이 기기 안에서만 보입니다</div>
+        <div class="pgrid" id="photoGrid" hidden></div>
+        <p class="ph-count" id="photoCount" hidden></p>
+
+        <ol class="photosteps">
+          <li><span class="n">①</span><div><b>사진 올리기</b> — 위 버튼으로 거래명세서·재고표를 찍거나 골라 올립니다. (썸네일을 누르면 크게 볼 수 있어요)</div></li>
+          <li><span class="n">②</span><div><b>판독 확인·수정</b> — 사진을 읽어 만든 표가 <b>2단계</b>에 뜹니다. 사진과 나란히 보며 숫자만 고치면 됩니다.</div></li>
+          <li><span class="n">③</span><div><b>이전 단가 비교 + 엑셀</b> — 지난 사입 단가와 자동으로 비교하고, 표는 <b>엑셀·CSV</b>로 바로 내려받습니다.</div></li>
+        </ol>
+        <div class="ocrbar" id="ocrBar" hidden>
+          <div class="ocrbar-t"><b id="ocrTitle">사진을 읽는 중…</b><span id="ocrPct">0%</span></div>
+          <div class="bar"><i id="ocrFill"></i></div>
+          <p class="ocrbar-note" id="ocrNote">사진은 서버로 가지 않고 이 기기 안에서만 읽습니다. 처음 한 번은 읽기 부품을 내려받아 조금 걸립니다(10~30초).</p>
+        </div>
+
+        <details class="promptbox" id="promptBox">
+          <summary>▸ 사진이 잘 안 읽힐 때만 (선택)</summary>
+          <div class="pbody">
+            <p>글씨가 흐리거나 기울어 자동 판독이 어려우면, 다른 AI(클로드·ChatGPT 등)에 사진과 함께 붙여넣어 표를 받을 때 쓰는 지시문입니다. 평소에는 필요 없습니다.</p>
+            <pre class="prompt" id="aiPrompt"></pre>
+            <div class="btnrow">
+              <button type="button" class="btn ghost" id="aiCopyBtn">📋 표로 바꾸는 지시문 복사</button>
+            </div>
+          </div>
+        </details>
       </div>
 
       <div class="mat">
@@ -537,10 +755,69 @@
     </div>
   </section>
 
-  <!-- ================= STEP 2 ================= -->
+  <!-- ================= STEP 2 : 판독 확인·수정 + 단가 비교 ================= -->
   <section class="step" id="step2">
     <div class="step-head">
       <div class="num">2</div>
+      <div>
+        <h2>판독 확인·수정 &amp; 이전 단가 비교</h2>
+        <span class="hint">사진을 읽은 결과가 여기에 표로 뜽니다. <b>사진과 나란히 보며 숫자만</b> 고치면 지난 사입 단가와 바로 비교해 드립니다.</span>
+      </div>
+    </div>
+    <div class="step-body">
+
+      <div class="review" id="review">
+        <div class="revgrid">
+          <div class="revphoto">
+            <div class="strip" id="photoStrip"></div>
+            <p class="revhint" id="revStripHint">사진을 누르면 크게 보입니다 · 숫자와 글자를 그 자리에서 대조하세요</p>
+          </div>
+          <div class="revtable">
+            <div class="revhead">
+              <b>읽은 표 <span id="ocrCount">0</span>줄</b>
+              <span class="spacer"></span>
+              <button type="button" class="btn ghost sm" id="addOcrRow">＋ 줄 추가</button>
+              <button type="button" class="btn ghost sm" id="manualBtn">✍️ 직접 입력</button>
+            </div>
+            <div id="ocrRows"></div>
+            <p class="revnote">엔터로 다음 줄 품목명으로 넘어갑니다. <b>숫자는 사진과 꼭 대조</b>해 주세요 — 판독은 100%가 아닙니다.</p>
+            <label class="stockchk"><input type="checkbox" id="qtyAsStock"> 수량을 ‘현재 재고’ 칸에도 넣기 <span>— 재고표 사진일 때만</span></label>
+            <div class="btnrow">
+              <button type="button" class="btn primary" id="applyOcrBtn">⬇️ 이 표를 재고 신호등에 반영</button>
+              <button type="button" class="btn ghost" id="discardOcrBtn">결과 버리기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 단가 비교 -->
+      <div class="cmpcard" id="cmpCard" hidden>
+        <div class="cmp-head"><b>💰 이전 사입 단가와 비교</b><span class="spacer"></span><span class="cmp-sub" id="cmpSub"></span></div>
+        <div class="cmp-sum" id="cmpSum"></div>
+        <div class="cmplist" id="cmpList"></div>
+      </div>
+
+      <!-- 이력 + 엑셀 -->
+      <div class="histcard">
+        <div class="hist-head">
+          <b>🗂️ 사입 이력</b>
+          <span class="hist-sub" id="histSub">아직 이력이 없습니다</span>
+          <span class="spacer"></span>
+          <button type="button" class="btn ghost sm" id="histClearBtn">🗑️ 이력 지우기</button>
+        </div>
+        <div class="histlist" id="histList"></div>
+        <div class="btnrow">
+          <button type="button" class="btn" id="xlsxBtn">📊 엑셀(.xlsx)로 내려받기 — 사입이력·단가비교·주간판매</button>
+        </div>
+        <p class="revnote">이 기기 이력만 담깁니다. 서버로는 아무것도 보내지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STEP 3 ================= -->
+  <section class="step" id="step3">
+    <div class="step-head">
+      <div class="num">3</div>
       <div>
         <h2>한눈에 보는 재고 신호등</h2>
         <span class="hint">숫자를 고치면 신호등이 바로 바뀝니다. 카드를 누르면 그 색만 모아 봅니다.</span>
@@ -592,10 +869,10 @@
     </div>
   </section>
 
-  <!-- ================= STEP 3 ================= -->
-  <section class="step" id="step3">
+  <!-- ================= STEP 4 ================= -->
+  <section class="step" id="step4">
     <div class="step-head">
-      <div class="num">3</div>
+      <div class="num">4</div>
       <div>
         <h2>실무 가이드 &amp; 원클릭 발주·보고 문구</h2>
         <span class="hint">현장에서 지킬 4가지와, 그대로 복사해 보낼 문구·점검표를 만듭니다.</span>
@@ -653,6 +930,89 @@
     </div>
   </section>
 
+  <!-- ================= STEP 5 : 주간 판매 분석 ================= -->
+  <section class="step" id="step5">
+    <div class="step-head">
+      <div class="num">5</div>
+      <div>
+        <h2>📈 주간 판매 분석</h2>
+        <span class="hint">매주 한 번, 5분 — 지난주 판매와 지금 재고를 맞춰 다음 주 발주를 정합니다.</span>
+      </div>
+    </div>
+    <div class="step-body">
+
+      <div class="mat">
+        <div class="mat-top">
+          <div class="tag">①</div>
+          <div>
+            <b class="title">지난주 판매 자료 올리기</b>
+            <p>전산에서 내려받은 <b>주간 판매 엑셀·CSV</b>를 올리거나, 종이 판매표는 <b>사진</b>으로 올리세요. 사진은 위와 같이 읽어서 표로 보여 드립니다.</p>
+          </div>
+        </div>
+        <div class="btnrow">
+          <button type="button" class="btn primary" id="wkFileBtn">📄 주간 판매 엑셀·CSV 올리기</button>
+          <button type="button" class="btn" id="wkPhotoBtn">📷 판매표 사진 올리기</button>
+        </div>
+        <input type="file" id="wkFileInput" accept=".xlsx,.xls,.csv,.tsv,.txt" hidden>
+        <input type="file" id="wkPhotoInput" accept="image/*" multiple hidden>
+
+        <div class="ocrbar" id="wkOcrBar" hidden>
+          <div class="ocrbar-t"><b id="wkOcrTitle">사진을 읽는 중…</b><span id="wkOcrPct">0%</span></div>
+          <div class="bar"><i id="wkOcrFill"></i></div>
+          <p class="ocrbar-note">사진은 이 기기 안에서만 읽습니다.</p>
+        </div>
+
+        <div class="wkperiod">
+          <label>주 시작 <input type="date" id="wkStart"></label>
+          <label>주 끝 <input type="date" id="wkEnd"></label>
+        </div>
+        <div class="status" id="wkStatus">아직 올린 판매 자료가 없습니다. 엑셀을 올리면 주간 요약과 다음 주 발주 신호가 바로 나옵니다.</div>
+      </div>
+
+      <div class="wksum" id="wkSum" hidden>
+        <div class="wkcard"><span class="k">총 판매수량</span><span class="v" id="wkQty">0<small>개</small></span></div>
+        <div class="wkcard"><span class="k">총 매출</span><span class="v" id="wkAmt">0<small>원</small></span></div>
+        <div class="wkcard"><span class="k">판매 품목</span><span class="v" id="wkCnt">0<small>개</small></span></div>
+        <div class="wkcard"><span class="k">전주 대비</span><span class="v" id="wkDiff">—</span><span class="s" id="wkDiffSub"></span></div>
+      </div>
+
+      <div class="wklist" id="wkList"></div>
+
+      <div class="wkfoot">
+        <label class="stockchk"><input type="checkbox" id="wkSaveToggle" checked> 이번 주 결과를 기기에 쌓기 (최근 8주 추세)</label>
+        <div class="btnrow">
+          <button type="button" class="btn primary" id="wkSaveBtn">💾 이번 주 저장</button>
+          <button type="button" class="btn" id="wkXlsxBtn">📊 주간 분석 엑셀 내려받기</button>
+        </div>
+      </div>
+
+      <div class="wktrend" id="wkTrend" hidden>
+        <b>최근 8주 매출 추세</b>
+        <div class="spark" id="wkSpark"></div>
+        <div class="histlist" id="wkHist"></div>
+      </div>
+
+      <div class="wkcheck">
+        <b>✅ 주간 체크리스트</b> <span class="hint" style="display:inline;font-size:11.6px">(체크 상태는 기기에 저장됩니다)</span>
+        <div id="wkChecks"></div>
+        <div class="wkprog"><span id="wkCheckProg">0 / 5</span> 항목 확인</div>
+      </div>
+
+      <div class="msgwrap" style="margin-top:12px">
+        <div class="revhead" style="padding:0 2px 6px"><b>📝 원장님 주간 보고 문구</b><span class="spacer"></span><span class="charinfo" id="wkCharInfo">0 / 400자</span></div>
+        <textarea id="wkMsg" spellcheck="false" aria-label="주간 보고 문구"></textarea>
+        <div class="msgfoot">
+          <button type="button" class="btn ghost" id="wkRegenBtn">🔄 새로 만들기</button>
+          <button type="button" class="btn primary" id="wkCopyBtn">📋 문구 복사</button>
+        </div>
+      </div>
+
+      <div class="tip" style="margin-top:10px">
+        <b>매주 같은 요일·같은 시간에 5분만</b> 쓰면 됩니다. 판매가 없었던 품목과 단가가 오른 품목을 같이 보는 게 핵심입니다.
+      </div>
+    </div>
+  </section>
+
   <section class="next">
     <span class="nb">📦 앞 단계 · G-A-N</span>
     <h3>사입·정산이 먼저라면 <span style="font-weight:700;color:#DCC48F">G-A-N · purchase-universal.html</span></h3>
@@ -668,6 +1028,15 @@
 
 <div class="fixednotice">🔒 이 자료에는 개인 정보가 포함되어 있습니다. 개인용으로만 사용하시고 외부 유출은 금합니다.</div>
 <div id="toast" role="status" aria-live="polite"></div>
+
+<div class="lbx" id="lb" hidden>
+  <div class="lbx-bar">
+    <button type="button" data-lb="rot">↻ 90° 회전</button>
+    <button type="button" data-lb="del">🗑️ 이 사진 지우기</button>
+    <button type="button" data-lb="close">✕ 닫기</button>
+  </div>
+  <div class="lbx-img"><img id="lbImg" alt="올린 사진 확대"></div>
+</div>
 
 <script>
 (function () {
@@ -1098,7 +1467,7 @@
     return isFinite(f) ? f : '';
   }
 
-  function applyRows(rows, note, okLabel) {
+  function applyRows(rows, note, okLabel, source) {
     if (!rows.length) {
       setStatus('bad', '읽은 품목이 없습니다. 첫 줄에 <b>품목명</b>이 있는지 확인해 주세요.');
       return false;
@@ -1111,6 +1480,19 @@
     render();
     setStatus('ok', (okLabel || '불러왔습니다') + ' ' + note);
     toast(rows.length + '개 품목을 불러왔습니다');
+    if (source) {
+      var its = [];
+      rows.forEach(function (r) {
+        var p = Number(r.price);
+        if (r.name && isFinite(p) && p > 0) its.push({ name: r.name, qty: 0, price: p });
+      });
+      if (its.length) {
+        addHistRec({ id: 'r' + Date.now(), date: ymd(today()), source: source, items: its });
+        renderHist();
+        renderCmp(null);
+        renderMsg();
+      }
+    }
     return true;
   }
 
@@ -1148,7 +1530,7 @@
             var ws = wb.Sheets[wb.SheetNames[0]];
             var csv = XLSX.utils.sheet_to_csv(ws, { blankrows: false });
             var p = parseText(csv);
-            applyRows(p.rows, p.note, '<b>' + esc(file.name) + '</b>에서');
+            applyRows(p.rows, p.note, '<b>' + esc(file.name) + '</b>에서', '엑셀');
           } catch (e) {
             setStatus('bad', '엑셀 파일을 읽지 못했습니다. <b>CSV로 저장</b>해 올리시면 바로 됩니다.');
           }
@@ -1162,7 +1544,7 @@
     var r = new FileReader();
     r.onload = function () {
       var p = parseText(r.result);
-      applyRows(p.rows, p.note, '<b>' + esc(file.name) + '</b>에서');
+      applyRows(p.rows, p.note, '<b>' + esc(file.name) + '</b>에서', '엑셀');
     };
     r.readAsText(file, 'utf-8');
   }
@@ -1275,6 +1657,16 @@
     if (yel.length) body.push('🟡 유통기한: ' + yel.slice(0, 4).map(function (it) { return dLabel(statusOf(it).dd) + ' ' + it.name; }).join(', ') + (yel.length > 4 ? ' 외 ' + (yel.length - 4) + '건' : ''));
     if (blue.length) body.push('🔵 과잉: ' + blue.slice(0, 4).map(function (it) { return it.name + ' ' + it.stock + '개'; }).join(', ') + (blue.length > 4 ? ' 외 ' + (blue.length - 4) + '건' : ''));
     if (!body.length) body.push('이번 주 조치할 품목이 없습니다.');
+    var hist = histList();
+    if (hist.length) {
+      var c = cmpOf(hist[hist.length - 1]);
+      if (c.up.length || c.down.length) {
+        var ps = [];
+        if (c.up.length) ps.push('▲ 오름 ' + c.up.length + '건(' + c.up[0].name + ' +' + c.up[0].pct.toFixed(1) + '%)');
+        if (c.down.length) ps.push('▼ 내림 ' + c.down.length + '건');
+        body.push('💰 사입 단가 ' + ps.join(' · '));
+      }
+    }
     var tail = '다음 발주 전 확인 부탁드립니다.\n\n- 진심경영멘토 유희진 부원장';
     var text = head + '\n\n' + p1 + '\n\n' + body.join('\n') + '\n\n' + tail;
     if (len(text) > MAXMSG) text = cut(head + '\n\n' + p1 + '\n\n' + body.join('\n'), MAXMSG - len(tail) - 2) + '\n\n' + tail;
@@ -1410,6 +1802,960 @@
     toastTimer = setTimeout(function () { el.classList.remove('on'); }, 1900);
   }
 
+  /* 사진이 잘 안 읽힐 때만 쓰는 지시문 (기본 화면에는 접혀 있습니다) */
+  var AI_PROMPT = [
+    '첨부한 거래명세서·재고표 사진의 표를 아래 형식 그대로 정확히 옮겨 주세요.',
+    '',
+    '지킬 것',
+    '1) 사진에 보이는 글자만 옮기고, 없는 품목이나 숫자를 만들지 마세요.',
+    '2) 품목명은 줄이거나 바꾸지 말고 사진에 적힌 그대로 적어 주세요.',
+    '3) 숫자는 쉼표와 "원", "개"를 빼고 숫자만 적어 주세요. (예: 34,500원 → 34500)',
+    '4) 유통기한은 2026-12-31 처럼 연-월-일로 적고, 사진에 없으면 비워 두세요.',
+    '5) 모르는 칸은 추측하지 말고 그냥 비워 두세요.',
+    '6) 사진이 여러 장이면 한 표로 이어 붙이고, 같은 품목은 하나로 합쳐 주세요.',
+    '7) 합계·소계·빈 줄은 넣지 마세요.',
+    '',
+    '표를 옮길 때 주의',
+    '- 거래명세서라면 "수량"은 이번 입고 수량입니다. "현재 재고" 칸에 그대로 넣지 말고, 사진에 실제 재고가 적혀 있을 때만 적어 주세요.',
+    '',
+    '출력 형식 (탭으로 구분, 첫 줄은 머리글, 다른 설명은 쓰지 말 것)',
+    '품목명\t현재 재고\t안전 재고\t유통기한\t최근 단가\t월 평균 사용량'
+  ].join('\n');
+
+  /* ================================================================
+     사진 판독(OCR) · 사입 단가 이력 · 주간 판매 분석
+     — 전부 이 브라우저 안에서만 동작합니다.
+     ================================================================ */
+  var KEY_HIST = 'inv_universal_hist_v1';
+  var KEY_WEEK = 'inv_universal_week_v1';
+  var KEY_CHK = 'inv_universal_chk_v1';
+
+  var photos = [];
+  var photoSeq = 1;
+  var MAXPHOTO = 5;
+  var lbIndex = -1;
+  var ocrRows = [];
+  var ocrSource = '사진';
+  var ocrBusy = false;
+  var lastOcrError = '';
+  var tessWorker = null;
+
+  var HIST = readJSON(KEY_HIST, {});
+  var WEEK = readJSON(KEY_WEEK, {});
+  var CHK = readJSON(KEY_CHK, {});
+
+  function readJSON(k, dflt) {
+    try {
+      var raw = localStorage.getItem(k);
+      var d = raw ? JSON.parse(raw) : null;
+      return (d && typeof d === 'object') ? d : dflt;
+    } catch (e) { return dflt; }
+  }
+  function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function fmt(n) {
+    if (n === '' || n == null) return '';
+    var x = Number(n);
+    if (!isFinite(x)) return '';
+    return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function nkey(s) {
+    return String(s || '').replace(/\s+/g, '').replace(/[()\[\]{}·.,\/"'~`!\-_:;]/g, '').toLowerCase();
+  }
+  /* 사진마다 이름 글자가 조금씩 달리 읽히므로 비슷한 이름을 찾아 줍니다 */
+  function bigrams(s) {
+    var o = {}, i;
+    s = String(s || '');
+    for (i = 0; i < s.length - 1; i++) {
+      var g = s.substr(i, 2);
+      o[g] = (o[g] || 0) + 1;
+    }
+    return o;
+  }
+  function sim(a, b) {
+    a = nkey(a); b = nkey(b);
+    if (!a || !b) return 0;
+    if (a === b) return 1;
+    var A = bigrams(a), B = bigrams(b), k, na = 0, nb = 0, inter = 0;
+    for (k in A) na += A[k];
+    for (k in B) nb += B[k];
+    for (k in A) if (B[k]) inter += Math.min(A[k], B[k]);
+    if (!na || !nb) return 0;
+    return (2 * inter) / (na + nb);
+  }
+  function digitsOf(s) { return (String(s || '').match(/\d+/g) || []).join(','); }
+  function lastDigits(s) { var a = String(s || '').match(/\d+/g); return a ? a[a.length - 1] : ''; }
+  function closeEnough(name, other, score) {
+    /* 이름 끝 숫자(용량·규격)가 다르면 다른 품목으로 봅니다 — 글자가 거의 같을 때만 예외 */
+    var da = lastDigits(name), db = lastDigits(other);
+    if (da && db && da !== db && score < 0.85) return false;
+    return score >= 0.62;
+  }
+  function pick(map, name) {
+    var k = nkey(name);
+    if (!k || !map) return null;
+    if (map[k]) return map[k];
+    var keys = Object.keys(map), best = null, bs = 0;
+    for (var i = 0; i < keys.length; i++) {
+      var s = sim(name, map[keys[i]].name || keys[i]);
+      if (s > bs) { bs = s; best = map[keys[i]]; }
+    }
+    return (best && closeEnough(name, best.name, bs)) ? best : null;
+  }
+  function pickItem(list, name) {
+    var q = nkey(name);
+    if (!q || !list) return null;
+    var best = null, bs = 0;
+    for (var i = 0; i < list.length; i++) {
+      var nm = list[i].name || '';
+      if (nkey(nm) === q) return list[i];
+      var s = sim(name, nm);
+      if (s > bs) { bs = s; best = list[i]; }
+    }
+    return (best && closeEnough(name, best.name, bs)) ? best : null;
+  }
+  function scrollToEl(sel) {
+    var el = $(sel);
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ---------------- 사입 이력 ---------------- */
+  function histList() {
+    var k = hospitalName();
+    if (!Array.isArray(HIST[k])) HIST[k] = [];
+    return HIST[k];
+  }
+  function addHistRec(rec) {
+    var l = histList();
+    l.push(rec);
+    if (l.length > 80) l.splice(0, l.length - 80);
+    writeJSON(KEY_HIST, HIST);
+  }
+  function priceMapOf(records) {
+    var m = {};
+    (records || []).forEach(function (rec) {
+      (rec.items || []).forEach(function (it) {
+        var k = nkey(it.name);
+        var p = Number(it.price) || 0;
+        if (!k || !p) return;
+        if (!m[k]) m[k] = { name: it.name, price: p, date: rec.date, prices: [] };
+        m[k].price = p;
+        m[k].date = rec.date;
+        var arr = m[k].prices;
+        if (arr[arr.length - 1] !== p) arr.push(p);
+        if (arr.length > 8) arr.splice(0, arr.length - 8);
+      });
+    });
+    return m;
+  }
+  function cmpOf(rec) {
+    var out = { up: [], down: [], same: 0, fresh: 0 };
+    if (!rec) return out;
+    var before = histList().filter(function (x) { return x.id !== rec.id; });
+    var pm = priceMapOf(before);
+    (rec.items || []).forEach(function (it) {
+      var p = Number(it.price) || 0;
+      if (!p) return;
+      var pv = pick(pm, it.name);
+      if (!pv || !pv.price) { out.fresh++; return; }
+      var d = p - pv.price;
+      if (!d) { out.same++; return; }
+      var row = { name: it.name, from: pv.price, to: p, d: d, pct: (d / pv.price) * 100 };
+      (d > 0 ? out.up : out.down).push(row);
+    });
+    out.up.sort(function (a, b) { return b.pct - a.pct; });
+    out.down.sort(function (a, b) { return a.pct - b.pct; });
+    return out;
+  }
+
+  /* ---------------- 사진 ---------------- */
+  function renderPhotos() {
+    var grid = $('#photoGrid'), empty = $('#photoEmpty'), cnt = $('#photoCount'), strip = $('#photoStrip');
+    if (!photos.length) {
+      grid.hidden = true; grid.innerHTML = '';
+      empty.hidden = false;
+      empty.textContent = '사진 원본은 서버로 가지 않고 이 기기 안에서만 보입니다';
+      if (cnt) cnt.hidden = true;
+    } else {
+      empty.hidden = true; grid.hidden = false;
+      grid.innerHTML = photos.map(function (p, i) {
+        return '<figure class="ph" data-id="' + p.id + '">' +
+          '<div class="imwrap"><img src="' + p.url + '" alt="올린 사진 ' + (i + 1) + '" style="transform:rotate(' + (p.rot || 0) + 'deg)"></div>' +
+          '<button type="button" class="phdel" data-act="delphoto" aria-label="이 사진 지우기">✕</button>' +
+          '<figcaption>사진 ' + (i + 1) + '</figcaption></figure>';
+      }).join('');
+      if (cnt) { cnt.hidden = false; cnt.textContent = photos.length + '장 올림 · 사진을 누르면 크게 보입니다'; }
+    }
+    if (strip) {
+      strip.innerHTML = photos.length ? photos.map(function (p, i) {
+        return '<figure data-id="' + p.id + '"><img src="' + p.url + '" alt="사진 ' + (i + 1) + '" style="transform:rotate(' + (p.rot || 0) + 'deg)"><figcaption>사진 ' + (i + 1) + '</figcaption></figure>';
+      }).join('') : '<p class="revhint" style="margin:0">아직 올린 사진이 없습니다 · 1단계에서 사진을 올리면 여기에 나란히 보입니다.</p>';
+      var rh = document.getElementById('revStripHint');
+      if (rh) rh.hidden = !photos.length;
+    }
+    updateReviewVisible();
+  }
+  function addPhotoFiles(files) {
+    var list = Array.prototype.slice.call(files || []).filter(function (f) {
+      return /^image\//.test(f.type || '') || /\.(jpe?g|png|webp|gif|heic|hei|bmp)$/i.test(f.name || '');
+    });
+    if (!list.length) { toast('이미지 파일만 올릴 수 있습니다'); return Promise.resolve([]); }
+    var room = MAXPHOTO - photos.length;
+    if (room <= 0) { toast('사진은 ' + MAXPHOTO + '장까지 올릴 수 있습니다'); return Promise.resolve([]); }
+    if (list.length > room) { list = list.slice(0, room); toast('사진은 ' + MAXPHOTO + '장까지 — ' + room + '장만 올렸습니다'); }
+    var startIdx = photos.length;
+    return Promise.all(list.map(function (f) {
+      return new Promise(function (res) {
+        var rd = new FileReader();
+        rd.onload = function () { res(rd.result); };
+        rd.onerror = function () { res(null); };
+        rd.readAsDataURL(f);
+      });
+    })).then(function (arr) {
+      arr.forEach(function (url) {
+        if (url) photos.push({ id: 'p' + (photoSeq++), url: url, rot: 0 });
+      });
+      renderPhotos();
+      return photos.slice(startIdx);
+    });
+  }
+  function openLightbox(i) {
+    var p = photos[i];
+    if (!p) return;
+    lbIndex = i;
+    $('#lbImg').src = p.url;
+    $('#lbImg').style.transform = 'rotate(' + (p.rot || 0) + 'deg)';
+    $('#lb').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    $('#lb').hidden = true;
+    lbIndex = -1;
+    document.body.style.overflow = '';
+  }
+
+  /* ---------------- OCR (Tesseract.js, CDN) ---------------- */
+  function loadTesseract() {
+    if (window.Tesseract) return Promise.resolve(window.Tesseract);
+    if (window.__tessLoading) return window.__tessLoading;
+    window.__tessLoading = new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+      s.onload = function () {
+        if (window.Tesseract) res(window.Tesseract);
+        else { window.__tessLoading = null; rej(new Error('판독 부품을 불러오지 못했습니다')); }
+      };
+      s.onerror = function () { window.__tessLoading = null; rej(new Error('판독 부품을 불러오지 못했습니다')); };
+      document.head.appendChild(s);
+      setTimeout(function () {
+        if (!window.Tesseract && window.__tessLoading) {
+          window.__tessLoading = null;
+          rej(new Error('판독 부품을 불러오는 시간이 초과되었습니다'));
+        }
+      }, 25000);
+    });
+    return window.__tessLoading;
+  }
+  function getWorker(prog) {
+    if (tessWorker) { tessWorker.__prog = prog; return Promise.resolve(tessWorker); }
+    return loadTesseract().then(function (T) {
+      return T.createWorker('kor+eng', 1, {
+        logger: function (m) {
+          if (m && m.status === 'recognizing text' && tessWorker && tessWorker.__prog) tessWorker.__prog(m.progress || 0);
+        }
+      });
+    }).then(function (w) {
+      // PSM 4(가변 글자 크기 한 단일 열) + 칸 사이 빈칸 보존 — 표 판독에 훨씬 낫습니다
+      var ready = w.setParameters ? w.setParameters({ tessedit_pageseg_mode: '4', preserve_interword_spaces: '1' }) : Promise.resolve();
+      return Promise.resolve(ready).then(function () {
+        w.__prog = prog;
+        tessWorker = w;
+        return w;
+      });
+    });
+  }
+  function prepImage(url) {
+    return new Promise(function (res) {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth, h = img.naturalHeight;
+          var longest = Math.max(w, h);
+          var sc = longest > 2200 ? 2200 / longest : (longest < 1200 ? Math.min(2.2, 1200 / longest) : 1);
+          var cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
+          var cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          var ctx = cv.getContext('2d');
+          ctx.drawImage(img, 0, 0, cw, ch);
+          var d = ctx.getImageData(0, 0, cw, ch), p = d.data, i;
+          for (i = 0; i < p.length; i += 4) {
+            var g = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2];
+            g = (g - 128) * 1.25 + 128;
+            p[i] = p[i + 1] = p[i + 2] = g < 0 ? 0 : (g > 255 ? 255 : g);
+          }
+          ctx.putImageData(d, 0, 0);
+          res(cv.toDataURL('image/jpeg', 0.92));
+        } catch (e) { res(url); }
+      };
+      img.onerror = function () { res(url); };
+      img.src = url;
+    });
+  }
+  function parseNumTok(tok) {
+    var s = String(tok).replace(/[^0-9.\-]/g, '');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : null;
+  }
+  function numOnly(s) {
+    var t = String(s).replace(/[₩￦\s]/g, '');
+    if (!/^[\d,]+(\.\d+)?(원|개|EA|ea|Box|BOX)?$/.test(t) || !/\d/.test(t)) return null;
+    return parseNumTok(t);
+  }
+  function rowsFromOcrText(text, mode) {
+    var sales = (mode === 'sales');
+    var out = [];
+    var SKIP = /합\s*계|총\s*계|총\s*액|소\s*계|부가세|세액|공급가|거래\s*명세|명세서|청구서|영수증|사업자|대표자|주소|전화|일자|날짜|품\s*목\s*명|수량\s*단가/;
+    String(text || '').replace(/\r/g, '').split('\n').forEach(function (raw) {
+      var line = raw.replace(/[|│┃]/g, ' ').replace(/\t/g, '  ').replace(/ {3,}/g, '  ').trim();
+      if (line.replace(/\s/g, '').length < 3) return;
+      if (SKIP.test(line)) return;
+      var name = '', nums = [];
+      // 표로 인식된 경우: 칸 사이가 넓게 벌어집니다 → 2칸 이상 공백으로 나눔
+      var cells = line.split(/\s{2,}/).map(function (c) { return c.trim(); }).filter(function (c) { return c !== ''; });
+      if (cells.length >= 3) {
+        name = cells[0];
+        for (var ci = 1; ci < cells.length; ci++) {
+          var n0 = numOnly(cells[ci]);
+          if (n0 != null) nums.push(n0);
+        }
+      }
+      if (!name || !nums.length) {
+        // 공백이 고르게 접힌 경우: 토큰으로 나눠 이름과 숫자를 가름
+        var toks = line.replace(/\s+/g, ' ').split(' '), nameToks = [], seenNum = false;
+        nums = [];
+        toks.forEach(function (tk) {
+          var clean = tk.replace(/[₩￦]/g, '');
+          if (/^[\d,]+(\.\d+)?(원|개|EA|ea|Box|BOX)?$/.test(clean) && /\d/.test(clean)) {
+            var n = parseNumTok(clean);
+            if (n != null) { nums.push(n); seenNum = true; return; }
+          }
+          if (!seenNum) nameToks.push(tk);
+        });
+        name = nameToks.join(' ');
+      }
+      name = String(name).replace(/^[\s\d.)\-·*]+/, '').replace(/[.)·*\-]+$/, '').trim();
+      if (name.length < 2 || !nums.length) return;
+      if (/^[\d,.\-]+$/.test(name)) return;
+      var qty = '', price = '', amount = '';
+      if (nums.length >= 3) {
+        qty = nums[0]; price = nums[1]; amount = nums[nums.length - 1];
+        if (qty > 0 && amount > 0 && Math.abs(price * qty - amount) > Math.max(amount * 0.06, 50)) {
+          if (amount >= price && amount / qty >= 1) price = Math.round(amount / qty);
+        }
+      } else if (nums.length === 2) {
+        qty = nums[0];
+        if (sales) {
+          /* 판매표: 품목·수량·매출액 → 두 번째 숫자는 금액 */
+          amount = nums[1];
+        } else if (nums[1] >= 1000) {
+          price = nums[1];
+        } else {
+          amount = nums[1];
+        }
+      } else {
+        qty = nums[0];
+      }
+      if (amount === '' && price !== '' && qty > 0) amount = price * qty;
+      if (price === '' && amount !== '' && qty > 0) price = Math.round(amount / qty);
+      out.push({ name: name.slice(0, 60), qty: qty, price: price, amount: amount });
+    });
+    return out;
+  }
+  function mergeRows(base, add) {
+    add.forEach(function (r) {
+      var k = nkey(r.name), hit = null;
+      for (var i = 0; i < base.length; i++) if (nkey(base[i].name) === k) { hit = base[i]; break; }
+      if (!hit) { base.push(r); return; }
+      var q = (Number(hit.qty) || 0) + (Number(r.qty) || 0);
+      var a = (Number(hit.amount) || 0) + (Number(r.amount) || 0);
+      if (q) hit.qty = q;
+      if (a) hit.amount = a;
+      if (Number(r.price)) hit.price = r.price;
+    });
+    return base;
+  }
+  function ocrPhotos(list, prog, mode) {
+    var out = [], i = 0, fails = 0, texts = [];
+    function step() {
+      if (i >= list.length) {
+        out.__fails = fails;
+        out.__text = texts.join('\n');
+        return Promise.resolve(out);
+      }
+      var idx = i++;
+      prog(idx / list.length, '사진 ' + (idx + 1) + '/' + list.length + ' 읽는 중…');
+      return prepImage(list[idx].url).then(function (img) {
+        return getWorker(function (p) { prog((idx + p) / list.length, '사진 ' + (idx + 1) + '/' + list.length + ' 읽는 중…'); })
+          .then(function (w) { return w.recognize(img); });
+      }).then(function (r) {
+        var txt = (r && r.data && r.data.text) || '';
+        texts.push(txt);
+        mergeRows(out, rowsFromOcrText(txt, mode));
+        return step();
+      }, function (err) {
+        fails++;
+        lastOcrError = String((err && err.message) || err);
+        if (window.console) console.warn('[ocr]', lastOcrError);
+        return step();
+      });
+    }
+    return step();
+  }
+  function setBar(titleSel, pctSel, fillSel, p, label) {
+    var t = $(titleSel), pc = $(pctSel), f = $(fillSel);
+    if (label && t) t.textContent = label;
+    var v = Math.max(0, Math.min(100, Math.round((p || 0) * 100)));
+    if (pc) pc.textContent = v + '%';
+    if (f) f.style.width = v + '%';
+  }
+
+  /* ---------------- 판독 결과 확인·수정 ---------------- */
+  function updateReviewVisible() {
+    $('#review').hidden = false;
+  }
+  function rowHTML(r, i) {
+    return '<div class="orow" data-i="' + i + '">' +
+      '<div class="orow-top">' +
+        '<input class="oname" type="text" value="' + esc(r.name) + '" placeholder="품목명" autocomplete="off" spellcheck="false" aria-label="품목명">' +
+        '<button type="button" class="odel" data-act="delrow" aria-label="이 줄 지우기">✕</button>' +
+      '</div>' +
+      '<div class="orow-num">' +
+        '<label>수량<input class="oqty" type="number" inputmode="numeric" min="0" step="1" value="' + (r.qty === '' ? '' : r.qty) + '"></label>' +
+        '<label>단가(원)<input class="oprice" type="number" inputmode="numeric" min="0" step="1" value="' + (r.price === '' ? '' : r.price) + '"></label>' +
+        '<label>금액(원)<input class="oamt" type="number" inputmode="numeric" min="0" step="1" value="' + (r.amount === '' ? '' : r.amount) + '"></label>' +
+      '</div>' +
+      '<div class="ocmp"></div>' +
+    '</div>';
+  }
+  function renderOcrRows() {
+    var host = $('#ocrRows');
+    if (!ocrRows.length) {
+      host.innerHTML = '<p class="revnote">아직 읽은 줄이 없습니다. 1단계에서 <b>📷 사진으로 올리기</b>를 누르면 표가 채워집니다. 손으로 적을 때는 <b>✍️ 직접 입력</b>을 누르세요 — 한 줄씩 엔터로 넘어갑니다.</p>';
+    } else {
+      host.innerHTML = ocrRows.map(rowHTML).join('');
+    }
+    $('#ocrCount').textContent = ocrRows.length;
+    for (var i = 0; i < ocrRows.length; i++) paintCmp(i);
+    updateReviewVisible();
+  }
+  function paintCmp(i) {
+    var el = $('#ocrRows .orow[data-i="' + i + '"]');
+    if (!el) return;
+    var r = ocrRows[i], box = el.querySelector('.ocmp'), html = '', flag = false;
+    if (!nkey(r && r.name)) { box.innerHTML = ''; el.classList.remove('flag'); return; }
+    var pv = pick(priceMapOf(histList()), r.name);
+    var price = Number(r.price) || 0;
+    if (!pv) {
+      html = '<span class="new">신규 품목</span><span class="trail">이전 사입 이력 없음</span>';
+    } else if (!price) {
+      html = '<span class="trail">이전 단가 ' + fmt(pv.price) + '원 · 숫자를 넣으면 비교됩니다</span>';
+    } else {
+      var d = price - pv.price, pct = pv.price ? (d / pv.price) * 100 : 0;
+      if (Math.abs(d) < 1) {
+        html = '<span class="same">이전과 같음 (' + fmt(pv.price) + '원)</span>';
+      } else if (d > 0) {
+        html = '<span class="up">▲ ' + fmt(d) + '원 (+' + pct.toFixed(1) + '%)</span><span class="trail">이전 ' + fmt(pv.price) + '원</span>';
+        flag = true;
+      } else {
+        html = '<span class="down">▼ ' + fmt(-d) + '원 (' + pct.toFixed(1) + '%)</span><span class="trail">이전 ' + fmt(pv.price) + '원</span>';
+      }
+      if (pv.prices && pv.prices.length > 1) {
+        html += '<span class="trail">· 최근 ' + pv.prices.slice(-3).map(function (x) { return fmt(x); }).join(' → ') + '원</span>';
+      }
+    }
+    box.innerHTML = html;
+    el.classList.toggle('flag', flag);
+  }
+  function syncAmount(i) {
+    var r = ocrRows[i];
+    if (!r) return;
+    var q = Number(r.qty), p = Number(r.price);
+    if (q > 0 && p > 0) r.amount = q * p;
+    var box = $('#ocrRows .orow[data-i="' + i + '"] .oamt');
+    if (box) box.value = r.amount === '' ? '' : r.amount;
+  }
+
+  /* ---------------- 사진 → 판독 흐름 ---------------- */
+  function runPurchaseOcr(list) {
+    if (ocrBusy) { toast('사진을 읽는 중입니다'); return; }
+    var batch = (list && list.length) ? list.slice() : photos.slice();
+    if (!batch.length) return;
+    ocrBusy = true;
+    $('#ocrBar').hidden = false;
+    $('#ocrNote').innerHTML = '사진은 서버로 가지 않고 이 기기 안에서만 읽습니다. 처음 한 번은 읽기 부품을 내려받아 조금 걸립니다(10~30초).';
+    setBar('#ocrTitle', '#ocrPct', '#ocrFill', 0, '사진 읽는 준비 중…');
+    ocrSource = '사진';
+    ocrPhotos(batch, function (p, label) {
+      setBar('#ocrTitle', '#ocrPct', '#ocrFill', p, label);
+    }, 'purchase').then(function (rows) {
+      ocrBusy = false;
+      $('#review').hidden = false;
+      if (!rows.length) {
+        setBar('#ocrTitle', '#ocrPct', '#ocrFill', 1, '표를 찾지 못했습니다');
+        $('#ocrNote').innerHTML = lastOcrError
+          ? '판독 중 문제가 생겼습니다(' + esc(lastOcrError) + '). 아래 <b>표</b>에 직접 적어 주세요 — 한 줄씩 엔터로 넘어갑니다.'
+          : '글씨가 흐리거나 표가 기울었을 수 있습니다. 아래 <b>표</b>에 직접 적어 주세요 — 한 줄씩 엔터로 넘어갑니다.';
+        ocrRows = [{ name: '', qty: '', price: '', amount: '' }];
+        renderOcrRows();
+        toast('읽은 줄이 없습니다 — 직접 입력으로 채워 주세요');
+        scrollToEl('#step2');
+        return;
+      }
+      ocrRows = rows;
+      renderOcrRows();
+      setBar('#ocrTitle', '#ocrPct', '#ocrFill', 1, '사진 판독 완료 · ' + rows.length + '줄');
+      $('#ocrNote').innerHTML = '읽은 결과는 <b>100% 정확하지 않습니다</b>. 사진과 대조해 숫자만 고쳐 주세요.';
+      toast(rows.length + '줄을 읽었습니다 — 사진과 대조해 주세요');
+      scrollToEl('#review');
+    }).catch(function () {
+      ocrBusy = false;
+      setBar('#ocrTitle', '#ocrPct', '#ocrFill', 0, '자동 판독을 쓸 수 없습니다');
+      $('#ocrNote').innerHTML = '판독 부품을 불러오지 못했습니다(인터넷 연결 필요). 아래 <b>표</b>에 직접 적어 주시면 그대로 쓸 수 있습니다.';
+      if (!ocrRows.length) ocrRows = [{ name: '', qty: '', price: '', amount: '' }];
+      renderOcrRows();
+      $('#review').hidden = false;
+      toast('자동 판독 실패 — 직접 입력으로 채워 주세요');
+      scrollToEl('#step2');
+    });
+  }
+
+  function applyReview() {
+    var rows = ocrRows.filter(function (r) {
+      return String(r.name).trim();
+    });
+    if (!rows.length) { toast('반영할 줄이 없습니다 — 품목명을 채워 주세요'); return; }
+    var asStock = $('#qtyAsStock').checked;
+    rows.forEach(function (r) {
+      var hit = pickItem(S.items, r.name);
+      var q = Number(r.qty) || 0;
+      var price = Number(r.price) || (Number(r.amount) && q ? Math.round(Number(r.amount) / q) : '');
+      if (hit) {
+        if (price !== '') hit.price = price;
+        if (asStock && q > 0) hit.stock = q;
+      } else {
+        S.items.push({
+          id: uid(), name: String(r.name).trim().slice(0, 60),
+          stock: asStock && q > 0 ? q : '', safe: '', exp: '',
+          price: price === '' ? '' : price, use: ''
+        });
+      }
+    });
+    var rec = {
+      id: 'r' + Date.now(),
+      date: ymd(today()),
+      source: ocrSource || '사진',
+      items: rows.map(function (r) {
+        var q = Number(r.qty) || 0;
+        var price = Number(r.price) || (Number(r.amount) && q ? Math.round(Number(r.amount) / q) : 0);
+        return { name: String(r.name).trim(), qty: q, price: price };
+      })
+    };
+    addHistRec(rec);
+    save();
+    render();
+    renderCmp(rec);
+    renderHist();
+    renderMsg();
+    setStatus('ok', rows.length + '줄을 반영했습니다. 이번 입고 수량·단가는 <b>사입 이력</b>에 쌓였습니다. 현재 재고 칸은 실제 재고로 채워 주세요.');
+    toast(rows.length + '줄을 반영했습니다');
+    scrollToEl('#cmpCard');
+  }
+
+  /* ---------------- 단가 비교 카드 · 이력 ---------------- */
+  function renderCmp(rec) {
+    var l = histList();
+    if (!rec) {
+      if (!l.length) { $('#cmpCard').hidden = true; return; }
+      rec = l[l.length - 1];
+    }
+    var c = cmpOf(rec);
+    $('#cmpCard').hidden = false;
+    $('#cmpSub').textContent = rec.date + ' · ' + (rec.source || '');
+    var sum = [];
+    if (c.up.length) sum.push('<span class="up">▲ 단가 오름 ' + c.up.length + '건</span>');
+    if (c.down.length) sum.push('<span class="down">▼ 단가 내림 ' + c.down.length + '건</span>');
+    if (c.fresh) sum.push('<span>신규 ' + c.fresh + '건</span>');
+    if (c.same) sum.push('<span>변동 없음 ' + c.same + '건</span>');
+    if (!sum.length) sum.push('<span>비교할 이전 단가가 없습니다</span>');
+    $('#cmpSum').innerHTML = sum.join('');
+    var lines = c.up.concat(c.down).slice(0, 8).map(function (r) {
+      return '<div class="cmpline"><span class="nm">' + esc(r.name) + '</span>' +
+        '<span class="d ' + (r.d > 0 ? 'up' : 'down') + '">' + (r.d > 0 ? '▲' : '▼') + ' ' + Math.abs(r.pct).toFixed(1) + '% · ' + fmt(Math.abs(r.d)) + '원</span></div>';
+    });
+    $('#cmpList').innerHTML = lines.join('');
+  }
+  function renderHist() {
+    var l = histList();
+    var el = $('#histList'), sub = $('#histSub');
+    if (!l.length) {
+      el.innerHTML = '<div class="histempty">아직 사입 이력이 없습니다. 사진을 판독해 반영하면 여기에 쌓입니다.</div>';
+      sub.textContent = '0건';
+      return;
+    }
+    sub.textContent = l.length + '건 · 최근 ' + l[l.length - 1].date;
+    el.innerHTML = l.slice(-6).reverse().map(function (rec) {
+      var qty = 0, amt = 0;
+      (rec.items || []).forEach(function (it) { qty += Number(it.qty) || 0; amt += (Number(it.qty) || 0) * (Number(it.price) || 0); });
+      var before = l.slice(0, l.indexOf(rec));
+      var pm = priceMapOf(before), upN = 0;
+      (rec.items || []).forEach(function (it) {
+        var pv = pick(pm, it.name), p = Number(it.price) || 0;
+        if (pv && pv.price && p && p > pv.price) upN++;
+      });
+      return '<div class="histline"><b>' + rec.date + '</b><span>' + esc(rec.source || '') + ' · ' + (rec.items || []).length + '품목</span>' +
+        '<span class="sp"></span>' + (qty ? '<span>' + fmt(qty) + '개</span>' : '') +
+        (amt ? '<span class="amt">' + fmt(amt) + '원</span>' : '') +
+        (upN ? '<span class="u">▲ 단가 ' + upN + '</span>' : '') + '</div>';
+    }).join('');
+  }
+
+  /* ---------------- 엑셀(.xlsx) 내려받기 ---------------- */
+  function buildWorkbook() {
+    return loadXLSX().then(function (XLSX) {
+      var wb = XLSX.utils.book_new();
+
+      var a1 = [['날짜', '출처', '품목명', '수량', '단가(원)', '금액(원)']];
+      histList().forEach(function (rec) {
+        (rec.items || []).forEach(function (it) {
+          var q = Number(it.qty) || 0, p = Number(it.price) || 0;
+          a1.push([rec.date, rec.source || '', it.name, q || '', p || '', (q && p) ? q * p : '']);
+        });
+      });
+      var ws1 = XLSX.utils.aoa_to_sheet(a1);
+      ws1['!cols'] = [{ wch: 12 }, { wch: 8 }, { wch: 34 }, { wch: 8 }, { wch: 12 }, { wch: 14 }];
+      XLSX.utils.book_append_sheet(wb, ws1, '사입이력');
+
+      var a2 = [['품목명', '이전 단가', '최근 단가', '차이', '차이(%)', '최근 단가 흐름', '상태']];
+      var l = histList();
+      var pmAll = priceMapOf(l), pmPrev = priceMapOf(l.slice(0, -1));
+      var names = {};
+      l.forEach(function (rec) { (rec.items || []).forEach(function (it) { if (nkey(it.name)) names[nkey(it.name)] = it.name; }); });
+      S.items.forEach(function (it) { if (nkey(it.name)) names[nkey(it.name)] = it.name; });
+      Object.keys(names).forEach(function (k) {
+        var cur = pmAll[k];
+        if (!cur) return;
+        var prev = pmPrev[k];
+        var d = prev ? cur.price - prev.price : '';
+        var pct = (prev && prev.price && d !== '') ? Number((d / prev.price * 100).toFixed(1)) : '';
+        a2.push([names[k], prev ? prev.price : '', cur.price, d, pct, cur.prices.slice(-6).join(' → '),
+          prev ? (d > 0 ? '올랐음' : (d < 0 ? '내렸음' : '변동 없음')) : '신규']);
+      });
+      var ws2 = XLSX.utils.aoa_to_sheet(a2);
+      ws2['!cols'] = [{ wch: 34 }, { wch: 11 }, { wch: 11 }, { wch: 9 }, { wch: 9 }, { wch: 34 }, { wch: 10 }];
+      XLSX.utils.book_append_sheet(wb, ws2, '단가비교');
+
+      var a3 = [['주 시작', '주 끝', '품목 수', '총 판매수량', '총 매출(원)', '전주 대비(%)']];
+      var wl = weekList().slice(-8);
+      wl.forEach(function (w, i) {
+        var prev = wl[i - 1];
+        a3.push([w.start, w.end, (w.items || []).length, w.qty, w.amount,
+          (prev && prev.amount) ? Number((((w.amount - prev.amount) / prev.amount) * 100).toFixed(1)) : '']);
+      });
+      if (WKROWS.length) {
+        var t = weekTotals();
+        a3.push([]);
+        a3.push([($('#wkStart').value || '') + ' ~ ' + ($('#wkEnd').value || '') + ' (화면의 이번 주)']);
+        a3.push(['품목명', '판매수량', '매출(원)', '비중(%)']);
+        WKROWS.forEach(function (r) {
+          a3.push([r.name, Number(r.qty) || 0, Number(r.amount) || 0, t.amt ? Number(((Number(r.amount) || 0) / t.amt * 100).toFixed(1)) : '']);
+        });
+      }
+      var ws3 = XLSX.utils.aoa_to_sheet(a3);
+      ws3['!cols'] = [{ wch: 12 }, { wch: 12 }, { wch: 9 }, { wch: 12 }, { wch: 14 }, { wch: 12 }];
+      XLSX.utils.book_append_sheet(wb, ws3, '주간판매분석');
+
+      return { wb: wb, XLSX: XLSX };
+    });
+  }
+  function safeFileBase() {
+    return hospitalName().replace(/[\\\/:*?"<>|\s]/g, '') || '우리병원';
+  }
+  function downloadXLSX() {
+    buildWorkbook().then(function (o) {
+      o.XLSX.writeFile(o.wb, safeFileBase() + '_재고사입_주간분석_' + ymd(today()) + '.xlsx');
+      toast('엑셀 파일을 저장했습니다 (사입이력·단가비교·주간판매분석)');
+    }).catch(function () {
+      toast('엑셀 부품을 불러오지 못했습니다 — 인터넷 연결을 확인해 주세요');
+    });
+  }
+
+  /* ---------------- 주간 판매 분석 ---------------- */
+  var WKROWS = [];
+  var WEEK_SYN = {
+    name: ['품목명', '상품명', '품명', '제품명', '물품명', '품목', 'item', 'name', 'product'],
+    qty: ['판매수량', '판매량', '판매개수', '수량', 'qty', 'quantity', 'sold'],
+    amount: ['매출액', '판매금액', '매출금액', '매출', '금액', 'amount', 'sales'],
+    price: ['판매단가', '단가', 'price', 'unitprice']
+  };
+  function weekList() {
+    var k = hospitalName();
+    if (!Array.isArray(WEEK[k])) WEEK[k] = [];
+    return WEEK[k];
+  }
+  function parseSalesText(text) {
+    var lines = String(text).replace(/\r/g, '').split('\n').filter(function (l) { return l.trim() !== ''; });
+    if (!lines.length) return { rows: [], note: '읽을 내용이 없습니다.' };
+    var delim = detectDelim(lines);
+    var grid = lines.map(function (l) {
+      if (delim === 'multi') return l.trim().split(/\s{2,}/);
+      return splitLine(l, delim).map(function (c) { return c.trim(); });
+    });
+    var h = grid[0];
+    var ix = {
+      name: matchCol(h, WEEK_SYN.name),
+      qty: matchCol(h, WEEK_SYN.qty),
+      amount: matchCol(h, WEEK_SYN.amount),
+      price: matchCol(h, WEEK_SYN.price)
+    };
+    if (ix.name >= 0 && (ix.qty >= 0 || ix.amount >= 0)) {
+      var rows = [];
+      for (var r = 1; r < grid.length; r++) {
+        var row = grid[r];
+        if (!row) continue;
+        var name = String(row[ix.name] || '').trim();
+        if (!name || /^(합계|총계|소계|total)/i.test(name)) continue;
+        var qty = ix.qty >= 0 ? cleanNum(row[ix.qty]) : '';
+        var amount = ix.amount >= 0 ? cleanNum(row[ix.amount]) : '';
+        var price = ix.price >= 0 ? cleanNum(row[ix.price]) : '';
+        if (amount === '' && price !== '' && qty !== '') amount = Number(price) * Number(qty);
+        if (price === '' && amount !== '' && Number(qty) > 0) price = Math.round(Number(amount) / Number(qty));
+        rows.push({ name: name.slice(0, 60), qty: Number(qty) || 0, amount: Number(amount) || 0, price: Number(price) || 0 });
+      }
+      return { rows: rows, note: '머리글을 찾아 ' + rows.length + '개 품목을 읽었습니다.' };
+    }
+    var ocr = rowsFromOcrText(text).map(function (x) {
+      return { name: x.name, qty: Number(x.qty) || 0, amount: Number(x.amount) || 0, price: Number(x.price) || 0 };
+    });
+    return { rows: ocr, note: '머리글이 없어 숫자 위치로 ' + ocr.length + '개 품목을 읽었습니다. 표에서 바로 고쳐 주세요.' };
+  }
+  function rangeFromText(text) {
+    var ds = [], re = /(20\d{2})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})/g, m;
+    while ((m = re.exec(String(text)))) {
+      var d = new Date(+m[1], +m[2] - 1, +m[3]);
+      if (!isNaN(d.getTime()) && d.getMonth() === (+m[2] - 1)) ds.push(d);
+    }
+    if (ds.length >= 2) {
+      ds.sort(function (a, b) { return a - b; });
+      var a = ds[0], b = ds[ds.length - 1];
+      var span = (b - a) / 86400000;
+      if (span >= 1 && span <= 31) return { start: ymd(a), end: ymd(b) };
+    }
+    return null;
+  }
+  function defaultWeek() {
+    var e = today(), s = new Date(e);
+    s.setDate(s.getDate() - 6);
+    return { start: ymd(s), end: ymd(e) };
+  }
+  function weekTotals() {
+    var qty = 0, amt = 0;
+    WKROWS.forEach(function (r) { qty += Number(r.qty) || 0; amt += Number(r.amount) || 0; });
+    return { qty: qty, amt: amt, cnt: WKROWS.length };
+  }
+  function prevWeekRec() {
+    var l = weekList(), s = $('#wkStart').value;
+    var cand = l.filter(function (w) { return !s || String(w.end) < String(s); });
+    cand.sort(function (a, b) { return String(a.start) < String(b.start) ? -1 : 1; });
+    return cand.length ? cand[cand.length - 1] : null;
+  }
+  function applyWeek(rows, note) {
+    WKROWS = (rows || []).filter(function (r) { return r.name; });
+    if (!$('#wkStart').value && !$('#wkEnd').value) {
+      var d = defaultWeek();
+      $('#wkStart').value = d.start;
+      $('#wkEnd').value = d.end;
+    }
+    $('#wkStatus').className = 'status ok';
+    $('#wkStatus').textContent = note + ' 아래 주간 요약에서 확인하고, 필요하면 표의 숫자를 바로 고쳐 주세요.';
+    renderWeek();
+    renderChecks();
+    renderWeekMsg();
+    scrollToEl('#wkSum');
+  }
+  function renderWeek() {
+    if (!WKROWS.length) { $('#wkSum').hidden = true; $('#wkList').innerHTML = ''; return; }
+    var t = weekTotals(), prev = prevWeekRec();
+    $('#wkSum').hidden = false;
+    $('#wkQty').innerHTML = fmt(t.qty) + '<small>개</small>';
+    $('#wkAmt').innerHTML = fmt(t.amt) + '<small>원</small>';
+    $('#wkCnt').innerHTML = t.cnt + '<small>개</small>';
+    var dv = $('#wkDiff'), ds = $('#wkDiffSub');
+    if (prev && prev.amount) {
+      var d = t.amt - prev.amount, pct = (d / prev.amount) * 100;
+      dv.className = 'v ' + (d > 0 ? 'up' : (d < 0 ? 'down' : ''));
+      dv.textContent = (d > 0 ? '▲ ' : (d < 0 ? '▼ ' : '')) + Math.abs(pct).toFixed(1) + '%';
+      ds.textContent = '지난주 ' + fmt(prev.amount) + '원';
+    } else {
+      dv.className = 'v';
+      dv.textContent = '—';
+      ds.textContent = '비교할 지난주 자료 없음';
+    }
+    var prevSorted = [];
+    if (prev) {
+      prevSorted = (prev.items || []).slice().sort(function (a, b) { return (b.qty || 0) - (a.qty || 0); });
+    }
+    var order = WKROWS.map(function (r, i) { return { r: r, i: i }; })
+      .sort(function (a, b) { return (Number(b.r.amount) || 0) - (Number(a.r.amount) || 0); });
+
+    $('#wkList').innerHTML = order.map(function (o, rank) {
+      var r = o.r, q = Number(r.qty) || 0, amt = Number(r.amount) || 0;
+      var share = t.amt ? (amt / t.amt * 100) : 0;
+      var it = pickItem(S.items, r.name);
+      var stock = (it && it.stock !== '') ? Number(it.stock) : null;
+      var cls = 'gray', label = '재고 미입력', dot = '⚪', days = null;
+      if (q > 0 && stock != null) {
+        days = stock / q * 7;
+        if (days < 7) { cls = 'red'; label = '🔴 다음 주 발주 필요'; dot = '🔴'; }
+        else if (days < 14) { cls = 'yellow'; label = '🟡 지켜보기'; dot = '🟡'; }
+        else { cls = 'green'; label = '🟢 충분'; dot = '🟢'; }
+      } else if (q === 0) {
+        cls = 'yellow'; label = '🟡 판매 0건'; dot = '🟡';
+      }
+      var prevIt = prevSorted.length ? pickItem(prevSorted, r.name) : null;
+      var pr = prevIt ? prevSorted.indexOf(prevIt) + 1 : 0;
+      var rk = '';
+      if (pr) {
+        var diff = pr - (rank + 1);
+        if (diff > 0) rk = '<span class="rank up">▲' + diff + '</span>';
+        else if (diff < 0) rk = '<span class="rank down">▼' + Math.abs(diff) + '</span>';
+        else rk = '<span class="rank" style="color:var(--muted)">–</span>';
+      }
+      return '<div class="wkrow ' + (cls === 'gray' ? '' : cls) + '" data-k="' + o.i + '">' +
+        '<div class="wt"><span class="dot">' + dot + '</span>' +
+        '<input class="nm2" data-f="name" value="' + esc(r.name) + '" aria-label="품목명">' + rk + '</div>' +
+        '<div class="wnum">' +
+          '<label>판매수량<input data-f="qty" type="number" inputmode="numeric" min="0" step="1" value="' + (r.qty || '') + '"></label>' +
+          '<label>매출액(원)<input data-f="amount" type="number" inputmode="numeric" min="0" step="1" value="' + (r.amount || '') + '"></label>' +
+        '</div>' +
+        '<div class="wmeta"><span class="badge2 ' + cls + '">' + label + '</span>' +
+        '<span>비중 ' + share.toFixed(1) + '%</span>' +
+        (days != null ? '<span>예상 소진 약 ' + Math.max(0, Math.round(days)) + '일</span>' : '') + '</div></div>';
+    }).join('');
+
+    var zero = S.items.filter(function (it) { return nkey(it.name) && !pickItem(WKROWS, it.name) && it.stock !== ''; });
+    if (zero.length) {
+      $('#wkList').innerHTML += '<div class="histline" style="margin-top:2px"><b>🔕 판매 0건</b><span class="sp"></span><span>' +
+        zero.slice(0, 6).map(function (it) { return esc(it.name) + '(' + it.stock + '개)'; }).join(', ') +
+        (zero.length > 6 ? ' 외 ' + (zero.length - 6) + '건' : '') + '</span></div>';
+    }
+  }
+  function saveWeek() {
+    if (!WKROWS.length) { toast('먼저 판매 자료를 올려 주세요'); return; }
+    if (!$('#wkEnd').value) { toast('주 끝 날짜를 넣어 주세요'); return; }
+    var t = weekTotals(), l = weekList();
+    var rec = {
+      id: 'w' + Date.now(),
+      start: $('#wkStart').value || defaultWeek().start,
+      end: $('#wkEnd').value,
+      qty: t.qty, amount: t.amt,
+      items: WKROWS.map(function (r) { return { name: r.name, qty: Number(r.qty) || 0, amount: Number(r.amount) || 0 }; })
+    };
+    var idx = -1;
+    for (var i = 0; i < l.length; i++) if (String(l[i].start) === String(rec.start)) { idx = i; break; }
+    if (idx >= 0) l[idx] = rec; else l.push(rec);
+    l.sort(function (a, b) { return String(a.start) < String(b.start) ? -1 : 1; });
+    if (l.length > 60) l.splice(0, l.length - 60);
+    writeJSON(KEY_WEEK, WEEK);
+    renderWeek(); renderWeekHist(); renderWeekMsg();
+    toast('이번 주 결과를 저장했습니다');
+  }
+  function renderWeekHist() {
+    var l = weekList();
+    var host = $('#wkHist'), spark = $('#wkSpark'), box = $('#wkTrend');
+    if (!l.length) { box.hidden = true; return; }
+    box.hidden = false;
+    var show = l.slice(-8);
+    var max = 0;
+    show.forEach(function (w) { if (Number(w.amount) > max) max = Number(w.amount); });
+    spark.innerHTML = show.map(function (w, i) {
+      var h = max ? Math.max(6, Math.round((Number(w.amount) / max) * 54)) : 6;
+      return '<i style="height:' + h + 'px" class="' + (i === show.length - 1 ? 'hi' : '') + '" title="' + w.start + ' ' + fmt(w.amount) + '원"></i>';
+    }).join('');
+    host.innerHTML = l.slice(-8).reverse().map(function (w) {
+      return '<div class="histline"><b>' + (w.start || '') + ' ~ ' + (w.end || '') + '</b>' +
+        '<span>' + (w.items || []).length + '품목</span><span class="sp"></span>' +
+        '<span>' + fmt(w.qty) + '개</span><span class="amt">' + fmt(w.amount) + '원</span></div>';
+    }).join('');
+  }
+
+  /* ---------------- 주간 체크리스트 ---------------- */
+  var CHECKS = [
+    '판매 상위 5개 품목 재고 확인',
+    '판매 0건 품목(과잉·유통기한) 점검',
+    '단가 인상 품목 거래처 확인',
+    '다음 주 발주량 확정',
+    '원장님 보고'
+  ];
+  function chkKey() { return hospitalName() + '|' + ($('#wkStart').value || 'none'); }
+  function renderChecks() {
+    var st = CHK[chkKey()] || [];
+    $('#wkChecks').innerHTML = CHECKS.map(function (t, i) {
+      var on = !!st[i];
+      return '<label class="ck' + (on ? ' on' : '') + '"><input type="checkbox" data-i="' + i + '"' + (on ? ' checked' : '') + '><span>' + t + '</span></label>';
+    }).join('');
+    $('#wkCheckProg').textContent = st.filter(Boolean).length + ' / ' + CHECKS.length;
+  }
+
+  /* ---------------- 주간 보고 문구 ---------------- */
+  function rangeLabel() {
+    var s = $('#wkStart').value, e = $('#wkEnd').value;
+    if (!s && !e) return '';
+    return dotted(s) + (e ? '~' + dotted(e) : '');
+  }
+  function buildWeekMsg() {
+    var head = '[' + hospitalName() + '] 주간 판매·발주 체크';
+    var range = rangeLabel();
+    if (!WKROWS.length) {
+      return head + '\n\n' + (range ? range + '\n\n' : '') + '이번 주 판매 자료를 아직 올리지 않았습니다. 자료가 들어오면 매출·전주 대비·발주 필요 품목이 여기에 정리됩니다.\n\n- ' + hospitalName();
+    }
+    var t = weekTotals(), prev = prevWeekRec(), parts = [];
+    parts.push((range ? range + ' 기준\n\n' : '') + '총 판매 ' + fmt(t.qty) + '개 · 매출 ' + fmt(t.amt) + '원 · ' + t.cnt + '품목');
+    if (prev && prev.amount) {
+      var d = t.amt - prev.amount, pct = (d / prev.amount) * 100;
+      parts.push('전주 대비 매출 ' + (d >= 0 ? '▲' : '▼') + ' ' + Math.abs(pct).toFixed(1) + '% (' + fmt(prev.amount) + '원 → ' + fmt(t.amt) + '원)');
+    } else {
+      parts.push('전주 대비: 비교할 지난주 자료 없음');
+    }
+    var need = [], zero = [];
+    S.items.forEach(function (it) {
+      var k = nkey(it.name);
+      if (!k) return;
+      var row = pickItem(WKROWS, it.name);
+      var stock = it.stock === '' ? null : Number(it.stock);
+      if (row && Number(row.qty) > 0 && stock != null) {
+        var days = stock / Number(row.qty) * 7;
+        if (days < 7) need.push(it.name + '(' + stock + '개, 약 ' + Math.max(1, Math.round(days)) + '일)');
+      }
+      if (!row && stock != null) zero.push(it.name + '(' + stock + '개)');
+    });
+    if (need.length) parts.push('🔴 발주 필요: ' + need.slice(0, 4).join(', ') + (need.length > 4 ? ' 외 ' + (need.length - 4) + '건' : ''));
+    if (zero.length) parts.push('🟡 판매 0건: ' + zero.slice(0, 4).join(', ') + (zero.length > 4 ? ' 외 ' + (zero.length - 4) + '건' : ''));
+    if (!need.length && !zero.length) parts.push('이번 주 발주 급한 품목은 없습니다.');
+    var tail = '다음 주 발주량 확정해 진행하겠습니다.\n\n- 진심경영멘토 유희진 부원장';
+    var text = head + '\n\n' + parts.join('\n\n') + '\n\n' + tail;
+    if (len(text) > MAXMSG) text = cut(head + '\n\n' + parts.join('\n\n'), MAXMSG - len(tail) - 2) + '\n\n' + tail;
+    return text;
+  }
+  function renderWeekMsg() {
+    var el = $('#wkMsg');
+    if (!el) return;
+    el.value = buildWeekMsg();
+    autoGrow(el);
+    var ci = $('#wkCharInfo');
+    var n = len(el.value);
+    ci.textContent = n + ' / ' + MAXMSG + '자';
+    ci.classList.toggle('over', n > MAXMSG);
+  }
+
   /* ---------------- wire up ---------------- */
   function init() {
     load();
@@ -1459,6 +2805,23 @@
     });
     S.hospitalSaved = S.hospital.trim();
 
+    /* 병원이 바뀌면 사진·판독·주간 표를 비웁니다 (다른 병원 자료가 섞이지 않도록) */
+    hn.addEventListener('change', function () {
+      if (!hn.value.trim()) return;
+      photos = [];
+      ocrRows = [];
+      WKROWS = [];
+      $('#ocrBar').hidden = true;
+      renderPhotos();
+      renderOcrRows();
+      renderHist();
+      renderCmp(null);
+      renderWeek();
+      renderWeekHist();
+      renderChecks();
+      renderWeekMsg();
+    });
+
     /* modes */
     $$('.mode').forEach(function (b) {
       b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
@@ -1479,8 +2842,280 @@
       var t = $('#pasteBox').value;
       if (!t.trim()) { setStatus('bad', '붙여넣은 내용이 없습니다. 전산 재고 표를 복사해 붙여넣어 주세요.'); $('#pasteBox').focus(); return; }
       var p = parseText(t);
-      applyRows(p.rows, p.note, '붙여넣은 표에서');
+      applyRows(p.rows, p.note, '붙여넣은 표에서', '붙여넣기');
     });
+
+    /* ---------- 사진 올리기 + 판독 ---------- */
+    renderPhotos();
+    renderHist();
+    renderCmp(null);
+    $('#aiPrompt').textContent = AI_PROMPT;
+
+    $('#photoBtn').addEventListener('click', function () { $('#photoInput').click(); });
+    $('#camBtn').addEventListener('click', function () { $('#camInput').click(); });
+    function onPhotoPicked(e) {
+      var f = Array.prototype.slice.call(e.target.files || []);
+      e.target.value = '';
+      addPhotoFiles(f).then(function (added) { if (added && added.length) runPurchaseOcr(added); });
+    }
+    $('#photoInput').addEventListener('change', onPhotoPicked);
+    $('#camInput').addEventListener('change', onPhotoPicked);
+
+    $('#photoGrid').addEventListener('click', function (e) {
+      var fig = e.target.closest('.ph');
+      if (!fig) return;
+      var id = fig.getAttribute('data-id'), idx = -1;
+      for (var i = 0; i < photos.length; i++) if (photos[i].id === id) idx = i;
+      if (idx < 0) return;
+      if (e.target.closest('[data-act="delphoto"]')) {
+        photos.splice(idx, 1);
+        renderPhotos();
+        toast('사진을 지웠습니다');
+        return;
+      }
+      openLightbox(idx);
+    });
+    $('#photoStrip').addEventListener('click', function (e) {
+      var fig = e.target.closest('figure');
+      if (!fig) return;
+      var id = fig.getAttribute('data-id'), idx = -1;
+      for (var i = 0; i < photos.length; i++) if (photos[i].id === id) idx = i;
+      if (idx >= 0) openLightbox(idx);
+    });
+    $('#lb').addEventListener('click', function (e) {
+      var act = e.target.getAttribute('data-lb');
+      if (!act) { if (e.target.id === 'lb') closeLightbox(); return; }
+      if (act === 'close') { closeLightbox(); return; }
+      if (lbIndex < 0) return;
+      if (act === 'rot') {
+        photos[lbIndex].rot = ((photos[lbIndex].rot || 0) + 90) % 360;
+        $('#lbImg').style.transform = 'rotate(' + photos[lbIndex].rot + 'deg)';
+        renderPhotos();
+      }
+      if (act === 'del') {
+        photos.splice(lbIndex, 1);
+        closeLightbox();
+        renderPhotos();
+        toast('사진을 지웠습니다');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !$('#lb').hidden) closeLightbox();
+    });
+
+    /* ---------- 판독 결과 표 편집 ---------- */
+    $('#ocrRows').addEventListener('input', function (e) {
+      var row = e.target.closest('.orow');
+      if (!row) return;
+      var i = Number(row.getAttribute('data-i')), r = ocrRows[i];
+      if (!r) return;
+      if (e.target.classList.contains('oname')) r.name = e.target.value;
+      else if (e.target.classList.contains('oqty')) { r.qty = e.target.value === '' ? '' : Number(e.target.value); syncAmount(i); }
+      else if (e.target.classList.contains('oprice')) { r.price = e.target.value === '' ? '' : Number(e.target.value); syncAmount(i); }
+      else if (e.target.classList.contains('oamt')) {
+        r.amount = e.target.value === '' ? '' : Number(e.target.value);
+        if (r.amount !== '' && Number(r.qty) > 0) r.price = Math.round(r.amount / Number(r.qty));
+        var pi = $('#ocrRows .orow[data-i="' + i + '"] .oprice');
+        if (pi && r.price !== '') pi.value = r.price;
+      }
+      paintCmp(i);
+    });
+    $('#ocrRows').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act="delrow"]');
+      if (!b) return;
+      var row = b.closest('.orow');
+      ocrRows.splice(Number(row.getAttribute('data-i')), 1);
+      renderOcrRows();
+    });
+    $('#ocrRows').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || !e.target.classList.contains('oname')) return;
+      e.preventDefault();
+      var row = e.target.closest('.orow');
+      var i = Number(row.getAttribute('data-i'));
+      if (i === ocrRows.length - 1) {
+        ocrRows.push({ name: '', qty: '', price: '', amount: '' });
+        renderOcrRows();
+      }
+      var next = $('#ocrRows .orow[data-i="' + (i + 1) + '"] .oname');
+      if (next) next.focus();
+    });
+    $('#addOcrRow').addEventListener('click', function () {
+      ocrRows.push({ name: '', qty: '', price: '', amount: '' });
+      renderOcrRows();
+      var el = $('#ocrRows .orow:last-child .oname');
+      if (el) el.focus();
+    });
+    $('#manualBtn').addEventListener('click', function () {
+      ocrSource = '직접 입력';
+      ocrRows = [{ name: '', qty: '', price: '', amount: '' }];
+      renderOcrRows();
+      $('#review').hidden = false;
+      var el = $('#ocrRows .orow .oname');
+      if (el) el.focus();
+      toast('표에 직접 적어 주세요 — 엔터로 다음 줄');
+    });
+    $('#applyOcrBtn').addEventListener('click', applyReview);
+    $('#discardOcrBtn').addEventListener('click', function () {
+      ocrRows = [];
+      renderOcrRows();
+      $('#ocrBar').hidden = true;
+      toast('판독 결과를 버렸습니다');
+    });
+
+    /* ---------- 이력 · 엑셀 ---------- */
+    $('#histClearBtn').addEventListener('click', function () {
+      var k = hospitalName();
+      if (!HIST[k] || !HIST[k].length) { toast('지울 이력이 없습니다'); return; }
+      var ok = true;
+      try { ok = window.confirm('이 병원의 사입 이력을 모두 지울까요? 되돌릴 수 없습니다.'); } catch (e2) { ok = true; }
+      if (!ok) return;
+      HIST[k] = [];
+      writeJSON(KEY_HIST, HIST);
+      renderHist();
+      renderCmp(null);
+      renderMsg();
+      toast('사입 이력을 지웠습니다');
+    });
+    $('#xlsxBtn').addEventListener('click', downloadXLSX);
+
+    /* ---------- 주간 판매 ---------- */
+    $('#wkFileBtn').addEventListener('click', function () { $('#wkFileInput').click(); });
+    $('#wkFileInput').addEventListener('change', function (e) {
+      var f = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!f) return;
+      var nm = (f.name || '').toLowerCase();
+      $('#wkStatus').className = 'status';
+      $('#wkStatus').textContent = '판매 자료를 읽는 중입니다…';
+      var done = function (text) {
+        var p = parseSalesText(text);
+        var r = rangeFromText(text);
+        if (r) { $('#wkStart').value = r.start; $('#wkEnd').value = r.end; }
+        else if (!$('#wkStart').value) { var d = defaultWeek(); $('#wkStart').value = d.start; $('#wkEnd').value = d.end; }
+        if (!p.rows.length) { $('#wkStatus').className = 'status bad'; $('#wkStatus').textContent = '판매 표를 읽지 못했습니다. 첫 줄에 품목명·판매수량(또는 매출액)이 있는지 확인해 주세요.'; return; }
+        applyWeek(p.rows, p.note);
+      };
+      if (/\.(xlsx|xls)$/.test(nm)) {
+        loadXLSX().then(function (XLSX) {
+          var fr = new FileReader();
+          fr.onload = function () {
+            try {
+              var wb = XLSX.read(new Uint8Array(fr.result), { type: 'array', cellDates: true });
+              var ws = wb.Sheets[wb.SheetNames[0]];
+              done(XLSX.utils.sheet_to_csv(ws, { blankrows: false }));
+            } catch (er) {
+              $('#wkStatus').className = 'status bad';
+              $('#wkStatus').textContent = '엑셀을 읽지 못했습니다. CSV로 저장해 올리시면 바로 됩니다.';
+            }
+          };
+          fr.readAsArrayBuffer(f);
+        }).catch(function () {
+          $('#wkStatus').className = 'status bad';
+          $('#wkStatus').textContent = '엑셀 부품을 불러오지 못했습니다(인터넷 연결 필요).';
+        });
+        return;
+      }
+      var rd = new FileReader();
+      rd.onload = function () { done(String(rd.result || '')); };
+      rd.readAsText(f, 'utf-8');
+    });
+    $('#wkPhotoBtn').addEventListener('click', function () { $('#wkPhotoInput').click(); });
+    $('#wkPhotoInput').addEventListener('change', function (e) {
+      var files = Array.prototype.slice.call(e.target.files || []);
+      e.target.value = '';
+      if (!files.length) return;
+      if (ocrBusy) { toast('이미 사진을 읽고 있습니다'); return; }
+      ocrBusy = true;
+      $('#wkOcrBar').hidden = false;
+      setBar('#wkOcrTitle', '#wkOcrPct', '#wkOcrFill', 0, '사진 읽는 준비 중…');
+      var list = [];
+      var reads = files.map(function (f) {
+        return new Promise(function (res) {
+          var rd = new FileReader();
+          rd.onload = function () { res(rd.result); };
+          rd.onerror = function () { res(null); };
+          rd.readAsDataURL(f);
+        });
+      });
+      Promise.all(reads).then(function (urls) {
+        list = urls.filter(Boolean).map(function (u) { return { url: u }; });
+        if (!list.length) { ocrBusy = false; toast('이미지 파일만 올릴 수 있습니다'); return; }
+        return ocrPhotos(list, function (p, label) { setBar('#wkOcrTitle', '#wkOcrPct', '#wkOcrFill', p, label); }, 'sales');
+      }).then(function (rows) {
+        ocrBusy = false;
+        if (!rows) return;
+        setBar('#wkOcrTitle', '#wkOcrPct', '#wkOcrFill', 1, '판독 완료 · ' + rows.length + '줄');
+        if (!rows.length) {
+          $('#wkStatus').className = 'status bad';
+          $('#wkStatus').textContent = '사진에서 판매 표를 찾지 못했습니다. 엑셀·CSV로 올리시거나 표를 직접 고쳐 주세요.';
+          return;
+        }
+        var rg = rangeFromText(rows.__text || '');
+        if (rg) { $('#wkStart').value = rg.start; $('#wkEnd').value = rg.end; }
+        var sales = rows.map(function (r) {
+          return { name: r.name, qty: Number(r.qty) || 0, amount: Number(r.amount) || (Number(r.price) && Number(r.qty) ? Number(r.price) * Number(r.qty) : 0), price: Number(r.price) || 0 };
+        });
+        applyWeek(sales, '사진에서 ' + sales.length + '개 품목을 읽었습니다. 숫자는 사진과 대조해 고쳐 주세요.');
+      }).catch(function () {
+        ocrBusy = false;
+        setBar('#wkOcrTitle', '#wkOcrPct', '#wkOcrFill', 0, '자동 판독을 쓸 수 없습니다');
+        $('#wkStatus').className = 'status bad';
+        $('#wkStatus').textContent = '판독 부품을 불러오지 못했습니다(인터넷 연결 필요). 엑셀·CSV로 올리시면 바로 됩니다.';
+      });
+    });
+    $('#wkList').addEventListener('input', function (e) {
+      var row = e.target.closest('.wkrow');
+      if (!row) return;
+      var r = WKROWS[Number(row.getAttribute('data-k'))];
+      if (!r) return;
+      var f = e.target.getAttribute('data-f');
+      if (f === 'name') r.name = e.target.value;
+      else if (f === 'qty') r.qty = e.target.value === '' ? 0 : Number(e.target.value);
+      else if (f === 'amount') r.amount = e.target.value === '' ? 0 : Number(e.target.value);
+    });
+    $('#wkList').addEventListener('change', function () {
+      /* 줄을 고치고 빠져나올 때만 다시 그립니다 (입력 중 포커스가 사라지지 않게) */
+      setTimeout(function () {
+        var ae = document.activeElement;
+        if (!ae || !ae.closest || !ae.closest('#wkList')) renderWeek();
+        renderWeekMsg();
+      }, 0);
+    });
+    $('#wkStart').addEventListener('change', function () { renderWeek(); renderChecks(); renderWeekMsg(); });
+    $('#wkEnd').addEventListener('change', function () { renderWeek(); renderWeekMsg(); });
+    $('#wkSaveBtn').addEventListener('click', function () {
+      if (!$('#wkSaveToggle').checked) { toast('저장을 켜 두면 주차별 추세가 쌓입니다'); saveWeek(); return; }
+      saveWeek();
+    });
+    $('#wkXlsxBtn').addEventListener('click', downloadXLSX);
+    $('#wkChecks').addEventListener('change', function (e) {
+      var i = e.target.getAttribute('data-i');
+      if (i == null) return;
+      var k = chkKey();
+      var arr = CHK[k] || [];
+      arr[Number(i)] = e.target.checked;
+      CHK[k] = arr;
+      writeJSON(KEY_CHK, CHK);
+      renderChecks();
+    });
+    $('#wkCopyBtn').addEventListener('click', function () {
+      var t = $('#wkMsg').value;
+      if (!t.trim()) return;
+      copyText(t).then(function () { toast('복사했습니다 — 카톡에 붙여넣으세요'); })
+        .catch(function () { toast('복사가 안 되면 길게 눌러 직접 복사해 주세요'); });
+    });
+    $('#wkRegenBtn').addEventListener('click', function () { renderWeekMsg(); toast('문구를 새로 만들었습니다'); });
+    $('#wkMsg').addEventListener('input', function () {
+      autoGrow($('#wkMsg'));
+      var n = len($('#wkMsg').value);
+      var ci = $('#wkCharInfo');
+      ci.textContent = n + ' / ' + MAXMSG + '자';
+      ci.classList.toggle('over', n > MAXMSG);
+    });
+    if (!$('#wkStart').value) { var dw = defaultWeek(); $('#wkStart').value = dw.start; $('#wkEnd').value = dw.end; }
+    renderWeekHist();
+    renderChecks();
+    renderWeekMsg();
 
     $('#addBtn').addEventListener('click', addItem);
     $('#clearBtn').addEventListener('click', function () {
@@ -1545,9 +3180,18 @@
 
     /* wipe */
     $('#wipeBtn').addEventListener('click', function () {
-      try { localStorage.removeItem(KEY); } catch (e) {}
+      try {
+        localStorage.removeItem(KEY);
+        localStorage.removeItem(KEY_HIST);
+        localStorage.removeItem(KEY_WEEK);
+        localStorage.removeItem(KEY_CHK);
+      } catch (e) {}
       S = { hospital: '', mode: 'easy', folder: '', items: [], seq: 1 };
+      HIST = {}; WEEK = {}; CHK = {};
       snapshot = null;
+      photos = [];
+      ocrRows = [];
+      WKROWS = [];
       $('#hospitalName').value = '';
       $('#folderUrl').value = '';
       $('#pasteBox').value = '';
@@ -1555,6 +3199,15 @@
       $('#confidTitle').textContent = '🔒 서버 전송 없음 · 우리 병원 기기 안에서만 처리';
       setMode('easy', true);
       render();
+      renderPhotos();
+      renderOcrRows();
+      $('#ocrBar').hidden = true;
+      renderHist();
+      renderCmp(null);
+      renderWeek();
+      renderWeekHist();
+      renderChecks();
+      renderWeekMsg();
       setStatus('', '이 기기에 저장된 정보를 모두 지웠습니다.');
       toast('저장 정보를 모두 지웠습니다');
     });
