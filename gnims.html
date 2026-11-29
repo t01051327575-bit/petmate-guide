@@ -25,7 +25,7 @@
 <meta name="twitter:description" content="마취·진정에 쓴 향정 기록과 NIMS 보고 대기함 — 신고 기한, 보고번호, 월 마감까지 한 화면에서.">
 <meta name="twitter:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
 <link rel="stylesheet" href="assets/g-common.css?v=20261129d">
-<link rel="stylesheet" href="assets/gnims.css?v=20261128f">
+<link rel="stylesheet" href="assets/gnims.css?v=20261130a">
 </head>
 <body data-code="GNIMS">
 <div id="g-top"></div>
@@ -37,8 +37,8 @@
       <span class="eng-chip">마약류통합관리 · 새 칸</span>
     </div>
     <h1>마약류 기록 · 보고</h1>
-    <p>마취·진정에 쓴 향정을 한 줄로 남기면, 보고 대기함이 <b>신고 기한</b>과 <b>보고번호</b>까지 챙겨 줍니다.</p>
-    <div class="marks"><span>사용 기록 대장</span><span>보고 대기함</span><span>월 마감</span></div>
+    <p>마취·진정에 쓴 향정을 한 줄로 남기면, 보고 대기함이 <b>법정 기한</b>과 <b>보고번호</b>까지 챙겨 줍니다.</p>
+    <div class="marks"><span>사용 기록 대장</span><span>법정 기한 D-day</span><span>잔량·폐기</span><span>보고 대기함</span><span>월 마감</span></div>
   </header>
 
   <div class="gn-sum" id="gnSum"></div>
@@ -48,7 +48,8 @@
     <p class="lead">진료 후 향정 업무는 <b>쓴 것을 적는 일</b>과 <b>NIMS에 보고하는 일</b>, 두 가지입니다. 이 칸은 그 두 가지를 한 화면에 모으고, 보고가 빠지지 않게 <b>기한</b>으로 잡아 줍니다.</p>
     <ul class="clean">
       <li>오늘 쓴 향정을 한 줄로 남기면 <b>보고 대기함</b>에 자동으로 쌓입니다.</li>
-      <li><b>페노바비탈정은 3일 안에</b>, 주사제는 <b>관리대장 엑셀</b>로 — 약마다 다른 방식을 화면이 알려 줍니다.</li>
+      <li><b>프로포폴(중점관리대상)은 영업일 7일</b>, 나머지 향정(일반관리대상)은 <b>익월 10일</b>이 법정 기한입니다. 페노바비탈은 병원 규칙으로 <b>3일 안</b>에 — 화면이 더 급한 쪽으로 D-day를 보여 줍니다.</li>
+      <li><b>잔량은 직전 기록에서 자동으로 빼고</b>(같은 약 + 병·봉투 번호), 보관·폐기·소진을 함께 남깁니다.</li>
       <li>보고를 마치면 <b>보고식별번호(년월일-0001)</b>와 <b>처방전발급번호</b>가 규칙대로 붙습니다.</li>
       <li>보고 자체는 이 화면에서 하지 않습니다. NIMS는 <b>공인인증서 로그인</b>이 필요한 별도 시스템입니다.</li>
     </ul>
@@ -57,6 +58,16 @@
   </section>
 
   <div id="gnAlert"></div>
+
+  <div class="gn-law" id="gnLaw">
+    <b>법정 보고 기한</b> — 근거: 마약류 관리에 관한 법률 시행규칙 제21조①
+    <div class="lt">
+      <div class="li"><b>중점관리대상 · 프로포폴</b>취급한 날부터 <em>영업일 7일 이내</em> (취급 당일·토요일·공휴일 제외). 일련번호·제조번호까지 보고합니다.</div>
+      <div class="li"><b>일반관리대상 · 부토판·조레틸·페노바비탈정</b>취급한 달의 <em>다음 달 10일까지</em> (10일이 토·공휴일이면 다음 근무일). 제조번호·유효기한까지 보고합니다.</div>
+      <div class="li"><b>페노바비탈 3일은 병원 안전 규칙</b>법정 기한(익월 10일)보다 먼저 지키는 자체 기준입니다(매뉴얼 p.244). 3일 안에 보고하면 법정 기한도 함께 지켜집니다.</div>
+    </div>
+    <p class="tip">공휴일은 <b>2026·2027 관공서 공휴일</b>만 넣어 계산합니다. 임시공휴일·선거일이 끼면 실제 기한은 더 늘어나니, 화면에 뜨는 D-day를 <b>가장 빠른 쪽</b>으로 보고 여유 있게 처리하세요.</p>
+  </div>
 
   <section class="card" id="ledger">
     <div class="sec-head"><span class="num">2</span><h2>마약류 사용 기록 대장<small>진료 후 그 자리에서 한 줄</small></h2></div>
@@ -70,17 +81,24 @@
         <select id="fSpecies"><option>개</option><option>고양이</option></select>
       </div>
       <div class="field"><label>약명<span class="req">*</span></label><select id="fDrug"></select></div>
+      <div class="field"><label>병·봉투 번호 <span class="hint">잔량 계산 기준</span></label><input id="fBottle" type="text" placeholder="예: A-12"></div>
       <div class="field"><label>사용량 <span class="hint">소수점 2자리까지</span></label>
         <div class="inline">
           <input id="fQty" type="number" step="0.01" min="0" inputmode="decimal" placeholder="예: 0.5">
           <select id="fUnit" style="max-width:96px"></select>
         </div>
       </div>
-      <div class="field"><label>잔량 <span class="hint">병에 남은 양</span></label><input id="fLeft" type="number" step="0.01" min="0" inputmode="decimal" placeholder="예: 9.5"></div>
+      <div class="field"><label>잔량 <span class="hint">병에 남은 양</span></label>
+        <input id="fLeft" type="number" step="0.01" min="0" inputmode="decimal" placeholder="예: 9.5">
+        <p class="fnote" id="fLeftNote">—</p>
+      </div>
+      <div class="field"><label>잔량 처리</label>
+        <select id="fLeftState"></select>
+        <p class="fnote" id="fLeftStateNote">자동 판별 — 잔량을 넣으면 정해집니다</p>
+      </div>
       <div class="field"><label>사용 목적</label><select id="fPurpose"></select></div>
       <div class="field"><label>동물질병명 <span class="hint">수술·처치 이유</span></label><input id="fDisease" type="text" placeholder="예: 스케일링, 혹 제거"></div>
       <div class="field"><label>담당 수의사</label><input id="fVet" type="text" placeholder="예: 장봉환"></div>
-      <div class="field"><label>병·봉투 번호</label><input id="fBottle" type="text" placeholder="예: A-12"></div>
       <div class="field"><label>차트ID <span class="hint">이프렌트 보호자ID (선택)</span></label><input id="fGid" type="text" inputmode="numeric" placeholder="예: 6325"></div>
     </div>
     <p class="tip" id="fRule">—</p>
@@ -120,11 +138,12 @@
     <div class="field" style="max-width:200px"><label>기준 월</label><input id="gnMonth" type="month"></div>
     <div class="btnrow" style="margin-top:2px">
       <button class="btn ghost sm" id="gnCSV" type="button" style="flex:1 1 30%">📥 CSV 25칸</button>
+      <button class="btn ghost sm" id="gnLeftCSV" type="button" style="flex:1 1 30%">📥 잔량 대장</button>
       <button class="btn ghost sm" id="gnCopySum" type="button" style="flex:1 1 30%">📋 요약 복사</button>
       <button class="btn primary sm" id="gnPrint" type="button" style="flex:1 1 30%">🖨 인쇄</button>
     </div>
     <div id="gnMonthOut"></div>
-    <p class="tip"><b>CSV는 NIMS 엑셀과 같은 25칸 순서</b>입니다. 병원 관리대장 엑셀의 <b>1~3번 헤더 줄은 지우지 말고</b>, 4번째 줄부터 붙여 넣으세요(p.252). 미보고 건은 ①·⑪이 비어 있으니 보고 뒤 다시 내보내면 채워집니다.</p>
+    <p class="tip"><b>CSV는 NIMS 엑셀과 같은 25칸 순서</b>입니다. 잔량·처리는 <b>잔량 대장</b>으로 따로 내보내 25칸 서식은 건드리지 않습니다. 병원 관리대장 엑셀의 <b>1~3번 헤더 줄은 지우지 말고</b>, 4번째 줄부터 붙여 넣으세요(p.252). 미보고 건은 ①·⑪이 비어 있으니 보고 뒤 다시 내보내면 채워집니다.</p>
     <div class="callout warn" style="margin-top:10px"><b>이 기기의 기록 비우기</b> — 브라우저 저장 공간이 가득 차거나 PC를 바꿀 때만 씁니다. 먼저 CSV로 내보내 두세요.
       <div class="btnrow" style="margin-top:8px"><button class="btn danger sm" id="gnWipe" type="button">⚠ 기록 모두 지우기</button></div>
     </div>
@@ -132,9 +151,10 @@
 
   <section class="card" id="prod">
     <div class="sec-head"><span class="num">5</span><h2>보고 기본값 · 약별 제품 정보<small>새 병이 들어오면 여기만 고치면 됩니다</small></h2></div>
+    <div id="gnCfgWarn"></div>
     <div class="grid2">
       <div class="field"><label>기본 담당 수의사</label><input type="text" data-cfg="vet" placeholder="예: 장봉환"></div>
-      <div class="field"><label>처방의 면허번호</label><input type="text" data-cfg="lic" inputmode="numeric" placeholder="면허번호"></div>
+      <div class="field"><label>처방의 면허번호 <span class="hint">비면 ⑧번 칸이 빕니다</span></label><input type="text" data-cfg="lic" inputmode="numeric" placeholder="면허번호"></div>
       <div class="field"><label>처방기관코드</label><input type="text" data-cfg="org" placeholder="예: H02195030"></div>
       <div class="field"><label>저장번호</label><input type="text" data-cfg="store" placeholder="예: S0001"></div>
       <div class="field" style="grid-column:1 / -1"><label>⑤ 소유자/관리인 식별번호에 넣을 값</label>
@@ -155,7 +175,7 @@
     <div class="guide">
       <div class="gitem"><div class="no">1</div><div class="b">향정 관리대장 엑셀은 <b>검사실 PC <code>C:\Users\OWNER\Desktop\향정</code></b>에 있습니다. 사용 기록도 여기로 모읍니다.<span class="pg">p.250 · 251</span></div></div>
       <div class="gitem"><div class="no">2</div><div class="b">페노바비탈정을 <b>새로 조제</b>하면 그 자리에서 <b>보호자 주민등록번호</b>를 받아 적습니다.<span class="pg">p.244</span></div></div>
-      <div class="gitem"><div class="no">3</div><div class="b">페노바비탈 신고는 <b>조제카톡방 → 검색란에 “페노” → NIMS에 신고</b>. 반드시 <b>3일 안</b>에 합니다.<span class="pg">p.244</span></div></div>
+      <div class="gitem"><div class="no">3</div><div class="b">페노바비탈 신고는 <b>조제카톡방 → 검색란에 “페노” → NIMS에 신고</b>. 병원 규칙으로 <b>3일 안</b>에 합니다(법정 기한은 익월 10일).<span class="pg">p.244</span></div></div>
       <div class="gitem"><div class="no">4</div><div class="b">부토판주사는 <b>1앰플 기준</b>, 조레틸·프로포폴은 <b>1병에서 사용한 만큼 소수점</b>으로 보고합니다.<span class="pg">p.250 · 253</span></div></div>
       <div class="gitem"><div class="no">5</div><div class="b">프로포폴은 다른 멘트가 없으면 <b>1/2병</b>으로 보고합니다.<span class="pg">p.253</span></div></div>
       <div class="gitem"><div class="no">6</div><div class="b">보고식별번호는 <b>보고한 날 기준 년월일-0001</b> (총 13자리, 띄어쓰기 없이). 처방전발급번호는 <b>같은 번호의 ‘-’를 ‘0’으로</b> 바꾼 13자리입니다.<span class="pg">p.252</span></div></div>
@@ -167,10 +187,10 @@
       <table class="tbl">
         <thead><tr><th>약</th><th>관리구분</th><th>보고 방식</th><th>근거</th></tr></thead>
         <tbody>
-          <tr><td class="l">부토판주사1밀리그램/밀리리터<br><span class="small" style="color:#71858f">(주석산부토파놀)</span></td><td>일반관리대상</td><td class="l">1앰플 기준으로 투약보고</td><td>p.250</td></tr>
-          <tr><td class="l">조레틸50주사(동물용)<br><span class="small" style="color:#71858f">(145.5mg)</span></td><td>일반관리대상</td><td class="l">1병에서 사용한 만큼 소수점으로</td><td>p.250</td></tr>
-          <tr><td class="l">프리폴-엔시티주(프로포폴)<br><span class="small" style="color:#71858f">(20ml)</span></td><td>중점관리대상</td><td class="l">다른 멘트 없으면 1/2병 · 사용한 만큼 소수점</td><td>p.250 · 253</td></tr>
-          <tr><td class="l">하나페노바르비탈정<br><span class="small" style="color:#71858f">(30mg)</span></td><td>일반관리대상</td><td class="l"><b class="red">3일 내 신고</b> · 총처방량 = 실제 사용한 알약 개수 · 화면에서 직접</td><td>p.244 · 247</td></tr>
+          <tr><td class="l">부토판주사1밀리그램/밀리리터<br><span class="small" style="color:#71858f">(주석산부토파놀)</span></td><td>일반관리대상<br><span class="small" style="color:#71858f">익월 10일</span></td><td class="l">1앰플 기준으로 투약보고</td><td>p.250</td></tr>
+          <tr><td class="l">조레틸50주사(동물용)<br><span class="small" style="color:#71858f">(145.5mg)</span></td><td>일반관리대상<br><span class="small" style="color:#71858f">익월 10일</span></td><td class="l">1병에서 사용한 만큼 소수점으로</td><td>p.250</td></tr>
+          <tr><td class="l">프리폴-엔시티주(프로포폴)<br><span class="small" style="color:#71858f">(20ml)</span></td><td>중점관리대상<br><span class="small" style="color:#71858f">영업일 7일</span></td><td class="l">다른 멘트 없으면 1/2병 · 사용한 만큼 소수점</td><td>p.250 · 253</td></tr>
+          <tr><td class="l">하나페노바르비탈정<br><span class="small" style="color:#71858f">(30mg)</span></td><td>일반관리대상<br><span class="small" style="color:#71858f">익월 10일</span></td><td class="l"><b class="red">병원 규칙 3일 내</b> · 총처방량 = 실제 사용한 알약 개수 · 화면에서 직접</td><td>p.244 · 247</td></tr>
         </tbody>
       </table>
     </div>
@@ -199,7 +219,7 @@
       <li>이 칸은 <b>기록·보고 준비</b>를 돕는 도구입니다. 진단·처방·투약 판단을 대신하지 않습니다.</li>
       <li>보고 내용은 <b>원장님 확인 후</b> NIMS에 올립니다. 이 화면에서 NIMS로 자동 전송되지 않습니다.</li>
       <li>주민등록번호와 사용 기록은 <b>이 기기 브라우저(localStorage)</b>에만 저장됩니다. 공용 PC에서는 쓰고 나서 <b>CSV로 내보낸 뒤 기록을 비우세요</b>.</li>
-      <li>기한 표시(D-day)는 매뉴얼에 적힌 <b>페노바비탈 3일</b>만 근거가 있습니다. 주사제는 기한이 적혀 있지 않아 <b>경과일만</b> 표시합니다.</li>
+      <li>기한 표시(D-day)는 <b>법정 기한</b>(프로포폴 영업일 7일 · 일반관리대상 익월 10일)과 <b>병원 안전 규칙</b>(페노바비탈 3일) 중 <b>더 급한 쪽</b>으로 보여 줍니다. 공휴일은 2026·2027 관공서 공휴일만 반영합니다.</li>
     </ul>
   </section>
 
@@ -219,7 +239,7 @@
 </div>
 
 <script src="assets/g-common.js?v=20261129d"></script>
-<script src="assets/gnims.js?v=20261128f"></script>
+<script src="assets/gnims.js?v=20261130a"></script>
 <script src="assets/pwa.js?v=20261128a"></script>
 </body>
 </html>

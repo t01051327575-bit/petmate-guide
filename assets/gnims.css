@@ -158,6 +158,43 @@
 .btnrow.wrap{display:flex;flex-wrap:wrap;gap:7px}
 .btnrow.wrap .btn{flex:1 1 46%}
 
+/* ---------- 법정 기한 안내 ---------- */
+.gn-law{
+  border:1px solid var(--line);background:var(--bg);border-radius:16px;
+  padding:12px 13px;margin:0 0 12px;font-size:12px;color:var(--ink-soft);
+}
+.gn-law > b{display:block;font-size:12.5px;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+.gn-law .lt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gn-law .li{
+  flex:1 1 100%;border:1px solid var(--line);background:#fff;border-radius:12px;
+  padding:8px 10px;font-size:12px;line-height:1.55;
+}
+.gn-law .li b{display:block;font-size:12px;font-weight:900;color:var(--brand-d);margin-bottom:2px}
+.gn-law .li em{font-style:normal;font-weight:900;color:var(--danger);background:#fff4f2;border-radius:5px;padding:0 4px}
+.gn-law .tip{margin-top:7px}
+
+/* ---------- 누락 배지 ---------- */
+.gn-chip{
+  display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:2px 8px;
+  font-size:10.5px;font-weight:800;line-height:1.6;white-space:nowrap;
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+}
+.gn-chip.bad{background:#fff1ef;border-color:#f2cfc9;color:var(--danger)}
+.gn-chip.ok{background:#f1fbf6;border-color:#d5eddf;color:var(--ok)}
+.gn-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.pcard .ph .gn-badges{margin:0 0 0 auto}
+.qcard .qmiss{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.qcard .qdue{font-size:11.5px;font-weight:800;color:var(--ink-soft);margin-top:7px}
+.qcard .qdue b{color:var(--brand-d);font-variant-numeric:tabular-nums}
+
+/* ---------- 잔량 자동 계산 ---------- */
+.fnote{font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.5;margin:5px 0 0}
+.fnote b{color:var(--brand-d);font-weight:900}
+.fnote.warn{color:var(--danger)}
+.fnote.warn b{color:var(--danger)}
+.gn-tbl .lft{display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-top:2px;white-space:nowrap}
+.gn-tbl .lft.dump{color:var(--danger)}
+
 @media (max-width:380px){
   .pcard .g4{grid-template-columns:1fr}
   .mstat{grid-template-columns:1fr}
