@@ -276,6 +276,12 @@
   .pitem.on{color:var(--mint-d);font-weight:800;background:#f1faf8}
   .pitem .sp{flex:0 0 auto;font-size:11px}
   .pitem .auto{color:var(--mint-d);font-weight:800}
+  .pgroup{
+    margin:10px 0 2px;padding-top:8px;border-top:1px dashed #d9eaea;
+    font-size:11.2px;font-weight:800;color:var(--mint-d);letter-spacing:-.02em;
+  }
+  .pitem.blog{background:#fbfdff}
+  .pitem.blog .sp{font-size:12px}
   .pnone{padding:10px 3px;font-size:12.4px;color:var(--muted)}
 
   .pv-note{margin:8px 2px 0;font-size:11.6px;color:var(--muted);line-height:1.55}
@@ -425,8 +431,49 @@
   .xlsxbtn:active{transform:translateY(1px)}
   .xlsxbtn[disabled]{opacity:.55;cursor:default}
   .xlsxbtn .opt{font-weight:600;color:var(--muted);font-size:11px;margin-left:2px}
-  .xlsxstatus{margin-top:7px;font-size:11.4px;color:var(--muted);line-height:1.55}
+  .xlsxstatus{margin-top:7px;font-size:11.4px;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}
   .xlsxstatus b{display:inline;font-size:inherit;color:var(--mint-d)}
+
+  /* ---------- 1단계 ①-2 · 우리 병원 네이버 블로그 ---------- */
+  .mat .tag.w2{
+    width:auto;min-width:24px;padding:0 7px;border-radius:999px;
+    font-size:10.5px;letter-spacing:-.02em;background:var(--mint-l);
+  }
+  .mat.blogmat{background:linear-gradient(180deg,#fbfdfd,#f8fcfb)}
+  .blogrow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:9px}
+  #blogInput{
+    flex:1 1 190px;min-width:0;font-family:inherit;font-size:13.4px;font-weight:700;color:var(--ink);
+    background:#fff;border:1.5px solid #d8e7e7;border-radius:11px;padding:9px 11px;outline:none;
+    -webkit-appearance:none;transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  #blogInput:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgba(15,157,143,.12)}
+  #blogInput::placeholder{color:#a6b8bc;font-weight:500}
+  .blogpaste{
+    margin-top:9px;border:1px dashed #cfe3e0;border-radius:12px;
+    background:#f8fcfb;padding:10px 11px;
+  }
+  .blogpaste .bhint{margin:0 0 7px;font-size:11.4px;color:var(--muted);line-height:1.58}
+  .blogpaste .bhint b{display:inline;font-size:inherit;color:var(--mint-d)}
+  .blogpaste textarea{
+    width:100%;display:block;resize:vertical;min-height:98px;
+    font-family:inherit;font-size:12.6px;line-height:1.6;color:var(--ink);
+    background:#fff;border:1.5px solid #d8e7e7;border-radius:10px;padding:9px 10px;
+    outline:none;-webkit-appearance:none;
+  }
+  .blogpaste textarea:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgba(15,157,143,.12)}
+
+  /* 결과 · 링크 고르기 (펫메이트 카드 / 우리 블로그 글 / 둘 다) */
+  .outmode{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;width:100%}
+  .outmode .lbl{font-size:11.4px;font-weight:700;color:var(--muted)}
+  .outmode button{
+    display:inline-flex;align-items:center;gap:4px;background:#fff;border:1.5px solid #d8e7e7;color:var(--ink-soft);
+    font-family:inherit;font-size:11.4px;font-weight:700;line-height:1;padding:7px 10px;border-radius:999px;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .outmode button:active{transform:translateY(1px)}
+  .outmode button.on{border-color:var(--mint);color:var(--mint-d);background:var(--mint-l);box-shadow:0 0 0 3px rgba(15,157,143,.1)}
+  .blogpick{margin-top:6px;font-size:11.4px;color:var(--muted);line-height:1.55;width:100%;overflow-wrap:anywhere}
+  .blogpick b{display:inline;font-size:inherit;color:var(--mint-d)}
 
   /* ===================== 프라이버시 배지 ===================== */
   .privacy{
@@ -504,7 +551,7 @@
   <div class="privacy">
     <div class="ptxt" id="confidBox">
       <strong class="ptitle" id="confidTitle">🔒 우리 병원 내부 전용 · 자료 외부 유출 금지</strong>
-      <span class="psub">🔒 서버 전송 없음 · 우리 병원 기기 안에서만 처리돼요. 코멘트·차트·올린 파일 내용은 저장되지 않고 창을 닫으면 바로 사라집니다. 이 기기에 저장되는 건 병원 이름과 우리 병원 엑셀 카드 목록뿐이에요.</span>
+      <span class="psub">🔒 서버 전송 없음 · 우리 병원 기기 안에서만 처리돼요. 코멘트·차트·올린 파일 내용은 저장되지 않고 창을 닫으면 바로 사라집니다. 이 기기에 저장되는 건 병원 이름·슬로건·배경 색, 우리 병원 엑셀 카드 목록, 연결한 네이버 블로그 주소와 글 제목·링크뿐이에요.</span>
       <span class="prule">이 페이지의 진료 코멘트·차트·보호자 안내는 해당 병원 내부 업무 전용입니다. 화면 캡처, 개인 메신저/SNS 전송, 파일 무단 반출 등 외부 유출을 금지합니다. (입력 내용은 서버로 전송되지 않으며 창을 닫으면 사라집니다.)</span>
     </div>
     <button type="button" class="wipe" id="wipeBtn">🗑️ 이 기기 저장 정보 모두 지우기</button>
@@ -515,8 +562,8 @@
     <div class="step-head">
       <div class="num">1</div>
       <div>
-        <h2>준비 자료 2가지</h2>
-        <span class="hint">병원 이름만 적고, 이 두 가지만 있으면 됩니다. 30초면 모입니다.</span>
+        <h2>준비 자료 2가지 <span style="font-size:12.5px;font-weight:700;color:var(--muted)">(+선택 ①-2)</span></h2>
+        <span class="hint">병원 이름만 적고, 이 두 가지만 있으면 됩니다. 30초면 모입니다. 네이버 블로그는 ①-2에서 선택으로 연결해요.</span>
       </div>
     </div>
     <div class="step-body">
@@ -567,6 +614,38 @@
           <input type="file" id="xlsxInput" accept=".xlsx,.xls,.csv" hidden>
         </div>
       </div>
+
+      <div class="mat blogmat" id="blogMat">
+        <div class="tag w2">①-2</div>
+        <div class="txt">
+          <b>우리 병원 네이버 블로그 연결 <span class="opt">(선택)</span></b>
+          <p>블로그 주소를 넣으면 <b style="display:inline;font-size:inherit">최근 글 50개</b>를 자동으로 불러와, 코멘트와 가장 잘 맞는 <b style="display:inline;font-size:inherit">우리 블로그 글</b>을 펫메이트 카드 대신(또는 함께) 보내 드려요.</p>
+
+          <div class="blogrow">
+            <input type="text" id="blogInput" maxlength="120" autocomplete="off" spellcheck="false" inputmode="url"
+                   placeholder="blog.naver.com/아이디  또는  아이디만" aria-label="우리 병원 네이버 블로그 주소 또는 아이디">
+            <button type="button" class="xlsxbtn" id="blogLoadBtn">🔄 글 목록 불러오기</button>
+          </div>
+          <div class="blogrow">
+            <button type="button" class="xlsxbtn" id="blogPasteBtn">📋 목록 붙여넣기</button>
+            <button type="button" class="xlsxbtn" id="blogFileBtn">📄 파일 올리기 <span class="opt">(.xlsx·.txt)</span></button>
+            <button type="button" class="reset" id="blogReset" hidden>연결 해제</button>
+          </div>
+          <div class="xlsxstatus" id="blogStatus"></div>
+
+          <div class="blogpaste" id="blogPasteBox" hidden>
+            <p class="bhint">네이버 블로그 관리 → 글 목록에서 <b>제목과 주소</b>를 복사해 한 줄에 하나씩 붙여넣으세요. <b>주소만</b> 넣어도 되고, 엑셀(.xlsx) 파일도 그대로 올릴 수 있어요.</p>
+            <textarea id="blogPasteInput" rows="5" spellcheck="false" autocomplete="off"
+              placeholder="예)&#10;노령견이 소파에 오르기 어려울 때 살펴볼 3가지 | https://blog.naver.com/goodpet7119/224496988982&#10;https://blog.naver.com/goodpet7119/224496988982"></textarea>
+            <div class="blogrow">
+              <button type="button" class="xlsxbtn" id="blogPasteApply">이 목록으로 연결</button>
+              <button type="button" class="reset" id="blogPasteCancel">닫기</button>
+            </div>
+          </div>
+          <input type="file" id="blogFileInput" accept=".xlsx,.xls,.csv,.txt,.tsv,.md" hidden>
+        </div>
+      </div>
+
       <div class="mat">
         <div class="tag">②</div>
         <div class="txt">
@@ -652,6 +731,15 @@
           <input type="search" id="cardSearch" placeholder="증상·질환으로 찾기 (예: 구토, 슬개골, 신장)" autocomplete="off">
           <div class="picker-list" id="pickerList"></div>
         </div>
+
+        <div class="outmode" id="outMode" hidden>
+          <span class="lbl">보낼 링크</span>
+          <button type="button" data-mode="auto" class="on">✨ 자동</button>
+          <button type="button" data-mode="pet">🐾 펫메이트</button>
+          <button type="button" data-mode="blog">📝 우리 블로그</button>
+          <button type="button" data-mode="both">🔗 둘 다</button>
+        </div>
+        <p class="blogpick" id="blogPickNote" hidden></p>
 
         <p class="pv-note" id="pvNote" hidden></p>
         <button type="button" class="pv-copy" id="copyMsg">📋 문구 복사하기</button>
@@ -1502,6 +1590,7 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
   /* ---------- 저장소 도우미 (사생활 보호 모드 · file:// 에서도 안전) ---------- */
   var HOSP_KEY      = 'petmate_hospital';        /* 이 기기에 마지막으로 쓴 병원 이름 */
   var CARDS_KEY_PFX = 'petmate_cards::';         /* 병원 이름별로 분리 저장 (petmate_cards::<병원명>) */
+  var BLOG_KEY_PFX  = 'petmate_blog::';          /* 병원별 네이버 블로그 글 목록 (petmate_blog::<병원명>) */
   var activeHospital = '';                       /* 지금 화면에 열려 있는 병원 */
 
   function lsGet(k){
@@ -1676,6 +1765,8 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
     entries = [];
     made = false;
     manualCard = null;
+    manualBlog = null;
+    outMode = 'auto';
     lastMsg = '';
     hideJsonWarn();
     clearFile();
@@ -1687,6 +1778,8 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
     if (pvText) pvText.innerHTML = '';
     if (whoami){ whoami.textContent = ''; whoami.hidden = true; }
     if (pvNote){ pvNote.textContent = ''; pvNote.hidden = true; }
+    if (blogPickNote){ blogPickNote.textContent = ''; blogPickNote.hidden = true; }
+    if (outModeEl){ outModeEl.hidden = true; }
     if (badge) badge.textContent = '0자 / 300자 미만';
     if (matchTag) matchTag.textContent = '🔗 자동으로 고른 펫메이트 카드';
     if (copyMsg){
@@ -1704,6 +1797,7 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
       if (hn) hn.hidden = true;             /* 이름을 바꾸면 안내는 사라진다 */
       resetWorkspace();                     /* 타 병원 코멘트·파일·결과 즉시 삭제 */
       loadCardsFor(now);                    /* 이 병원 칸에 저장된 카드만 읽어 온다 */
+      loadBlogFor(now);                     /* 이 병원 칸에 저장된 블로그 연결만 */
       loadProfileFor(now);                  /* 이 병원에 저장된 슬로건·배경 색 */
     }
     syncHospital();
@@ -2389,6 +2483,423 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
     showToast('이 병원 칸에 저장된 엑셀 카드를 지우고 기본 목록으로 되돌렸어요.', '↩️');
   });
 
+  /* ===================== ①-2 우리 병원 네이버 블로그 ===================== */
+  var BLOGS   = [];          /* 지금 연결된 우리 병원 블로그 글 [{ t, u, g }] */
+  var blogInfo = null;       /* { id, src:'rss'|'paste'|'file' } */
+  var BLOG_MAX = 3000;
+
+  var blogInputEl   = document.getElementById('blogInput');
+  var blogLoadBtn   = document.getElementById('blogLoadBtn');
+  var blogPasteBtn  = document.getElementById('blogPasteBtn');
+  var blogFileBtn   = document.getElementById('blogFileBtn');
+  var blogResetBtn  = document.getElementById('blogReset');
+  var blogStatusEl  = document.getElementById('blogStatus');
+  var blogPasteBox  = document.getElementById('blogPasteBox');
+  var blogPasteTa   = document.getElementById('blogPasteInput');
+  var blogPasteApply= document.getElementById('blogPasteApply');
+  var blogPasteCancel = document.getElementById('blogPasteCancel');
+  var blogFileInput = document.getElementById('blogFileInput');
+
+  function blogKeyFor(name){
+    var n = cleanHospital(name);
+    return n ? BLOG_KEY_PFX + n : '';
+  }
+
+  /* blog.naver.com/아이디 · 아이디.blog.me · PostList.naver?blogId=아이디 · 아이디 → 아이디 */
+  function blogIdFrom(v){
+    var s = String(v || '').trim();
+    if (!s) return '';
+    var m = s.match(/[?&]blogId=([A-Za-z0-9_.-]{2,40})/i);
+    if (m) return m[1];
+    s = s.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/^m\./i, '');
+    s = s.split(/[?#]/)[0].replace(/\/+$/, '');
+    m = s.match(/^(?:blog\.naver\.com|blog\.me|naver\.com\/blog)\/([A-Za-z0-9_.-]{2,40})/i);
+    if (m) return m[1];
+    m = s.match(/^([A-Za-z0-9_.-]{2,40})\.blog\.me$/i);
+    if (m) return m[1];
+    m = s.match(/^@?([A-Za-z0-9_-]{2,40})$/);
+    if (m) return m[1];
+    return '';
+  }
+
+  /* RSS 링크에 붙는 추적 파라미터만 떼어 낸다 */
+  function cleanPostUrl(u){
+    u = String(u || '').trim().replace(/&amp;/g, '&');
+    var i = u.indexOf('?');
+    if (i < 0) return u;
+    var base = u.slice(0, i);
+    var q = u.slice(i + 1).split('&').filter(function(p){
+      return p && !/^(fromRss=true|trackingCode=rss)$/i.test(p);
+    });
+    return q.length ? base + '?' + q.join('&') : base;
+  }
+
+  function addPost(list, seen, t, u, g){
+    t = String(t || '').replace(/\s+/g, ' ').trim().slice(0, 160);
+    u = cleanPostUrl(u);
+    if (!/^https?:\/\//i.test(u)) return;
+    if (seen[u]) return;
+    seen[u] = 1;
+    list.push({ t: t, u: u, g: String(g || '').replace(/\s+/g, ' ').slice(0, 200) });
+  }
+
+  /* RSS XML → 글 목록 */
+  function postsFromRssXml(txt){
+    var out = [], seen = {}, i;
+    try {
+      if (typeof DOMParser !== 'undefined'){
+        var doc = new DOMParser().parseFromString(txt, 'text/xml');
+        var its = doc.getElementsByTagName('item');
+        for (i = 0; i < its.length; i++){
+          var it = its[i];
+          var val = function(tag){
+            var el = it.getElementsByTagName(tag)[0];
+            return el ? (el.textContent || '') : '';
+          };
+          addPost(out, seen, val('title'), val('link') || val('guid'), val('tag') + ',' + val('category'));
+        }
+      }
+    } catch(e){}
+    if (!out.length){                       /* XML 파서가 없거나 실패하면 정규식으로 한 번 더 */
+      var re = /<item>([\s\S]*?)<\/item>/g, m;
+      while ((m = re.exec(txt))){
+        var b = m[1];
+        var gt = (b.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/) || [])[1] || '';
+        var gu = (b.match(/<link>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/link>/) || [])[1] || '';
+        var gg = (b.match(/<tag>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/tag>/) || [])[1] || '';
+        addPost(out, seen, gt, gu, gg);
+      }
+    }
+    return out;
+  }
+
+  /* rss2json 응답(JSON) → 글 목록 */
+  function postsFromRss2Json(json){
+    var out = [], seen = {};
+    ((json && json.items) || []).forEach(function(it){
+      addPost(out, seen, it.title, it.link || it.guid, (it.categories || []).join(','));
+    });
+    return out;
+  }
+
+  /* 붙여넣기·파일 한 줄 → { 제목, 주소 } :  제목 | 주소 / 제목\t주소 / 주소만 */
+  function parsePostLine(L){
+    L = String(L || '').replace(/\u00a0/g, ' ').trim();
+    if (!L) return null;
+    var m = L.match(/https?:\/\/[^\s|,\t"'<>]+/);
+    var u = m ? m[0] : '';
+    if (!u){
+      var m2 = L.match(/(?:m\.)?blog\.naver\.com\/[A-Za-z0-9_.-]+\/\d{5,}/);
+      if (m2) u = 'https://' + m2[0].replace(/^m\./, '');
+    }
+    if (!u) return null;
+    u = cleanPostUrl(u.replace(/^http:\/\//i, 'https://'));
+    var t = L.replace(m ? m[0] : u, ' ')
+             .replace(/\[?\s*네이버\s*블로그\s*\]?/g, ' ')
+             .replace(/^[\s|,\t·•\-–:]+|[\s|,\t·•\-–:]+$/g, '')
+             .replace(/\s+/g, ' ').trim();
+    return { t: t.slice(0, 160), u: u, g: '' };
+  }
+
+  function postsFromText(txt){
+    var out = [], seen = {};
+    String(txt || '').replace(/\r\n?/g, '\n').split('\n').forEach(function(line){
+      var p = parsePostLine(line);
+      if (p) addPost(out, seen, p.t, p.u, '');
+    });
+    return out;
+  }
+
+  function postsFromWorkbook(wb){
+    var out = [], seen = {};
+    var names = (wb && wb.SheetNames) || [];
+    names.forEach(function(n){
+      var ws = wb.Sheets && wb.Sheets[n];
+      if (!ws) return;
+      var rows = [];
+      try { rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', blankrows: false }); }
+      catch(e){ return; }
+      rows.forEach(function(r){
+        if (!r || !r.length) return;
+        var line = r.map(function(x){ return String(x == null ? '' : x); }).join(' | ');
+        var p = parsePostLine(line);
+        if (p) addPost(out, seen, p.t, p.u, '');
+      });
+    });
+    return out;
+  }
+
+  /* CORS를 막는 곳을 위해 응답을 한 번에 받아 오는 도우미 */
+  function grabBlog(url, cb){
+    if (typeof fetch !== 'function'){ cb(false, '', 'nofetch'); return; }
+    var done = false, ctl = null, timer = null;
+    function fin(ok, body){
+      if (done) return; done = true;
+      if (timer) clearTimeout(timer);
+      cb(ok, body, '');
+    }
+    try {
+      if (typeof AbortController !== 'undefined'){ ctl = new AbortController(); }
+      timer = setTimeout(function(){ try { if (ctl) ctl.abort(); } catch(e){} fin(false, ''); }, 12000);
+      fetch(url, { mode:'cors', credentials:'omit', cache:'no-store', signal: ctl ? ctl.signal : undefined })
+        .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+        .then(function(t){ fin(true, t); })
+        .catch(function(){ fin(false, ''); });
+    } catch(e){ fin(false, ''); }
+  }
+
+  /* 네이버 RSS는 브라우저 직접 접속(CORS)을 막아 두므로 여러 길을 차례로 시도한다 */
+  function loadBlogRss(id, cb){
+    var enc = encodeURIComponent('https://rss.blog.naver.com/' + id + '.xml');
+    var tries = [
+      'https://api.rss2json.com/v1/api.json?rss_url=' + enc + '&count=50',
+      'https://api.allorigins.win/raw?url=' + enc,
+      'https://api.codetabs.com/v1/proxy?quest=' + enc,
+      'https://rss.blog.naver.com/' + id + '.xml'
+    ];
+    var i = 0;
+    function next(){
+      if (i >= tries.length){ cb(null, ''); return; }
+      grabBlog(tries[i++], function(ok, body){
+        if (!ok){ next(); return; }
+        var posts = [];
+        try {
+          if (/^\s*\{/.test(body)) posts = postsFromRss2Json(JSON.parse(body));
+          else posts = postsFromRssXml(body);
+        } catch(e){ posts = []; }
+        if (posts.length) cb(posts, 'rss');
+        else next();
+      });
+    }
+    next();
+  }
+
+  function renderBlogStatus(mode){
+    if (!blogStatusEl) return;
+    if (!blogInfo || !BLOGS.length){
+      blogStatusEl.innerHTML = '아직 연결된 블로그가 없어요 — <b>기본 내장 카드 ' + CARDS.length + '개</b>로 그대로 동작합니다.';
+      if (blogResetBtn) blogResetBtn.hidden = true;
+      return;
+    }
+    var src = blogInfo.src === 'paste' ? '붙여넣은 목록' : blogInfo.src === 'file' ? '올린 파일' : '네이버 RSS';
+    var out = '📝 <b>' + esc(blogInfo.id || '블로그') + '</b> · 글 <b>' + BLOGS.length + '</b>개 연결됨 (' + src + ')';
+    if (mode === 'memory') out += ' — 저장 공간이 부족해 이번 화면에서만 적용됐어요.';
+    else if (cardsKeyFor(hospitalName())) out += ' — 「' + esc(hospitalName()) + '」 칸에만 저장돼요(서버 전송 없음).';
+    else out += ' — 병원 이름을 적으면 다음에도 그대로 불러옵니다.';
+    blogStatusEl.innerHTML = out;
+    if (blogResetBtn) blogResetBtn.hidden = false;
+  }
+
+  function saveBlog(){
+    var key = blogKeyFor(hospitalName());
+    if (!key || !BLOGS.length) return false;
+    var rows = BLOGS.slice(0, BLOG_MAX).map(function(p){ return [p.t, p.u, p.g || '']; });
+    return lsSet(key, JSON.stringify({
+      id: (blogInfo && blogInfo.id) || '',
+      src: (blogInfo && blogInfo.src) || 'paste',
+      at: Date.now(),
+      posts: rows
+    }));
+  }
+
+  function readBlog(name){
+    var key = blogKeyFor(name);
+    if (!key) return null;
+    var raw = lsGet(key);
+    if (!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      var list = [], seen = {};
+      ((o && o.posts) || []).forEach(function(r){
+        if (!r) return;
+        addPost(list, seen, r[0], r[1], r[2]);
+      });
+      if (!list.length) return null;
+      return { list: list, info: { id: (o && o.id) || '', src: (o && o.src) || 'rss' } };
+    } catch(e){ return null; }
+  }
+
+  function closeBlogPaste(){
+    if (blogPasteBox) blogPasteBox.hidden = true;
+    if (blogPasteTa) blogPasteTa.value = '';
+  }
+  function openBlogPaste(){
+    if (!blogPasteBox) return;
+    blogPasteBox.hidden = false;
+    try { blogPasteBox.scrollIntoView({ behavior:'smooth', block:'center' }); } catch(e){}
+    setTimeout(function(){ try { blogPasteTa.focus(); } catch(e){} }, 260);
+  }
+
+  function applyBlogList(list, info){
+    BLOGS = (list || []).slice(0, BLOG_MAX);
+    blogInfo = info || null;
+    if (blogInputEl && blogInfo && blogInfo.id) blogInputEl.value = blogInfo.id;
+    manualBlog = null;
+    current = null;
+    outMode = 'auto';
+    var saved = saveBlog();
+    renderBlogStatus(saved ? 'saved' : 'memory');
+    if (made) renderResult();
+    if (picker && !picker.hidden) renderPicker();
+    return saved;
+  }
+
+  /* 병원 이름별 저장분 — 다른 병원 블로그는 절대 불러오지 않는다 */
+  function loadBlogFor(name){
+    var got = readBlog(name);
+    BLOGS = got ? got.list : [];
+    blogInfo = got ? got.info : null;
+    manualBlog = null;
+    outMode = 'auto';
+    if (blogInputEl) blogInputEl.value = (blogInfo && blogInfo.id) || '';
+    closeBlogPaste();
+    renderBlogStatus('saved');
+  }
+
+  /* ---------- 코멘트 ↔ 블로그 글 매칭 ---------- */
+  var BLOG_STOP = {
+    '오늘':1,'어제':1,'내일':1,'에서':1,'으로':1,'까지':1,'부터':1,'하고':1,'있음':1,'없음':1,
+    '합니다':1,'습니다':1,'드립니다':1,'정도':1,'경우':1,'때문':1,'그리고':1,'하지만':1,'관련':1,
+    '보호자':1,'환자':1,'내원':1,'진료':1,'결과':1,'안내':1,'확인':1,'시행':1,'완료':1,'예정':1,
+    '없어요':1,'있어요':1,'했어요':1,'입니다':1,'그대로':1,'다시':1
+  };
+  function blogTokens(txt){
+    var out = [], seen = {};
+    (String(txt || '').match(/[가-힣]{2,}|[A-Za-z]{3,}/g) || []).forEach(function(w){
+      var k = w.toLowerCase();
+      if (BLOG_STOP[k] || seen[k]) return;
+      seen[k] = 1; out.push(k);
+    });
+    return out.slice(0, 30);
+  }
+  function blogScorePost(p, active, toks, sp, rank){
+    var title = norm(p.t || ''), tags = norm(p.g || '');
+    var s = 0, why = [];
+    active.forEach(function(t){
+      if (title.indexOf(t) >= 0) { s += 10; if (why.indexOf(t) < 0) why.push(t); }
+      else if (tags.indexOf(t) >= 0) { s += 6; if (why.indexOf(t) < 0) why.push(t); }
+    });
+    toks.forEach(function(t){
+      if (t.length < 2 || title.indexOf(t) < 0 || why.indexOf(t) >= 0) return;
+      s += t.length >= 3 ? 5 : 2.5;
+      if (why.length < 6) why.push(t);
+    });
+    if (s <= 0) return null;
+    var tSp = detectSpecies(p.t || '');
+    if (tSp && sp && tSp !== sp) s *= 0.12;
+    else if (tSp && sp && tSp === sp) s *= 1.05;
+    s *= 1 + 0.1 * (1 - Math.min(1, rank / 50));     /* 최근 글을 살짝 우대 */
+    return { s: s, why: why };
+  }
+  function blogCandidates(comment, active){
+    if (!BLOGS.length) return [];
+    var sp = detectSpecies(comment || '');
+    var toks = blogTokens(comment || '');
+    var out = [];
+    BLOGS.forEach(function(p, i){
+      var r = blogScorePost(p, active || [], toks, sp, i);
+      if (r) out.push({ post: p, s: r.s, why: r.why });
+    });
+    out.sort(function(a, b){ return b.s - a.s || (a.post.t.length - b.post.t.length); });
+    return out;
+  }
+
+  /* ---------- ①-2 버튼 ---------- */
+  if (blogLoadBtn) blogLoadBtn.addEventListener('click', function(){
+    var id = blogIdFrom(blogInputEl ? blogInputEl.value : '');
+    if (!id){
+      showToast('블로그 주소를 확인해 주세요. 예) blog.naver.com/goodpet7119 또는 goodpet7119', '⚠️');
+      if (blogInputEl) blogInputEl.focus();
+      return;
+    }
+    if (blogInputEl) blogInputEl.value = id;
+    blogLoadBtn.disabled = true;
+    if (blogStatusEl) blogStatusEl.innerHTML = '📝 <b>' + esc(id) + '</b> 블로그 글을 불러오는 중이에요… (최대 10초)';
+    loadBlogRss(id, function(posts){
+      blogLoadBtn.disabled = false;
+      if (!posts || !posts.length){
+        renderBlogStatus('saved');
+        if (blogStatusEl) blogStatusEl.innerHTML =
+          '😥 자동으로는 못 불러왔어요. 네이버가 브라우저 직접 조회를 막아 두는 경우가 많아요. ' +
+          '<b>[📋 목록 붙여넣기]</b>로 글 제목·주소를 한 번만 넣어 두면 그대로 쓸 수 있어요.';
+        openBlogPaste();
+        showToast('블로그 글을 자동으로 못 불러왔어요. 목록을 붙여넣어 주세요.', '⚠️');
+        return;
+      }
+      applyBlogList(posts, { id: id, src: 'rss' });
+      closeBlogPaste();
+      showToast('우리 블로그 글 ' + posts.length + '개를 연결했어요.', '📝');
+    });
+  });
+  if (blogInputEl) blogInputEl.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); if (blogLoadBtn) blogLoadBtn.click(); }
+  });
+
+  if (blogPasteBtn) blogPasteBtn.addEventListener('click', function(){
+    if (blogPasteBox && !blogPasteBox.hidden){ closeBlogPaste(); return; }
+    openBlogPaste();
+  });
+  if (blogPasteCancel) blogPasteCancel.addEventListener('click', closeBlogPaste);
+  if (blogPasteApply) blogPasteApply.addEventListener('click', function(){
+    var list = postsFromText(blogPasteTa ? blogPasteTa.value : '');
+    if (!list.length){
+      showToast('「제목 | 주소」 형식으로 한 줄에 하나씩 넣어 주세요.', '⚠️');
+      if (blogPasteTa) blogPasteTa.focus();
+      return;
+    }
+    var id = blogIdFrom(blogInputEl ? blogInputEl.value : '') || blogIdFrom(list[0].u);
+    applyBlogList(list, { id: id, src: 'paste' });
+    closeBlogPaste();
+    showToast('우리 블로그 글 ' + list.length + '개를 연결했어요.', '📝');
+  });
+
+  if (blogFileBtn) blogFileBtn.addEventListener('click', function(){ if (blogFileInput) blogFileInput.click(); });
+  if (blogFileInput) blogFileInput.addEventListener('change', function(){
+    var f = blogFileInput.files && blogFileInput.files[0];
+    blogFileInput.value = '';
+    if (!f) return;
+    var nm = (f.name || '').toLowerCase();
+    var finish = function(list){
+      if (!list || !list.length){
+        showToast('파일에서 글 목록(제목·주소)을 찾지 못했어요.', '⚠️');
+        return;
+      }
+      var id = blogIdFrom(blogInputEl ? blogInputEl.value : '') || blogIdFrom(list[0].u);
+      applyBlogList(list, { id: id, src: 'file' });
+      showToast('우리 블로그 글 ' + list.length + '개를 연결했어요.', '📝');
+    };
+    if (/\.(xlsx|xls|csv)$/.test(nm)){
+      loadSheetJS(function(ok){
+        if (!ok){ showToast('엑셀 기능을 불러오지 못했어요(인터넷 연결 확인). .txt로도 올릴 수 있어요.', '⚠️'); return; }
+        var fr = new FileReader();
+        fr.onload = function(){
+          var list = [];
+          try { list = postsFromWorkbook(XLSX.read(new Uint8Array(fr.result), { type:'array' })); } catch(e){ list = []; }
+          finish(list);
+        };
+        fr.onerror = function(){ showToast('파일을 읽지 못했어요. 다시 시도해 주세요.', '⚠️'); };
+        fr.readAsArrayBuffer(f);
+      });
+    } else {
+      var fr2 = new FileReader();
+      fr2.onload = function(){ finish(postsFromText(String(fr2.result || ''))); };
+      fr2.onerror = function(){ showToast('파일을 읽지 못했어요. 다시 시도해 주세요.', '⚠️'); };
+      fr2.readAsText(f, 'utf-8');
+    }
+  });
+
+  if (blogResetBtn) blogResetBtn.addEventListener('click', function(){
+    var key = blogKeyFor(hospitalName());
+    if (key) lsDel(key);
+    BLOGS = []; blogInfo = null; manualBlog = null; current = null; outMode = 'auto';
+    if (blogInputEl) blogInputEl.value = '';
+    closeBlogPaste();
+    renderBlogStatus('default');
+    if (made) renderResult();
+    if (picker && !picker.hidden) renderPicker();
+    showToast('이 병원 칸의 블로그 연결을 해제했어요.', '↩️');
+  });
+
   var TOPICS = [
     ['pancreas',   ['췌장'], ['췌장'], []],
     ['seizure',    ['발작','경련'], ['발작','경련'], []],
@@ -2510,12 +3021,12 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
     }
     return { sp: sp, terms: trig.map(function(t){ return t[0]; }), active: active, list: list };
   }
-  function autoPick(comment){
-    var a = analyse(comment);
+  function autoPick(comment, pre){
+    var a = pre || analyse(comment);
     if (a.list.length){
-      return { card: a.list[0].card, why: a.list[0].why, active: a.active, sp: a.sp, list: a.list, auto: true };
+      return { card: a.list[0].card, why: a.list[0].why, active: a.active, sp: a.sp, list: a.list, auto: true, score: a.list[0].s };
     }
-    return { card: byUrl[FALLBACK_URL] || CARDS[0], why: [], active: [], sp: a.sp, list: a.list, auto: true, fallback: true };
+    return { card: byUrl[FALLBACK_URL] || CARDS[0], why: [], active: a.active, sp: a.sp, list: a.list, auto: true, fallback: true, score: 0 };
   }
 
   /* ===================== 문구 조립 ===================== */
@@ -2764,7 +3275,11 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
     var head = '안녕하세요, ' + (o.name ? o.name + ' 보호자님 ' : '보호자님 ') + o.emoji + '\n' +
                (o.hospital || hospitalLine());
     var linkLine = '💛 ' + (o.pet ? o.pet + '에게 ' : '') + '도움이 되는 건강 정보도 함께 보내드려요 👇';
-    var tail = linkLine + '\n' + o.url;
+    var blogLine = '📝 ' + (o.pet ? o.pet + '에게 ' : '') + '도움이 될 만한 우리 병원 블로그 글도 있어요 👇';
+    var tail;
+    if (o.url && o.blogUrl) tail = linkLine + '\n' + o.url + '\n\n' + blogLine + '\n' + o.blogUrl;
+    else if (o.blogUrl) tail = blogLine + '\n' + o.blogUrl;
+    else tail = linkLine + '\n' + (o.url || '');
     var closing = '궁금하신 점은 언제든 편하게 연락 주세요.';
     var cheer = o.cheer || '';            /* 응원 한 줄 */
     var body = o.body, msg, trimmed = false, dropped = '';
@@ -2811,10 +3326,14 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
   var copyMsg   = document.getElementById('copyMsg');
 
   var manualCard = null;
+  var manualBlog = null;       /* 직접 고른 우리 블로그 글 */
+  var outMode = 'auto';        /* auto | pet | blog | both */
   var current = null;
   var made = false;
   var lastMsg = '';
   var cTimer = null;
+  var outModeEl   = document.getElementById('outMode');
+  var blogPickNote= document.getElementById('blogPickNote');
 
   function esc(s){ return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
@@ -2860,13 +3379,32 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
 
   function renderResult(){
     var memo = memoText();
+    var ana = analyse(memo);
     var pick;
     if (manualCard){
-      pick = { card: manualCard, why: [], sp: detectSpecies(memo), list: current ? current.list : [], auto: false };
+      pick = { card: manualCard, why: [], sp: detectSpecies(memo), list: ana.list, auto: false, score: 0 };
     } else {
-      pick = autoPick(memo);
+      pick = autoPick(memo, ana);
     }
+
+    /* 우리 병원 블로그 글 후보 (코멘트와 제목·태그가 맞는 순서) */
+    var bCands = BLOGS.length ? blogCandidates(memo, ana.active) : [];
+    var bPick = manualBlog ? { post: manualBlog, s: 0, why: [], manual: true } : (bCands.length ? bCands[0] : null);
+
+    var mode = outMode;
+    if (!BLOGS.length) mode = 'pet';
+    if (mode === 'blog' && !bPick) mode = 'pet';
+    if (mode === 'both' && !bPick) mode = 'pet';
+    /* 자동: 코멘트와 제목이 잘 맞는 우리 블로그 글이 있으면 블로그 글, 아니면 펫메이트 카드 */
+    if (mode === 'auto') mode = (!manualCard && bPick && !bPick.manual && bPick.s >= 10) ? 'blog' : 'pet';
+    var useBlog = (mode === 'blog' || mode === 'both') && !!bPick;
+
     current = pick;
+    current.blogList = bCands;
+    current.bPick = bPick;
+    current.mode = mode;
+    current.blogUrl = useBlog ? bPick.post.u : '';
+    current.cardUrl = (mode === 'blog') ? '' : pick.card.u;
 
     var body = tidyBody(stripNameLines(memo));
     if (body) body = '오늘 진료 결과 안내드립니다.\n' + body;
@@ -2876,7 +3414,8 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
       body: body,
       name: nm.guardian,
       pet: nm.pet,
-      url: pick.card.u,
+      url: current.cardUrl,
+      blogUrl: current.blogUrl,
       emoji: emojiFor(pick.sp, pick.card),
       hospital: hospitalLine(),
       cheer: cheerLine(nm.pet)
@@ -2893,7 +3432,13 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
       whoami.textContent = '👤 이름을 못 찾아 「보호자님」으로 시작했어요. 코멘트에 「릴리 ( 이원정 님 )」처럼 적으면 자동으로 들어갑니다.';
     }
 
-    pvText.innerHTML = esc(out.msg).split(esc(pick.card.u)).join('<span class="lnk">' + esc(pick.card.u) + '</span>');
+    var html = esc(out.msg);
+    [current.cardUrl, current.blogUrl].forEach(function(u){
+      if (!u) return;
+      var e = esc(u);
+      if (html.indexOf(e) >= 0) html = html.split(e).join('<span class="lnk">' + e + '</span>');
+    });
+    pvText.innerHTML = html;
     var n = charLen(out.msg);
     badge.textContent = n + '자 / 300자 미만';
     badge.className = 'cnt-badge' + (n >= 300 ? ' over' : n > 282 ? ' tight' : '');
@@ -2904,7 +3449,13 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
     pvNote.hidden = !notes.length;
     pvNote.textContent = notes.join(' ');
 
-    if (!pick.auto){
+    /* 링크 출처 안내 */
+    if (mode === 'blog'){
+      matchTag.textContent = '📝 우리 블로그 글 ' + (bPick.manual ? '직접 고름' : '자동 선택') +
+        (bPick.why && bPick.why.length ? ' · ' + bPick.why.slice(0, 3).join(' · ') : '');
+    } else if (mode === 'both'){
+      matchTag.textContent = '🔗 펫메이트 카드 + 📝 우리 블로그 글 함께';
+    } else if (!pick.auto){
       matchTag.textContent = '🔗 직접 고른 카드';
     } else if (pick.fallback){
       matchTag.textContent = '🔗 증상을 못 찾아 기본 카드로 골랐어요';
@@ -2913,12 +3464,33 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
     } else {
       matchTag.textContent = '🔗 자동으로 고른 펫메이트 카드';
     }
+
+    /* 링크 고르기 버튼 */
+    if (outModeEl){
+      outModeEl.hidden = !BLOGS.length;
+      Array.prototype.forEach.call(outModeEl.querySelectorAll('button[data-mode]'), function(b){
+        b.classList.toggle('on', b.getAttribute('data-mode') === outMode);
+      });
+    }
+    if (blogPickNote){
+      if (!BLOGS.length){
+        blogPickNote.hidden = true;
+      } else {
+        var bn = '📝 ';
+        if (bPick && bPick.post.t) bn += '지금 고른 우리 블로그 글 — ' + bPick.post.t;
+        else if (bPick) bn += '지금 고른 우리 블로그 글 — ' + bPick.post.u;
+        else bn += '코멘트와 잘 맞는 우리 블로그 글을 못 찾았어요. 「다른 카드로 바꾸기」에서 블로그 글을 직접 고를 수 있어요.';
+        blogPickNote.innerHTML = bn;
+        blogPickNote.hidden = false;
+      }
+    }
     if (!picker.hidden) renderPicker();
   }
 
   function renderPicker(){
     var q = norm(searchIn.value);
     var items = [], seen = {};
+    var bItems = [], bSeen = {};
     if (q){
       var tn = [], gn = [];
       CARDS.forEach(function(c){
@@ -2927,17 +3499,29 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
         else if (norm(c.g).indexOf(q) >= 0){ gn.push(c); seen[c.u] = 1; }
       });
       items = tn.concat(gn).slice(0, 40);
+      BLOGS.forEach(function(p){
+        if (!p.t || bSeen[p.u]) return;
+        if (norm(p.t).indexOf(q) >= 0 || norm(p.g || '').indexOf(q) >= 0){ bSeen[p.u] = 1; bItems.push(p); }
+      });
+      bItems = bItems.slice(0, 15);
     } else if (current && current.list && current.list.length){
       current.list.slice(0, 20).forEach(function(x){ if (!seen[x.card.u]) { items.push(x.card); seen[x.card.u] = 1; } });
     } else {
       items = CARDS.slice(0, 20);
     }
+    if (!q){
+      var cb = (current && current.blogList) ? current.blogList : [];
+      cb.slice(0, 6).forEach(function(x){
+        if (bSeen[x.post.u]) return;
+        bSeen[x.post.u] = 1; bItems.push(x.post);
+      });
+    }
 
     var html = '';
-    if (manualCard){
+    if (manualCard || manualBlog){
       html += '<button type="button" class="pitem" data-auto="1"><span class="sp">✨</span><span class="auto">자동으로 다시 고르기</span></button>';
     }
-    if (!items.length){
+    if (!items.length && !bItems.length){
       html += '<div class="pnone">찾는 카드가 없어요. 다른 말로 검색해 보세요.</div>';
     }
     items.forEach(function(c, i){
@@ -2946,8 +3530,18 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
       html += '<button type="button" class="pitem' + on + '" data-i="' + i + '">' +
               '<span class="sp">' + sp + '</span><span>' + esc(c.t) + '</span></button>';
     });
+    if (bItems.length){
+      html += '<div class="pgroup">📝 우리 병원 블로그 글</div>';
+      bItems.forEach(function(p, i){
+        var on = (manualBlog && manualBlog.u === p.u) ? ' on' : '';
+        var label = p.t || p.u;
+        html += '<button type="button" class="pitem blog' + on + '" data-b="' + i + '">' +
+                '<span class="sp">📝</span><span>' + esc(label) + '</span></button>';
+      });
+    }
     pickerList.innerHTML = html;
     pickerList.__items = items;
+    pickerList.__blogs = bItems;
   }
 
   /* ---- 복사 공통 ---- */
@@ -3035,15 +3629,31 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
     }
   });
   searchIn.addEventListener('input', renderPicker);
+
+  /* ---- 보낼 링크 고르기 (자동 / 펫메이트 / 우리 블로그 / 둘 다) ---- */
+  if (outModeEl) outModeEl.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('button[data-mode]') : null;
+    if (!b) return;
+    outMode = b.getAttribute('data-mode') || 'auto';
+    if (outMode === 'pet' || outMode === 'auto') manualBlog = null;
+    renderResult();
+  });
   pickerList.addEventListener('click', function(e){
     var btn = e.target.closest ? e.target.closest('.pitem') : null;
     if (!btn) return;
+    var bi = btn.getAttribute('data-b');
     if (btn.getAttribute('data-auto') === '1'){
       manualCard = null;
+      manualBlog = null;
+      outMode = BLOGS.length ? 'auto' : 'pet';
+    } else if (bi != null){
+      var blist = pickerList.__blogs || [];
+      var bp = blist[parseInt(bi, 10)];
+      if (bp){ manualBlog = bp; manualCard = null; outMode = 'blog'; }
     } else {
       var i = parseInt(btn.getAttribute('data-i'), 10);
       var list = pickerList.__items || [];
-      if (list[i]) manualCard = list[i];
+      if (list[i]){ manualCard = list[i]; manualBlog = null; }
     }
     picker.hidden = true;
     swapBtn.textContent = '다른 카드로 바꾸기 ▾';
@@ -3075,7 +3685,7 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
       for (var i = 0; i < n; i++){
         var k = window.localStorage.key(i);
         if (!k) continue;
-        if (k === HOSP_KEY || k.indexOf(CARDS_KEY_PFX) === 0 || k.indexOf(PROFILE_KEY_PFX) === 0) keys.push(k);
+        if (k === HOSP_KEY || k.indexOf(CARDS_KEY_PFX) === 0 || k.indexOf(PROFILE_KEY_PFX) === 0 || k.indexOf(BLOG_KEY_PFX) === 0) keys.push(k);
       }
     } catch(e){}
     keys.forEach(lsDel);
@@ -3089,6 +3699,7 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
     activeHospital = hospitalName();
     loadCardsFor(activeHospital);
     applyTheme(null);                    /* 기본(민트)에서 시작 */
+    loadBlogFor(activeHospital);         /* 이 병원에 저장된 네이버 블로그 연결 */
     loadProfileFor(activeHospital);      /* 저장된 슬로건·배경 색이 있으면 입힌다 */
     syncHospital();
 
@@ -3152,6 +3763,10 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
       activeHospital = '';
       customCards = null; customName = '';
       setCards(DEFAULT_CARDS);
+      BLOGS = []; blogInfo = null; manualBlog = null; outMode = 'auto';
+      if (blogInputEl) blogInputEl.value = '';
+      closeBlogPaste();
+      renderBlogStatus('default');
       resetWorkspace();
       if (slogInput) slogInput.value = '';
       applyTheme(null);
