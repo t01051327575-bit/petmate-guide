@@ -2590,7 +2590,7 @@
       w: Math.max(12, (x1 - nx + 5) / sc),
       h: Math.max(8, ((y1 - top) + lineH * 0.35) / sc)
     };
-    var cv = prepCanvas(img, nrect, Math.min(2400, Math.max(1200, Math.round(nrect.w * 6))), { sharp: 1, contrast: 1.2, amt: 0.75 });
+    var cv = prepCanvas(img, nrect, Math.min(2400, Math.max(1200, Math.round(nrect.w * 6))), { contrast: 1.3 });
     var csc = cv.width / nrect.w;
     if (prog) prog(0.5, '품목명을 다시 읽는 중…');
     return setPsm(6).then(function () { return recognizeWith(cv, null); }).then(function (rr) {
