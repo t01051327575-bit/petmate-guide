@@ -2187,6 +2187,10 @@
         if(!ocrRows.length) ocrRows = [emptyOcrRow()];
         renderOcrRows();
         toast('읽은 줄이 없습니다 — 사진을 다시 찍거나 직접 입력해 주세요');
+        setTimeout(function(){
+          var f = document.querySelector('#ocrRows .oname');
+          if(f) f.focus({ preventScroll: true });
+        }, 350);
       }
       $('#review').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
