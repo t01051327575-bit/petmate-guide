@@ -25,6 +25,26 @@
 <meta name="twitter:description" content="굿모닝펫 GON — 개원 스토리와 진심 철학, 오픈 3·3·3 개원 체크, 투어 클래스·퀴즈, 언론 보도 사례와 병원 소개 문구를 한 장에.">
 <meta name="twitter:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
 <link rel="stylesheet" href="assets/g-common.css?v=20261129d">
+<style>
+  /* 이 페이지 전용 — 실제 오픈 수술실 사진 */
+  figure.surg{
+    margin:16px 0 0;padding:0;background:#fff;border:1px solid var(--line);
+    border-radius:14px;overflow:hidden;
+  }
+  figure.surg .ph{position:relative;line-height:0;background:#eef2f5}
+  figure.surg img{
+    display:block;width:100%;height:auto;aspect-ratio:4 / 3;object-fit:cover;object-position:50% 46%;
+  }
+  figure.surg .tag{
+    position:absolute;left:11px;bottom:11px;display:inline-flex;align-items:center;gap:5px;
+    padding:4px 9px;border-radius:999px;background:rgba(16,31,49,.72);color:#fff;
+    font-size:10.5px;font-weight:700;letter-spacing:.02em;line-height:1.4;
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  }
+  figure.surg .tag::before{content:"";width:5px;height:5px;border-radius:50%;background:#7FE3C9;flex:none}
+  figure.surg figcaption{padding:10px 13px 11px;font-size:12.3px;color:var(--muted);line-height:1.7}
+  figure.surg figcaption b{color:var(--ink-soft);font-weight:700}
+</style>
 </head>
 <body data-code="GON">
 <div id="g-top"></div>
@@ -135,6 +155,18 @@
     </table>
     <p class="note">인원과 시간은 진료 사이에 도는 것을 기준으로 잡은 권장값입니다. 우리 병원 진료 시간(월·화·수 09:00–12:00, 비대기 08:30–11:00)에 맞춰 조정하세요.</p>
     <div class="callout"><b>투어가 남기는 것 —</b> 병원 안을 한 번 걸어 본 보호자는 “아이가 안에서 혼자 있다”는 불안이 줄어듭니다. 설명이 아니라 눈으로 보는 것이라, 입원·수술을 앞둔 보호자에게는 그 전에 한 번 보여 주는 것이 가장 효과가 큽니다.</div>
+
+    <figure class="surg">
+      <div class="ph">
+        <img src="assets/img/open-surgery-room.jpg"
+             srcset="assets/img/open-surgery-room-700.jpg 700w, assets/img/open-surgery-room.jpg 1400w"
+             sizes="(min-width:760px) 726px, 100vw"
+             width="1400" height="1050" loading="lazy" decoding="async"
+             alt="유리창 너머로 보이는 굿모닝펫동물병원 오픈 수술실 — '최첨단 오픈 수술실 OPERATION ROOM' 문구 아래 무영등과 수술 현미경, 마취 모니터가 있고 장봉환 대표원장이 집도하고 있습니다">
+        <span class="tag">실제 수술실</span>
+      </div>
+      <figcaption>동선의 <b>처치실·수술실 문 앞</b>에서 보는 방입니다. 사진은 유리창 너머에서 촬영한 실제 오픈 수술실입니다.</figcaption>
+    </figure>
 
     <h3>퀴즈 — 함께하게 만들기</h3>
     <ul class="clean">

@@ -510,15 +510,42 @@ body.scrolled .menu-btn span { background: var(--navy); }
 }
 
 .open-surgery {
-  background: var(--mint-soft);
-  border-left: 2px solid var(--mint);
-  border-radius: 0 var(--r) var(--r) 0;
-  padding: 18px 20px;
+  margin: 30px 0 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
 }
+.os-photo { position: relative; background: var(--ivory-3); }
+.os-photo img {
+  width: 100%; height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover; object-position: 50% 46%;
+}
+.os-badge {
+  position: absolute; left: 12px; bottom: 12px;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px 4px 9px;
+  border-radius: 999px;
+  background: rgba(16,31,49,.72);
+  color: #fff; font-size: 10.5px; font-weight: 600;
+  letter-spacing: .02em; line-height: 1.4;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.os-badge::before {
+  content: ""; width: 5px; height: 5px; border-radius: 50%;
+  background: #7FE3C9; flex: none;
+}
+.os-body { padding: 16px 18px 18px; }
 .open-surgery p { margin: 0; font-size: 14px; line-height: 1.8; color: #2C453F; }
 .os-tag {
   font-size: 11px !important; letter-spacing: .16em; text-transform: uppercase;
   color: var(--mint) !important; margin-bottom: 6px !important; font-weight: 600;
+}
+.open-surgery .os-meta {
+  margin-top: 8px !important;
+  font-size: 11.5px !important; line-height: 1.6 !important;
+  color: var(--muted) !important;
 }
 .open-surgery strong { color: var(--navy); }
 
