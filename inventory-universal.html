@@ -2916,7 +2916,7 @@
       renderOcrRows();
       setBar('#ocrTitle', '#ocrPct', '#ocrFill', 1, '사진 판독 완료 · ' + rows.length + '줄');
       var junk = rows.__junk || 0;
-      var weak = rows.filter(function (r) { return !/[가-힣A-Za-z]{2,}/.test(String(r.name || '')); }).length;
+      var weak = rows.filter(function (r) { return !/[가-힣]{2,}/.test(String(r.name || '')); }).length;
       $('#ocrNote').innerHTML = '읽은 결과는 <b>100% 정확하지 않습니다</b>. 사진과 대조해 숫자만 고쳐 주세요.' +
         (junk ? ' <b>주소·사업자·합계 줄 ' + junk + '개는 품목에서 뺐습니다.</b>' : '') +
         (weak ? ' <b>품목명 ' + weak + '줄은 글씨가 작아 일부만 읽혔습니다</b> — 이름 칸을 직접 고쳐 주세요.' : '');
