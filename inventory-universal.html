@@ -2110,16 +2110,80 @@
     if (!/^[\d,]+(\.\d+)?(원|개|EA|ea|Box|BOX)?$/.test(t) || !/\d/.test(t)) return null;
     return parseNumTok(t);
   }
+  var OCR_SKIP = /합\s*계|총\s*계|총\s*액|소\s*계|부가세|세액|공급가|거래\s*명세|명세서|청구서|영수증|사업자|대표자|주소|전화|일자|날짜|품\s*목\s*명|수량\s*단가/;
+  var OCR_NUM = /^[\d,]+(\.\d+)?(원|개|EA|ea|Box|BOX)?$/;
+
+  /* 숫자들을 칸 순서(왼쪽→오른쪽)로 받아 수량·단가·금액을 정합니다 */
+  function assignNums(nums, sales) {
+    var qty = '', price = '', amount = '';
+    if (nums.length >= 3) {
+      qty = nums[0]; price = nums[1]; amount = nums[nums.length - 1];
+      if (qty > 0 && amount > 0 && Math.abs(price * qty - amount) > Math.max(amount * 0.06, 50)) {
+        if (amount >= price && amount / qty >= 1) price = Math.round(amount / qty);
+      }
+    } else if (nums.length === 2) {
+      qty = nums[0];
+      if (sales) amount = nums[1];
+      else if (nums[1] >= 1000) price = nums[1];
+      else amount = nums[1];
+    } else if (nums.length === 1) {
+      qty = nums[0];
+    }
+    if (amount === '' && price !== '' && qty > 0) amount = price * qty;
+    if (price === '' && amount !== '' && qty > 0) price = Math.round(amount / qty);
+    /* 수량이 999를 넘으면 수량이 아니라 금액·단가를 잘못 잡은 것 → 수량은 비워 둡니다 */
+    if (qty > 999) {
+      if (nums.length >= 2) { price = nums[0]; amount = nums[1]; }
+      else { amount = qty; price = ''; }
+      qty = '';
+    }
+    return { qty: qty, price: price, amount: amount };
+  }
+
+  /* 글자 위치(바운딩 박스)로 칸을 나눕니다 — 칸 사이 빈칸이 무너져도 순서는 지켜집니다 */
+  function rowsFromOcrData(d, mode) {
+    var sales = (mode === 'sales');
+    var lines = (d && d.lines) || [];
+    var usable = 0;
+    for (var i = 0; i < lines.length; i++) if (lines[i].words && lines[i].words.length) { usable++; break; }
+    if (!usable) return rowsFromOcrText((d && d.text) || '', mode);
+
+    var out = [];
+    lines.forEach(function (ln) {
+      var ws = (ln.words || []).filter(function (w) { return w.text && String(w.text).trim(); });
+      if (!ws.length) return;
+      var lineText = ws.map(function (w) { return String(w.text).trim(); }).join(' ');
+      if (OCR_SKIP.test(lineText)) return;
+      var nums = [], nameParts = [];
+      ws.forEach(function (w) {
+        var t = String(w.text).trim().replace(/[₩￦]/g, '');
+        if (OCR_NUM.test(t) && /\d/.test(t)) {
+          var v = parseNumTok(t);
+          if (v != null) { nums.push({ v: v, x: (w.bbox && w.bbox.x0) || 0 }); return; }
+        }
+        nameParts.push({ t: t, x: (w.bbox && w.bbox.x0) || 0 });
+      });
+      if (!nameParts.length || !nums.length) return;
+      nameParts.sort(function (a, b) { return a.x - b.x; });
+      nums.sort(function (a, b) { return a.x - b.x; });
+      var name = nameParts.map(function (n) { return n.t; }).join(' ')
+        .replace(/^[\s\d.)\-·*]+/, '').replace(/[.)·*\-]+$/, '').trim();
+      if (name.length < 2) return;
+      var a = assignNums(nums.map(function (n) { return n.v; }), sales);
+      out.push({ name: name.slice(0, 60), qty: a.qty, price: a.price, amount: a.amount });
+    });
+    if (!out.length) return rowsFromOcrText((d && d.text) || '', mode);
+    return out;
+  }
+
   function rowsFromOcrText(text, mode) {
     var sales = (mode === 'sales');
     var out = [];
-    var SKIP = /합\s*계|총\s*계|총\s*액|소\s*계|부가세|세액|공급가|거래\s*명세|명세서|청구서|영수증|사업자|대표자|주소|전화|일자|날짜|품\s*목\s*명|수량\s*단가/;
     String(text || '').replace(/\r/g, '').split('\n').forEach(function (raw) {
       var line = raw.replace(/[|│┃]/g, ' ').replace(/\t/g, '  ').replace(/ {3,}/g, '  ').trim();
       if (line.replace(/\s/g, '').length < 3) return;
-      if (SKIP.test(line)) return;
+      if (OCR_SKIP.test(line)) return;
       var name = '', nums = [];
-      // 표로 인식된 경우: 칸 사이가 넓게 벌어집니다 → 2칸 이상 공백으로 나눔
       var cells = line.split(/\s{2,}/).map(function (c) { return c.trim(); }).filter(function (c) { return c !== ''; });
       if (cells.length >= 3) {
         name = cells[0];
@@ -2129,12 +2193,11 @@
         }
       }
       if (!name || !nums.length) {
-        // 공백이 고르게 접힌 경우: 토큰으로 나눠 이름과 숫자를 가름
         var toks = line.replace(/\s+/g, ' ').split(' '), nameToks = [], seenNum = false;
         nums = [];
         toks.forEach(function (tk) {
           var clean = tk.replace(/[₩￦]/g, '');
-          if (/^[\d,]+(\.\d+)?(원|개|EA|ea|Box|BOX)?$/.test(clean) && /\d/.test(clean)) {
+          if (OCR_NUM.test(clean) && /\d/.test(clean)) {
             var n = parseNumTok(clean);
             if (n != null) { nums.push(n); seenNum = true; return; }
           }
@@ -2145,31 +2208,12 @@
       name = String(name).replace(/^[\s\d.)\-·*]+/, '').replace(/[.)·*\-]+$/, '').trim();
       if (name.length < 2 || !nums.length) return;
       if (/^[\d,.\-]+$/.test(name)) return;
-      var qty = '', price = '', amount = '';
-      if (nums.length >= 3) {
-        qty = nums[0]; price = nums[1]; amount = nums[nums.length - 1];
-        if (qty > 0 && amount > 0 && Math.abs(price * qty - amount) > Math.max(amount * 0.06, 50)) {
-          if (amount >= price && amount / qty >= 1) price = Math.round(amount / qty);
-        }
-      } else if (nums.length === 2) {
-        qty = nums[0];
-        if (sales) {
-          /* 판매표: 품목·수량·매출액 → 두 번째 숫자는 금액 */
-          amount = nums[1];
-        } else if (nums[1] >= 1000) {
-          price = nums[1];
-        } else {
-          amount = nums[1];
-        }
-      } else {
-        qty = nums[0];
-      }
-      if (amount === '' && price !== '' && qty > 0) amount = price * qty;
-      if (price === '' && amount !== '' && qty > 0) price = Math.round(amount / qty);
-      out.push({ name: name.slice(0, 60), qty: qty, price: price, amount: amount });
+      var a = assignNums(nums, sales);
+      out.push({ name: name.slice(0, 60), qty: a.qty, price: a.price, amount: a.amount });
     });
     return out;
   }
+
   function mergeRows(base, add) {
     add.forEach(function (r) {
       var k = nkey(r.name), hit = null;
