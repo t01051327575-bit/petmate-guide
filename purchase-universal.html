@@ -262,7 +262,12 @@
     border:1px solid #D9E2D6;border-radius:11px;padding:10px 12px;
   }
   .field input:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(42,81,69,.12)}
-  .field .unit{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:3px}
+  .field .unit{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.5}
+  .vatseg{display:inline-flex;margin-top:7px;border:1px solid #CFDFCF;border-radius:9px;overflow:hidden;background:#fff}
+  .vatseg button{font:inherit;font-size:11.8px;font-weight:700;color:var(--ink-soft);background:#fff;border:none;padding:6px 10px;cursor:pointer;line-height:1.2}
+  .vatseg button + button{border-left:1px solid #DFE8DC}
+  .vatseg button.on{background:var(--mint);color:#fff}
+  .vatseg button:active{transform:translateY(1px)}
 
   .diffbar{
     margin-top:11px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;
@@ -273,7 +278,9 @@
   .diffbar .dlb{font-size:12.2px;font-weight:700;color:var(--ink-soft)}
   .diffbar .vl{font-size:19px;font-weight:800;letter-spacing:-.4px;color:var(--mint-d)}
   .diffbar.ng .vl{color:var(--danger)}
-  .diffbar .calc{font-size:12.2px;font-weight:600;color:var(--ink-soft);margin-left:auto}
+  .diffbar .calc{font-size:12.2px;font-weight:600;color:var(--ink-soft);margin-left:auto;display:flex;flex-direction:column;gap:2px;align-items:flex-end;text-align:right}
+  .diffbar .calc b{font-weight:800;color:var(--ink)}
+  .diffbar .calc .sm{font-size:11.2px;color:var(--muted)}
 
   .sumgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
   @media (min-width:560px){.sumgrid{grid-template-columns:repeat(4,1fr)}}
@@ -285,6 +292,14 @@
   .sumcard .s{display:block;font-size:10.8px;font-weight:600;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
   .ledgernote{margin-top:9px;font-size:11.8px;font-weight:600;color:var(--muted);line-height:1.55}
+
+  /* ---------- 전산 엑셀 열 인식 진단 ---------- */
+  .diag{margin-top:9px;border:1px solid #D9E2D6;border-radius:11px;background:#FBFCF6;padding:9px 11px;font-size:11.6px;line-height:1.7;color:var(--ink-soft);font-weight:600;word-break:break-word}
+  .diag b{color:var(--mint-d);font-weight:800}
+  .diag .dl{margin-top:3px}
+  .diag code{background:#EEF1E9;border:1px solid #E0E8DC;border-radius:4px;padding:1px 5px;font-size:11px;color:var(--ink);margin-right:3px;white-space:nowrap}
+  .diag .bad{color:var(--danger);font-weight:800}
+  .bdg.src{background:#F4F6F1;color:var(--muted);border:1px solid var(--line);font-weight:700}
   .ledgernote b{color:var(--warn)}
 
   /* ---------- rows ---------- */
@@ -537,6 +552,7 @@
         <textarea class="paste" id="ledgerPaste" style="min-height:78px;margin-top:9px" spellcheck="false" placeholder="전산 표를 붙여넣어도 됩니다&#10;품목명 | 수량 | 단가 &#10;(예: 캣잇 참치 80g | 44 | 900)"></textarea>
         <input type="file" id="ledgerFile" accept=".xlsx,.xls,.csv,.tsv,.txt" hidden>
         <div class="status" id="ledgerStatus">전산 엑셀을 올리면 품목별 ✅ / ⚠️ / ❌ 가 자동으로 표시됩니다.</div>
+        <div class="diag" id="ledgerDiag" hidden></div>
       </div>
     </div>
   </section>
@@ -558,8 +574,17 @@
           <input type="text" id="vendorName" maxlength="40" autocomplete="off" placeholder="예: 펫메이트 사입">
         </div>
         <div class="field">
+          <label for="txnDate">거래일자</label>
+          <input type="date" id="txnDate">
+          <div class="unit" id="txnDateHint">명세서에서 자동으로 읽습니다</div>
+        </div>
+        <div class="field">
           <label for="declaredTotal">명세서 합계 금액 (원)</label>
           <input type="text" id="declaredTotal" inputmode="numeric" autocomplete="off" placeholder="예: 1,031,000">
+          <div class="vatseg" id="vatSeg" role="group" aria-label="명세서 합계의 부가세 구분">
+            <button type="button" data-vat="incl" class="on" aria-pressed="true">부가세 포함</button>
+            <button type="button" data-vat="excl" aria-pressed="false">부가세 별도</button>
+          </div>
           <div class="unit" id="declaredHint">&nbsp;</div>
         </div>
       </div>
@@ -579,7 +604,7 @@
           <span class="s" id="sumCountSub">미입고 0건</span>
         </div>
         <div class="sumcard">
-          <span class="k">계산 합계</span>
+          <span class="k">입고분 합계</span>
           <span class="v mint" id="sumTotal">0원</span>
           <span class="s" id="sumTotalSub">수량 × 입고단가</span>
         </div>
@@ -684,7 +709,10 @@
     rows: [],
     ledger: [],
     ledgerLabel: '',
-    photos: []
+    ledgerMeta: null,
+    photos: [],
+    vat: 'incl',        // 명세서 합계가 부가세 포함인지(incl) 별도인지(excl)
+    txnDate: ''         // 거래일자 (YYYY-MM-DD)
   };
   var uid = 1;
   var store = loadStore();
@@ -783,177 +811,412 @@
   function detectDelim(lines){
     var cands = ['\t', ',', '|', ';'];
     var best = '\t', bestScore = -1;
+    var sample = lines.slice(0, 12);
     cands.forEach(function(d){
-      var counts = lines.slice(0, 8).map(function(l){
-        return l.split(d).length - 1;
-      }).filter(function(c){ return c > 0; });
+      var counts = sample.map(function(l){ return l.split(d).length - 1; });
       if(!counts.length) return;
-      var avg = counts.reduce(function(a, b){ return a + b; }, 0) / counts.length;
-      var consistent = counts.filter(function(c){ return c === Math.round(avg); }).length / counts.length;
-      var score = avg * consistent;
+      var freq = {}, mode = 0, modeN = 0;
+      counts.forEach(function(c){ freq[c] = (freq[c] || 0) + 1; if(freq[c] > modeN){ modeN = freq[c]; mode = c; } });
+      if(mode < 1) return;
+      var score = mode * (modeN / counts.length);
       if(score > bestScore){ bestScore = score; best = d; }
     });
     return best;
   }
+  /* ---------------- 열 이름 사전 (전산 엑셀·명세서 공용) ---------------- */
+  var COLSYN = {
+    date:   ['거래일자', '거래일', '입고일자', '입고일', '납품일', '출고일', '날짜', '일자', 'date'],
+    name:   ['상품명', '품목명', '품명', '품목', '제품명', '상품', 'itemname', 'item', 'product', 'name'],
+    qty:    ['낱개입고량', '낱개수량', '입고수량', '판매수량', '입고량', '수량', 'qty', 'quantity'],
+    box:    ['박스입고량', '박스수량', '박스'],
+    amount: ['총입고액', '총금액', '합계금액', '공급가액', '입고액', '총액', '금액', '합계', 'amount', 'total'],
+    price:  ['입고단가', '매입단가', '공급단가', '단가', 'price'],
+    pack:   ['포장단위', '박스당', '박스입수', '입수', 'pack'],
+    note:   ['입고내용', '비고', '적요', '메모', 'note']
+  };
+  var COLFIELDS = ['date', 'name', 'qty', 'box', 'amount', 'price', 'pack', 'note'];
+  var COLLABEL = { date: '날짜', name: '상품명', qty: '수량', box: '박스수량', amount: '금액', price: '단가', pack: '포장단위', note: '비고' };
+  var DATE_RE = /^(\d{4})\s?[-./년]\s?(\d{1,2})\s?[-./월]\s?(\d{1,2})/;
+  var TOTAL_RE = /^(합\s*계|총\s*계|총\s*액|소\s*계|total|명세서\s*합계|차액|부가세\s*구분)/i;
+
+  function normHdr(x){ return String(x == null ? '' : x).replace(/[\s_()\[\]{}]/g, '').toLowerCase(); }
+  function cellScore(h, list){
+    var best = 0;
+    for(var i = 0; i < list.length; i++){
+      var s = normHdr(list[i]);
+      if(!s) continue;
+      if(h === s) best = Math.max(best, 120 - i);
+      else if(h.length > s.length && h.indexOf(s) >= 0) best = Math.max(best, 70 - i);
+      else if(s.length > h.length && s.indexOf(h) >= 0 && h.length >= 3) best = Math.max(best, 40 - i);
+    }
+    return best;
+  }
+  function mapHeader(cells, idx){
+    var row = cells[idx] || [], cands = [];
+    for(var c = 0; c < row.length; c++){
+      var h = normHdr(row[c]);
+      if(!h) continue;
+      for(var f = 0; f < COLFIELDS.length; f++){
+        var sc = cellScore(h, COLSYN[COLFIELDS[f]]);
+        if(sc > 0) cands.push({ col: c, field: COLFIELDS[f], score: sc });
+      }
+    }
+    cands.sort(function(a, b){ return b.score - a.score; });
+    var map = {}, usedCol = {}, usedField = {};
+    cands.forEach(function(cd){
+      if(usedCol[cd.col] || usedField[cd.field]) return;
+      usedCol[cd.col] = 1; usedField[cd.field] = 1;
+      map[cd.field] = cd.col;
+    });
+    COLFIELDS.forEach(function(f){ if(map[f] == null) map[f] = -1; });
+    return { map: map, n: Object.keys(map).length };
+  }
+  function detectHeader(cells){
+    // 첫 10행 중 동의어가 2개 이상 걸리고 품목명 열이 있는 행을 머리글로 본다
+    var best = null, lim = Math.min(cells.length, 10);
+    for(var r = 0; r < lim; r++){
+      var m = mapHeader(cells, r);
+      var n = 0;
+      COLFIELDS.forEach(function(f){ if(m.map[f] >= 0) n++; });
+      if(m.map.name < 0 || n < 2) continue;
+      if(!best || n > best.n) best = { idx: r, map: m.map, n: n };
+    }
+    return best;
+  }
+  function dateRatio(cells, start, col){
+    if(col < 0) return 0;
+    var hit = 0, tot = 0;
+    for(var r = start; r < cells.length; r++){
+      var v = String((cells[r] || [])[col] == null ? '' : (cells[r] || [])[col]).trim();
+      if(!v) continue;
+      tot++;
+      if(DATE_RE.test(v)) hit++;
+    }
+    return tot ? hit / tot : 0;
+  }
+  function normDate(v){
+    var s = String(v == null ? '' : v).trim();
+    var m = s.match(DATE_RE);
+    if(!m) return '';
+    return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+  }
+
   function parseTable(text){
     var raw = String(text || '').replace(/\r\n?/g, '\n').split('\n');
     var lines = [];
     for(var i = 0; i < raw.length; i++){
       if(raw[i].trim()) lines.push(raw[i]);
     }
-    if(!lines.length) return { rows: [], total: null };
+    if(!lines.length) return { rows: [], total: null, meta: null };
     var d = detectDelim(lines);
     var cells = lines.map(function(l){ return splitLine(l, d).map(function(c){ return c.trim(); }); });
 
-    var headerIdx = -1;
-    for(var h = 0; h < Math.min(cells.length, 6); h++){
-      if(cells[h].some(function(x){ return /품\s*목|품\s*명|상\s*품|제품\s*명|item/i.test(x); })){ headerIdx = h; break; }
-    }
-    var map = { date: 0, name: 1, qty: 2, price: 3, amount: 4, note: 5 };
-    var start = 0;
-    if(headerIdx >= 0){
-      var hd = cells[headerIdx].map(function(x){ return x.replace(/\s/g, ''); });
-      var find = function(re){ for(var k = 0; k < hd.length; k++){ if(re.test(hd[k])) return k; } return -1; };
-      map = {
-        date: find(/날짜|일자|거래일|납품일|출고일/),
-        name: find(/품목|품명|상품|제품|item/i),
-        qty: find(/수량|qty|개수|입고수/),
-        price: find(/단가|공급단가|입고단가/),
-        amount: find(/금액|합계금액|공급가/),
-        note: find(/비고|메모|적요/)
-      };
-      start = headerIdx + 1;
+    var hd = detectHeader(cells);
+    var hasHeader = !!hd, headerRow = hd ? hd.idx : -1, start = hd ? hd.idx + 1 : 0;
+    var map = hd ? hd.map : { date: 0, name: 1, qty: -1, box: -1, amount: 4, price: 3, pack: -1, note: 5 };
+
+    var width = 0;
+    for(var w = 0; w < cells.length; w++) width = Math.max(width, (cells[w] || []).length);
+
+    // 날짜 열이 없거나 비었거나 합쳐져 있으면(예: 인투펫 내려받기 파일) 값으로 다시 찾는다
+    if(hasHeader && (map.date < 0 || dateRatio(cells, start, map.date) < 0.5)){
+      var skipCols = {}, skipHdr = /유효|만료|기한|제조|생산|exp/i;
+      ['name', 'qty', 'box', 'amount', 'price', 'pack', 'note'].forEach(function(f){ if(map[f] >= 0) skipCols[map[f]] = 1; });
+      var bestCol = -1, bestR = 0;
+      for(var c2 = 0; c2 < width; c2++){
+        if(skipCols[c2]) continue;
+        if(skipHdr.test(String((cells[headerRow] || [])[c2] || ''))) continue;   // 유효기간 같은 날짜 모양 열 제외
+        var rr = dateRatio(cells, start, c2);
+        if(rr >= 0.5 && rr > bestR){ bestR = rr; bestCol = c2; }
+      }
+      map.date = bestCol;
     }
 
-    var rows = [], total = null;
+    var mapped = [];
+    if(hasHeader){
+      COLFIELDS.forEach(function(f){
+        if(map[f] < 0) return;
+        var lb = String((cells[headerRow] || [])[map[f]] || '').trim();
+        mapped.push({ field: f, col: map[f], label: lb || ('(' + COLLABEL[f] + ')') });
+      });
+    }
+
+    var usedBox = (map.qty < 0 && map.box >= 0);
+    var rows = [], total = null, skipped = 0, totalRows = 0, dateVals = {};
+
     for(var r = start; r < cells.length; r++){
-      var c = cells[r];
-      if(!c.length) continue;
-      var joined = c.join(' ');
-      if(/^(합\s*계|총\s*계|총\s*액|계|total)/i.test(joined.replace(/^[\s|]+/, ''))){
+      var c = cells[r] || [];
+      if(!c.length || !c.join('').trim()){ skipped++; continue; }
+      var joined = c.join(' ').replace(/\s+/g, ' ').trim();
+      if(/재\s*고\s*구\s*분/.test(joined)){ skipped++; continue; }          // '재고 구분 : 백신' 같은 구분줄
+
+      var nameRaw = map.name >= 0 && map.name < c.length ? String(c[map.name] == null ? '' : c[map.name]).trim() : '';
+      var headCell = nameRaw || joined;
+      if(TOTAL_RE.test(headCell) || /^계$/.test(headCell)){
         for(var k2 = c.length - 1; k2 >= 0; k2--){
           var tv = toNum(c[k2]);
           if(tv != null && tv > 0){ total = tv; break; }
         }
+        totalRows++;
         continue;
       }
-      var name = map.name >= 0 && map.name < c.length ? c[map.name] : '';
+
       var qty = map.qty >= 0 && map.qty < c.length ? toNum(c[map.qty]) : null;
+      var boxQty = map.box >= 0 && map.box < c.length ? toNum(c[map.box]) : null;
+      var pack = map.pack >= 0 && map.pack < c.length ? toNum(c[map.pack]) : null;
       var price = map.price >= 0 && map.price < c.length ? toNum(c[map.price]) : null;
       var amount = map.amount >= 0 && map.amount < c.length ? toNum(c[map.amount]) : null;
-      var date = map.date >= 0 && map.date < c.length ? c[map.date] : '';
-      var note = map.note >= 0 && map.note < c.length ? c[map.note] : '';
+      var dv = map.date >= 0 && map.date < c.length ? String(c[map.date] == null ? '' : c[map.date]).trim() : '';
+      var note = map.note >= 0 && map.note < c.length ? String(c[map.note] == null ? '' : c[map.note]).trim() : '';
 
+      if(qty == null && boxQty != null){ qty = pack ? boxQty * pack : boxQty; }
+
+      var name = nameRaw;
       if(!name || /^[-–—]+$/.test(name) || toNum(name) != null){
-        // fallback heuristic for header-less rows
+        if(hasHeader){ skipped++; continue; }        // 머리글은 있는데 품목명이 비면 소계·빈 줄
         var nums = [];
         for(var q = 0; q < c.length; q++){
           var nv = toNum(c[q]);
           if(nv != null) nums.push({ i: q, v: nv });
         }
-        var nameCell = '';
+        var pickName = '';
         for(var q2 = 0; q2 < c.length; q2++){
           var cellv = c[q2];
-          if(!cellv) continue;
-          if(toNum(cellv) != null) continue;
-          if(/^\d{4}[-./]\d{1,2}[-./]\d{1,2}$/.test(cellv)) continue;
-          nameCell = cellv; break;
+          if(!cellv || toNum(cellv) != null) continue;
+          if(DATE_RE.test(cellv)) continue;
+          if(/^[-–—]+$/.test(cellv)) continue;
+          pickName = cellv; break;
         }
-        name = nameCell;
-        if(nums.length >= 3){
+        if(!pickName){ skipped++; continue; }
+        name = pickName;
+        if(qty == null && nums.length >= 3){
           amount = nums[nums.length - 1].v;
           price = nums[nums.length - 2].v;
           qty = nums[nums.length - 3].v;
-        } else if(nums.length === 2){
+        } else if(qty == null && nums.length === 2){
           // 전산·명세서 모두에서 흔한 순서는 (수량, 단가)
-          qty = nums[0].v; price = nums[1].v;
-          amount = qty * price;
-        } else if(nums.length === 1){
+          qty = nums[0].v; price = nums[1].v; amount = qty * price;
+        } else if(amount == null && nums.length === 1){
           amount = nums[0].v;
         }
       }
-      if(!name) continue;
-      if(qty == null && amount == null) continue;
+      if(!name){ skipped++; continue; }
+      if(qty == null && amount == null){ skipped++; continue; }
 
+      if(qty == null && amount != null && price){ qty = Math.round(amount / price); }
       if(price == null && amount != null && qty){ price = Math.round(amount / qty); }
       if(amount == null && qty != null && price != null){ amount = qty * price; }
       if(qty == null) qty = 0;
       if(price == null) price = 0;
+
+      var iso = normDate(dv);
+      if(iso) dateVals[iso] = (dateVals[iso] || 0) + 1;
 
       rows.push({
         id: uid++,
         name: name.replace(/\s+/g, ' ').trim(),
         qty: qty,
         price: price,
+        amount: amount == null ? qty * price : amount,
         prev: 0,
         checked: true,
         note: note || '',
-        date: date || ''
+        date: iso
       });
     }
-    return { rows: rows, total: total };
+
+    var topDate = '', topN = 0;
+    Object.keys(dateVals).forEach(function(k){ if(dateVals[k] > topN){ topN = dateVals[k]; topDate = k; } });
+
+    var meta = {
+      hasHeader: hasHeader,
+      headerRow: headerRow,
+      mapped: mapped,
+      rows: rows.length,
+      skipped: skipped,
+      totalRows: totalRows,
+      topDate: topDate,
+      qtyBasis: '',
+      priceBasis: '',
+      headerCells: (hasHeader ? (cells[headerRow] || []) : (cells[0] || [])).map(function(x){ return String(x == null ? '' : x).trim(); }).filter(function(x){ return !!x; })
+    };
+    if(hasHeader){
+      var hrow = cells[headerRow] || [];
+      var lbl = function(f){ return map[f] >= 0 ? String(hrow[map[f]] == null ? '' : hrow[map[f]]).trim() : ''; };
+      meta.qtyBasis = map.qty >= 0 ? ('수량은 ' + (lbl('qty') || '수량') + ' 기준')
+                    : (map.box >= 0 ? ('수량은 ' + (lbl('box') || '박스입고량') + (map.pack >= 0 ? ' × 포장단위' : '') + ' 기준') : '');
+      meta.priceBasis = map.price >= 0 ? ('단가 = ' + (lbl('price') || '단가'))
+                       : (map.amount >= 0 ? ('단가 = ' + (lbl('amount') || '금액') + ' ÷ 수량') : '');
+      meta.amountBasis = map.amount >= 0 ? ('금액 = ' + (lbl('amount') || '금액')) : '';
+    }
+    return { rows: rows, total: total, meta: meta };
   }
 
-  /* ---------------- ledger matching ---------------- */
+  /* ---------------- 이름 정규화 & 매칭 ---------------- */
+  function coreStr(s, keepSpec){
+    var t = String(s == null ? '' : s).toLowerCase();
+    t = t.replace(/[\uFF01-\uFF5E]/g, function(ch){ return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0); });
+    t = t.replace(/\u3000/g, ' ');
+    t = t.replace(/\s[-–]\s.*$/, ' ');                                  // ' - 알보젠코리아' 같은 거래처 꼬리
+    t = t.replace(/\[[^\]]*\]/g, ' ').replace(/\([^)]*\)/g, ' ');      // [에이탐]·(단품) 주석
+    t = t.replace(/^[\s#*k]+/, '');                                     // ## · # · k# 접두어
+    t = t.replace(/^[a-z]{0,3}\d+(?:[a-z0-9.\-]*)?\s*/, '');            // L2-L9 · XL10 · U1-9.1
+    t = t.replace(/^[a-z]{1,2}\s+/, '');                                // 남은 한두 글자 코드
+    if(!keepSpec){
+      t = t.replace(/\d+(?:[.,]\d+)?\s*(?:cap|mg|ml|kg|㎎|㎖|정제|캡슐|캅셀|캡|정|c|t|ea|개|병|박스|포|매|%|입|g|l)/gi, ' ');
+    }
+    t = t.replace(/[\/|·・,;_+~^&*'"!?:=\-\[\]{}<>]/g, ' ');
+    return t.replace(/\s+/g, ' ').trim();
+  }
+  function specSet(s){
+    var t = String(s == null ? '' : s).toLowerCase()
+      .replace(/[\uFF01-\uFF5E]/g, function(ch){ return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0); });
+    var out = {}, m;
+    var re = /(\d+(?:\.\d+)?)\s*(cap|mg|ml|kg|㎎|㎖|정제|캡슐|캅셀|캡|정|ea|개|t|%|입|g|l)(?![a-z])/g;
+    while((m = re.exec(t)) !== null){
+      var unit = m[2];
+      if(unit === '캅셀' || unit === '캡' || unit === 'cap' || unit === 'c') unit = '캡슐';
+      if(unit === 'ea' || unit === '개' || unit === 't') unit = '개';
+      out[m[1] + unit] = 1;
+    }
+    return Object.keys(out);
+  }
+  function lcsLen(a, b){
+    if(!a || !b) return 0;
+    var prev = [], j;
+    for(j = 0; j <= b.length; j++) prev[j] = 0;
+    var best = 0;
+    for(var i = 1; i <= a.length; i++){
+      var cur = [0];
+      for(j = 1; j <= b.length; j++){
+        cur[j] = a.charAt(i - 1) === b.charAt(j - 1) ? prev[j - 1] + 1 : 0;
+        if(cur[j] > best) best = cur[j];
+      }
+      prev = cur;
+    }
+    return best;
+  }
+  function diceScore(a, b){
+    if(a.length < 2 || b.length < 2) return a === b ? 1 : 0;
+    var A = {}, B = {}, n = 0, i;
+    for(i = 0; i < a.length - 1; i++) A[a.substr(i, 2)] = 1;
+    for(i = 0; i < b.length - 1; i++) B[b.substr(i, 2)] = 1;
+    var ka = Object.keys(A), kb = Object.keys(B);
+    ka.forEach(function(g){ if(B[g]) n++; });
+    return 2 * n / (ka.length + kb.length);
+  }
+  function dispName(s){
+    var t = String(s == null ? '' : s).trim();
+    var out = t.replace(/^[\s#*k]+/, '')
+               .replace(/^[a-z]{0,3}\d+(?:[a-z0-9.\-]*)?\s*/i, '')
+               .replace(/\s[-–]\s[^-]*$/, '')
+               .trim();
+    return out || t;
+  }
+  function gapDays(a, b){    if(!a || !b) return 999;
+    var ta = Date.parse(a + 'T00:00:00'), tb = Date.parse(b + 'T00:00:00');
+    if(isNaN(ta) || isNaN(tb)) return 999;
+    return Math.abs(ta - tb) / 86400000;
+  }
+  var MATCH_V = 0;
+  function bumpMatch(){ MATCH_V++; }
+
   function matchRow(row){
     if(!S.ledger.length) return { st: 'none', txt: '' };
+    if(row._mv === MATCH_V && row._m) return row._m;
     var k = key(row.name);
-    var hit = null, fuzzy = false;
-    for(var i = 0; i < S.ledger.length; i++){
-      if(key(S.ledger[i].name) === k){ hit = S.ledger[i]; break; }
-    }
-    if(!hit){
-      for(var j = 0; j < S.ledger.length; j++){
-        var lk = key(S.ledger[j].name);
-        if(lk.length > 4 && k.length > 4 && (lk.indexOf(k) >= 0 || k.indexOf(lk) >= 0)){
-          hit = S.ledger[j]; fuzzy = true; break;
-        }
+    var rfull = coreStr(row.name, true), rcore = coreStr(row.name, false), rspec = specSet(row.name);
+    var exact = [], sub = [], fz = [];
+    S.ledger.forEach(function(l){
+      var lk = key(l.name);
+      if(lk && lk === k){ exact.push({ l: l, how: 'exact', score: 1 }); return; }
+      if(k.length > 3 && lk.length > 3 && (lk.indexOf(k) >= 0 || k.indexOf(lk) >= 0)){ sub.push({ l: l, how: 'substr', score: 0.92 }); return; }
+      if(rspec.length && l.spec.length){                       // 규격(200mg, 100정…)이 서로 겹치지 않으면 다른 품목
+        var share = false;
+        for(var i = 0; i < rspec.length; i++){ if(l.spec.indexOf(rspec[i]) >= 0){ share = true; break; } }
+        if(!share) return;
       }
+      var A = rfull.replace(/\s/g, ''), B = l.full.replace(/\s/g, '');
+      var An = rcore.replace(/\s/g, ''), Bn = l.core.replace(/\s/g, '');
+      var fsim = Math.max(lcsLen(A, B) / Math.max(1, Math.min(A.length, B.length)), diceScore(A, B));
+      var csim = Math.max(lcsLen(An, Bn) / Math.max(1, Math.min(An.length, Bn.length)), diceScore(An, Bn));
+      var score = 0.65 * csim + 0.35 * fsim;
+      if(score >= 0.5) fz.push({ l: l, how: 'fuzzy', score: score });
+    });
+    var pool = exact.length ? exact : (sub.length ? sub : fz);
+    if(!pool.length){
+      var miss = { st: 'miss', txt: '전산 미등록' };
+      row._mv = MATCH_V; row._m = miss; return miss;
     }
-    if(!hit) return { st: 'miss', txt: '전산 미등록' };
+    var selfAmt = (row.qty || 0) * (row.price || 0);
+    pool.sort(function(a, b){ return b.score - a.score; });
+    var top = pool[0].score;
+    var near = pool.filter(function(p){ return p.score >= top - 0.05; });
+    near.sort(function(a, b){                                   // 같은 이름이 여러 건이면 금액·날짜가 가까운 줄과 비교
+      var da = Math.abs((a.l.amount || 0) - selfAmt), db = Math.abs((b.l.amount || 0) - selfAmt);
+      if(da !== db) return da - db;
+      return gapDays(a.l.date, row.date) - gapDays(b.l.date, row.date);
+    });
+    var pick = near[0], hit = pick.l;
     var dq = (row.qty || 0) - (hit.qty || 0);
     var dp = (row.price || 0) - (hit.price || 0);
-    var amtDiff = (row.qty * row.price) - (hit.qty * hit.price);
-    if(dq === 0 && dp === 0) return { st: 'ok', txt: '일치' };
-    var parts = [];
-    if(dq) parts.push('수량 ' + (dq > 0 ? '+' : '') + fmt(dq));
-    if(dp) parts.push('단가 ' + (dp > 0 ? '+' : '') + fmt(dp));
-    if(!parts.length && amtDiff) parts.push('금액 ' + (amtDiff > 0 ? '+' : '') + fmt(amtDiff));
-    return { st: 'diff', txt: (fuzzy ? '비슷한 이름 · ' : '차이 · ') + parts.join(' · ') };
+    var dAmt = selfAmt - (hit.amount || 0);
+    var out;
+    if(dq === 0 && dp === 0){
+      out = { st: 'ok', txt: '일치' };
+    } else {
+      var parts = [];
+      if(dq) parts.push('수량 ' + (dq > 0 ? '+' : '') + fmt(dq));
+      if(dp) parts.push('단가 ' + (dp > 0 ? '+' : '') + fmt(dp));
+      if(!parts.length && dAmt) parts.push('금액 ' + (dAmt > 0 ? '+' : '') + fmt(dAmt));
+      out = { st: 'diff', txt: (pick.how === 'fuzzy' ? '비슷한 이름 · ' : '') + parts.join(' · ') };
+    }
+    out.hit = hit;
+    out.how = pick.how;
+    out.multi = pool.length > 1;
+    row._mv = MATCH_V; row._m = out;
+    return out;
   }
 
   function ledgerOnly(){
     if(!S.ledger.length || !S.rows.length) return [];
-    var used = {};
+    var used = {}, seen = {}, out = [];
+    S.rows.forEach(function(r){
+      var m = matchRow(r);
+      if(m.hit) used[key(m.hit.name)] = 1;
+    });
     S.ledger.forEach(function(l){
       var lk = key(l.name);
-      var found = S.rows.some(function(r){
-        var rk = key(r.name);
-        if(rk === lk) return true;
-        return lk.length > 4 && rk.length > 4 && (lk.indexOf(rk) >= 0 || rk.indexOf(lk) >= 0);
-      });
-      if(!found) used[l.name] = true;
+      if(used[lk] || seen[lk]) return;
+      seen[lk] = 1;
+      out.push(l.name);
     });
-    return Object.keys(used);
+    return out;
   }
 
   /* ---------------- totals ---------------- */
   function totals(){
-    var t = 0, need = 0, off = 0;
+    var all = 0, inSum = 0, offSum = 0, need = 0, off = 0;
     S.rows.forEach(function(r){
-      t += (r.qty || 0) * (r.price || 0);
-      if(!r.checked) off++;
+      var amt = (r.qty || 0) * (r.price || 0);
+      all += amt;
+      if(r.checked){ inSum += amt; }
+      else { off++; offSum += amt; }
       var m = matchRow(r);
       if(!r.checked || m.st === 'diff' || m.st === 'miss') need++;
     });
     var decl = toNum(S.declared);
+    var declIncl = decl == null ? null : (S.vat === 'excl' ? Math.round(decl * 1.1) : decl);
     return {
-      total: t,
+      total: inSum,          // 입고분만 합계(미입고 제외)
+      totalAll: all,         // 명세서 품목 전체
+      offSum: offSum,
       count: S.rows.length,
       off: off,
       need: need,
-      declared: decl,
-      diff: decl == null ? null : decl - t
+      declared: declIncl,
+      declaredRaw: decl,
+      diff: declIncl == null ? null : declIncl - inSum
     };
   }
 
@@ -993,6 +1256,9 @@
       if(m.st === 'ok') html += '<span class="bdg ok">✅ 일치</span>';
       else if(m.st === 'diff') html += '<span class="bdg diff">⚠️ ' + esc(m.txt) + '</span>';
       else if(m.st === 'miss') html += '<span class="bdg miss">❌ 전산 미등록</span>';
+      if(m.hit && (m.how === 'fuzzy' || m.multi)){
+        html += '<span class="bdg src">↳ 전산: ' + esc(dispName(m.hit.name)) + (m.hit.date ? ' · ' + m.hit.date.slice(5) : '') + '</span>';
+      }
       if(r.prev > 0 && r.price > 0){
         var pct = (r.price - r.prev) / r.prev * 100;
         if(Math.abs(pct) >= 0.05){
@@ -1036,48 +1302,62 @@
   function updateSummary(){
     var t = totals();
     $('#sumCount').textContent = t.count + '건';
-    $('#sumCountSub').textContent = '미입고 ' + t.off + '건';
+    $('#sumCountSub').textContent = t.off ? ('미입고 ' + t.off + '건 · ' + fmt(t.offSum) + '원') : '미입고 0건';
     $('#sumTotal').textContent = fmt(t.total) + '원';
+    $('#sumTotalSub').textContent = t.off ? ('전체 ' + fmt(t.totalAll) + '원 · 미입고 제외') : '수량 × 입고단가';
     $('#sumNeed').textContent = t.need + '건';
     $('#sumNeedSub').textContent = S.ledger.length ? '전산 대조 결과' : '미입고·차이';
 
     var bar = $('#diffBar'), dv = $('#diffVal');
+    var calcLine = function(extra){
+      return '<span>입고분만 합계 <b>' + fmt(t.total) + '원</b></span>' +
+        (t.off ? '<span class="sm">전체 ' + fmt(t.totalAll) + '원 · 미입고 ' + t.off + '건 ' + fmt(t.offSum) + '원 제외</span>' : '') +
+        (extra ? '<span class="sm">' + extra + '</span>' : '');
+    };
+    var vatNote = (S.vat === 'excl' && t.declaredRaw != null)
+      ? ('공급가액 ' + fmt(t.declaredRaw) + '원 + 부가세 ' + fmt(Math.round(t.declaredRaw * 0.1)) + '원 = ' + fmt(t.declared) + '원')
+      : '';
     if(t.diff == null){
       bar.className = 'diffbar';
       dv.textContent = '—';
       $('#sumDiff').textContent = '—';
       $('#sumDiff').className = 'v';
       $('#sumDiffSub').textContent = '합계 금액을 적어 주세요';
-      $('#diffCalc').textContent = '계산 합계 ' + fmt(t.total) + '원';
+      $('#diffCalc').innerHTML = calcLine(vatNote);
     } else if(Math.abs(t.diff) < 0.5){
       bar.className = 'diffbar zero';
       dv.textContent = '✅ 0원';
       $('#sumDiff').textContent = '0원';
       $('#sumDiff').className = 'v mint';
-      $('#sumDiffSub').textContent = '명세서와 일치';
-      $('#diffCalc').textContent = '계산 합계 ' + fmt(t.total) + '원';
+      $('#sumDiffSub').textContent = S.vat === 'excl' ? '부가세 포함 기준 일치' : '명세서와 일치';
+      $('#diffCalc').innerHTML = calcLine(vatNote);
     } else {
       bar.className = 'diffbar ng';
       dv.textContent = (t.diff > 0 ? '+' : '') + fmt(t.diff) + '원';
       $('#sumDiff').textContent = (t.diff > 0 ? '+' : '') + fmt(t.diff) + '원';
       $('#sumDiff').className = 'v red';
-      $('#sumDiffSub').textContent = t.diff > 0 ? '명세서가 더 큽니다' : '계산이 더 큽니다';
-      $('#diffCalc').textContent = '계산 합계 ' + fmt(t.total) + '원';
+      $('#sumDiffSub').textContent = t.off && Math.abs(t.diff - t.offSum) < 0.5
+        ? '미입고 ' + t.off + '건 금액과 같습니다'
+        : (t.diff > 0 ? '명세서가 더 큽니다' : '입고분이 더 큽니다');
+      $('#diffCalc').innerHTML = calcLine(vatNote);
     }
 
     var ln = $('#ledgerNote');
     if(S.ledger.length){
       var extra = ledgerOnly();
-      var okCnt = 0, difCnt = 0, missCnt = 0;
+      var okCnt = 0, difCnt = 0, missCnt = 0, fuzzyCnt = 0;
       S.rows.forEach(function(r){
         var m = matchRow(r);
         if(m.st === 'ok') okCnt++;
         else if(m.st === 'diff') difCnt++;
         else if(m.st === 'miss') missCnt++;
+        if(m.how === 'fuzzy') fuzzyCnt++;
       });
       ln.hidden = false;
       ln.innerHTML = '전산 대조: ✅ 일치 <b style="color:#24483D">' + okCnt + '건</b> · ⚠️ 차이 <b>' + difCnt +
         '건</b> · ❌ 미등록 <b style="color:#A6402E">' + missCnt + '건</b>' +
+        (fuzzyCnt ? ' · 비슷한 이름으로 맞춘 ' + fuzzyCnt + '건' : '') +
+        '<br>전산 ' + S.ledger.length + '행 중 ' + (okCnt + difCnt) + '행이 명세서 품목과 매칭되었습니다' +
         (extra.length ? ' · 전산에만 있는 품목 ' + extra.length + '건 (' + esc(extra.slice(0, 3).join(', ')) + (extra.length > 3 ? ' 외' : '') + ')' : '');
     } else {
       ln.hidden = true;
@@ -1092,8 +1372,8 @@
     var vendor = (S.vendor || '').trim() || '거래처 미입력';
     var p1 = '[' + hosp + '] 거래명세서 정산 보고';
 
-    var line2 = '· 거래처: ' + vendor + ' / 총 ' + t.count + '건';
-    var line3 = '· 계산 합계 ' + fmt(t.total) + '원 · 명세서 ' +
+    var line2 = '· 거래처: ' + vendor + (/^\d{4}-\d{2}-\d{2}$/.test(S.txnDate || '') ? ' · ' + S.txnDate.slice(5).replace('-', '/') : '') + ' / 총 ' + t.count + '건';
+    var line3 = '· 입고분 합계 ' + fmt(t.total) + '원' + (t.off ? '(미입고 ' + t.off + '건 제외)' : '') + ' · 명세서 ' +
       (t.diff == null ? '합계 미입력' : (Math.abs(t.diff) < 0.5 ? '차액 0원 확인' : '차액 ' + (t.diff > 0 ? '+' : '') + fmt(t.diff) + '원'));
     var line4 = '· 사입 체크: 입고완료 ' + (t.count - t.off) + '건 / 미입고 ' + t.off + '건';
     var p2 = [line2, line3, line4].join('\n');
@@ -1224,14 +1504,51 @@
       S.declared = '';
       $('#declaredTotal').value = '';
     }
+    var dt = (res.meta && res.meta.topDate) || '';
+    if(dt){
+      S.txnDate = dt;
+      $('#txnDate').value = dt;
+      $('#txnDateHint').textContent = '명세서에서 읽은 거래일자입니다';
+    } else {
+      $('#txnDateHint').textContent = S.txnDate ? '거래일자를 직접 확인해 주세요' : '명세서에서 자동으로 읽습니다';
+    }
+    bumpMatch();
     var st = $('#stmtStatus');
     st.className = 'status ok';
     st.textContent = '✅ ' + (label || '명세서') + '에서 ' + res.rows.length + '개 품목을 읽었습니다' +
-      (res.total != null ? ' · 명세서 합계 ' + fmt(res.total) + '원' : '') + '.';
+      (res.total != null ? ' · 명세서 합계 ' + fmt(res.total) + '원' : '') +
+      (dt ? ' · 거래일자 ' + dt : '') + '.';
     renderRows();
     updateSummary();
     updateDeclaredHint();
     return true;
+  }
+
+  function renderDiag(meta, failed){
+    var box = $('#ledgerDiag');
+    if(!meta){ box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    var mapped = meta.mapped || [];
+    var parts = mapped.map(function(m){
+      return '<code>' + esc(m.label) + '</code> → ' + COLLABEL[m.field] + ' ' + (m.col + 1) + '열';
+    });
+    var html = '';
+    if(failed){
+      html += '<div class="bad">읽지 못했습니다.</div>';
+      html += '<div class="dl"><b>이 표에서 찾은 열</b>: ' + (parts.length ? parts.join(' · ') : '없음(머리글을 찾지 못했습니다)') + '</div>';
+      if(meta.headerCells && meta.headerCells.length){
+        html += '<div class="dl"><b>첫 줄 값</b>: ' + meta.headerCells.slice(0, 14).map(function(x){ return '<code>' + esc(x) + '</code>'; }).join('') + '</div>';
+      }
+      html += '<div class="dl">품목명·수량·금액 열 이름이 다르면 알려 주세요. 엑셀을 CSV로 저장해 올리면 더 정확합니다.</div>';
+    } else {
+      html += '<div><b>이 표에서 찾은 열</b> · ' + (parts.length ? parts.join(' · ') : '머리글 없이 값 순서로 읽음') + '</div>';
+      html += '<div class="dl">' + (meta.hasHeader ? '머리글은 ' + (meta.headerRow + 1) + '행' : '머리글 없음') +
+        ' · 읽은 행 <b>' + meta.rows + '</b>' + (meta.totalRows ? ' · 합계줄 ' + meta.totalRows : '') +
+        ' · 건너뜀 ' + meta.skipped + (meta.topDate ? ' · 거래일자 ' + meta.topDate : '') + '</div>';
+      var basis = [meta.qtyBasis, meta.priceBasis, meta.amountBasis].filter(function(x){ return !!x; });
+      if(basis.length) html += '<div class="dl">' + basis.map(function(x){ return esc(x); }).join(' · ') + '</div>';
+    }
+    box.innerHTML = html;
   }
 
   function applyLedger(text, label){
@@ -1239,14 +1556,30 @@
     if(!res.rows.length){
       $('#ledgerStatus').className = 'status err';
       $('#ledgerStatus').textContent = '전산 표를 읽지 못했습니다. 품목명·수량·단가 열이 있는지 확인해 주세요.';
+      renderDiag(res.meta, true);
       return false;
     }
-    S.ledger = res.rows.map(function(r){ return { name: r.name, qty: r.qty || 0, price: r.price || 0 }; });
+    S.ledger = res.rows.map(function(r){
+      var qty = r.qty || 0, price = r.price || 0;
+      return {
+        name: r.name,
+        qty: qty,
+        price: price,
+        amount: r.amount == null ? qty * price : r.amount,
+        date: r.date || '',
+        core: coreStr(r.name, false),
+        full: coreStr(r.name, true),
+        spec: specSet(r.name)
+      };
+    });
     S.ledgerLabel = label || '전산 엑셀';
+    S.ledgerMeta = res.meta;
+    bumpMatch();
     var st = $('#ledgerStatus');
     st.className = 'status ok';
     st.textContent = '✅ ' + S.ledgerLabel + '에서 ' + S.ledger.length + '개 품목을 읽었습니다. 아래 표에 ✅ / ⚠️ / ❌ 가 붙었습니다.';
     $('#ledgerClearBtn').hidden = false;
+    renderDiag(res.meta, false);
     renderRows();
     updateSummary();
     return true;
@@ -1262,11 +1595,18 @@
       var rd = new FileReader();
       rd.onload = function(){
         try{
-          var wb = XLSX.read(new Uint8Array(rd.result), { type: 'array' });
+          var wb = XLSX.read(new Uint8Array(rd.result), { type: 'array', cellDates: true });
           var ws = wb.Sheets[wb.SheetNames[0]];
           var aoa = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '' });
           var txt = aoa.map(function(row){
-            return row.map(function(c){ return c == null ? '' : String(c); }).join('\t');
+            return row.map(function(c){
+              if(c == null) return '';
+              if(c instanceof Date){
+                var p2 = function(x){ return (x < 10 ? '0' : '') + x; };
+                return c.getFullYear() + '-' + p2(c.getMonth() + 1) + '-' + p2(c.getDate());
+              }
+              return String(c);
+            }).join('\t');
           }).join('\n');
           cb(txt);
         }catch(e){
@@ -1290,40 +1630,46 @@
   function downloadCSV(){
     if(!S.rows.length){ toast('먼저 명세서를 올려 품목을 채워 주세요'); return; }
     var t = totals();
-    var head = ['사입체크', '품목명', '수량', '입고단가', '이전단가', '단가변동(%)', '금액', '전산대조', '비고'];
+    var vatTxt = S.vat === 'excl' ? '별도' : '포함';
+    var head = ['사입체크', '거래일자', '품목명', '수량', '입고단가', '이전단가', '단가변동(%)', '금액', '전산대조', '비고', '부가세'];
     var lines = [head.map(csvCell).join(',')];
     S.rows.forEach(function(r){
       var m = matchRow(r);
       var pct = (r.prev > 0 && r.price > 0) ? ((r.price - r.prev) / r.prev * 100).toFixed(1) : '';
       lines.push([
         r.checked ? '입고완료' : '미입고',
+        r.date || S.txnDate || '',
         r.name,
         r.qty || 0,
         r.price || 0,
         r.prev || '',
         pct,
         (r.qty || 0) * (r.price || 0),
-        m.st === 'ok' ? '일치' : (m.st === 'diff' ? '차이 ' + m.txt.replace('차이 · ', '') : (m.st === 'miss' ? '전산 미등록' : '대조 안 함')),
-        r.note || ''
+        m.st === 'ok' ? '일치' : (m.st === 'diff' ? '차이 ' + String(m.txt).replace(/^비슷한 이름 · /, '') : (m.st === 'miss' ? '전산 미등록' : '대조 안 함')),
+        r.note || '',
+        vatTxt
       ].map(csvCell).join(','));
     });
     lines.push('');
-    lines.push(['', '합계', '', '', '', '', t.total, '', ''].join(','));
-    if(t.declared != null) lines.push(['', '명세서 합계', '', '', '', '', t.declared, '', ''].join(','));
-    if(t.diff != null) lines.push(['', '차액', '', '', '', '', t.diff, '', ''].join(','));
+    lines.push(['', '', '합계(입고분)', '', '', '', '', t.total, '', '', vatTxt].map(csvCell).join(','));
+    if(t.off) lines.push(['', '', '합계(전체)', '', '', '', '', t.totalAll, '', '미입고 ' + t.off + '건 제외 전', vatTxt].map(csvCell).join(','));
+    if(t.declared != null) lines.push(['', '', '명세서 합계', '', '', '', '', t.declared, '', (S.vat === 'excl' ? '공급가액 ' + fmt(t.declaredRaw) + ' + 부가세' : '부가세 포함 합계'), vatTxt].map(csvCell).join(','));
+    if(t.diff != null) lines.push(['', '', '차액', '', '', '', '', t.diff, '', '', vatTxt].map(csvCell).join(','));
+    lines.push(['', '', '부가세 구분', '', '', '', '', '', '', (S.vat === 'excl' ? '합계=공급가액 / 비교=×1.1' : '합계에 부가세 포함'), vatTxt].map(csvCell).join(','));
 
     var csv = '\ufeff' + lines.join('\r\n');
     var hosp = (S.hospital || '우리병원').replace(/[\\\/:*?"<>|\s]/g, '');
     var vendor = (S.vendor || '거래처').replace(/[\\\/:*?"<>|\s]/g, '');
+    var dayStr = /^\d{4}-\d{2}-\d{2}$/.test(S.txnDate || '') ? S.txnDate : today();
     var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = '사입정산_' + hosp + '_' + vendor + '_' + today() + '.csv';
+    a.download = '사입정산_' + hosp + '_' + vendor + '_' + dayStr + '.csv';
     document.body.appendChild(a);
     a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1200);
     rememberPrices();
-    toast('정산표 CSV를 저장했습니다');
+    toast('정산표 CSV를 저장했습니다 · 기준일 ' + dayStr);
   }
 
   function rememberPrices(){
@@ -1449,11 +1795,16 @@
     S.rows = [];
     S.ledger = [];
     S.ledgerLabel = '';
+    S.ledgerMeta = null;
     S.photos = [];
     S.vendor = '';
     S.declared = '';
+    S.txnDate = '';
     $('#vendorName').value = '';
     $('#declaredTotal').value = '';
+    $('#txnDate').value = '';
+    $('#txnDateHint').textContent = '명세서에서 자동으로 읽습니다';
+    renderDiag(null);
     $('#stmtPaste').value = '';
     $('#ledgerPaste').value = '';
     $('#stmtStatus').className = 'status';
@@ -1474,9 +1825,18 @@
   function updateDeclaredHint(){
     var d = $('#declaredHint');
     var t = totals();
-    if(toNum(S.declared) == null){ d.textContent = '계산 합계 ' + fmt(t.total) + '원'; }
-    else if(Math.abs(t.diff) < 0.5){ d.textContent = '✅ 계산 합계와 일치합니다'; }
-    else { d.textContent = '계산 합계 ' + fmt(t.total) + '원 · 차액 ' + (t.diff > 0 ? '+' : '') + fmt(t.diff) + '원'; }
+    if(t.declaredRaw == null){
+      d.textContent = '입고분 합계 ' + fmt(t.total) + '원' + (t.off ? ' · 전체 ' + fmt(t.totalAll) + '원' : '');
+      return;
+    }
+    if(S.vat === 'excl'){
+      d.textContent = '공급가액 ' + fmt(t.declaredRaw) + '원 + 부가세 ' + fmt(Math.round(t.declaredRaw * 0.1)) +
+        '원 = ' + fmt(t.declared) + '원으로 비교합니다' +
+        (Math.abs(t.diff) < 0.5 ? ' ✅' : ' · 차액 ' + (t.diff > 0 ? '+' : '') + fmt(t.diff) + '원');
+      return;
+    }
+    if(Math.abs(t.diff) < 0.5){ d.textContent = '✅ 입고분 합계와 일치합니다'; }
+    else { d.textContent = '입고분 합계 ' + fmt(t.total) + '원 · 차액 ' + (t.diff > 0 ? '+' : '') + fmt(t.diff) + '원'; }
   }
 
   /* ---------------- AI prompt ---------------- */
@@ -1571,6 +1931,7 @@
         $('#confidTitle').textContent = '🔒 ' + defHosp + ' 내부 전용 · 서버 전송 없음';
       }
     }
+    if(store.vat === 'excl') setVat('excl');
 
     renderRows();
     renderPhotos();
@@ -1668,7 +2029,10 @@
     $('#stmtClearBtn').addEventListener('click', function(){
       S.rows = [];
       S.declared = '';
+      S.txnDate = '';
       $('#declaredTotal').value = '';
+      $('#txnDate').value = '';
+      $('#txnDateHint').textContent = '명세서에서 자동으로 읽습니다';
       $('#stmtPaste').value = '';
       $('#stmtClearBtn').hidden = true;
       $('#stmtStatus').className = 'status';
@@ -1693,10 +2057,13 @@
     $('#ledgerClearBtn').addEventListener('click', function(){
       S.ledger = [];
       S.ledgerLabel = '';
+      S.ledgerMeta = null;
       $('#ledgerPaste').value = '';
       $('#ledgerClearBtn').hidden = true;
       $('#ledgerStatus').className = 'status';
       $('#ledgerStatus').textContent = '전산 엑셀을 올리면 품목별 ✅ / ⚠️ / ❌ 가 자동으로 표시됩니다.';
+      renderDiag(null);
+      bumpMatch();
       renderRows(); updateSummary();
       toast('전산 대조를 비웠습니다');
     });
@@ -1721,6 +2088,34 @@
       e.target.value = n == null ? '' : fmt(n);
     });
 
+    function setVat(v){
+      S.vat = (v === 'excl') ? 'excl' : 'incl';
+      store.vat = S.vat;
+      saveStore();
+      var bs = document.querySelectorAll('#vatSeg [data-vat]');
+      for(var i = 0; i < bs.length; i++){
+        var on = bs[i].getAttribute('data-vat') === S.vat;
+        bs[i].classList.toggle('on', on);
+        bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      updateSummary();
+      updateDeclaredHint();
+    }
+    $('#vatSeg').addEventListener('click', function(e){
+      var b = e.target.closest('[data-vat]');
+      if(!b) return;
+      setVat(b.getAttribute('data-vat'));
+      toast(S.vat === 'excl' ? '부가세 별도 · 합계×1.1로 비교합니다' : '부가세 포함 · 합계 그대로 비교합니다');
+    });
+    $('#txnDate').addEventListener('input', function(e){
+      var v = String(e.target.value || '').trim();
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
+      S.txnDate = v;
+      S.rows.forEach(function(r){ if(!r.date) r.date = v; });
+      $('#txnDateHint').textContent = '직접 입력한 거래일자입니다';
+      updateReport();
+    });
+
     // rows events
     var host = $('#rowsHost');
     host.addEventListener('input', function(e){
@@ -1735,6 +2130,7 @@
       else if(f === 'price'){ r.price = toNum(e.target.value) || 0; }
       else if(f === 'prev'){ r.prev = toNum(e.target.value) || 0; }
       else return;
+      r._mv = -1; r._m = null;
       paintRow(card, r);
       updateSummary();
       updateDeclaredHint();
