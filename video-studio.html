@@ -47,7 +47,7 @@
   /* ---------- 레이아웃 ---------- */
   .studio{display:grid;grid-template-columns:1fr;gap:16px}
   @media(min-width:1020px){
-    .studio{grid-template-columns:minmax(330px,430px) minmax(0,1fr);gap:22px;align-items:start}
+    .studio{grid-template-columns:minmax(330px,430px) minmax(0,820px);gap:22px;align-items:start;justify-content:center}
     .pane.preview{position:sticky;top:14px}
   }
   .pane{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px}
@@ -139,9 +139,6 @@
   .rate-out{min-width:58px;text-align:right;font-weight:800;color:var(--gold-lt);font-variant-numeric:tabular-nums}
 
   .actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:4px}
-  @media(min-width:1020px){
-    .pane.editor .field,.pane.editor .actions,.pane.editor .note,.pane.editor details.more{max-width:800px}
-  }
 
   .note{background:#191811;border:1px solid var(--line);border-radius:12px;padding:11px 12px;
     font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}
@@ -1251,7 +1248,6 @@
       if (f[0] in show) wrap.style.display = show[f[0]] ? "" : "none";
     });
     var details = document.querySelector("details.more");
-    details.style.display = (s.kind === "cover" || s.kind === "outro") ? "" : "";
 
     var lblCard = document.getElementById("lbl-card");
     var hintCard = document.getElementById("hint-card");
