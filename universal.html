@@ -2051,10 +2051,15 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
     var active = ta.value.replace(/^\s+|\s+$/g, '');
     var other  = inputMode === 'file' ? bufPaste : bufFile;
     if (inputMode && active && other && other.replace(/^\s+|\s+$/g, '')){
-      var mine = inputMode === 'file' ? '📄 파일 내용' : '✍️ 붙여넣은 문구';
-      var alt  = inputMode === 'file' ? '붙여넣은 문구' : '파일 내용';
-      inNoteEl.innerHTML = '📌 ' + mine + '과 ' + alt + '가 둘 다 있어요 — 지금은 <b>' + mine + '</b>으로 만들고 있어요.' +
-        '<button type="button" class="bpbtn" id="inSwap">' + alt + ' 쓰기</button>';
+      var msg, alt, altBtn;
+      if (inputMode === 'file'){
+        msg = '📌 📄 파일 내용과 ✍️ 붙여넣은 문구가 둘 다 있어요 — 지금은 <b>파일 내용</b>으로 만들고 있어요.';
+        altBtn = '붙여넣은 문구 쓰기';
+      } else {
+        msg = '📌 ✍️ 붙여넣은 문구와 📄 파일 내용이 둘 다 있어요 — 지금은 <b>붙여넣은 문구</b>로 만들고 있어요.';
+        altBtn = '파일 내용 쓰기';
+      }
+      inNoteEl.innerHTML = msg + '<button type="button" class="bpbtn" id="inSwap">' + altBtn + '</button>';
       inNoteEl.hidden = false;
       var sw = document.getElementById('inSwap');
       if (sw) sw.onclick = function(){ setInputMode(inputMode === 'file' ? 'paste' : 'file'); };
