@@ -102,7 +102,7 @@ d.text((x, 452), '원장님 진료 코멘트 하나로 보호자 안내문이 �
 
 d.line([(86, 546), (1114, 546)], fill=(222, 214, 194), width=2)
 d.text((86, 566), '원주 바오밥동물병원 · 강원 원주시 무실로 353-2', font=f_small, fill=(111, 125, 108))
-brand = '진심경영멘토 유희진 부원장 제작'
+brand = '굿모닝펫동물병원 유희진 진심경영멘토 제작'
 bw = d.textlength(brand, font=f_small)
 d.text((1114 - bw, 566), brand, font=f_small, fill=(111, 125, 108))
 

@@ -782,7 +782,7 @@
   </section>
 
   <footer class="foot">
-    <b>굿모닝펫동물병원</b> · 진심경영멘토 유희진 부원장이 만든 자료입니다.<br>
+    <b>굿모닝펫동물병원</b> · 유희진 진심경영멘토가 만든 자료입니다.<br>
     이 자료에는 개인 정보가 포함되어 있습니다. 개인용으로만 사용하시고 외부 유출은 금합니다.
   </footer>
 </div>
@@ -1678,7 +1678,7 @@
       var list = need.map(function(x){ return '· ' + x; });
       paras.push([head].concat(list).join('\n'));
     }
-    paras.push('진심경영멘토 유희진 부원장');
+    paras.push('굿모닝펫동물병원 유희진 진심경영멘토');
 
     var text = paras.join('\n\n');
     // 400자 제한: 확인 필요 목록부터 줄여 나감
@@ -1686,7 +1686,7 @@
       for(var keep = need.length - 1; keep >= 0; keep--){
         var tail = keep ? ['확인 필요 ' + need.length + '건'].concat(need.slice(0, keep).map(function(x){ return '· ' + x; })).concat(['· 외 ' + (need.length - keep) + '건']).join('\n')
                         : '확인 필요 ' + need.length + '건 (정산표 참고)';
-        var cand = [p1, p2, tail, '진심경영멘토 유희진 부원장'].join('\n\n');
+        var cand = [p1, p2, tail, '굿모닝펫동물병원 유희진 진심경영멘토'].join('\n\n');
         if(cand.length <= MAX_CHARS){ text = cand; break; }
         text = cand;
       }
