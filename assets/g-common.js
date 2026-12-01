@@ -706,7 +706,7 @@ var G = (function () {
     var onPortal = String(document.body.getAttribute('data-code') || '').toUpperCase() === 'NET';
     host.innerHTML =
       '<div class="b">' + esc(s.hospital) + ' · G-시리즈 A~Z 그물망</div>' +
-      '<div class="mentor">굿모닝펫동물병원 유희진 진심경영멘토</div>' +
+      '<div class="mentor">유희진 진심경영멘토</div>' +
       '직원도 편하고 · 보호자도 편하고 · 병원에도 좋은 평생 주치의 시스템<br>' +
       (onPortal ? '' : '<div class="portal-row"><a class="g-portal-foot" href="net.html">🐝 A~Z 전체 보기 · 26칸 벌집 포털</a></div>') +
       '<span class="small">G = Goodmorningpet · A~Z = 26개 연결 · N = Net(그물망)</span>';
