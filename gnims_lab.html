@@ -2,6 +2,17 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<!-- ============================================================
+     굿모닝펫 G-시리즈 · NIMS 마약류 기록·보고 '진료검사과 사본' (gnims_lab.html)
+     원본 gnims.html 은 그대로 두고 2026-12-03 진료검사과 요청 5건을 반영한 사본입니다.
+     이 파일 하나로 동작합니다 (CSS·JS 모두 안에 들어 있음). 고칠 곳:
+       · 스타일  : <style> 안  /* ---------- 진료검사과 사본: 여러 로트 ---------- */
+       · 25칸 값 : <script> 안 function nimsCells  (④기타 · ⑤보호자ID · ⑦수의사 · ⑩공란 · ⑪하이픈만 제거)
+       · 엑셀 복사 서식 : function sheetHTML / keepText (TEXT_COLS)
+       · 로트 여러 개 : function prodOf / lotOf / renderProd / renderLotSelect
+     저장: 이 브라우저 localStorage 'gnims_lab_v1' — 원본 gnims.html 기록과 섞이지 않습니다.
+     ============================================================ -->
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NIMS 마약류 기록·보고 (진료검사과 사본) | 굿모닝펫 G-시리즈</title>
 <meta name="description" content="굿모닝펫 NIMS 칸 — 마취·진정에 쓴 향정을 한 줄씩 기록하고, 보고 대기함에서 신고 기한(D-day)과 보고식별번호·처방전발급번호까지 챙깁니다. 월 마감은 CSV·인쇄로.">
