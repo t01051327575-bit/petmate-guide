@@ -1,0 +1,2948 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NIMS 마약류 기록·보고 (진료검사과 사본) | 굿모닝펫 G-시리즈</title>
+<meta name="description" content="굿모닝펫 NIMS 칸 — 마취·진정에 쓴 향정을 한 줄씩 기록하고, 보고 대기함에서 신고 기한(D-day)과 보고식별번호·처방전발급번호까지 챙깁니다. 월 마감은 CSV·인쇄로.">
+<meta name="theme-color" content="#eaf6fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="굿모닝펫">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="굿모닝펫동물병원">
+<meta property="og:title" content="NIMS · 마약류 기록·보고 (진료검사과 사본) | 굿모닝펫 G-시리즈">
+<meta property="og:description" content="마취·진정에 쓴 향정 기록과 NIMS 보고 대기함 — 신고 기한, 보고번호, 월 마감까지 한 화면에서.">
+<meta property="og:url" content="https://t01051327575-bit.github.io/petmate-guide/gnims_lab.html">
+<meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NIMS · 마약류 기록·보고">
+<meta name="twitter:description" content="마취·진정에 쓴 향정 기록과 NIMS 보고 대기함 — 신고 기한, 보고번호, 월 마감까지 한 화면에서.">
+<meta name="twitter:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
+<style>
+/* =========================================================
+   굿모닝펫 A~Z 그물망 시리즈 · 공통 디자인 시스템
+   G-common.css — 모바일 퍼스트 · 카톡 공유 기준
+   ========================================================= */
+:root{
+  --ink:#1d2a33;
+  --ink-soft:#465a66;
+  --muted:#71858f;
+  --line:#e4eef3;
+  --card:#ffffff;
+  --bg:#f6fafc;
+  --brand:#2f86b5;
+  --brand-d:#1f6f96;
+  --accent:#e2567f;
+  --accent-d:#c33f68;
+  --soft:#eaf7fd;
+  --soft2:#fdf3f7;
+  --hero-a:#eaf7fd;
+  --hero-b:#fdf3f7;
+  --badge:#ffffff;
+  --badge-line:#d6ecf7;
+  --ok:#1f8a63;
+  --warn:#b46a12;
+  --danger:#c0392b;
+  --radius:20px;
+  --shadow:0 1px 2px rgba(23,58,72,.05), 0 10px 28px rgba(23,58,72,.07);
+  --tap:48px;
+}
+/* 테마 5종 — 상단 설정에서 즉시 변경 */
+html[data-theme="mint"]{
+  --brand:#17957f; --brand-d:#0d7462; --accent:#2f9e8f; --accent-d:#177165;
+  --soft:#e9f8f4; --soft2:#f1fbf7; --hero-a:#e8f8f3; --hero-b:#f2fbf6;
+  --badge-line:#cdeee5; --line:#e2f0ec; --bg:#f6fbf9;
+}
+html[data-theme="pink"]{
+  --brand:#d1527c; --brand-d:#b23a64; --accent:#e2567f; --accent-d:#c33f68;
+  --soft:#fdeef4; --soft2:#fff5f8; --hero-a:#fdeef4; --hero-b:#fff7fa;
+  --badge-line:#f7d3e2; --line:#f5e2ea; --bg:#fdf8fa;
+}
+html[data-theme="navy"]{
+  --ink:#16232e; --ink-soft:#3c5364; --muted:#6b8191;
+  --brand:#1f4f77; --brand-d:#163c5c; --accent:#2c6b8f; --accent-d:#1d4f6b;
+  --soft:#eaf1f7; --soft2:#f2f6fa; --hero-a:#e9f1f8; --hero-b:#f4f8fb;
+  --badge-line:#d3e2ee; --line:#e0e9f1; --bg:#f7fafc;
+}
+html[data-theme="cream"]{
+  --ink:#2e2a22; --ink-soft:#544c3d; --muted:#857b67;
+  --brand:#a97c2f; --brand-d:#8a631f; --accent:#c08a3e; --accent-d:#96682a;
+  --soft:#fbf5e8; --soft2:#fdfaf1; --hero-a:#fbf4e4; --hero-b:#fdfaf3;
+  --badge-line:#eddfc2; --line:#efe7d6; --bg:#fdfaf4;
+}
+
+/* 색 진하기 3단 — 상단 ⚙ 세팅에서 즉시 변경 (테마 × 진하기 조합) */
+/* 진하게 */
+html[data-theme][data-tone="strong"]{
+  --ink:#101b23; --ink-soft:#2f434e; --muted:#5a6d77;
+  --line:#cfe1ea; --bg:#eef6fb; --brand:#1f78aa; --brand-d:#14577a;
+  --soft:#dceffb; --badge-line:#bcdff2;
+}
+html[data-theme="mint"][data-tone="strong"]{
+  --ink:#12241f; --ink-soft:#33544b; --muted:#5c7a71;
+  --brand:#0d7a67; --brand-d:#065a4b; --soft:#d8f2ea; --badge-line:#b3e2d5;
+  --line:#cde6df; --bg:#effaf6;
+}
+html[data-theme="pink"][data-tone="strong"]{
+  --ink:#2a1620; --ink-soft:#573c48; --muted:#7d616c;
+  --brand:#b83761; --brand-d:#95244b; --soft:#fbdfe9; --badge-line:#f0bcd2;
+  --line:#edd2dd; --bg:#fceff5;
+}
+html[data-theme="navy"][data-tone="strong"]{
+  --ink:#0b141c; --ink-soft:#2c4456; --muted:#566d7d;
+  --brand:#123f63; --brand-d:#0b2f4b; --soft:#dbe8f3; --badge-line:#b9d0e3;
+  --line:#cfdde9; --bg:#f0f6fa;
+}
+html[data-theme="cream"][data-tone="strong"]{
+  --ink:#211d14; --ink-soft:#463d2c; --muted:#746a53;
+  --brand:#8d641f; --brand-d:#6d4b12; --soft:#f6edd7; --badge-line:#e2cfa6;
+  --line:#e6d9bf; --bg:#fbf5e6;
+}
+/* 흐리게 */
+html[data-theme][data-tone="soft"]{
+  --ink:#33424c; --ink-soft:#61737e; --muted:#8c9ca6;
+  --line:#eff6f9; --bg:#fbfdfe; --brand:#63a9cd; --brand-d:#4a87a7;
+  --soft:#f3fafe; --badge-line:#e4f2fa;
+}
+html[data-theme="mint"][data-tone="soft"]{
+  --ink:#33443f; --ink-soft:#627a73; --muted:#8fa39c;
+  --brand:#4fb8a5; --brand-d:#35927f; --soft:#f2fcf8; --badge-line:#e3f5f0;
+  --line:#eef7f4; --bg:#fcfefd;
+}
+html[data-theme="pink"][data-tone="soft"]{
+  --ink:#3f2f35; --ink-soft:#6f5a62; --muted:#9c868e;
+  --brand:#e07a9b; --brand-d:#c25e80; --soft:#fef5f8; --badge-line:#fbe4ec;
+  --line:#f9eef2; --bg:#fffcfd;
+}
+html[data-theme="navy"][data-tone="soft"]{
+  --ink:#2b3944; --ink-soft:#586c7a; --muted:#8496a2;
+  --brand:#487ba2; --brand-d:#35638a; --soft:#f0f5fa; --badge-line:#e2edf5;
+  --line:#ebf2f7; --bg:#fbfdfe;
+}
+html[data-theme="cream"][data-tone="soft"]{
+  --ink:#3c372c; --ink-soft:#6a6151; --muted:#9a917e;
+  --brand:#c09a5e; --brand-d:#a07c3e; --soft:#fdf9f0; --badge-line:#f4ecdc;
+  --line:#f6f0e4; --bg:#fffdf9;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+a{color:var(--brand-d)}
+img{max-width:100%;height:auto}
+b,strong{color:var(--ink)}
+
+/* ---------- 상단 브랜드 바 ---------- */
+.g-top{
+  position:sticky;top:0;z-index:40;
+  background:rgba(255,255,255,.92);
+  -webkit-backdrop-filter:saturate(140%) blur(10px);
+  backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.g-top .bar{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:9px;height:auto;background:transparent;border-radius:0;overflow:visible}
+.g-logo{
+  flex:0 0 auto;width:32px;height:32px;border-radius:10px;
+  background:linear-gradient(135deg,var(--soft),var(--soft2));
+  border:1px solid var(--badge-line);display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+}
+.g-brand{min-width:0;flex:1 1 auto}
+.g-brand .n{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-brand .s{display:block;font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:.06em;margin-top:-2px}
+.g-icon-btn{
+  flex:0 0 auto;appearance:none;border:1px solid var(--badge-line);background:var(--badge);
+  color:var(--brand-d);font-size:12px;font-weight:800;border-radius:999px;padding:7px 11px;
+  display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-family:inherit;
+}
+.g-icon-btn:active{transform:scale(.97)}
+/* 🐝 A~Z 전체 보기 — 26개 페이지 어디서나 포털(net.html)로 한 번에 */
+.g-icon-btn.g-portal{
+  background:var(--soft);border-color:var(--brand);color:var(--brand-d);font-weight:900;
+  text-decoration:none;white-space:nowrap;line-height:1;padding:8px 12px;
+}
+.g-icon-btn.g-portal:hover{background:var(--card)}
+.g-portal .tx{white-space:nowrap}
+.g-portal-foot{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  margin-top:8px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--badge-line);background:var(--card);
+  color:var(--brand-d);font-size:12.5px;font-weight:800;text-decoration:none;line-height:1.2;
+}
+.g-portal-foot:active{transform:scale(.98)}
+.portal-row{margin:0 0 2px}
+@media (max-width:520px){
+  /* 좁은 폰: 세팅은 아이콘만, 글자 크기를 줄여 포털 단추 이름을 그대로 보입니다 */
+  .g-top .g-set-btn .tx,.g-top .g-map-btn .tx{display:none}
+  .g-top .g-portal{padding:8px 10px;font-size:11.5px}
+  .g-brand .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:340px){
+  /* 가장 좁은 폰: 세 단추가 다 들어가기 어려워 그물망 지도(포털과 같은 일)를 숨깁니다 */
+  .g-top .g-map-btn{display:none}
+  .g-top .bar{gap:6px;padding:8px 10px}
+  .g-top .g-brand .n{font-size:12.5px}
+  .g-top .g-portal .tx{font-size:11px}
+}
+.g-panel{display:none;border-top:1px dashed var(--line);background:var(--card)}
+.g-panel.open{display:block}
+.g-panel .inner{max-width:760px;margin:0 auto;padding:12px 16px 14px}
+.g-field{margin:0 0 10px}
+.g-field label{display:block;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.04em;margin-bottom:4px}
+.g-field input{
+  width:100%;font-family:inherit;font-size:16px;color:var(--ink);
+  padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);
+}
+.g-field input:focus{outline:2px solid var(--badge-line);border-color:var(--brand)}
+.themes{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 12px}
+.sw{
+  appearance:none;font-family:inherit;cursor:pointer;
+  border:2px solid transparent;background:var(--bg);border-radius:999px;
+  padding:7px 12px 7px 8px;font-size:12.5px;font-weight:800;color:var(--ink-soft);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.sw i{width:14px;height:14px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.08)}
+.sw[aria-pressed="true"]{border-color:var(--brand);background:var(--soft);color:var(--brand-d)}
+.tones{display:flex;gap:6px;margin:2px 0 12px}
+.tone{
+  flex:1;appearance:none;font-family:inherit;cursor:pointer;text-align:center;
+  border:2px solid transparent;background:var(--bg);border-radius:13px;
+  padding:8px 4px 7px;color:var(--ink-soft);line-height:1.15;
+}
+.tone .td{display:block;width:100%;height:7px;border-radius:999px;margin:0 0 6px;background:var(--line)}
+.tone .td-soft{background:linear-gradient(90deg,#eef4f8,#cfe0e9)}
+.tone .td-normal{background:linear-gradient(90deg,#d7e8f2,#8fbdd6)}
+.tone .td-strong{background:linear-gradient(90deg,#8fbdd6,#1f6f96)}
+.tone b{display:block;font-size:12.5px;font-weight:900;letter-spacing:-.01em}
+.tone span{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-top:1px}
+.tone[aria-pressed="true"]{border-color:var(--brand);background:var(--soft);color:var(--brand-d)}
+#g-footer .mentor{margin:2px 0 6px;font-size:12px;font-weight:800;color:var(--brand-d);opacity:.9}
+/* 벌집 칸 색도 진하기에 따라 (테마와 무관하게 역할색 기준) */
+html[data-tone="strong"] .hex.t-care .face{background:linear-gradient(160deg,#e2f2fc 0%,#aed6ef 100%)}
+html[data-tone="strong"] .hex.t-clinic .face{background:linear-gradient(160deg,#ddf7ec 0%,#a3e0c8 100%)}
+html[data-tone="strong"] .hex.t-stock .face{background:linear-gradient(160deg,#fdf1d2 0%,#efd49b 100%)}
+html[data-tone="strong"] .hex.t-admin .face{background:linear-gradient(160deg,#efe8fb 0%,#cec0ef 100%)}
+html[data-tone="soft"] .hex.t-care .face{background:linear-gradient(160deg,#fdfeff 0%,#f5fbfe 100%)}
+html[data-tone="soft"] .hex.t-clinic .face{background:linear-gradient(160deg,#fcfffd 0%,#f3fcf8 100%)}
+html[data-tone="soft"] .hex.t-stock .face{background:linear-gradient(160deg,#fffefb 0%,#fdf8ec 100%)}
+html[data-tone="soft"] .hex.t-admin .face{background:linear-gradient(160deg,#fefdff 0%,#f7f4fd 100%)}
+.g-panel .btnrow{display:flex;gap:8px}
+.g-panel .btnrow .btn{flex:1}
+.g-hint{font-size:11.5px;color:var(--muted);line-height:1.55;margin:8px 0 0}
+
+/* ---------- 히어로 ---------- */
+.page-hero{
+  margin:0 -16px 18px;padding:26px 20px 24px;border-radius:0 0 26px 26px;
+  background:
+    radial-gradient(520px 280px at 90% -20%, var(--soft2) 0%, rgba(255,255,255,0) 72%),
+    radial-gradient(480px 280px at 4% 0%, var(--soft) 0%, rgba(255,255,255,0) 70%),
+    linear-gradient(180deg,var(--hero-a) 0%, var(--hero-b) 100%);
+  text-align:center;position:relative;overflow:hidden;
+}
+.page-hero::after{
+  content:"";position:absolute;right:-40px;bottom:-58px;width:190px;height:190px;opacity:.20;
+  background:
+    radial-gradient(circle at 50% 50%, var(--brand) 0 2px, transparent 3px) 0 0/22px 38px;
+  -webkit-mask-image:radial-gradient(circle at 60% 60%, #000 20%, transparent 72%);
+  mask-image:radial-gradient(circle at 60% 60%, #000 20%, transparent 72%);
+  pointer-events:none;
+}
+.hero-top{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.code-chip{
+  display:inline-block;font-size:12.5px;font-weight:900;letter-spacing:.14em;
+  color:var(--brand-d);background:var(--badge);border:1px solid var(--badge-line);
+  padding:5px 12px;border-radius:999px;
+}
+.eng-chip{
+  display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.02em;
+  color:var(--accent-d);background:var(--badge);border:1px solid var(--badge-line);
+  padding:5px 12px;border-radius:999px;
+}
+.page-hero h1{margin:13px 0 8px;font-size:28px;line-height:1.3;letter-spacing:-.035em;font-weight:800}
+.page-hero h1 .em{color:var(--accent-d)}
+.page-hero p{margin:0 auto;max-width:470px;font-size:14px;color:var(--ink-soft)}
+.page-hero .marks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:15px}
+.page-hero .marks span{
+  font-size:11.5px;font-weight:800;color:var(--ink-soft);
+  background:rgba(255,255,255,.82);border:1px solid var(--badge-line);
+  padding:5px 10px;border-radius:999px;
+}
+
+/* ---------- 카드 · 섹션 ---------- */
+.card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:20px 17px 18px;margin:13px 0;
+}
+.card.flat{box-shadow:none;border:1px solid var(--line)}
+.sec-head{display:flex;align-items:flex-start;gap:9px;margin-bottom:11px}
+.num{
+  flex:0 0 auto;width:27px;height:27px;border-radius:9px;
+  background:linear-gradient(135deg,var(--soft),var(--soft2));
+  border:1px solid var(--badge-line);
+  color:var(--brand-d);font-size:12.5px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+}
+h2{margin:0;font-size:18px;letter-spacing:-.02em;font-weight:800;line-height:1.35}
+h2 small{display:block;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:2px}
+h3{font-size:14.5px;margin:16px 0 6px;font-weight:800;color:var(--brand-d)}
+h3:first-child{margin-top:0}
+p{margin:8px 0;font-size:14.5px;color:var(--ink-soft)}
+.small{font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin-top:9px;line-height:1.6}
+.note b{color:var(--ink-soft)}
+.center{text-align:center}
+
+/* ---------- 리스트 ---------- */
+ul.clean{list-style:none;margin:8px 0 0;padding:0}
+ul.clean li{position:relative;padding:6px 0 6px 16px;font-size:14px;color:var(--ink-soft)}
+ul.clean li::before{content:"";position:absolute;left:2px;top:14px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+ul.clean li b{color:var(--ink)}
+ul.tight li{padding:4px 0 4px 15px;font-size:13.5px}
+
+/* ---------- 표 ---------- */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px;border-radius:14px;border:1px solid var(--line)}
+table.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%}
+.tbl th,.tbl td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl thead th{background:var(--soft);font-weight:800;color:var(--brand-d);font-size:12.5px;white-space:nowrap}
+.tbl tbody th{background:#fbfdfe;font-weight:700;color:var(--muted);font-size:12px;white-space:nowrap;text-align:left;padding-left:10px}
+.tbl tr:last-child td,.tbl tr:last-child th{border-bottom:0}
+.tbl td.l{text-align:left}
+.tbl .red{color:var(--danger);font-weight:800}
+.tbl .blue{color:var(--brand-d);font-weight:800}
+
+/* ---------- 폼 ---------- */
+.field{margin:0 0 11px}
+.field label,.lbl{display:block;font-size:12px;font-weight:800;color:var(--ink-soft);margin-bottom:4px;letter-spacing:.01em}
+.field .hint{font-size:11.5px;color:var(--muted);font-weight:600;margin-left:4px}
+input[type=text],input[type=number],input[type=date],input[type=tel],input[type=time],select,textarea{
+  width:100%;font-family:inherit;font-size:16px;color:var(--ink);
+  padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);
+  -webkit-appearance:none;appearance:none;
+}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--badge-line);border-color:var(--brand)}
+textarea{min-height:132px;line-height:1.6;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.inline{display:flex;gap:8px;align-items:flex-end}
+.inline .field{flex:1;margin-bottom:0}
+.check{display:flex;align-items:flex-start;gap:9px;padding:9px 2px;border-bottom:1px dashed var(--line);cursor:pointer}
+.check:last-child{border-bottom:0}
+.check input{flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;accent-color:var(--brand)}
+.check span{font-size:14px;color:var(--ink-soft);line-height:1.5}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+.check b{color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+.seg button{
+  appearance:none;font-family:inherit;cursor:pointer;font-size:12.5px;font-weight:800;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink-soft);
+  padding:8px 11px;border-radius:999px;
+}
+.seg button[aria-pressed="true"]{background:var(--soft);border-color:var(--brand);color:var(--brand-d)}
+
+/* ---------- 버튼 ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-family:inherit;font-size:14px;font-weight:800;text-decoration:none;cursor:pointer;
+  min-height:var(--tap);padding:12px 14px;border-radius:13px;border:1px solid transparent;
+  text-align:center;line-height:1.3;
+}
+.btn.primary{background:linear-gradient(135deg,var(--soft),var(--soft2));color:var(--accent-d);border-color:var(--badge-line)}
+.btn.solid{background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:0 6px 16px rgba(47,134,181,.18)}
+.btn.ghost{background:var(--bg);color:var(--brand-d);border-color:var(--line)}
+.btn.danger{background:#fff1f0;color:var(--danger);border-color:#f4d6d2}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.btns .wide{grid-column:1 / -1}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.btnrow .btn{flex:1 1 auto}
+
+/* ---------- 결과 · 문구 ---------- */
+.result{background:var(--soft2);border:1px solid var(--badge-line);border-radius:16px;padding:14px;margin-top:10px}
+.big{font-size:26px;font-weight:900;letter-spacing:-.03em;color:var(--brand-d);line-height:1.2}
+.big .u{font-size:14px;font-weight:800;color:var(--muted);letter-spacing:0}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.kv:last-child{border-bottom:0}
+.kv .k{color:var(--muted);font-weight:700;flex:0 0 auto}
+.kv .v{font-weight:800;color:var(--ink);text-align:right}
+.kv .v.ok{color:var(--ok)}
+.kv .v.warn{color:var(--warn)}
+.kv .v.bad{color:var(--danger)}
+.msg-box{position:relative;margin-top:6px}
+.msg{
+  width:100%;min-height:170px;font-size:15px;line-height:1.65;
+  padding:13px 13px 34px;border:1px solid var(--badge-line);border-radius:14px;
+  background:#fff;color:var(--ink);resize:vertical;
+}
+.msg-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}
+.count{font-size:12px;font-weight:800;color:var(--muted)}
+.count b{font-size:14px;color:var(--brand-d)}
+.count.over b{color:var(--danger)}
+.count.over{color:var(--danger)}
+.chip-link{
+  display:inline-flex;align-items:center;gap:5px;max-width:100%;
+  font-size:12px;font-weight:700;color:var(--brand-d);text-decoration:none;
+  background:var(--soft);border:1px solid var(--badge-line);border-radius:999px;padding:5px 10px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.copybox{
+  background:#fff;border:1px dashed var(--badge-line);border-radius:12px;
+  padding:11px 12px;font-size:14px;line-height:1.6;color:var(--ink-soft);
+  white-space:pre-wrap;
+}
+
+/* ---------- 콜아웃 ---------- */
+.callout{margin-top:12px;border-radius:14px;padding:12px 13px;font-size:13px;line-height:1.65;
+  background:linear-gradient(180deg,var(--soft),#fff);border:1px solid var(--badge-line);color:var(--ink-soft)}
+.callout b{color:var(--brand-d)}
+.callout.warn{background:#fffbf3;border-color:#f3e3c6;color:#7a5a20}
+.callout.warn b{color:#94631a}
+.callout.bad{background:#fff5f4;border-color:#f6d9d5;color:#7d3b33}
+.callout.bad b{color:var(--danger)}
+.callout.ok{background:#f1fbf6;border-color:#d5eddf;color:#2b6350}
+.callout.ok b{color:var(--ok)}
+
+/* ---------- 진행률 ---------- */
+.progress{margin:10px 0 4px}
+.bar{height:9px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width .25s ease}
+.progress .t{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:5px}
+
+/* ---------- 육각 그물망 미니맵 ---------- */
+.hexmap{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.hex{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  aspect-ratio:1/1.02;text-decoration:none;border-radius:14px;
+  background:var(--bg);border:1px solid var(--line);padding:4px 2px;
+}
+.hex .c{font-size:11.5px;font-weight:900;letter-spacing:.03em;color:var(--brand-d)}
+.hex .l{font-size:9px;font-weight:700;color:var(--muted);margin-top:1px;text-align:center;line-height:1.2}
+.hex.on{background:var(--soft);border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--badge-line)}
+.hex:active{transform:scale(.97)}
+.hexlink{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:var(--muted);text-decoration:none;border:1px dashed var(--line);border-radius:14px;aspect-ratio:1/1.02}
+/* 26칸 밖 신규 모듈 */
+.g-extras{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.g-extras .lb{flex:0 0 100%;font-size:10.5px;font-weight:900;letter-spacing:.04em;color:var(--muted);margin-bottom:1px}
+.g-extras a{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:11.5px;font-weight:800;color:var(--ink-soft);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 10px;min-height:32px}
+.g-extras a b{font-size:10.5px;font-weight:900;letter-spacing:.02em;color:var(--brand-d)}
+.g-extras a.on{background:var(--soft);border-color:var(--brand);color:var(--brand-d)}
+
+/* ---------- 이전/다음 ---------- */
+.webnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}
+.webnav a{
+  display:flex;flex-direction:column;gap:2px;text-decoration:none;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;
+  min-height:60px;justify-content:center;
+}
+.webnav a .k{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.05em}
+.webnav a .v{font-size:13px;font-weight:800;color:var(--ink)}
+.webnav a.next{text-align:right;align-items:flex-end}
+.webnav a:active{transform:scale(.99)}
+
+/* ---------- 철학 띠 ---------- */
+.philo{
+  margin:16px 0 0;border-radius:var(--radius);padding:18px 17px;
+  background:linear-gradient(150deg,var(--soft),var(--soft2));border:1px solid var(--badge-line);
+}
+.philo .q{font-size:15px;font-weight:800;color:var(--brand-d);line-height:1.6;letter-spacing:-.02em}
+.philo .d{font-size:12.5px;color:var(--ink-soft);margin-top:6px}
+.philo .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:11px}
+.philo .three span{font-size:11px;font-weight:800;color:var(--brand-d);background:#fff;border:1px solid var(--badge-line);border-radius:10px;padding:7px 4px;text-align:center;line-height:1.35}
+
+footer{text-align:center;padding:26px 0 4px;font-size:12px;color:var(--muted);line-height:1.8}
+footer .b{color:var(--ink-soft);font-weight:800}
+
+/* ---------- 토스트 ---------- */
+#g-toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
+  background:#173e4f;color:#fff;font-size:13.5px;font-weight:700;
+  padding:11px 16px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.22);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;max-width:88vw;text-align:center;
+}
+#g-toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 생일 엽서 카드 뷰 (GJN) ---------- */
+body.cardmode{background:#f2ece4}
+body.cardmode .g-top,body.cardmode footer,body.cardmode .webnav{display:none}
+body.cardmode .wrap{padding:0 12px 28px;max-width:560px}
+.ecard{
+  margin:14px auto 0;border-radius:24px;overflow:hidden;
+  background:linear-gradient(165deg,#fffdf8 0%,#fff6f8 46%,#f3fbf6 100%);
+  border:1px solid #f0e3e6;box-shadow:0 20px 50px rgba(60,40,50,.14);
+  position:relative;
+}
+.ecard .ribbon{height:8px;background:linear-gradient(90deg,#ffc7d9,#ffe6b8,#bfe9d8,#b9def4)}
+.ecard .inner{padding:26px 22px 22px;text-align:center;position:relative}
+.ecard .paws{position:absolute;inset:0;opacity:.06;background-repeat:repeat;font-size:34px;line-height:52px;overflow:hidden;pointer-events:none;color:#c2506f}
+.ecard .tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.18em;color:#b0536d;background:#fff;border:1px solid #f6d9e2;padding:5px 12px;border-radius:999px}
+.ecard h1{margin:16px 0 4px;font-size:15px;font-weight:800;color:#8a4154;letter-spacing:.02em}
+.ecard .pet{
+  margin:7px auto 4px;font-size:38px;font-weight:900;letter-spacing:-.04em;color:#2f4a54;line-height:1.25;
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+}
+.ecard .pet em{font-style:normal;font-size:22px;color:#c2506f}
+.ecard .cake{font-size:44px;line-height:1;margin:10px 0 2px}
+.ecard .letter{margin:14px auto 0;max-width:400px;font-size:16px;line-height:1.85;color:#3f4a51;white-space:pre-wrap;
+  background:rgba(255,255,255,.72);border:1px dashed #f0d9df;border-radius:16px;padding:16px 16px;min-height:0}
+.ecard .gift{
+  margin:16px auto 0;max-width:400px;border-radius:16px;padding:13px 14px;
+  background:linear-gradient(135deg,#fff7ea,#fff1f4);border:1px solid #f4dfc9;text-align:left;
+}
+.ecard .gift .t{font-size:11px;font-weight:900;letter-spacing:.1em;color:#a97c2f}
+.ecard .gift .v{font-size:14.5px;font-weight:800;color:#5d4a2e;margin-top:3px;line-height:1.55}
+.ecard .from{margin-top:18px;font-size:12.5px;color:#7d8a91;line-height:1.7}
+.ecard .from b{color:#3f4a51;font-size:13.5px}
+.ecard .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.ecard .btn{background:#fff;border:1px solid #f0dde2;color:#8a4154}
+.ecard .btn.solid{background:#c2506f;border-color:#c2506f;color:#fff}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:380px){
+  .page-hero h1{font-size:24px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .btns{grid-template-columns:1fr}
+  .hexmap{grid-template-columns:repeat(3,1fr)}
+  .philo .three{grid-template-columns:1fr}
+}
+@media (min-width:600px){
+  .hexmap{grid-template-columns:repeat(6,1fr)}
+  .page-hero{padding:34px 24px 30px}
+  .page-hero h1{font-size:32px}
+}
+@media print{
+  .g-top,.webnav,.btns,.btnrow,.philo footer{display:none}
+  body{background:#fff}
+  .card{box-shadow:none;border:1px solid #ddd}
+}
+
+/* ---------- 표 안 입력칸 · 기타 ---------- */
+.tin{width:100%;min-width:62px;padding:8px 6px;font-size:15px;border:1px solid var(--line);border-radius:8px;background:#fff;text-align:center;font-family:inherit;color:var(--ink)}
+.tin.name{text-align:left;min-width:96px}
+.tin:focus{outline:2px solid var(--badge-line);border-color:var(--brand)}
+.del{appearance:none;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:8px;width:28px;height:28px;font-size:15px;line-height:1;cursor:pointer}
+.chart{margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}
+.spark{width:100%;height:120px;display:block}
+.hexrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pill{font-size:11.5px;font-weight:800;color:var(--brand-d);background:var(--soft);border:1px solid var(--badge-line);border-radius:999px;padding:5px 10px}
+.pill.bad{color:var(--danger);background:#fff5f4;border-color:#f6d9d5}
+.pill.ok{color:var(--ok);background:#f1fbf6;border-color:#d5eddf}
+
+/* =========================================================
+   G-NIMS · 마약류 기록·보고 (전용 스타일)
+   g-common.css 뒤에 붙여 씁니다. 인쇄·390px 대응.
+   ========================================================= */
+
+/* ---------- 아침 요약 띠 ---------- */
+.gn-sum{
+  position:sticky; top:0; z-index:30;
+  margin:0 -16px 12px; padding:10px 16px;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  display:flex; align-items:center; gap:10px;
+}
+.gn-sum .t{flex:1 1 auto;min-width:0}
+.gn-sum .t b{display:block;font-size:14px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.gn-sum .t span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:1px}
+.gn-sum .n{
+  flex:0 0 auto;min-width:52px;height:46px;border-radius:14px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--soft);border:1px solid var(--badge-line);color:var(--brand-d);
+  font-weight:900;line-height:1;
+}
+.gn-sum .n i{font-style:normal;font-size:19px;letter-spacing:-.03em}
+.gn-sum .n s{text-decoration:none;font-size:9.5px;font-weight:800;margin-top:3px;opacity:.75}
+.gn-sum.hot .n{background:#fff1ef;border-color:#f2cfc9;color:var(--danger)}
+.gn-sum.hot .t b{color:var(--danger)}
+.gn-sum a.go{flex:0 0 auto;font-size:11.5px;font-weight:900;color:var(--brand-d);text-decoration:none;border:1px solid var(--badge-line);background:#fff;border-radius:999px;padding:8px 11px}
+
+/* ---------- 배너 ---------- */
+.gn-alert{
+  border-radius:16px;padding:12px 13px;margin:0 0 12px;
+  font-size:13px;line-height:1.6;
+  background:#fff5f4;border:1px solid #f6d9d5;color:#7d3b33;
+}
+.gn-alert b{color:var(--danger)}
+.gn-alert ul{margin:7px 0 0;padding-left:16px}
+.gn-alert li{margin:3px 0}
+.gn-alert.soft{background:#fffbf3;border-color:#f3e3c6;color:#7a5a20}
+.gn-alert.soft b{color:#94631a}
+.gn-alert.ok{background:#f1fbf6;border-color:#d5eddf;color:#2b6350}
+.gn-alert.ok b{color:var(--ok)}
+
+/* ---------- 표 안 작은 입력 ---------- */
+.tin.num{min-width:58px}
+.tin.sel{min-width:78px;padding:8px 4px}
+.rrn{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.eye{
+  appearance:none;border:1px solid var(--line);background:#fff;color:var(--muted);
+  border-radius:7px;padding:2px 6px;font-size:10.5px;font-weight:800;cursor:pointer;margin-left:4px;
+}
+.eye:active{transform:scale(.96)}
+
+/* ---------- 대장 표 ---------- */
+.gn-tbl{width:100%;border-collapse:collapse;min-width:660px}
+.gn-tbl th,.gn-tbl td{padding:8px 6px;border-bottom:1px solid var(--line);font-size:12.5px;vertical-align:middle;text-align:center}
+.gn-tbl thead th{background:var(--soft);color:var(--brand-d);font-weight:800;font-size:11.5px;white-space:nowrap}
+.gn-tbl td.l{text-align:left}
+.gn-tbl tbody tr:last-child td{border-bottom:0}
+.gn-tbl .nm{font-weight:800;color:var(--ink);display:block;white-space:nowrap}
+.gn-tbl .sub{display:block;font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap}
+.gn-tbl .d{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-soft);font-weight:700}
+.gn-tbl .qty{font-weight:900;color:var(--brand-d);white-space:nowrap}
+.gn-tbl tr.warn td{background:#fffaf2}
+.gn-tbl tr.bad td{background:#fff5f4}
+.gn-tbl .x{
+  appearance:none;border:1px solid var(--line);background:#fff;color:var(--muted);
+  border-radius:8px;width:28px;height:28px;font-size:14px;line-height:1;cursor:pointer;
+}
+.gn-tbl .done{color:var(--ok);font-weight:800;font-size:11.5px;cursor:pointer;text-decoration:underline dotted}
+
+/* ---------- 보고 대기함 ---------- */
+.qcard{
+  border:1px solid var(--line);border-radius:16px;background:#fff;
+  padding:12px 13px;margin:0 0 10px;box-shadow:0 1px 2px rgba(23,58,72,.04);
+}
+.qcard.over{border-color:#f0c9c3;background:#fffafa;box-shadow:0 0 0 2px #fbe9e6 inset}
+.qcard.soon{border-color:#f0dcb8;background:#fffdf7}
+.qcard .qh{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
+.qcard .qh .who{flex:1 1 auto;min-width:0}
+.qcard .qh .who b{display:block;font-size:14.5px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
+.qcard .qh .who span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px}
+.dbadge{
+  flex:0 0 auto;border-radius:10px;padding:6px 9px;text-align:center;line-height:1.15;
+  background:var(--soft);border:1px solid var(--badge-line);color:var(--brand-d);
+  font-weight:900;font-size:12px;min-width:58px;
+}
+.dbadge s{display:block;text-decoration:none;font-size:9.5px;font-weight:800;opacity:.8;margin-top:2px}
+.dbadge.over{background:#fff1ef;border-color:#f2cfc9;color:var(--danger)}
+.dbadge.soon{background:#fffbf3;border-color:#f0dcb8;color:#94631a}
+.dbadge.none{background:#f4f7f9;border-color:var(--line);color:var(--muted);font-weight:800}
+.qcard .drugline{
+  display:grid;grid-template-columns:1fr auto;gap:4px 10px;
+  padding:7px 0;border-top:1px dashed var(--line);font-size:12.5px;
+}
+.qcard .drugline:first-of-type{border-top:0}
+.qcard .drugline .nm{font-weight:800;color:var(--ink)}
+.qcard .drugline .nm em{font-style:normal;font-weight:700;color:var(--muted);font-size:11px;display:block;margin-top:1px}
+.qcard .drugline .qt{font-weight:900;color:var(--brand-d);white-space:nowrap;text-align:right}
+.qcard .drugline .meta{grid-column:1 / -1;font-size:11px;color:var(--muted);line-height:1.5}
+.qcard .qfoot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:9px}
+.qcard .qfoot .btn{flex:1 1 auto;padding:10px 12px;font-size:12.5px;min-height:40px}
+.qcard .qnum{
+  flex:1 1 100%;font-size:11.5px;color:var(--muted);background:var(--bg);
+  border:1px dashed var(--line);border-radius:10px;padding:7px 9px;margin-top:2px;
+}
+.qcard .num b{color:var(--brand-d);font-weight:900;font-variant-numeric:tabular-nums}
+.qcard.done{border-color:#d5eddf;background:#fbfefc}
+.qcard .rxopt{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-soft);margin-top:6px}
+.qcard .rxopt label{display:flex;gap:5px;align-items:center;font-weight:700;cursor:pointer}
+.qcard .rxopt input{accent-color:var(--brand)}
+
+/* ---------- 약별 제품 정보 ---------- */
+.prod{display:grid;grid-template-columns:1fr;gap:8px}
+.pcard{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
+.pcard .ph{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-bottom:7px}
+.pcard .ph b{font-size:13px;font-weight:900;color:var(--ink)}
+.pcard .ph i{font-style:normal;font-size:10.5px;font-weight:800;color:var(--muted)}
+.pcard .g4{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pcard .field{margin:0}
+.pcard .field label{font-size:10.5px}
+.pcard input{font-size:12.5px;padding:8px 8px;min-height:38px}
+
+/* ---------- 직원 안내 카드 ---------- */
+.guide{counter-reset:g;}
+.guide .gitem{
+  display:grid;grid-template-columns:26px 1fr;gap:9px;
+  padding:11px 0;border-bottom:1px dashed var(--line);
+}
+.guide .gitem:last-child{border-bottom:0}
+.guide .gitem .no{
+  width:26px;height:26px;border-radius:8px;background:var(--soft);border:1px solid var(--badge-line);
+  color:var(--brand-d);font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center;
+}
+.guide .gitem .b{font-size:13px;line-height:1.6;color:var(--ink-soft)}
+.guide .gitem .b b{color:var(--ink);font-weight:800}
+.guide .gitem .b .pg{
+  display:inline-block;font-size:10.5px;font-weight:800;color:var(--muted);
+  background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;
+}
+
+/* ---------- 월 마감 ---------- */
+.mstat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.mstat .box{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
+.mstat .box span{display:block;font-size:11px;font-weight:800;color:var(--muted)}
+.mstat .box b{display:block;font-size:19px;font-weight:900;letter-spacing:-.03em;color:var(--brand-d);margin-top:2px}
+.mstat .box b small{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:0;margin-left:2px}
+.mstat .box.bad b{color:var(--danger)}
+
+/* ---------- 공통 잔손질 ---------- */
+.lead{font-size:13.5px;color:var(--ink-soft);line-height:1.7;margin:0 0 10px}
+.hr{border:0;border-top:1px dashed var(--line);margin:12px 0}
+.tip{font-size:11.5px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+.tip b{color:var(--ink-soft)}
+.req{color:var(--accent-d);font-weight:900;margin-left:2px}
+.print-only{display:none}
+.btn.sm{padding:9px 11px;font-size:12.5px;min-height:40px}
+.btnrow.wrap{display:flex;flex-wrap:wrap;gap:7px}
+.btnrow.wrap .btn{flex:1 1 46%}
+
+/* ---------- 법정 기한 안내 ---------- */
+.gn-law{
+  border:1px solid var(--line);background:var(--bg);border-radius:16px;
+  padding:12px 13px;margin:0 0 12px;font-size:12px;color:var(--ink-soft);
+}
+.gn-law > b{display:block;font-size:12.5px;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+.gn-law .lt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gn-law .li{
+  flex:1 1 100%;border:1px solid var(--line);background:#fff;border-radius:12px;
+  padding:8px 10px;font-size:12px;line-height:1.55;
+}
+.gn-law .li b{display:block;font-size:12px;font-weight:900;color:var(--brand-d);margin-bottom:2px}
+.gn-law .li em{font-style:normal;font-weight:900;color:var(--danger);background:#fff4f2;border-radius:5px;padding:0 4px}
+.gn-law .tip{margin-top:7px}
+
+/* ---------- 누락 배지 ---------- */
+.gn-chip{
+  display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:2px 8px;
+  font-size:10.5px;font-weight:800;line-height:1.6;white-space:nowrap;
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+}
+.gn-chip.bad{background:#fff1ef;border-color:#f2cfc9;color:var(--danger)}
+.gn-chip.ok{background:#f1fbf6;border-color:#d5eddf;color:var(--ok)}
+.gn-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.pcard .ph .gn-badges{margin:0 0 0 auto}
+.qcard .qmiss{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.qcard .qdue{font-size:11.5px;font-weight:800;color:var(--ink-soft);margin-top:7px}
+.qcard .qdue b{color:var(--brand-d);font-variant-numeric:tabular-nums}
+
+/* ---------- 잔량 자동 계산 ---------- */
+.fnote{font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.5;margin:5px 0 0}
+.fnote b{color:var(--brand-d);font-weight:900}
+.fnote.warn{color:var(--danger)}
+.fnote.warn b{color:var(--danger)}
+.gn-tbl .lft{display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-top:2px;white-space:nowrap}
+.gn-tbl .lft.dump{color:var(--danger)}
+
+@media (max-width:380px){
+  .pcard .g4{grid-template-columns:1fr}
+  .mstat{grid-template-columns:1fr}
+  .gn-sum{margin:0 -12px 10px;padding:9px 12px}
+}
+@media (min-width:600px){
+  .prod{grid-template-columns:1fr 1fr}
+  .mstat{grid-template-columns:repeat(4,1fr)}
+}
+
+/* ---------- 인쇄 ---------- */
+@media print{
+  body{background:#fff}
+  .g-top,.gn-sum,.btns,.btnrow,.webnav,.no-print,.philo,.eye,.x,#g-footer{display:none !important}
+  .wrap{max-width:none;padding:0}
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;page-break-inside:avoid}
+  .page-hero{background:#fff;border:1px solid #ccc;padding:14px}
+  .page-hero::after{display:none}
+  .gn-tbl{min-width:0;font-size:10px}
+  .gn-tbl th,.gn-tbl td{padding:4px 3px}
+  .tbl-wrap{overflow:visible;border:0}
+  .print-only{display:block}
+  .print-h{font-size:13px;font-weight:900;margin:14px 0 6px;border-bottom:2px solid #333;padding-bottom:4px}
+  .qcard{break-inside:avoid;page-break-inside:avoid;box-shadow:none;border:1px solid #ccc}
+  .mstat{grid-template-columns:repeat(4,1fr)}
+  .mstat .box{border:1px solid #ccc}
+}
+
+</style>
+<style>
+
+/* ---------- 진료검사과 사본: 여러 로트 ---------- */
+.inline3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.lothead,.lotrow{display:grid;grid-template-columns:46px 1.1fr 1fr 1fr 30px;gap:6px;align-items:center}
+.lothead{font-size:10.5px;font-weight:800;color:var(--muted);margin:8px 0 4px;padding-left:2px}
+.lotrow{margin-bottom:5px}
+.lotrow input{width:100%;min-height:36px;padding:7px 8px;font-size:12.5px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+.lotrow.pick input{border-color:#9fc9d6;background:#f6fbfd}
+.lotpick{display:flex;flex-direction:column;align-items:center;gap:0;font-size:9.5px;font-weight:800;color:var(--muted);cursor:pointer;white-space:nowrap}
+.lotpick input{width:auto;min-height:0;margin:0}
+.lotdel{border:1px solid var(--line);background:#fff;color:#9fb2bb;border-radius:9px;width:28px;height:28px;font-size:11px;cursor:pointer;padding:0}
+.lotdel:hover,.lotdel:active{background:#fff0ee;border-color:#f0cfc9;color:var(--danger)}
+@media (max-width:520px){
+  .inline3{grid-template-columns:1fr}
+  .lothead,.lotrow{grid-template-columns:38px 1fr 1fr 1fr 26px;gap:4px}
+  .lotrow input{font-size:11.5px;padding:6px 5px}
+}
+</style>
+</head>
+<body data-code="GNIMS">
+<div id="g-top"></div>
+
+<div class="wrap">
+  <header class="page-hero">
+    <div class="hero-top">
+      <span class="code-chip">NIMS</span>
+      <span class="eng-chip">마약류통합관리 · 진료검사과 사본</span>
+    </div>
+    <h1>마약류 기록 · 보고</h1>
+    <p>마취·진정에 쓴 향정을 한 줄로 남기면, 보고 대기함이 <b>법정 기한</b>과 <b>보고번호</b>까지 챙겨 줍니다.</p>
+    <div class="marks"><span>사용 기록 대장</span><span>법정 기한 D-day</span><span>잔량·폐기</span><span>보고 대기함</span><span>월 마감</span></div>
+  </header>
+
+  <div class="gn-sum" id="gnSum"></div>
+
+  <div class="callout" style="margin-top:4px"><b>진료검사과 사본 (2026-12-03)</b> — 원본 <code>gnims.html</code>은 그대로 두고, 요청하신 5가지를 이 사본에 반영했습니다.
+    <div style="margin-top:6px">① 엑셀 25칸 복사 → 붙여넣을 때 긴 숫자가 <b>텍스트</b>로 유지(⑪이 2.02612E+12로 깨지지 않음)<br>
+    ② ④ <b>기타</b> · ⑤ <b>이프렌트 보호자ID</b> · ⑦ <b>수의사</b><br>
+    ③ ⑪ 처방전발급번호 = ①에서 <b>‘-’만 뺀 12자리</b> (20261202-0001 → 202612020001)<br>
+    ④ ⑩ 처방기관코드 = <b>기본 공란</b><br>
+    ⑤ 같은 약의 <b>로트(제조번호·유효기한·일련번호) 여러 개</b>를 만들고 기록마다 고르기</div></div>
+
+  <section class="card">
+    <div class="sec-head"><span class="num">1</span><h2>이 칸이 하는 일<small>향정 업무 = 기록 → 보고 → 오류 0건 확인</small></h2></div>
+    <p class="lead">진료 후 향정 업무는 <b>쓴 것을 적는 일</b>과 <b>NIMS에 보고하는 일</b>, 두 가지입니다. 이 칸은 그 두 가지를 한 화면에 모으고, 보고가 빠지지 않게 <b>기한</b>으로 잡아 줍니다.</p>
+    <ul class="clean">
+      <li>오늘 쓴 향정을 한 줄로 남기면 <b>보고 대기함</b>에 자동으로 쌓입니다.</li>
+      <li><b>프로포폴(중점관리대상)은 영업일 7일</b>, 나머지 향정(일반관리대상)은 <b>익월 10일</b>이 법정 기한입니다. 페노바비탈은 병원 규칙으로 <b>3일 안</b>에 — 화면이 더 급한 쪽으로 D-day를 보여 줍니다.</li>
+      <li><b>잔량은 직전 기록에서 자동으로 빼고</b>(같은 약 + 병·봉투 번호), 보관·폐기·소진을 함께 남깁니다.</li>
+      <li>보고를 마치면 <b>보고식별번호(년월일-0001)</b>와 <b>처방전발급번호</b>가 규칙대로 붙습니다.</li>
+      <li>보고 자체는 이 화면에서 하지 않습니다. NIMS는 <b>공인인증서 로그인</b>이 필요한 별도 시스템입니다.</li>
+    </ul>
+    <div class="callout"><b>매뉴얼 포인트 (p.242):</b> “실재고 = 전산 재고”, “특이사항은 원장님께 보고!!” — 숫자가 어긋나면 그 자리에서 멈추고 확인합니다.</div>
+    <p class="tip"><b>근거 자료</b> — 진료·검사·조제 상세업무 매뉴얼(수정중 261112 · 윤민서) 향정 섹션 <b>PDF 242~272쪽</b>. 아래 모든 규칙 옆에 근거 쪽수를 적어 두었습니다.</p>
+  </section>
+
+  <div id="gnAlert"></div>
+
+  <div class="gn-law" id="gnLaw">
+    <b>법정 보고 기한</b> — 근거: 마약류 관리에 관한 법률 시행규칙 제21조①
+    <div class="lt">
+      <div class="li"><b>중점관리대상 · 프로포폴</b>취급한 날부터 <em>영업일 7일 이내</em> (취급 당일·토요일·공휴일 제외). 일련번호·제조번호까지 보고합니다.</div>
+      <div class="li"><b>일반관리대상 · 부토판·조레틸·페노바비탈정</b>취급한 달의 <em>다음 달 10일까지</em> (10일이 토·공휴일이면 다음 근무일). 제조번호·유효기한까지 보고합니다.</div>
+      <div class="li"><b>페노바비탈 3일은 병원 안전 규칙</b>법정 기한(익월 10일)보다 먼저 지키는 자체 기준입니다(매뉴얼 p.244). 3일 안에 보고하면 법정 기한도 함께 지켜집니다.</div>
+    </div>
+    <p class="tip">공휴일은 <b>2026·2027 관공서 공휴일</b>만 넣어 계산합니다. 임시공휴일·선거일이 끼면 실제 기한은 더 늘어나니, 화면에 뜨는 D-day를 <b>가장 빠른 쪽</b>으로 보고 여유 있게 처리하세요.</p>
+  </div>
+
+  <section class="card" id="ledger">
+    <div class="sec-head"><span class="num">2</span><h2>마약류 사용 기록 대장<small>진료 후 그 자리에서 한 줄</small></h2></div>
+    <div class="grid2">
+      <div class="field"><label>날짜 <span class="hint">취급일자 = 실제 사용일</span></label><input id="fDate" type="date"></div>
+      <div class="field"><label>아이 이름<span class="req">*</span></label><input id="fPet" type="text" placeholder="예: 보리" autocomplete="off"></div>
+      <div class="field"><label>보호자<span class="req">*</span></label><input id="fOwner" type="text" placeholder="예: 김서연" autocomplete="off"></div>
+      <div class="field"><label>보호자 주민등록번호 <span class="hint">페노바비탈은 필수</span></label><input id="fRrn" type="text" inputmode="numeric" placeholder="810720-1234567" autocomplete="off"></div>
+      <div class="field"><label>체중 <span class="hint">kg</span></label><input id="fWeight" type="text" inputmode="decimal" placeholder="예: 5.2"></div>
+      <div class="field"><label>동물 종</label>
+        <select id="fSpecies"><option>개</option><option>고양이</option></select>
+      </div>
+      <div class="field"><label>약명<span class="req">*</span></label><select id="fDrug"></select></div>
+      <div class="field"><label>로트 선택 <span class="hint">이 병의 제조번호·유효기한</span></label><select id="fLot"></select></div>
+      <div class="field" style="grid-column:1 / -1"><label>로트 정보 <span class="hint">고치면 이 약의 그 로트에 저장됩니다</span></label>
+        <div class="inline3">
+          <input id="fLotNo" type="text" placeholder="제조번호" autocomplete="off">
+          <input id="fLotExp" type="text" inputmode="numeric" placeholder="유효기한 YYYYMMDD" autocomplete="off">
+          <input id="fLotSerial" type="text" placeholder="제조일련번호" autocomplete="off">
+        </div>
+        <p class="fnote" id="fLotNote">—</p>
+      </div>
+      <div class="field"><label>병·봉투 번호 <span class="hint">잔량 계산 기준</span></label><input id="fBottle" type="text" placeholder="예: A-12"></div>
+      <div class="field"><label>사용량 <span class="hint">소수점 2자리까지</span></label>
+        <div class="inline">
+          <input id="fQty" type="number" step="0.01" min="0" inputmode="decimal" placeholder="예: 0.5">
+          <select id="fUnit" style="max-width:96px"></select>
+        </div>
+      </div>
+      <div class="field"><label>잔량 <span class="hint">병에 남은 양</span></label>
+        <input id="fLeft" type="number" step="0.01" min="0" inputmode="decimal" placeholder="예: 9.5">
+        <p class="fnote" id="fLeftNote">—</p>
+      </div>
+      <div class="field"><label>잔량 처리</label>
+        <select id="fLeftState"></select>
+        <p class="fnote" id="fLeftStateNote">자동 판별 — 잔량을 넣으면 정해집니다</p>
+      </div>
+      <div class="field"><label>사용 목적</label><select id="fPurpose"></select></div>
+      <div class="field"><label>동물질병명 <span class="hint">수술·처치 이유</span></label><input id="fDisease" type="text" placeholder="예: 스케일링, 혹 제거"></div>
+      <div class="field"><label>담당 수의사</label><input id="fVet" type="text" placeholder="예: 장봉환"></div>
+      <div class="field"><label>차트ID <span class="hint">이프렌트 보호자ID → ⑤번</span></label><input id="fGid" type="text" inputmode="numeric" placeholder="예: 6325"></div>
+    </div>
+    <p class="tip" id="fRule">—</p>
+    <div class="btnrow" style="margin-top:10px">
+      <button class="btn solid" id="fAdd" type="button" style="flex:1">＋ 기록 추가</button>
+      <button class="btn ghost" id="gnSample" type="button" style="flex:0 0 auto;font-size:12px">예시 3건</button>
+      <button class="btn ghost" id="gnSampleClear" type="button" style="flex:0 0 auto;font-size:12px;display:none">예시 지우기</button>
+    </div>
+
+    <hr class="hr">
+    <div class="field" style="margin-bottom:6px">
+      <label>기록 찾기</label>
+      <input id="gnFind" type="text" placeholder="아이·보호자·약 이름으로 찾기">
+    </div>
+    <div class="tbl-wrap">
+      <table class="gn-tbl">
+        <thead><tr><th>사용일</th><th>아이 · 보호자</th><th>약 · 목적</th><th>사용량</th><th>체중</th><th>보고</th><th></th></tr></thead>
+        <tbody id="gnBody"></tbody>
+      </table>
+    </div>
+    <p class="tip"><b>주민등록번호는 뒷자리가 가려져</b> 보입니다. 👁를 누르면 그 줄만 보이고, 보고를 마치면 다시 가려집니다. 입력한 값은 <b>이 기기의 브라우저</b>에만 남습니다.</p>
+  </section>
+
+  <section class="card" id="queue">
+    <div class="sec-head"><span class="num">3</span><h2>보고 대기함<small>기한 지난 건이 맨 위 · 보고번호 자동</small></h2></div>
+    <div id="gnQueue"></div>
+    <div class="callout" style="margin-top:14px">
+      <b>NIMS 순서 (매뉴얼 p.243~248)</b>
+      <div style="margin-top:6px">① 공인인증서 USB → <b>이동식 adtCaps</b> 선택 → 비번 자동 → 로그인<br>
+      ② <b>보고관리 ≫ 투약보고(동물병원엑셀)</b> 업로드 — 페노바비탈은 <b>화면에서 직접</b> 투약보고<br>
+      ③ 보고 후 <b>보고오류탐지내역 · 중복보고의심내역 · 취급내역불일치건 모두 0건</b> 확인</div>
+    </div>
+  </section>
+
+  <section class="card" id="month">
+    <div class="sec-head"><span class="num">4</span><h2>월 마감<small>관리대장 제출용 CSV · 인쇄</small></h2></div>
+    <div class="field" style="max-width:200px"><label>기준 월</label><input id="gnMonth" type="month"></div>
+    <div class="btnrow" style="margin-top:2px">
+      <button class="btn ghost sm" id="gnCSV" type="button" style="flex:1 1 30%">📥 CSV 25칸</button>
+      <button class="btn ghost sm" id="gnLeftCSV" type="button" style="flex:1 1 30%">📥 잔량 대장</button>
+      <button class="btn ghost sm" id="gnCopySum" type="button" style="flex:1 1 30%">📋 요약 복사</button>
+      <button class="btn primary sm" id="gnPrint" type="button" style="flex:1 1 30%">🖨 인쇄</button>
+    </div>
+    <div id="gnMonthOut"></div>
+    <p class="tip"><b>CSV는 NIMS 엑셀과 같은 25칸 순서</b>입니다. 잔량·처리는 <b>잔량 대장</b>으로 따로 내보내 25칸 서식은 건드리지 않습니다. 병원 관리대장 엑셀의 <b>1~3번 헤더 줄은 지우지 말고</b>, 4번째 줄부터 붙여 넣으세요(p.252). 미보고 건은 ①·⑪이 비어 있으니 보고 뒤 다시 내보내면 채워집니다.</p>
+    <div class="callout warn" style="margin-top:10px"><b>이 기기의 기록 비우기</b> — 브라우저 저장 공간이 가득 차거나 PC를 바꿀 때만 씁니다. 먼저 CSV로 내보내 두세요.
+      <div class="btnrow" style="margin-top:8px"><button class="btn danger sm" id="gnWipe" type="button">⚠ 기록 모두 지우기</button></div>
+    </div>
+  </section>
+
+  <section class="card" id="prod">
+    <div class="sec-head"><span class="num">5</span><h2>보고 기본값 · 약별 제품 정보<small>새 병이 들어오면 여기만 고치면 됩니다</small></h2></div>
+    <div id="gnCfgWarn"></div>
+    <div class="grid2">
+      <div class="field"><label>기본 담당 수의사</label><input type="text" data-cfg="vet" placeholder="예: 장봉환"></div>
+      <div class="field"><label>처방의 면허번호 <span class="hint">비면 ⑧번 칸이 빕니다</span></label><input type="text" data-cfg="lic" inputmode="numeric" placeholder="면허번호"></div>
+      <div class="field"><label>처방기관코드 <span class="hint">비워 두면 NIMS 자동 입력</span></label><input type="text" data-cfg="org" placeholder="비워 두세요 — NIMS가 자사 코드로 자동 입력"></div>
+      <div class="field"><label>저장번호</label><input type="text" data-cfg="store" placeholder="예: S0001"></div>
+      <div class="field" style="grid-column:1 / -1"><label>④ · ⑤ · ⑦ 은 이렇게 나갑니다</label>
+        <p class="fnote" style="margin:0;line-height:1.7">④ 소유자/관리인 식별 유형 → <b>기타</b> · ⑤ 소유자/관리인 식별번호 → <b>이프렌트 보호자ID</b>(기록의 차트ID) · ⑦ 처방의 유형 → <b>수의사</b><br>
+        <span style="color:var(--muted)">2026-12-03 진료검사과 요청으로 고정했습니다. ⑤가 빈 기록은 대기함에 ⚠로 표시됩니다.</span></p>
+      </div>
+    </div>
+    <p class="tip"><b>⑩ 처방기관코드는 기본 공란</b>입니다 — 업로드에 비워 두면 NIMS가 자사 처방기관코드로 자동 입력합니다(2026-12-03 진료검사과 확인). 저장번호 <b>S0001</b>은 매뉴얼 화면 예시값이니 실제와 다르면 고쳐 주세요.</p>
+    <hr class="hr">
+    <div class="prod" id="gnProd"></div>
+    <p class="tip"><b>같은 약, 여러 로트</b> — 병마다 제조번호·유효기한·제조일련번호가 다르면 <b>＋ 로트 추가</b>로 하나 더 만들고, 기록할 때 <b>로트 선택</b>에서 그 병을 고르세요. <b>기본</b>에 표시한 로트가 새 기록에 먼저 잡히고, ⑱·⑲·⑳에는 그 기록의 로트 값이 들어갑니다. 로트를 지워도 그 로트로 적은 기록은 그대로 남습니다.</p>
+    <p class="tip">제품코드·제조번호·유효기한·일련번호는 <b>NIMS 관리대장 ≫ 제품(의약품)별 재고 ≫ 제품상세정보</b>에서 확인합니다(p.251). 프로포폴은 <b>제조번호가 필수</b>입니다(p.253).</p>
+  </section>
+
+  <section class="card" id="guide">
+    <div class="sec-head"><span class="num">6</span><h2>직원 안내 카드<small>이럴 때 이렇게 — 근거 쪽수 그대로</small></h2></div>
+    <div class="guide">
+      <div class="gitem"><div class="no">1</div><div class="b">향정 관리대장 엑셀은 <b>검사실 PC <code>C:\Users\OWNER\Desktop\향정</code></b>에 있습니다. 사용 기록도 여기로 모읍니다.<span class="pg">p.250 · 251</span></div></div>
+      <div class="gitem"><div class="no">2</div><div class="b">페노바비탈정을 <b>새로 조제</b>하면 그 자리에서 <b>보호자 주민등록번호</b>를 받아 적습니다.<span class="pg">p.244</span></div></div>
+      <div class="gitem"><div class="no">3</div><div class="b">페노바비탈 신고는 <b>조제카톡방 → 검색란에 “페노” → NIMS에 신고</b>. 병원 규칙으로 <b>3일 안</b>에 합니다(법정 기한은 익월 10일).<span class="pg">p.244</span></div></div>
+      <div class="gitem"><div class="no">4</div><div class="b">부토판주사는 <b>1앰플 기준</b>, 조레틸·프로포폴은 <b>1병에서 사용한 만큼 소수점</b>으로 보고합니다.<span class="pg">p.250 · 253</span></div></div>
+      <div class="gitem"><div class="no">5</div><div class="b">프로포폴은 다른 멘트가 없으면 <b>1/2병</b>으로 보고합니다.<span class="pg">p.253</span></div></div>
+      <div class="gitem"><div class="no">6</div><div class="b">보고식별번호는 <b>보고한 날 기준 년월일-0001</b> (총 13자리, 띄어쓰기 없이). 처방전발급번호는 <b>같은 번호에서 ‘-’만 뺀 12자리</b>입니다(20261202-0001 → 202612020001).<span class="pg">p.252</span></div></div>
+      <div class="gitem"><div class="no">7</div><div class="b">보고 후 <b>보고오류탐지내역 · 중복보고의심내역 · 취급내역불일치건이 모두 0건</b>인지 확인합니다. 0이 아니면 그 자리에서 멈추고 원장님께 보고합니다.<span class="pg">p.248</span></div></div>
+    </div>
+
+    <h3 style="margin-top:16px">약별 보고 기준</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>약</th><th>관리구분</th><th>보고 방식</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td class="l">부토판주사1밀리그램/밀리리터<br><span class="small" style="color:#71858f">(주석산부토파놀)</span></td><td>일반관리대상<br><span class="small" style="color:#71858f">익월 10일</span></td><td class="l">1앰플 기준으로 투약보고</td><td>p.250</td></tr>
+          <tr><td class="l">조레틸50주사(동물용)<br><span class="small" style="color:#71858f">(145.5mg)</span></td><td>일반관리대상<br><span class="small" style="color:#71858f">익월 10일</span></td><td class="l">1병에서 사용한 만큼 소수점으로</td><td>p.250</td></tr>
+          <tr><td class="l">프리폴-엔시티주(프로포폴)<br><span class="small" style="color:#71858f">(20ml)</span></td><td>중점관리대상<br><span class="small" style="color:#71858f">영업일 7일</span></td><td class="l">다른 멘트 없으면 1/2병 · 사용한 만큼 소수점</td><td>p.250 · 253</td></tr>
+          <tr><td class="l">하나페노바르비탈정<br><span class="small" style="color:#71858f">(30mg)</span></td><td>일반관리대상<br><span class="small" style="color:#71858f">익월 10일</span></td><td class="l"><b class="red">병원 규칙 3일 내</b> · 총처방량 = 실제 사용한 알약 개수 · 화면에서 직접</td><td>p.244 · 247</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:16px">번호 규칙</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>칸</th><th>넣는 값</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td class="l">① 보고식별번호</td><td class="l">보고한 날 <b>YYYYMMDD-0001</b> (13자리, 한 처방에 여러 약이면 같은 번호)</td><td>p.252</td></tr>
+          <tr><td class="l">② 취급일자</td><td class="l">실제 사용한 날 <b>YYYYMMDD</b></td><td>p.252</td></tr>
+          <tr><td class="l">④ 소유자/관리인 식별 유형</td><td class="l"><b>기타</b> (고정)</td><td>진료검사과 요청 · 12-03</td></tr>
+          <tr><td class="l">⑤ 소유자/관리인 식별번호</td><td class="l">이프렌트 보호자ID — 기록의 <b>차트ID</b> 칸</td><td>진료검사과 요청 · 12-03</td></tr>
+          <tr><td class="l">⑦ 처방의 유형</td><td class="l"><b>수의사</b> (고정 · NIMS 코드 3)</td><td>진료검사과 요청 · 12-03</td></tr>
+          <tr><td class="l">⑩ 처방기관코드</td><td class="l">기본 <b>공란</b> — 비우면 NIMS가 자사 코드로 자동 입력</td><td>엑셀 머리글</td></tr>
+          <tr><td class="l">⑪ 처방전발급번호</td><td class="l">①의 <b>‘-’만 빼기</b> (20261202-0001 → <b>202612020001</b>, 12자리)</td><td>p.252 · 엑셀 예시</td></tr>
+          <tr><td class="l">⑫ 동물질병명</td><td class="l">실제 수술·처치 이유 (예: 스케일링, 혹 제거)</td><td>p.252</td></tr>
+          <tr><td class="l">㉓ ㉔ ㉕</td><td class="l">1일 투여횟수 <b>1</b> · 총투여 <b>1</b> · 사용 후 폐기량 <b>0</b> (고정)</td><td>p.253</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn" style="margin-top:14px"><b>폐기·취소보고는 수요일 진행 (p.260 · 263 · 264)</b> — 유통기한이 지난 조레틸·프로포폴·부토판은 <b>폐기신청서 작성 → 프린트해 원장님께 → 제품과 함께 지퍼백으로 전달 → 보건소 다녀오신 뒤 1주일 내 공문 → NIMS 신고</b> 순서입니다. 원장님 확인 없이 진행하지 않습니다.</div>
+    <div class="callout bad"><b>페노바비탈 처방전발급번호가 매뉴얼에서 엇갈립니다.</b> p.244는 “처방전발급번호를 <b>주민등록번호</b>로 기재”, p.245는 “년월일+일련번호를 <b>00001, 00002 순서</b>로 기록”이라고 적혀 있습니다. 지금은 기본을 <b>‘-’만 뺀 12자리</b>로 두었고, 대기함에서 페노바비탈만 주민등록번호로 바꿔 복사할 수 있게 해 두었습니다. 병원에서 실제로 쓰는 쪽을 정해 주세요.</div>
+  </section>
+
+  <section class="card flat">
+    <div class="sec-head"><span class="num">※</span><h2>꼭 알아 두세요<small>이 칸의 한계</small></h2></div>
+    <ul class="clean">
+      <li>이 칸은 <b>기록·보고 준비</b>를 돕는 도구입니다. 진단·처방·투약 판단을 대신하지 않습니다.</li>
+      <li>보고 내용은 <b>원장님 확인 후</b> NIMS에 올립니다. 이 화면에서 NIMS로 자동 전송되지 않습니다.</li>
+      <li>주민등록번호와 사용 기록은 <b>이 기기 브라우저(localStorage)</b>에만 저장됩니다. 공용 PC에서는 쓰고 나서 <b>CSV로 내보낸 뒤 기록을 비우세요</b>.</li>
+      <li>기한 표시(D-day)는 <b>법정 기한</b>(프로포폴 영업일 7일 · 일반관리대상 익월 10일)과 <b>병원 안전 규칙</b>(페노바비탈 3일) 중 <b>더 급한 쪽</b>으로 보여 줍니다. 공휴일은 2026·2027 관공서 공휴일만 반영합니다.</li>
+    </ul>
+  </section>
+
+  <nav class="webnav" aria-label="함께 쓰는 칸">
+    <a class="prev" href="gpn.html"><span class="k">◀ 함께 쓰는 칸 · GPN</span><span class="v">자리 지도 · 일일 마감</span></a>
+    <a class="next" href="gzn.html"><span class="k">함께 쓰는 칸 · GZN ▶</span><span class="v">수술실 · 마감 제로 체크</span></a>
+  </nav>
+
+  <div class="philo">
+    <div class="q">굿모닝펫 G-시리즈 · 평생 주치의 시스템</div>
+    <div class="d" style="font-weight:800;color:#2f6f7e;margin-top:-2px">굿모닝펫동물병원 유희진 진심경영멘토</div>
+    <div class="d">향정은 한 줄이 비면 그대로 위반입니다. 매일 같은 자리에서 적고, 같은 규칙으로 보고하면 실재고와 전산이 어긋나지 않습니다.</div>
+    <div class="three"><span>직원도 편하고</span><span>보호자도 편하고</span><span>병원에도 좋은</span></div>
+  </div>
+
+  <div id="g-footer"></div>
+</div>
+
+<script>
+/* =========================================================
+   굿모닝펫 A~Z 그물망 시리즈 · 공통 스크립트
+   G-common.js — 병원 세팅(localStorage·URL) · 카톡 400자 · is.gd · 그물망 지도
+   ========================================================= */
+var G = (function () {
+  'use strict';
+
+  /* ---------- 26종 그물망 목록 ---------- */
+  var LIST = [
+    { code:'GAN', letter:'A', eng:'Accounting', ko:'사입·정산',     href:'gan.html',      grp:'원무·운영' },
+    { code:'GBN', letter:'B', eng:'Beauty',     ko:'미용·피부',     href:'gbn.html',      grp:'보호자·진료' },
+    { code:'GCN', letter:'C', eng:'Care',       ko:'진료보드',      href:'gcn.html',      grp:'진료·검사실' },
+    { code:'GDN', letter:'D', eng:'Diagnostic', ko:'검사 결과',     href:'gdn.html',      grp:'진료·검사실' },
+    { code:'GEN', letter:'E', eng:'Education',  ko:'참관·교육',     href:'gen.html',      grp:'보호자·진료' },
+    { code:'GFN', letter:'F', eng:'Feed',       ko:'맞춤 사료',     href:'gfn.html',      grp:'보호자·진료' },
+    { code:'GGN', letter:'G', eng:'Guide',      ko:'이용 가이드',   href:'welcome.html',  grp:'보호자·진료' },
+    { code:'GHN', letter:'H', eng:'Health',     ko:'건강관리표',    href:'ghn.html',      grp:'보호자·진료' },
+    { code:'GIN', letter:'I', eng:'Import',     ko:'자료·질문수첩', href:'gin.html',      grp:'진료·검사실' },
+    { code:'GJN', letter:'J', eng:'Journey',    ko:'생일 엽서·선물', href:'gjn.html',     grp:'보호자·진료' },
+    { code:'GKN', letter:'K', eng:'Kit',        ko:'처방·복약',     href:'gkn.html',      grp:'보호자·진료' },
+    { code:'GLN', letter:'L', eng:'Label',      ko:'라벨·재고',     href:'gln.html',      grp:'원무·운영' },
+    { code:'GMN', letter:'M', eng:'Manual',     ko:'매뉴얼·온보딩', href:'gmn.html',      grp:'원무·운영' },
+    { code:'GNN', letter:'N', eng:'Neural',     ko:'AI 자동화',     href:'gnn.html',      grp:'원무·운영' },
+    { code:'GON', letter:'O', eng:'Origin',     ko:'개원 스토리',   href:'gon.html',      grp:'원무·운영' },
+    { code:'GPN', letter:'P', eng:'Position',   ko:'자리 지도',     href:'gpn.html',      grp:'원무·운영' },
+    { code:'GQN', letter:'Q', eng:'Quiz',       ko:'보고 퀴즈',     href:'gqn.html',      grp:'원무·운영' },
+    { code:'GRN', letter:'R', eng:'Recruit',    ko:'채용·면접',     href:'grn.html',      grp:'원무·운영' },
+    { code:'GSN', letter:'S', eng:'Stock',      ko:'재구매·주문',   href:'rebuy.html',    grp:'보호자·진료' },
+    { code:'GTN', letter:'T', eng:'Talk',       ko:'카톡 안내',     href:'gtn.html',     grp:'보호자·진료' },
+    { code:'GUN', letter:'U', eng:'Urgent',     ko:'응급 대처',     href:'gun.html',      grp:'보호자·진료' },
+    { code:'GVN', letter:'V', eng:'Visit',      ko:'진료 신청',     href:'gvn.html',      grp:'보호자·진료' },
+    { code:'GWN', letter:'W', eng:'Weight',     ko:'체중·만성질환', href:'gwn.html',      grp:'보호자·진료' },
+    { code:'GXN', letter:'X', eng:'eXit',       ko:'미내원·03마감', href:'gxn.html',      grp:'원무·운영' },
+    { code:'GYN', letter:'Y', eng:'Yearly',     ko:'연간 백신·검진', href:'gyn.html',     grp:'보호자·진료' },
+    { code:'GZN', letter:'Z', eng:'Zero',       ko:'제로 청소',     href:'gzn.html',      grp:'진료·검사실' }
+  ];
+
+  var DEFAULTS = {
+    hospital: '굿모닝펫동물병원',
+    slogan: 'since 2003 · 평생 주치의',
+    theme: 'sky',
+    tone: 'normal',
+    kakao: '',
+    phone: '031-715-7119'
+  };
+  var THEMES = [
+    { id:'sky',   name:'하늘',   color:'#7cc6e8' },
+    { id:'mint',  name:'민트',   color:'#5fc4ad' },
+    { id:'pink',  name:'핑크',   color:'#f5a3bd' },
+    { id:'navy',  name:'네이비', color:'#2b5f8a' },
+    { id:'cream', name:'크림',   color:'#dcb877' }
+  ];
+  /* 색 진하기 — 같은 테마에서 글자·배경색을 진하게/흐리게 */
+  var TONES = [
+    { id:'soft',   name:'흐리게', hint:'은은하게' },
+    { id:'normal', name:'보통',   hint:'기본' },
+    { id:'strong', name:'진하게', hint:'또렷하게' }
+  ];
+  var KEY = 'gnet_settings_v1';
+  var SHORT_KEY = 'gnet_short_v1';
+  var TITLE0 = (typeof document !== 'undefined' && document.title) || '';
+
+  /* ---------- 작은 도구들 ---------- */
+  function q(sel, root) { return (root || document).querySelector(sel); }
+  function qa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  /* ---------- 검색 — 한글·영문·하이픈·띄어쓰기 모두 ----------
+     "G-A-N" · "g a n" · "GAN" · "gan" · "사입" · "Accounting" 이 모두 같은 칸을 찾습니다. */
+  function norm(s) {
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/[\s\u00a0\-\u2010\u2011\u2012\u2013\u2014\u2015_.,·•/\\()\[\]{}:;'"’“”~!?|@#$%^&*+=<>]+/g, '');
+  }
+  function hayOf(x) {
+    if (x && x._hay != null) return x._hay;
+    var p = [x.code, x.mark, x.letter, x.eng, x.ko, x.short, x.program, x.f, x.tag,
+             (x.k || []).join(' '), (x.syn || []).join(' ')];
+    x._hay = norm(p.join(' '));
+    return x._hay;
+  }
+  function hits(x, query) {
+    var raw = String(query == null ? '' : query).trim();
+    if (!raw) return true;
+    var hay = hayOf(x);
+    var nq = norm(raw);
+    if (nq && hay.indexOf(nq) >= 0) return true;          /* "G-A-N" → "gan", "님 스" → "님스" */
+    var toks = raw.split(/[\s,]+/).map(norm).filter(function (t) { return t.length > 1; });
+    if (toks.length > 1) {                                 /* "수술 마취" 처럼 여러 낱말 */
+      for (var i = 0; i < toks.length; i++) { if (hay.indexOf(toks[i]) < 0) return false; }
+      return true;
+    }
+    return false;
+  }
+
+  function load() {
+    var out = {};
+    for (var k in DEFAULTS) { if (Object.prototype.hasOwnProperty.call(DEFAULTS, k)) out[k] = DEFAULTS[k]; }
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        for (var p in o) { if (o[p] != null && o[p] !== '') out[p] = o[p]; }
+      }
+    } catch (e) {}
+    return out;
+  }
+  function save(o) {
+    try { window.localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  function readParams() {
+    var out = {};
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      ['hospital', 'slogan', 'theme', 'tone', 'kakao', 'phone'].forEach(function (k) {
+        var v = sp.get(k);
+        if (v) out[k] = v;
+      });
+    } catch (e) {}
+    return out;
+  }
+  function settings() {
+    var s = load();
+    var p = readParams();
+    var hasParam = false;
+    for (var k in p) {
+      if (!Object.prototype.hasOwnProperty.call(p, k)) continue;
+      s[k] = p[k];
+      hasParam = true;
+    }
+    /* 주소로 들어온 값은 이 기기에도 저장한다.
+       그래야 ?hospital=로 들어온 다른 병원이 하위 페이지(prev/next·벌집)로
+       이동해도 그대로 이어지고, 새로고침해도 유지된다. */
+    if (hasParam) {
+      var merged = load();
+      for (var q2 in p) { if (Object.prototype.hasOwnProperty.call(p, q2)) merged[q2] = p[q2]; }
+      save(merged);
+    }
+    if (!/^(sky|mint|pink|navy|cream)$/.test(s.theme)) s.theme = 'sky';
+    if (!/^(soft|normal|strong)$/.test(s.tone)) s.tone = 'normal';
+    return s;
+  }
+
+  /* ---------- 병원 설정 한 번에 적용(저장 → 주소 → 화면 → 하위 페이지) ---------- */
+  function settingsUrl(h, pagePath) {
+    var base;
+    try {
+      if (pagePath) {
+        base = new URL(pagePath, window.location.href);
+      } else {
+        base = new URL(window.location.href);
+      }
+    } catch (e) { return ''; }
+    var sp = new URLSearchParams();
+    if (h.hospital) sp.set('hospital', h.hospital);
+    if (h.slogan) sp.set('slogan', h.slogan);
+    if (h.theme) sp.set('theme', h.theme);
+    if (h.tone) sp.set('tone', h.tone);
+    if (h.kakao) sp.set('kakao', h.kakao);
+    if (h.phone) sp.set('phone', h.phone);
+    base.search = sp.toString();
+    base.hash = '';
+    return base.href;
+  }
+  function syncUrl(h) {
+    try {
+      var u = new URL(window.location.href);
+      ['hospital', 'slogan', 'theme', 'tone', 'kakao', 'phone'].forEach(function (k) {
+        if (h && h[k]) u.searchParams.set(k, h[k]);
+        else u.searchParams.delete(k);
+      });
+      var next = u.pathname + (u.search ? u.search : '') + (u.hash || '');
+      if (window.history && window.history.replaceState) window.history.replaceState({}, '', next);
+    } catch (e) {}
+  }
+  function setTitle(hospital) {
+    if (!TITLE0) return;
+    var h = String(hospital || '').trim();
+    var t = TITLE0;
+    if (h && t.indexOf('굿모닝펫') >= 0) t = t.replace(/굿모닝펫(동물병원)?/g, h);
+    if (document.title !== t) { try { document.title = t; } catch (e) {} }
+  }
+  function paintChrome(h) {
+    h = h || settings();
+    var nameEl = q('#g-hosp');
+    if (nameEl) nameEl.textContent = h.hospital;
+    setTitle(h.hospital);
+    var philo = q('.philo .q');
+    if (philo) philo.textContent = h.hospital + ' A~Z 그물망 시리즈 · 평생 주치의 시스템';
+  }
+  function applySettings(next) {
+    var cur = load();
+    for (var k in next) {
+      if (!Object.prototype.hasOwnProperty.call(next, k)) continue;
+      if (next[k] == null) continue;
+      cur[k] = next[k];
+    }
+    save(cur);
+    syncUrl(cur);
+    applyTheme(cur.theme);
+    applyTone(cur.tone);
+    paintChrome(cur);
+    try { document.dispatchEvent(new CustomEvent('g-settings', { detail: cur })); } catch (e) {}
+    return cur;
+  }
+  function resetSettings() {
+    save(DEFAULTS);
+    syncUrl(null);
+    applyTheme(DEFAULTS.theme);
+    applyTone(DEFAULTS.tone);
+    paintChrome(DEFAULTS);
+    try { document.dispatchEvent(new CustomEvent('g-settings', { detail: DEFAULTS })); } catch (e) {}
+    return DEFAULTS;
+  }
+  function hasSaved() {
+    try { return !!window.localStorage.getItem(KEY); } catch (e) { return false; }
+  }
+  function applyTheme(id) {
+    document.documentElement.setAttribute('data-theme', id || 'sky');
+    var meta = q('meta[name="theme-color"]');
+    if (meta) {
+      var map = { sky:'#eaf6fb', mint:'#e9f8f4', pink:'#fdeef4', navy:'#e9f1f8', cream:'#fbf4e4' };
+      meta.setAttribute('content', map[id] || '#eaf6fb');
+    }
+  }
+  /* 색 진하기(흐리게·보통·진하게) — html[data-tone]에 CSS로 적용 */
+  function applyTone(id) {
+    var t = (id === 'soft' || id === 'strong') ? id : 'normal';
+    document.documentElement.setAttribute('data-tone', t);
+    return t;
+  }
+
+  function toast(text) {
+    var el = q('#g-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'g-toast';
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove('show'); }, 2300);
+  }
+
+  function count(s) {
+    s = String(s == null ? '' : s);
+    if (typeof Array.from === 'function') return Array.from(s).length;
+    var n = 0;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c >= 0xD800 && c <= 0xDBFF && i + 1 < s.length) i++;
+      n++;
+    }
+    return n;
+  }
+  function cut(s, limit) {
+    s = String(s == null ? '' : s);
+    if (count(s) <= limit) return s;
+    var arr = typeof Array.from === 'function' ? Array.from(s) : s.split('');
+    return arr.slice(0, Math.max(0, limit - 1)).join('') + '…';
+  }
+
+  /* 받침 유무에 맞춘 조사 */
+  function hasBatchim(word) {
+    word = String(word || '').replace(/<[^>]*>/g, ' ').trim();
+    if (!word) return false;
+    var ch = word.charAt(word.length - 1);
+    var code = ch.charCodeAt(0);
+    if (code < 0xAC00 || code > 0xD7A3) return false;
+    return (code - 0xAC00) % 28 !== 0;
+  }
+  function josa(word, withB, withoutB) { return word + (hasBatchim(word) ? withB : withoutB); }
+
+  function money(n) {
+    if (n == null || isNaN(n)) return '0';
+    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function today() {
+    var d = new Date();
+    var mm = ('0' + (d.getMonth() + 1)).slice(-2);
+    var dd = ('0' + d.getDate()).slice(-2);
+    return d.getFullYear() + '-' + mm + '-' + dd;
+  }
+  function addDays(base, days) {
+    var d = new Date(base.getTime());
+    d.setDate(d.getDate() + days);
+    return d;
+  }
+  function isoDate(d) {
+    if (!(d instanceof Date) || isNaN(d.getTime())) return '';
+    var mm = ('0' + (d.getMonth() + 1)).slice(-2);
+    var dd = ('0' + d.getDate()).slice(-2);
+    return d.getFullYear() + '-' + mm + '-' + dd;
+  }
+  function fmtDate(d) {
+    if (!(d instanceof Date) || isNaN(d.getTime())) return '';
+    return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.';
+  }
+  function dday(target) {
+    var t = new Date(target + 'T00:00:00');
+    if (isNaN(t.getTime())) return '';
+    var now = new Date();
+    now.setHours(0, 0, 0, 0);
+    var diff = Math.round((t - now) / 86400000);
+    if (diff === 0) return '오늘';
+    return diff > 0 ? 'D-' + diff : 'D+' + Math.abs(diff);
+  }
+
+  /* ---------- 복사 · 공유 ---------- */
+  function copy(text) {
+    var t = String(text == null ? '' : text);
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return legacyCopy(t); });
+    }
+    return Promise.resolve(legacyCopy(t));
+  }
+  function legacyCopy(t) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = t;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, t.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function share(text) {
+    if (navigator.share) {
+      return navigator.share({ text: String(text) }).then(function () { return true; }, function () { return false; });
+    }
+    toast('이 브라우저는 공유 창을 지원하지 않아요. 문구를 복사해 붙여넣어 주세요.');
+    return Promise.resolve(false);
+  }
+
+  /* ---------- is.gd 단축 (JSONP · 2.5초 제한 · 캐시) ---------- */
+  var memShort = {};
+  function shortCache() {
+    try { return JSON.parse(window.localStorage.getItem(SHORT_KEY) || '{}'); } catch (e) { return {}; }
+  }
+  function saveShort(longUrl, shortUrl) {
+    memShort[longUrl] = shortUrl;
+    try {
+      var c = shortCache();
+      c[longUrl] = shortUrl;
+      var keys = Object.keys(c);
+      if (keys.length > 120) { delete c[keys[0]]; }
+      window.localStorage.setItem(SHORT_KEY, JSON.stringify(c));
+    } catch (e) {}
+  }
+  function shorten(longUrl, cb) {
+    if (!/^https?:\/\//.test(String(longUrl || ''))) { cb(new Error('bad url')); return; }
+    if (memShort[longUrl]) { cb(null, memShort[longUrl]); return; }
+    var cached = shortCache()[longUrl];
+    if (cached) { memShort[longUrl] = cached; cb(null, cached); return; }
+
+    var done = false;
+    var cbName = 'gShort_' + Math.random().toString(36).slice(2, 9);
+    var el = document.createElement('script');
+    var timer = setTimeout(function () { finish(new Error('timeout')); }, 2500);
+    function finish(err, url) {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      try { el.parentNode && el.parentNode.removeChild(el); } catch (e) {}
+      try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+      if (!err && url) { saveShort(longUrl, url); cb(null, url); }
+      else cb(err || new Error('no url'));
+    }
+    window[cbName] = function (res) {
+      var u = res && (res.shorturl || res.short_url);
+      if (u && /^https?:\/\//.test(u)) finish(null, u);
+      else finish(new Error('no short url'));
+    };
+    el.onerror = function () { finish(new Error('load error')); };
+    el.src = 'https://is.gd/create.php?format=json&callback=' + cbName + '&url=' + encodeURIComponent(longUrl);
+    document.head.appendChild(el);
+  }
+  function baseUrl() {
+    return window.location.origin + window.location.pathname;
+  }
+
+  /* ---------- 주소 파라미터로 입력칸 미리 채우기 (데이터 한 줄기) ----------
+     다른 칸에서 ?guardian=&pet=&note=&rx=&feed=&date=… 로 넘어오면
+     같은 이름의 입력칸을 채우고 input/change 이벤트를 쏘아 계산을 다시 돌립니다. */
+  var PREFILL_MAP = {
+    guardian: ['guardian', 'owner', 'name'],
+    pet: ['pet', 'dog', 'cat'],
+    species: ['species', 'kind'],
+    weight: ['weight', 'kg'],
+    date: ['date', 'visit', 'day'],
+    next: ['next', 'nextDate'],
+    nextItem: ['nextItem', 'nextWhat'],
+    note: ['note', 'comment', 'opinion', 'memo', 'worry', 'abn'],
+    rx: ['rx', 'med', 'meds', 'extra'],
+    feed: ['feed', 'food'],
+    exam: ['exam', 'test'],
+    care: ['care', 'manage'],
+    phone: ['phone'],
+    hospital: ['hospital'],
+    slogan: ['slogan']
+  };
+  var PREFILL_FORCE = ['date', 'next', 'nextItem', 'species', 'weight', 'exam', 'care', 'rx', 'feed', 'note'];
+
+  function prefill(extra) {
+    var sp = null;
+    try { sp = new URLSearchParams(window.location.search); } catch (e) { return {}; }
+    if (!sp) return {};
+    var filled = {};
+    function setVal(el, v) {
+      if (!el) return false;
+      if (el.type === 'date' && !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+      if (el.type === 'number' && isNaN(parseFloat(v))) return false;
+      el.value = v;
+      try {
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      } catch (e) {}
+      return true;
+    }
+    var map = {};
+    for (var k in PREFILL_MAP) { if (Object.prototype.hasOwnProperty.call(PREFILL_MAP, k)) map[k] = PREFILL_MAP[k].slice(); }
+    if (extra && typeof extra === 'object') {
+      for (var e in extra) {
+        if (!Object.prototype.hasOwnProperty.call(extra, e)) continue;
+        map[e] = [].concat(extra[e]);
+      }
+    }
+    Object.keys(map).forEach(function (param) {
+      var v = sp.get(param);
+      if (!v) return;
+      var force = PREFILL_FORCE.indexOf(param) >= 0;
+      var ids = map[param];
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (!el || el.tagName === 'TEXTAREA' && el.readOnly) continue;
+        if (!force && String(el.value || '').trim()) continue;
+        if (setVal(el, v)) { filled[ids[i]] = v; break; }
+      }
+    });
+    return filled;
+  }
+
+  /* ---------- 카톡 문구 키트 (400자 · 복사 · 단축 · 공유) ---------- */
+  function msgKit(opts) {
+    opts = opts || {};
+    var ta = q(opts.msg || '#msg');
+    var copyBtn = q(opts.copy || '#copy');
+    var shortBtn = q(opts.short || '#short');
+    var shareBtn = q(opts.share || '#share');
+    var cntEl = q(opts.count || '#cnt');
+    var cntWrap = q(opts.counter || '.count');
+    var state = { short: '' };
+    var timer = null;
+    var dirty = false;
+
+    var LIMIT = opts.limit || 400;
+    function updateCount() {
+      if (!ta) return;
+      var n = count(ta.value);
+      if (cntEl) cntEl.textContent = n;
+      if (cntWrap) cntWrap.classList.toggle('over', n > LIMIT);
+      return n;
+    }
+    function refresh(force) {
+      if (!ta || typeof opts.build !== 'function') return;
+      if (document.activeElement === ta && !force) { updateCount(); return; }
+      ta.value = opts.build(state);
+      dirty = false;
+      updateCount();
+      if (typeof opts.onRefresh === 'function') opts.onRefresh(state);
+      if (opts.autoShort && typeof opts.link === 'function') scheduleShort();
+    }
+    function scheduleShort() {
+      if (!opts.autoShort) return;
+      if (state.short) return;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var long = opts.link && opts.link(state);
+        if (!long) return;
+        shorten(long, function (err, url) {
+          if (err) return;
+          if (state.short === url) return;
+          state.short = url;
+          refresh(true);
+        });
+      }, 900);
+    }
+    if (ta) {
+      ta.addEventListener('input', function () { dirty = true; updateCount(); });
+    }
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        copy(ta.value).then(function (ok) {
+          toast(ok ? '카톡에 붙여넣기 하세요 — 복사됐습니다' : '복사가 막혔어요. 문구를 길게 눌러 직접 복사해 주세요');
+        });
+      });
+    }
+    if (shortBtn) {
+      shortBtn.addEventListener('click', function () {
+        var long = opts.link && opts.link(state);
+        if (!long) { toast(opts.shortHint || '먼저 위 내용을 채워 주세요'); return; }
+        shortBtn.disabled = true;
+        shorten(long, function (err, url) {
+          shortBtn.disabled = false;
+          if (err) { toast('단축이 지연돼요 — 긴 링크 그대로 쓰셔도 됩니다'); state.short = long; refresh(true); return; }
+          state.short = url;
+          refresh(true);
+          toast('짧은 링크로 바꿨어요: ' + url);
+        });
+      });
+    }
+    if (shareBtn) {
+      shareBtn.addEventListener('click', function () { share(ta.value); });
+    }
+    return {
+      refresh: refresh,
+      updateCount: updateCount,
+      state: state,
+      shortNow: function (long) {
+        shorten(long, function (err, url) {
+          if (err) return;
+          state.short = url;
+          refresh(true);
+        });
+      }
+    };
+  }
+
+  /* ---------- 상단 바 · 설정 패널 · 그물망 지도 ---------- */
+  /* 헥사 지도 아래 — 26칸 밖 신규 모듈 줄. g-tips.js는 필요할 때만 불러온다. */
+  function extrasRow(hm, code) {
+    if (!hm || !hm.parentNode) return;
+    function paint() {
+      var extra = (typeof GTIPS !== 'undefined' && GTIPS && GTIPS.EXTRA) ? GTIPS.EXTRA : [];
+      if (!extra.length || hm.parentNode.querySelector('.g-extras')) return;
+      var row = document.createElement('div');
+      row.className = 'g-extras';
+      row.innerHTML = '<span class="lb">26칸 밖 · 신규 모듈</span>' +
+        extra.map(function (x) {
+          var on = String(x.code) === code ? ' on' : '';
+          var ext = /^https?:/i.test(x.href) ? ' target="_blank" rel="noopener"' : '';
+          return '<a class="' + on + '" href="' + x.href + '"' + ext + ' title="' + esc(x.code + ' · ' + x.ko) + '">' +
+            '<b>' + esc(x.mark || x.code) + '</b>' + esc(x.ko) + '</a>';
+        }).join('');
+      hm.parentNode.insertBefore(row, hm.nextSibling);
+    }
+    if (typeof GTIPS !== 'undefined') { paint(); return; }
+    var s = document.createElement('script');
+    s.src = 'assets/g-tips.js?v=20261129d';
+    s.onload = paint;
+    s.onerror = function () {};
+    document.head.appendChild(s);
+  }
+
+  function header() {
+    var host = q('#g-top');
+    if (!host) return;
+    host.className = 'g-top';
+    /* 이 페이지가 포털(net.html)이면 '전체 보기' 단추는 넣지 않습니다. */
+    var onPortal = String(document.body.getAttribute('data-code') || '').toUpperCase() === 'NET';
+    host.innerHTML =
+      '<div class="bar">' +
+        '<div class="g-logo" aria-hidden="true">🐾</div>' +
+        '<div class="g-brand"><span class="n" id="g-hosp"></span><span class="s">G-시리즈 A~Z 그물망 · 직원도 편하고 보호자도 편한</span></div>' +
+        (onPortal ? '' :
+          '<a class="g-icon-btn g-portal" href="net.html" aria-label="A~Z 전체 보기 — 26칸 벌집 포털로 돌아가기" title="A~Z 전체 보기 — 26칸 벌집 포털로 돌아가기">🐝 <span class="tx">A~Z 전체 보기</span></a>') +
+        '<button class="g-icon-btn g-map-btn" id="g-map-btn" type="button" aria-expanded="false" aria-label="A~Z 그물망 지도 열기">▦ <span class="tx">A~Z</span></button>' +
+        '<button class="g-icon-btn g-set-btn" id="g-set-btn" type="button" aria-expanded="false" aria-label="병원 세팅 열기">⚙ <span class="tx">세팅</span></button>' +
+      '</div>' +
+      '<div class="g-panel" id="g-map">' +
+        '<div class="inner">' +
+          '<div class="g-field"><label>G-시리즈 A~Z 그물망 26칸</label></div>' +
+          '<div class="hexmap" id="g-hexmap"></div>' +
+          '<p class="g-hint">칸을 누르면 그 자리의 전용 페이지가 열립니다. 지금 보시는 칸은 테두리로 표시됩니다.</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="g-panel" id="g-panel">' +
+        '<div class="inner">' +
+          '<div class="g-field"><label>병원명</label><input id="g-in-hosp" type="text" placeholder="우리 병원 이름" autocomplete="organization"></div>' +
+          '<div class="g-field"><label>슬로건</label><input id="g-in-slogan" type="text" placeholder="since 2003 · 평생 주치의"></div>' +
+          '<div class="g-field"><label>카톡 링크 <span class="hint">(선택 · 오픈채팅/채널 주소)</span></label><input id="g-in-kakao" type="text" placeholder="https://open.kakao.com/o/..." inputmode="url"></div>' +
+          '<div class="g-field"><label>대표 전화</label><input id="g-in-phone" type="tel" placeholder="031-000-0000" inputmode="tel"></div>' +
+          '<div class="g-field"><label>배경 테마</label><div class="themes" id="g-themes"></div></div>' +
+          '<div class="g-field"><label>색 진하기 <span class="hint">(같은 테마에서 글자·배경을 진하게 / 흐리게)</span></label><div class="tones" id="g-tones"></div></div>' +
+          '<div class="btnrow"><button class="btn solid" id="g-save" type="button">저장</button><button class="btn ghost" id="g-reset" type="button">기본값</button></div>' +
+          '<p class="g-hint">이 기기 브라우저에 저장되고 주소에도 담깁니다. 주소 끝에 <b>?hospital=병원명&amp;slogan=슬로건&amp;theme=mint</b>를 붙여 보내면 그 값이 우선 적용됩니다.</p>' +
+        '</div>' +
+      '</div>';
+
+    var s = settings();
+    applyTheme(s.theme);
+    applyTone(s.tone);
+    var nameEl = q('#g-hosp');
+    if (nameEl) nameEl.textContent = s.hospital;
+    var ih = q('#g-in-hosp'), isg = q('#g-in-slogan'), ik = q('#g-in-kakao'), ip = q('#g-in-phone');
+    ih.value = s.hospital; isg.value = s.slogan; ik.value = s.kakao || ''; ip.value = s.phone || '';
+
+    var th = q('#g-themes');
+    THEMES.forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sw';
+      b.setAttribute('aria-pressed', t.id === s.theme ? 'true' : 'false');
+      b.innerHTML = '<i style="background:' + t.color + '"></i>' + t.name;
+      b.addEventListener('click', function () {
+        applyTheme(t.id);
+        qa('.sw', th).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        var cur = settings(); cur.theme = t.id; save(cur);
+      });
+      th.appendChild(b);
+    });
+
+    var tn = q('#g-tones');
+    if (tn) {
+      TONES.forEach(function (t) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tone';
+        b.setAttribute('aria-pressed', t.id === s.tone ? 'true' : 'false');
+        b.innerHTML = '<i class="td td-' + t.id + '"></i><b>' + t.name + '</b><span>' + t.hint + '</span>';
+        b.addEventListener('click', function () {
+          applyTone(t.id);
+          qa('.tone', tn).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+          b.setAttribute('aria-pressed', 'true');
+          var cur = settings(); cur.tone = t.id; save(cur);
+          toast(t.name + '으로 보기 — 모든 페이지에 함께 적용됩니다');
+        });
+        tn.appendChild(b);
+      });
+    }
+
+    var panel = q('#g-panel'), map = q('#g-map');
+    function toggle(el, btn) {
+      var open = el.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var other = el === panel ? map : panel;
+      var otherBtn = el === panel ? q('#g-map-btn') : q('#g-set-btn');
+      if (open && other.classList.contains('open')) {
+        other.classList.remove('open');
+        otherBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+    q('#g-set-btn').addEventListener('click', function () { toggle(panel, this); });
+    q('#g-map-btn').addEventListener('click', function () { toggle(map, this); });
+
+    q('#g-save').addEventListener('click', function () {
+      var cur = settings();
+      cur.hospital = ih.value.trim() || DEFAULTS.hospital;
+      cur.slogan = isg.value.trim();
+      cur.kakao = ik.value.trim();
+      cur.phone = ip.value.trim();
+      applySettings({ hospital: cur.hospital, slogan: cur.slogan, kakao: cur.kakao, phone: cur.phone });
+      panel.classList.remove('open');
+      toast('저장했습니다 — 모든 페이지에 함께 적용됩니다');
+      footer();
+    });
+    q('#g-reset').addEventListener('click', function () {
+      resetSettings();
+      ih.value = DEFAULTS.hospital; isg.value = DEFAULTS.slogan; ik.value = ''; ip.value = DEFAULTS.phone;
+      qa('.sw', th).forEach(function (x, i) { x.setAttribute('aria-pressed', THEMES[i].id === DEFAULTS.theme ? 'true' : 'false'); });
+      var tn2 = q('#g-tones');
+      if (tn2) qa('.tone', tn2).forEach(function (x, i) { x.setAttribute('aria-pressed', TONES[i].id === DEFAULTS.tone ? 'true' : 'false'); });
+      toast('기본값으로 되돌렸습니다');
+      footer();
+    });
+
+    var code = document.body.getAttribute('data-code') || '';
+    var hm = q('#g-hexmap');
+    if (hm) {
+      hm.innerHTML = LIST.map(function (x) {
+        return '<a class="hex' + (x.code === code ? ' on' : '') + '" href="' + x.href + '" title="' + esc(x.code + ' · ' + x.ko) + '">' +
+          '<span class="c">' + x.code + '</span><span class="l">' + esc(x.ko) + '</span></a>';
+      }).join('');
+      /* 26칸 밖 신규 모듈 — 마약류 보고·수술 기록·주간 홍보·신제품 학습
+         (이미 g-tips.js가 있는 페이지는 바로, 아니면 지도를 열 때 한 번만 불러온다) */
+      if (typeof GTIPS !== 'undefined') extrasRow(hm, code);
+      else if (q('#g-map-btn')) q('#g-map-btn').addEventListener('click', function () { extrasRow(hm, code); });
+    }
+  }
+
+  function relate(code) {
+    var i = -1;
+    for (var k = 0; k < LIST.length; k++) { if (LIST[k].code === code) { i = k; break; } }
+    if (i < 0) return null;
+    return {
+      self: LIST[i],
+      prev: LIST[(i + 25) % 26],
+      next: LIST[(i + 1) % 26]
+    };
+  }
+
+  function footer() {
+    var host = q('#g-footer');
+    if (!host) return;
+    var s = settings();
+    var onPortal = String(document.body.getAttribute('data-code') || '').toUpperCase() === 'NET';
+    host.innerHTML =
+      '<div class="b">' + esc(s.hospital) + ' · G-시리즈 A~Z 그물망</div>' +
+      '<div class="mentor">유희진 진심경영멘토</div>' +
+      '직원도 편하고 · 보호자도 편하고 · 병원에도 좋은 평생 주치의 시스템<br>' +
+      (onPortal ? '' : '<div class="portal-row"><a class="g-portal-foot" href="net.html">🐝 A~Z 전체 보기 · 26칸 벌집 포털</a></div>') +
+      '<span class="small">G = Goodmorningpet · A~Z = 26개 연결 · N = Net(그물망)</span>';
+  }
+
+  /* ---------- 결과 카드(카톡 문구) 공통 마운트 ---------- */
+  function outKit(o) {
+    o = o || {};
+    var host = q(o.mount || '#out');
+    if (!host) return null;
+    host.innerHTML =
+      '<section class="card">' +
+        '<div class="sec-head"><span class="num">' + (o.num || '') + '</span><h2>' + (o.title || '보호자에게 보낼 카톡 문구') +
+          (o.sub ? '<small>' + o.sub + '</small>' : '') + '</h2></div>' +
+        (o.lead ? '<p>' + o.lead + '</p>' : '') +
+        '<textarea class="msg" id="msg" spellcheck="false"></textarea>' +
+        '<div class="msg-foot"><div class="count"><b id="cnt">0</b> / ' + (o.limit || 400) + '자</div>' +
+          (o.extraHref ? '<a class="chip-link" id="extraLink" target="_blank" rel="noopener" style="display:none"></a>' : '') +
+        '</div>' +
+        '<div class="btns">' +
+          '<button class="btn primary" id="copy" type="button">' + (o.copyLabel || '📋 문구 복사') + '</button>' +
+          (o.noShort ? '' : '<button class="btn ghost" id="short" type="button">🔗 짧은 링크</button>') +
+          '<button class="btn ghost wide" id="share" type="button">카톡으로 공유</button>' +
+        '</div>' +
+        (o.note ? '<p class="note">' + o.note + '</p>' : '<p class="note" id="shortNote"></p>') +
+      '</section>';
+
+    var kit = msgKit({
+      build: o.build,
+      link: o.link,
+      autoShort: !!o.autoShort,
+      shortHint: o.shortHint,
+      limit: o.limit || 400
+    });
+
+    if (o.extraHref) {
+      var base = kit.refresh;
+      kit.refresh = function (force) {
+        base(force);
+        var a = q('#extraLink');
+        var url = o.extraHref(kit.state);
+        if (url) { a.href = url; a.textContent = o.extraLabel ? o.extraLabel(kit.state) : '열어보기'; a.style.display = ''; }
+        else { a.style.display = 'none'; }
+      };
+    }
+    var shortBtn = q('#short');
+    if (shortBtn) {
+      shortBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var n = q('#shortNote');
+          if (n) n.textContent = kit.state.short
+            ? '짧은 링크: ' + kit.state.short + ' — 문구에 자동으로 들어갔습니다.'
+            : '링크를 줄이지 못했어요. 긴 주소 그대로도 열립니다.';
+        }, 320);
+      });
+    }
+    kit.refresh();
+    return kit;
+  }
+
+  function init() {
+    header();
+    footer();
+    paintChrome();
+    document.documentElement.classList.add('js');
+    /* 다른 곳(포털 상단 패널 등)에서 병원 정보를 바꾸면 상단 바·제목·꼬리말도 함께 갱신 */
+    document.addEventListener('g-settings', function (e) {
+      paintChrome(e && e.detail);
+      footer();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  return {
+    LIST: LIST, THEMES: THEMES, TONES: TONES, DEFAULTS: DEFAULTS,
+    q: q, qa: qa, esc: esc,
+    settings: settings, save: save, applyTheme: applyTheme, applyTone: applyTone,
+    applySettings: applySettings, resetSettings: resetSettings, hasSaved: hasSaved,
+    paintChrome: paintChrome, settingsUrl: settingsUrl, syncUrl: syncUrl,
+    toast: toast, count: count, cut: cut,
+    josa: josa, hasBatchim: hasBatchim,
+    money: money, today: today, addDays: addDays, fmtDate: fmtDate, isoDate: isoDate, dday: dday,
+    norm: norm, hayOf: hayOf, hits: hits,
+    copy: copy, share: share, shorten: shorten, baseUrl: baseUrl, prefill: prefill,
+    msgKit: msgKit, outKit: outKit, relate: relate
+  };
+})();
+
+</script>
+<script>
+/* =========================================================
+   G-NIMS · 마약류 기록·보고 — 전용 스크립트
+   근거: 진료·검사·조제 상세업무 매뉴얼(261112 윤민서) 향정 섹션 PDF p.242~272
+   저장: 이 브라우저 localStorage (서버 전송 없음)
+   ========================================================= */
+(function () {
+  'use strict';
+  var $ = G.q, $$ = G.qa, esc = G.esc;
+  var KEY = 'gnims_lab_v1';            /* 검사과 사본 전용 — 원본 gnims.html 기록과 섞이지 않습니다 */
+  var MONTH_KEY = 'gnims_lab_month_v1';
+
+  /* ---------- 근거 자료에 나온 약만 (매뉴얼 p.250 제품(의약품)별 재고 화면) ----------
+     legal:  법정 보고 기한 — 마약류 관리에 관한 법률 시행규칙 제21조①
+             · biz7    = 중점관리대상(프로포폴) — 취급한 날부터 영업일 7일 이내(취급 당일·토·공휴일 제외)
+             · month10 = 일반관리대상 — 취급한 달의 다음 달 10일(토·공휴일이면 다음 근무일)
+     days:   병원 자체 안전 규칙(매뉴얼 p.244) — 법정 기한과 별개로 더 일찍 지키는 기준
+     need:   비면 NIMS 보고가 비는 필수 정보 (일련번호·제조번호·유효기한·제품코드) */
+  var DRUGS = [
+    { id: '부토판주사', short: '부토판', full: '부토판주사1밀리그램/밀리리터(주석산부토파놀)', unit: '앰플',
+      code: '8806498019126', grade: '일반관리대상', rule: '1앰플 기준으로 투약보고',
+      days: 0, legal: 'month10', screen: false, need: ['lot', 'exp'] },
+    { id: '조레틸50주사', short: '조레틸', full: '조레틸50주사(동물용) (145.5mg)', unit: '병',
+      code: '', grade: '일반관리대상', rule: '1병에서 사용한 만큼 소수점으로 보고',
+      days: 0, legal: 'month10', screen: false, need: ['lot', 'exp', 'code'] },
+    { id: '프리폴-엔시티주(프로포폴)', short: '프로포폴', full: '프리폴-엔시티주(프로포폴) (20ml)', unit: '병',
+      code: '', grade: '중점관리대상', rule: '다른 멘트가 없으면 1/2병 · 사용한 만큼 소수점',
+      days: 0, legal: 'biz7', screen: false, need: ['serial', 'lot'] },
+    { id: '하나페노바르비탈정', short: '페노바비탈', full: '하나페노바르비탈정 (30mg)', unit: '정',
+      code: '', grade: '일반관리대상', rule: '병원 규칙 3일 내 신고 · NIMS 화면에서 직접 투약보고',
+      days: 3, legal: 'month10', screen: true, need: ['lot', 'exp', 'code'] }
+  ];
+  var DRUG = {};
+  DRUGS.forEach(function (d) { DRUG[d.id] = d; });
+
+  var PURPOSES = ['마취 전처치', '마취 유도', '마취 유지', '진정', '기타'];
+  var UNITS = ['앰플', '병', '정', 'ml', 'mg'];
+  /* 잔량 처리 — 빈 값이면 잔량으로 자동 판별 */
+  var LEFT_STATES = [
+    { v: '', l: '자동 판별' },
+    { v: '보관', l: '보관' },
+    { v: '폐기 예정', l: '폐기 예정' },
+    { v: '전량 소진', l: '전량 소진' }
+  ];
+  var STATE_NOTE = {
+    '보관': '보관 (다음 사용)',
+    '폐기 예정': '폐기 예정 (관할청 신고 대상)',
+    '전량 소진': '전량 소진 (0)'
+  };
+  var FLABEL = { code: '제품코드', lot: '제조번호', exp: '유효기한', serial: '일련번호' };
+
+  /* ---------- 상태 ---------- */
+  /* ⑩ 처방기관코드는 기본 공란 — 비워 두면 NIMS가 자사 코드로 자동 입력합니다 */
+  var S = { cfg: { vet: '장봉환', lic: '', org: '', store: 'S0001' }, prod: {}, rows: [] };
+  var seq = Date.now();
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && typeof o === 'object') {
+        if (o.cfg) { for (var k in S.cfg) { if (o.cfg[k] != null) S.cfg[k] = o.cfg[k]; } }
+        if (o.prod && typeof o.prod === 'object') S.prod = o.prod;
+        if (Array.isArray(o.rows)) S.rows = o.rows;
+      }
+    } catch (e) {}
+  }
+  function saveState() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { G.toast('저장 공간이 가득 찼어요 — CSV로 내보낸 뒤 기록을 비워 주세요'); }
+  }
+  function newLot(id) { return { id: id, lot: '', exp: '', serial: '' }; }
+  var lotSeq = 0;
+  function nextLotId() { lotSeq++; return 'L' + Date.now().toString(36) + lotSeq; }
+  /* 약별 제품 정보 — 같은 약이라도 병(로트)마다 제조번호·유효기한·일련번호가 달라
+     로트를 여러 개 만들어 두고 기록마다 골라 씁니다. */
+  function prodOf(id) {
+    if (!S.prod[id]) S.prod[id] = { code: (DRUG[id] ? DRUG[id].code : ''), lots: [], pick: '' };
+    var p = S.prod[id];
+    if (p.code == null) p.code = DRUG[id] ? DRUG[id].code : '';
+    /* 예전 저장 형식(로트 1개: lot·exp·serial)을 lots 배열로 옮깁니다 */
+    if (!Array.isArray(p.lots)) {
+      var one = { id: 'L1', lot: p.lot || '', exp: p.exp || '', serial: p.serial || '' };
+      p.lots = (one.lot || one.exp || one.serial) ? [one] : [];
+      if (p.lot != null) delete p.lot;
+      if (p.exp != null) delete p.exp;
+      if (p.serial != null) delete p.serial;
+    }
+    if (!p.lots.length) p.lots = [newLot('L1')];
+    var hasPick = p.lots.some(function (x) { return x.id === p.pick; });
+    if (!hasPick) p.pick = p.lots[0].id;
+    return p;
+  }
+  /* 기록에 붙은 로트 → 없으면 그 약의 '기본' 로트 */
+  function lotOf(id, lotId) {
+    var p = prodOf(id), i;
+    if (lotId) { for (i = 0; i < p.lots.length; i++) { if (p.lots[i].id === lotId) return p.lots[i]; } }
+    for (i = 0; i < p.lots.length; i++) { if (p.lots[i].id === p.pick) return p.lots[i]; }
+    return p.lots[0];
+  }
+  function addLotTo(id, pick) {
+    var p = prodOf(id);
+    var l = newLot(nextLotId());
+    p.lots.push(l);
+    if (pick !== false) p.pick = l.id;
+    return l;
+  }
+  function lotLabel(l, i) {
+    var bits = [];
+    if (l.lot) bits.push('제조 ' + l.lot);
+    if (l.exp) bits.push('유효 ' + l.exp);
+    if (l.serial) bits.push('일련 ' + l.serial);
+    return bits.length ? bits.join(' · ') : ('로트 ' + (i + 1) + ' · 비어 있음');
+  }
+
+  /* ---------- 날짜·번호 도우미 ---------- */
+  function today() { return G.today(); }
+  function ymd(d) { return String(d || '').replace(/-/g, ''); }
+  function dot(d) { return String(d || '').replace(/-/g, '. '); }
+  function daysBetween(a, b) {
+    var x = new Date(a + 'T00:00:00'), y = new Date(b + 'T00:00:00');
+    if (isNaN(x) || isNaN(y)) return null;
+    return Math.round((y - x) / 86400000);
+  }
+  function addDays(d, n) { var x = new Date(d + 'T00:00:00'); x.setDate(x.getDate() + n); return G.isoDate(x); }
+
+  /* ---------- 법정 보고 기한 (마약류 관리에 관한 법률 시행규칙 제21조①) ----------
+     중점관리대상(프로포폴): 취급한 날부터 영업일 7일 이내 — 취급 당일·토요일·공휴일 제외
+     일반관리대상(부토판·조레틸·페노바비탈정): 취급한 달의 다음 달 10일까지
+     ※ 공휴일은 관공서 공휴일(2026·2027)만 넣었다. 임시공휴일·선거일은 직접 확인. */
+  var HOLIDAYS = {};
+  ('2026-01-01,2026-02-16,2026-02-17,2026-02-18,2026-03-01,2026-03-02,2026-05-01,2026-05-05,2026-05-24,2026-05-25,2026-06-06,2026-07-17,2026-08-15,2026-08-17,2026-09-24,2026-09-25,2026-09-26,2026-10-03,2026-10-05,2026-10-09,2026-12-25,' +
+   '2027-01-01,2027-02-06,2027-02-07,2027-02-08,2027-02-09,2027-03-01,2027-05-01,2027-05-03,2027-05-05,2027-05-13,2027-06-06,2027-07-17,2027-07-19,2027-08-15,2027-08-16,2027-09-14,2027-09-15,2027-09-16,2027-10-03,2027-10-04,2027-10-09,2027-10-11,2027-12-25,2027-12-27')
+    .split(',').forEach(function (k) { if (k) HOLIDAYS[k] = 1; });
+  function toDate(s) { var d = new Date(String(s || '') + 'T00:00:00'); return isNaN(d.getTime()) ? null : d; }
+  function isBizDay(s) {
+    var d = toDate(s);
+    if (!d) return false;
+    var w = d.getDay();
+    return w !== 0 && w !== 6 && !HOLIDAYS[s];
+  }
+  /* 취급일 다음 날부터 n번째 영업일 (반환: YYYY-MM-DD) */
+  function addBizDays(dateStr, n) {
+    var d = toDate(dateStr);
+    if (!d) return '';
+    var left = n;
+    while (left > 0) { d.setDate(d.getDate() + 1); if (isBizDay(G.isoDate(d))) left--; }
+    return G.isoDate(d);
+  }
+  /* dateStr 다음 날부터 endStr까지 지난 영업일 수 (endStr 포함) */
+  function bizDaysBetween(dateStr, endStr) {
+    var d = toDate(dateStr), e = toDate(endStr);
+    if (!d || !e || e <= d) return 0;
+    var c = 0;
+    while (d < e) { d.setDate(d.getDate() + 1); if (isBizDay(G.isoDate(d))) c++; }
+    return c;
+  }
+  /* 일반관리대상 법정 기한: 취급한 달의 다음 달 10일 (토·공휴일이면 다음 근무일) */
+  function legalMonth10(dateStr) {
+    var d = toDate(dateStr);
+    if (!d) return '';
+    var y = d.getFullYear(), m = d.getMonth() + 2;
+    if (m > 12) { m -= 12; y += 1; }
+    var s = y + '-' + ('0' + m).slice(-2) + '-10';
+    var guard = 0;
+    while (!isBizDay(s) && guard++ < 10) s = addDays(s, 1);
+    return s;
+  }
+  /* 한 줄의 기한 후보(법정 + 병원 규칙) 중 가장 급한 것 */
+  function dueOf(r) {
+    var d = DRUG[r.drug];
+    if (!d || !r.date) return null;
+    var t = today(), list = [];
+    if (d.days) list.push({ due: d.days - (daysBetween(r.date, t) || 0), label: '병원 규칙 ' + d.days + '일', kind: 'hosp', win: 2, until: addDays(r.date, d.days) });
+    if (d.legal === 'biz7') list.push({ due: 7 - bizDaysBetween(r.date, t), label: '법정 영업일 7일', kind: 'law', win: 2, until: addBizDays(r.date, 7) });
+    if (d.legal === 'month10') { var dl = legalMonth10(r.date); list.push({ due: daysBetween(t, dl), label: '법정 익월 10일', kind: 'law', win: 3, until: dl }); }
+    if (!list.length) return null;
+    list.sort(function (a, b) { return a.due - b.due; });
+    var best = list[0];
+    best.drug = r.drug;
+    best.all = list;
+    best.level = best.due <= 0 ? 'bad' : (best.due <= (best.win || 2) ? 'warn' : '');
+    return best;
+  }
+  function dueText(t) {
+    if (!t) return '';
+    if (t.due > 0) return 'D-' + t.due;
+    if (t.due === 0) return 'D-0 (오늘까지)';
+    return 'D+' + Math.abs(t.due) + ' 지남';
+  }
+  function rrnDigits(s) { return String(s || '').replace(/[^0-9]/g, '').slice(0, 13); }
+  function rrnFmt(s) {
+    var d = rrnDigits(s);
+    if (d.length < 7) return String(s || '');
+    return d.slice(0, 6) + '-' + d.slice(6, 13);
+  }
+  function rrnMask(s) {
+    var d = rrnDigits(s);
+    if (d.length < 7) return '—';
+    return d.slice(0, 6) + '-' + d.slice(6, 7) + '******';
+  }
+  function num(v) { var n = parseFloat(String(v).replace(/,/g, '')); return isNaN(n) ? 0 : n; }
+  function fmtQty(v) {
+    if (v === '' || v == null) return '';
+    var n = num(v);
+    return String(Math.round(n * 100) / 100);
+  }
+  function pad4(n) { return ('000' + n).slice(-4); }
+
+  /* 보고식별번호: 보고한 날 기준 YYYYMMDD-0000 (매뉴얼 p.252) */
+  function makeRid(dateStr, serial) { return ymd(dateStr) + '-' + pad4(serial); }
+  /* 처방전발급번호: ①번의 '-'를 '0'으로 바꾼 13자리 (매뉴얼 p.252) */
+  /* ⑪ 처방전발급번호 = ① 보고식별번호에서 '-'만 뺀 12자리 (20261202-0001 → 202612020001) */
+  function ridToRx(rid) { return String(rid || '').replace(/-/g, ''); }
+  function doneGroupsOf(dateStr) {
+    var seen = {};
+    S.rows.forEach(function (r) { if (r.done && r.doneDate === dateStr && r.rid) seen[r.rid] = 1; });
+    return Object.keys(seen).length;
+  }
+  function nextSerial(dateStr) { return doneGroupsOf(dateStr) + 1; }
+
+  /* ---------- 묶음(처방 단위) ---------- */
+  function groups() {
+    var map = {}, out = [];
+    S.rows.forEach(function (r) {
+      if (r.done) return;
+      var k = (r.date || '') + '|' + (r.owner || '-') + '|' + (r.pet || '-');
+      if (!map[k]) { map[k] = { key: k, date: r.date || '', owner: r.owner || '', pet: r.pet || '', rows: [] }; out.push(map[k]); }
+      map[k].rows.push(r);
+    });
+    out.forEach(function (g) {
+      var worst = null;
+      g.rows.forEach(function (r) {
+        var x = dueOf(r);
+        if (!x) return;
+        if (!worst || x.due < worst.due) worst = x;
+      });
+      g.dday = worst;
+      g.oldest = 0;
+      g.rows.forEach(function (r) {
+        var n = daysBetween(r.date, today());
+        if (n != null && n > g.oldest) g.oldest = n;
+      });
+      g.hot = !!(worst && worst.due <= 0);
+      g.soon = !!(worst && worst.due > 0 && worst.due <= (worst.win || 2));
+    });
+    out.sort(function (a, b) {
+      if (a.hot !== b.hot) return a.hot ? -1 : 1;
+      if (a.soon !== b.soon) return a.soon ? -1 : 1;
+      if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+      return 0;
+    });
+    return out;
+  }
+
+  /* ---------- 오늘 요약 ---------- */
+  function summary() {
+    var gs = groups();
+    var hot = gs.filter(function (g) { return g.hot; }).length;
+    var soon = gs.filter(function (g) { return g.soon; }).length;
+    var rows = 0;
+    gs.forEach(function (g) { rows += g.rows.length; });
+    return { groups: gs.length, rows: rows, hot: hot, soon: soon };
+  }
+  function renderSummary() {
+    var s = summary();
+    var host = $('#gnSum');
+    if (!host) return;
+    var d = today();
+    var cls = s.hot ? 'hot' : '';
+    var line = s.rows === 0
+      ? '보고 대기 없음 — 오늘 사용분이 생기면 여기에 바로 뜹니다'
+      : (s.hot ? '기한 지난 건이 있어요 — 먼저 확인해 주세요'
+        : (s.soon ? '기한이 가까운 건이 있어요' : '오늘 바로 보고할 건'));
+    var sub = '기준 ' + dot(d) + ' · ' + (s.groups ? (s.groups + '묶음 / ' + s.rows + '건') : '대기 0건');
+    host.className = 'gn-sum ' + cls;
+    host.innerHTML =
+      '<div class="n"><i>' + s.rows + '</i><s>미보고</s></div>' +
+      '<div class="t"><b>' + esc(line) + '</b><span>' + esc(sub) + '</span></div>' +
+      '<a class="go" href="#queue">대기함 →</a>';
+  }
+
+  /* ---------- 알림(누락 경고) ---------- */
+  function renderAlert() {
+    var host = $('#gnAlert');
+    if (!host) return;
+    var gs = groups();
+    var hot = gs.filter(function (g) { return g.hot; });
+    var soon = gs.filter(function (g) { return g.soon; });
+    var licLine = String(S.cfg.lic || '').trim() ? ''
+      : '<div class="gn-alert soft"><b>처방의 면허번호가 비어 있습니다.</b> 이대로 내보내면 NIMS ⑧번 칸이 빕니다 — 5번 ‘보고 기본값’에서 넣어 주세요.</div>';
+    if (!hot.length && !soon.length) {
+      host.innerHTML = licLine + '<div class="gn-alert ok"><b>기한 경고 없음.</b> 중점관리대상은 <b>영업일 7일</b>, 일반관리대상은 <b>익월 10일</b>이 법정 기한입니다. 새 기록을 넣으면 여기서 자동으로 잡아 줍니다.</div>';
+      return;
+    }
+    var h = licLine;
+    if (hot.length) {
+      h += '<div class="gn-alert"><b>기한 지남 · 오늘 안에 보고</b><ul>' + hot.map(function (g) {
+        return '<li>' + esc(g.owner || '보호자 미입력') + ' · ' + esc(g.pet || '아이 미입력') + ' — ' +
+          esc((DRUG[g.dday.drug] || {}).short || g.dday.drug) + ' <b>' + esc(dueText(g.dday)) + '</b> (' +
+          esc(g.dday.label) + ' · 사용 ' + dot(g.date) + ')</li>';
+      }).join('') + '</ul></div>';
+    }
+    if (soon.length) {
+      h += '<div class="gn-alert soft"><b>기한 임박</b><ul>' + soon.map(function (g) {
+        return '<li>' + esc(g.owner || '보호자 미입력') + ' · ' + esc(g.pet || '아이 미입력') + ' — ' +
+          esc((DRUG[g.dday.drug] || {}).short || g.dday.drug) + ' <b>' + esc(dueText(g.dday)) + '</b> (' +
+          esc(g.dday.label) + ' · 사용 ' + dot(g.date) + ')</li>';
+      }).join('') + '</ul></div>';
+    }
+    host.innerHTML = h;
+  }
+
+  /* ---------- 대장 ---------- */
+  function renderLedger() {
+    var body = $('#gnBody');
+    if (!body) return;
+    var q = ($('#gnFind').value || '').trim();
+    var rows = S.rows.slice().sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return (b.id || 0) - (a.id || 0);
+    });
+    if (q) {
+      rows = rows.filter(function (r) {
+        return (r.pet + r.owner + r.drug + (r.memo || '')).indexOf(q) >= 0;
+      });
+    }
+    if (!rows.length) {
+      body.innerHTML = '<tr><td class="l" colspan="7" style="padding:18px 8px;color:#71858f">아직 기록이 없습니다. 위 입력칸에서 오늘 사용분을 넣어 주세요.</td></tr>';
+      return;
+    }
+    body.innerHTML = rows.map(function (r) {
+      var d = DRUG[r.drug] || { id: r.drug, unit: r.unit || '', days: 0 };
+      var past = daysBetween(r.date, today());
+      var t = dueOf(r);
+      var due = t ? t.due : null;
+      var cls = (r.done ? '' : (due != null && due <= 0 ? 'bad' : (due != null && due <= (t.win || 2) ? 'warn' : '')));
+      var report;
+      if (r.done) {
+        report = '<span class="done" title="누르면 보고 완료를 취소합니다">' + esc(r.rid || '완료') + '</span><span class="sub">' + esc(dot(r.doneDate)) + '</span>';
+      } else {
+        report = '<input class="tin" data-rid="' + r.id + '" placeholder="—" title="보고 후 번호가 자동으로 들어갑니다">' +
+          '<span class="sub">' + (t ? esc(dueText(t)) : (past === 0 ? '오늘 사용' : (past != null ? past + '일 경과' : ''))) + '</span>';
+      }
+      var leftInfo = (r.left !== '' && r.left != null)
+        ? '<span class="lft' + (r.leftState === '폐기 예정' ? ' dump' : '') + '">잔량 ' + esc(fmtQty(r.left)) + (r.leftState ? ' · ' + esc(r.leftState) : '') + '</span>'
+        : '';
+      return '<tr class="' + cls + '">' +
+        '<td class="d">' + dot(r.date) + '</td>' +
+        '<td class="l"><span class="nm">' + esc(r.pet || '—') + '</span>' +
+          '<span class="sub">' + esc(r.owner || '보호자 —') + ' · ' + esc(r.species || '개') +
+          ' <button class="eye" type="button" data-eye="' + r.id + '" aria-label="주민번호 보기">👁</button>' +
+          '<span class="rrn" data-rrn="' + r.id + '">' + esc(rrnMask(r.rrn)) + '</span></span></td>' +
+        '<td class="l"><span class="nm">' + esc(r.drug) + '</span><span class="sub">' + esc(r.purpose || '') + (r.bottle ? ' · 병 ' + esc(r.bottle) : '') +
+          (lotOf(r.drug, r.lot).lot ? ' · 로트 ' + esc(lotOf(r.drug, r.lot).lot) : '') + '</span></td>' +
+        '<td class="qty">' + esc(fmtQty(r.qty)) + ' ' + esc(r.unit || d.unit || '') + leftInfo + '</td>' +
+        '<td>' + (r.weight ? esc(r.weight) + 'kg' : '—') + '</td>' +
+        '<td>' + report + '</td>' +
+        '<td><button class="x" type="button" data-del="' + r.id + '" title="이 줄 삭제">✕</button></td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  /* ---------- 보고 대기함 ---------- */
+  var lastGroups = [];
+  function renderQueue() {
+    var host = $('#gnQueue');
+    if (!host) return;
+    var gs = groups();
+    lastGroups = gs;
+    var s = summary();
+    var head = '<div class="callout" style="margin-top:0"><b>오늘 보고번호</b> — 지금 보고하면 <b>' +
+      makeRid(today(), nextSerial(today())) + '</b> 부터. 그날 보고 순서대로 0001, 0002…로 올라갑니다.' +
+      (s.rows ? '' : ' 대기 중인 건이 없습니다.') + '</div>';
+    if (!gs.length) {
+      host.innerHTML = head + '<div class="gn-alert ok" style="margin-top:12px"><b>보고 대기함이 비어 있습니다.</b> 사용 기록을 넣으면 여기에 자동으로 쌓입니다.</div>';
+      return;
+    }
+    host.innerHTML = head + gs.map(function (g, gi) {
+      var t = g.dday;
+      var badge;
+      if (t) {
+        var bcls = t.due <= 0 ? 'over' : (t.due <= (t.win || 2) ? 'soon' : '');
+        badge = '<div class="dbadge ' + bcls + '">' +
+          (t.due === 0 ? 'D-DAY' : (t.due > 0 ? 'D-' + t.due : 'D+' + Math.abs(t.due))) +
+          '<s>' + esc((DRUG[t.drug] || {}).short || t.drug) + ' · ' + esc(t.label) + '</s></div>';
+      } else {
+        badge = '<div class="dbadge none">기한 없음<s>법정 기한 없음</s></div>';
+      }
+      var lines = g.rows.map(function (r) {
+        var d = DRUG[r.drug] || { rule: '' };
+        var p = prodOf(r.drug);
+        var meta = [];
+        meta.push(d.rule || '');
+        if (r.left !== '' && r.left != null) meta.push('잔량 ' + fmtQty(r.left) + (r.unit || '') + (r.leftState ? ' · ' + r.leftState : ''));
+        var lot = lotOf(r.drug, r.lot);
+        if (p.code) meta.push('제품코드 ' + p.code);
+        if (lot.lot) meta.push('제조 ' + lot.lot);
+        if (lot.exp) meta.push('유효 ' + lot.exp);
+        if (lot.serial) meta.push('일련 ' + lot.serial);
+        return '<div class="drugline">' +
+          '<div class="nm">' + esc(r.drug) + '<em>' + esc(r.purpose || '') + (r.bottle ? ' · 병·봉투 ' + esc(r.bottle) : '') + ' · ' + esc(r.vet || S.cfg.vet || '') + '</em></div>' +
+          '<div class="qt">' + esc(fmtQty(r.qty)) + ' ' + esc(r.unit || '') + '</div>' +
+          '<div class="meta">' + esc(meta.filter(Boolean).join(' · ')) + '</div>' +
+        '</div>';
+      }).join('');
+      var needRrn = g.rows.some(function (r) { return r.drug === '하나페노바르비탈정'; });
+      var rxopt = needRrn ? '<div class="rxopt">' +
+          '<span>페노바비탈 처방전발급번호:</span>' +
+          '<label><input type="radio" name="rxm-' + gi + '" data-rxm="' + gi + '" value="serial" checked> 년월일+일련번호 (p.245)</label>' +
+          '<label><input type="radio" name="rxm-' + gi + '" data-rxm="' + gi + '" value="rrn"> 보호자 주민번호 (p.244)</label>' +
+        '</div>' : '';
+      var screenOnly = g.rows.every(function (r) { return (DRUG[r.drug] || {}).screen; });
+      var qdue = (t && t.until)
+        ? '<div class="qdue">' + esc(t.label) + ' 기한 <b>' + dot(t.until) + '</b> 까지 · ' + esc(dueText(t)) + '</div>'
+        : '';
+      var miss = [];
+      if (!String(S.cfg.lic || '').trim()) miss.push('면허번호 없음');
+      g.rows.forEach(function (r) {
+        var d = DRUG[r.drug] || {}, p = prodOf(r.drug), lot = lotOf(r.drug, r.lot);
+        if (!String(r.gid || '').trim()) {
+          var mg = (d.short || r.drug) + ' 이프렌트 보호자ID 없음 (⑤)';
+          if (miss.indexOf(mg) < 0) miss.push(mg);
+        }
+        (d.need || []).forEach(function (f) {
+          var v = (f === 'code') ? p.code : lot[f];
+          if (!String(v || '').trim()) {
+            var m = (d.short || r.drug) + ' ' + (FLABEL[f] || f) + ' 없음';
+            if (miss.indexOf(m) < 0) miss.push(m);
+          }
+        });
+      });
+      var qmiss = miss.length
+        ? '<div class="qmiss">' + miss.map(function (m) { return '<span class="gn-chip bad">⚠ ' + esc(m) + '</span>'; }).join('') + '</div>'
+        : '';
+      return '<div class="qcard ' + (g.hot ? 'over' : (g.soon ? 'soon' : '')) + '" data-gk="' + gi + '">' +
+        '<div class="qh"><div class="who"><b>' + esc(g.owner || '보호자 미입력') + '</b>' +
+          '<span>' + esc(g.pet || '아이 미입력') + ' · ' + dot(g.date) + ' 사용' +
+          (g.oldest ? ' (' + g.oldest + '일 경과)' : '') + ' · ' + g.rows.length + '건</span></div>' + badge + '</div>' +
+        lines + qdue + rxopt + qmiss +
+        '<div class="qnum">보고 전: ' + (screenOnly ? 'NIMS 화면에서 직접 투약보고(동물병원 신규보고)' : 'NIMS ≫ 보고관리 ≫ 투약보고(동물병원엑셀) 업로드') +
+          ' · 이 묶음 ' + (g.rows.length) + '줄</div>' +
+        '<div class="qfoot">' +
+          '<button class="btn primary" type="button" data-done="' + gi + '">✅ 보고 완료</button>' +
+          '<button class="btn ghost" type="button" data-copyex="' + gi + '">📋 엑셀 25칸 복사</button>' +
+          '<button class="btn ghost" type="button" data-copynum="' + gi + '">🔢 보고번호 복사</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  /* ---------- 월 마감 ---------- */
+  function monthValue() {
+    var el = $('#gnMonth');
+    return (el && el.value) || (ymd(today()).slice(0, 6).replace(/(\d{4})(\d{2})/, '$1-$2'));
+  }
+  function monthRows(m) { return S.rows.filter(function (r) { return String(r.date || '').slice(0, 7) === m; }); }
+  function renderMonth() {
+    var m = monthValue();
+    var rows = monthRows(m);
+    var host = $('#gnMonthOut');
+    if (!host) return;
+    var byDrug = {};
+    rows.forEach(function (r) {
+      var k = r.drug;
+      if (!byDrug[k]) byDrug[k] = { n: 0, q: 0, unit: r.unit || (DRUG[k] ? DRUG[k].unit : '') };
+      byDrug[k].n++; byDrug[k].q += num(r.qty);
+    });
+    var done = rows.filter(function (r) { return r.done; }).length;
+    var pending = rows.length - done;
+    var reports = {};
+    rows.forEach(function (r) { if (r.done && r.rid) reports[r.rid] = 1; });
+    var stat =
+      '<div class="mstat">' +
+        '<div class="box"><span>사용 기록</span><b>' + rows.length + '<small>건</small></b></div>' +
+        '<div class="box"><span>보고 완료</span><b>' + done + '<small>건</small></b></div>' +
+        '<div class="box ' + (pending ? 'bad' : '') + '"><span>미보고</span><b>' + pending + '<small>건</small></b></div>' +
+        '<div class="box"><span>보고번호</span><b>' + Object.keys(reports).length + '<small>묶음</small></b></div>' +
+      '</div>';
+    var dtable = Object.keys(byDrug).length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>약</th><th>건수</th><th>사용량 합계</th></tr></thead><tbody>' +
+      Object.keys(byDrug).map(function (k) {
+        var v = byDrug[k];
+        return '<tr><td class="l">' + esc(k) + '</td><td>' + v.n + '</td><td><b>' + esc(String(Math.round(v.q * 100) / 100)) + ' ' + esc(v.unit) + '</b></td></tr>';
+      }).join('') + '</tbody></table></div>' : '<p class="tip">이 달 기록이 없습니다.</p>';
+    var leftRows = rows.filter(function (r) { return r.left !== '' && r.left != null; });
+    var dumps = leftRows.filter(function (r) { return r.leftState === '폐기 예정'; });
+    var leftLine = leftRows.length
+      ? '<p class="tip">잔량 기록 <b>' + leftRows.length + '건</b> · 보관 ' + leftRows.filter(function (r) { return r.leftState === '보관'; }).length +
+        ' · 전량 소진 ' + leftRows.filter(function (r) { return r.leftState === '전량 소진'; }).length +
+        ' · <b style="color:var(--danger)">폐기 예정 ' + dumps.length + '건</b>' +
+        (dumps.length ? ' — 폐기 예정은 수요일 폐기 신고 대상입니다(p.260)' : '') + '</p>'
+      : '';
+    host.innerHTML = stat + dtable + leftLine;
+  }
+
+  /* ---------- 약별 제품 정보 + 누락 알림 ---------- */
+  function prodChips(d) {
+    var p = prodOf(d.id), lot = lotOf(d.id, p.pick);
+    var miss = (d.need || []).filter(function (f) {
+      return !String((f === 'code' ? p.code : lot[f]) || '').trim();
+    });
+    if (!miss.length) return '<span class="gn-chip ok">필수 정보 완료</span>';
+    return miss.map(function (f) { return '<span class="gn-chip bad">' + esc(FLABEL[f] || f) + ' 없음</span>'; }).join('');
+  }
+  function refreshProdChips() {
+    DRUGS.forEach(function (d) {
+      var el = $('[data-pchips="' + d.id + '"]');
+      if (el) el.innerHTML = prodChips(d);
+    });
+  }
+  function renderProd() {
+    var host = $('#gnProd');
+    if (!host) return;
+    host.innerHTML = DRUGS.map(function (d) {
+      var p = prodOf(d.id);
+      var req = (d.need || []).map(function (f) { return FLABEL[f] || f; }).join('·');
+      var lots = p.lots.map(function (l, i) {
+        var base = 'data-lot="' + esc(d.id) + '" data-lid="' + esc(l.id) + '"';
+        return '<div class="lotrow' + (l.id === p.pick ? ' pick' : '') + '">' +
+          '<label class="lotpick"><input type="radio" name="lotpick-' + esc(d.id) + '" data-lotpick="' + esc(d.id) + '" value="' + esc(l.id) + '"' + (l.id === p.pick ? ' checked' : '') + '><span>기본</span></label>' +
+          '<input type="text" ' + base + ' data-lf="lot" value="' + esc(l.lot) + '" placeholder="예: A12">' +
+          '<input type="text" ' + base + ' data-lf="exp" value="' + esc(l.exp) + '" placeholder="20270331">' +
+          '<input type="text" ' + base + ' data-lf="serial" value="' + esc(l.serial) + '" placeholder="일련번호">' +
+          '<button class="lotdel" type="button" data-lotdel="' + esc(d.id) + '" data-lid="' + esc(l.id) + '" title="이 로트 지우기">✕</button>' +
+        '</div>';
+      }).join('');
+      return '<div class="pcard">' +
+        '<div class="ph"><b>' + esc(d.id) + '</b><i>' + esc(d.grade) + ' · 기본 단위 ' + esc(d.unit) + ' · 로트 ' + p.lots.length + '개</i>' +
+          '<span class="gn-badges" data-pchips="' + esc(d.id) + '">' + prodChips(d) + '</span></div>' +
+        '<div class="g4">' +
+          '<div class="field"><label>제품코드</label><input type="text" inputmode="numeric" data-prod="' + d.id + '" data-f="code" value="' + esc(p.code) + '"></div>' +
+        '</div>' +
+        '<div class="lothead"><span>기본</span><span>제조번호</span><span>유효기한</span><span>제조일련번호</span><span></span></div>' +
+        '<div class="lotlist">' + lots + '</div>' +
+        '<div class="btnrow" style="margin-top:6px"><button class="btn ghost sm" type="button" data-lotadd="' + esc(d.id) + '">＋ 로트 추가</button></div>' +
+        '<p class="fnote">필수: <b>' + esc(req || '없음') + '</b> · ' + (d.legal === 'biz7' ? '법정 영업일 7일' : '법정 익월 10일') +
+          ' · <b>기본</b>에 표시한 로트가 새 기록에 먼저 잡힙니다.</p>' +
+      '</div>';
+    }).join('');
+  }
+  function renderCfgWarn() {
+    var host = $('#gnCfgWarn');
+    if (!host) return;
+    var rows = [];
+    if (!String(S.cfg.lic || '').trim()) rows.push('면허번호 입력 필요');
+    if (!String(S.cfg.store || '').trim()) rows.push('저장번호 비어 있음');
+    host.innerHTML = rows.length
+      ? '<div class="gn-alert"><b>보고 기본값이 비어 있습니다 — 보고 전에 채워 주세요</b>' +
+        '<div class="gn-badges">' + rows.map(function (r) { return '<span class="gn-chip bad">⚠ ' + esc(r) + '</span>'; }).join('') + '</div>' +
+        '<ul><li>면허번호는 NIMS <b>⑧ 처방의 면허번호</b> 칸으로 그대로 올라갑니다.</li>' +
+        '<li>중점관리대상(프로포폴)은 <b>일련번호</b>, 일반관리대상은 <b>제조번호·유효기한</b>이 비면 보고가 비니다.</li></ul></div>'
+      : '<div class="gn-alert ok"><b>보고 기본값 준비 완료.</b> 면허번호·저장번호가 들어 있습니다. ⑩ 처방기관코드는 비워 두면 NIMS가 자사 코드로 자동 입력합니다.</div>';
+  }
+
+  /* ---------- CSV ---------- */
+  var CSV_HEAD = ['① 보고식별번호', '② 취급일자', '③ 소유자구분', '④ 식별유형', '⑤ 식별번호', '⑥ 소유자명', '⑦ 처방의 유형',
+    '⑧ 처방의 면허번호', '⑨ 처방의명', '⑩ 처방기관코드', '⑪ 처방전발급번호', '⑫ 동물질병명', '⑬ 동물의 종류구분', '⑭ 기타 동물의 종류',
+    '⑮ 동물마릿수', '⑯ 저장번호', '⑰ 제품코드', '⑱ 제조번호', '⑲ 유효기한', '⑳ 제조일련번호', '㉑ 조제/투약수량', '㉒ 1회 투여량',
+    '㉓ 1일 투여횟수', '㉔ 총투여일수', '㉕ 사용후 폐기량'];
+  function nimsCells(r) {
+    var p = prodOf(r.drug);
+    var lot = lotOf(r.drug, r.lot) || {};
+    var rx = r.done ? (r.rx || ridToRx(r.rid)) : '';
+    return [
+      r.rid || '', ymd(r.date), '동물소유자', '기타',
+      r.gid || '', r.owner || '',
+      '수의사', S.cfg.lic || '', S.cfg.vet || '', S.cfg.org || '', rx,
+      r.disease || r.purpose || '', r.species || '개', '', '1', S.cfg.store || 'S0001',
+      p.code || '', lot.lot || '', lot.exp || '', lot.serial || '',
+      fmtQty(r.qty), fmtQty(r.qty), '1', '1', '0'
+    ];
+  }
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    if (/[",\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function saveText(name, txt) {
+    var blob = new Blob(['\ufeff' + txt], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+  }
+  function downloadCSV(rows, name, withHead) {
+    rows = rows.slice().sort(function (a, b) { return (a.date || '') < (b.date || '') ? -1 : 1; });
+    var lines = [];
+    if (withHead) lines.push(CSV_HEAD.map(csvCell).join(','));
+    rows.forEach(function (r) { lines.push(nimsCells(r).map(csvCell).join(',')); });
+    saveText(name, lines.join('\r\n'));
+  }
+  /* 잔량·폐기 대장 — NIMS 25칸 파일과 따로 내보냅니다(관리대장 양식 보존) */
+  function leftCSV(rows, name) {
+    var head = ['취급일자', '약명', '병·봉투', '사용량', '단위', '잔량', '잔량 처리', '아이', '보호자', '담당 수의사', '보고식별번호'];
+    var lines = [head.map(csvCell).join(',')];
+    rows.slice().sort(function (a, b) { return (a.date || '') < (b.date || '') ? -1 : 1; }).forEach(function (r) {
+      lines.push([
+        ymd(r.date), r.drug, r.bottle || '', fmtQty(r.qty), r.unit || '',
+        (r.left === '' || r.left == null ? '' : fmtQty(r.left)), r.leftState || '',
+        r.pet || '', r.owner || '', r.vet || S.cfg.vet || '', r.rid || ''
+      ].map(csvCell).join(','));
+    });
+    saveText(name, lines.join('\r\n'));
+  }
+
+  /* ---------- 입력 ---------- */
+  function fillDrugSelect() {
+    var sel = $('#fDrug');
+    if (!sel) return;
+    sel.innerHTML = DRUGS.map(function (d) { return '<option value="' + d.id + '">' + d.id + '</option>'; }).join('');
+  }
+  function fillSelects() {
+    var p = $('#fPurpose');
+    if (p) p.innerHTML = PURPOSES.map(function (x) { return '<option>' + x + '</option>'; }).join('');
+    var u = $('#fUnit');
+    if (u) u.innerHTML = UNITS.map(function (x) { return '<option>' + x + '</option>'; }).join('');
+    var ls = $('#fLeftState');
+    if (ls) ls.innerHTML = LEFT_STATES.map(function (x) { return '<option value="' + esc(x.v) + '">' + esc(x.l) + '</option>'; }).join('');
+    fillDrugSelect();
+  }
+  /* ---------- 기록 입력: 이 약의 로트 고르기 ---------- */
+  function renderLotSelect() {
+    var dEl = $('#fDrug'), sel = $('#fLot');
+    if (!dEl || !sel) return;
+    var id = dEl.value, p = prodOf(id);
+    var cur = sel.value === '__new__' ? '' : sel.value;
+    sel.innerHTML = p.lots.map(function (l, i) {
+      return '<option value="' + esc(l.id) + '">' + esc(lotLabel(l, i)) + '</option>';
+    }).join('') + '<option value="__new__">＋ 새 로트 추가</option>';
+    var ok = p.lots.some(function (l) { return l.id === cur; });
+    sel.value = ok ? cur : p.pick;
+    loadLotFields();
+  }
+  function syncLotLabels() {
+    var sel = $('#fLot'), dEl = $('#fDrug');
+    if (!sel || !dEl) return;
+    var p = prodOf(dEl.value);
+    Array.prototype.forEach.call(sel.options, function (o) {
+      if (o.value === '__new__') return;
+      p.lots.forEach(function (l, i) { if (l.id === o.value) o.textContent = lotLabel(l, i); });
+    });
+  }
+  function loadLotFields() {
+    var dEl = $('#fDrug'), sel = $('#fLot');
+    if (!dEl || !sel) return;
+    var id = dEl.value;
+    var l = lotOf(id, sel.value === '__new__' ? '' : sel.value);
+    if ($('#fLotNo')) $('#fLotNo').value = l.lot || '';
+    if ($('#fLotExp')) $('#fLotExp').value = l.exp || '';
+    if ($('#fLotSerial')) $('#fLotSerial').value = l.serial || '';
+    var note = $('#fLotNote');
+    if (!note) return;
+    var d = DRUG[id] || {};
+    var need = (d.need || []).map(function (f) { return FLABEL[f] || f; }).join('·');
+    note.className = 'fnote';
+    note.innerHTML = '이 약에 등록된 로트 <b>' + prodOf(id).lots.length + '개</b>' +
+      (need ? ' · 필수: <b>' + esc(need) + '</b>' : '') +
+      ' — 다른 병이면 <b>＋ 새 로트 추가</b>';
+  }
+  /* 입력 칸에서 고친 로트 정보를 그 약의 그 로트에 저장 */
+  function writeLotField(which, val) {
+    var dEl = $('#fDrug'), sel = $('#fLot');
+    if (!dEl || !sel || sel.value === '__new__') return;
+    var l = lotOf(dEl.value, sel.value);
+    l[which] = String(val || '').trim();
+    saveState();
+    syncLotLabels();
+    refreshProdChips();
+    renderQueue();
+  }
+  function syncUnit() {
+    var el = $('#fDrug');
+    if (!el) return;
+    var d = DRUG[el.value];
+    if (!d) return;
+    $('#fUnit').value = d.unit;
+    var hint = $('#fRule');
+    if (hint) {
+      var law = d.legal === 'biz7' ? '법정 영업일 7일' : '법정 익월 10일';
+      hint.textContent = d.rule + ' · ' + law + (d.days ? ' · 병원 규칙 ' + d.days + '일' : '');
+    }
+    renderLotSelect();
+    updateLeftAuto();
+  }
+
+  /* ---------- 잔량 자동 계산 ---------- */
+  function resolveLeftState(sel, leftStr) {
+    if (sel) return sel;
+    if (leftStr === '' || leftStr == null) return '';
+    return num(leftStr) <= 0 ? '전량 소진' : '보관';
+  }
+  /* 같은 약 + 병·봉투 번호의 직전 잔량 기록 (번호가 비면 약명 기준) */
+  function prevLeftRow(drug, bottle, unit) {
+    var pool = S.rows.filter(function (r) {
+      if (r.drug !== drug) return false;
+      if (r.left === '' || r.left == null) return false;
+      if (r.leftState === '폐기 예정' || r.leftState === '전량 소진') return false; // 끝난 병은 이어 쓰지 않음
+      if (r.unit && unit && r.unit !== unit) return false;
+      if (bottle) return String(r.bottle || '').trim() === bottle;
+      return true;
+    });
+    if (!pool.length) return null;
+    pool.sort(function (a, b) {
+      var ka = (a.date || '') + '#' + ('000000000' + (a.id || 0)).slice(-9);
+      var kb = (b.date || '') + '#' + ('000000000' + (b.id || 0)).slice(-9);
+      return ka < kb ? 1 : (ka > kb ? -1 : 0);
+    });
+    return pool[0];
+  }
+  function updateLeftAuto() {
+    var elD = $('#fDrug'), elQ = $('#fQty'), elL = $('#fLeft'), elB = $('#fBottle'), elU = $('#fUnit');
+    var note = $('#fLeftNote'), sn = $('#fLeftStateNote');
+    if (!elD || !elL || !elU || !note) return;
+    var drug = elD.value, unit = elU.value || '';
+    var qty = elQ ? num(elQ.value) : 0;
+    var bottle = (elB && elB.value ? elB.value : '').trim();
+    var prev = prevLeftRow(drug, bottle, unit);
+    var d = DRUG[drug] || {};
+    if (prev) {
+      var pl = num(prev.left);
+      var where = dot(prev.date) + (prev.bottle ? ' · ' + esc(prev.bottle) : '');
+      if (qty > 0) {
+        var val = Math.round((pl - qty) * 100) / 100;
+        if (val < 0) {
+          note.className = 'fnote warn';
+          note.innerHTML = '직전 잔량 <b>' + esc(fmtQty(prev.left) + unit) + '</b> (' + where + ')보다 사용량이 많습니다 — 새 병·앰플을 열었으면 <b>새 병 기준</b>으로 적어 주세요';
+        } else {
+          elL.value = String(val);
+          note.className = 'fnote';
+          note.innerHTML = '직전 잔량 <b>' + esc(fmtQty(prev.left) + unit) + '</b> (' + where + ') − 사용 <b>' + esc(fmtQty(qty)) + '</b> = <b>' + esc(fmtQty(val) + unit) + '</b> 자동 계산' + (val === 0 ? ' · 전량 소진' : '');
+        }
+      } else {
+        note.className = 'fnote';
+        note.innerHTML = '직전 잔량 <b>' + esc(fmtQty(prev.left) + unit) + '</b> (' + where + ') — 사용량을 넣으면 자동으로 빼 드립니다';
+      }
+    } else {
+      note.className = 'fnote';
+      note.innerHTML = '직전 잔량 기록이 없습니다 — 새 병·앰플이면 <b>1' + esc(d.unit || unit || '병') + ' = 1</b> 기준으로 적어 주세요';
+    }
+    if (sn) {
+      var st = $('#fLeftState') ? $('#fLeftState').value : '';
+      var cur = elL.value;
+      sn.className = 'fnote';
+      if (st) sn.textContent = '선택: ' + (STATE_NOTE[st] || st);
+      else if (cur === '') sn.textContent = '자동 판별 — 잔량을 넣으면 정해집니다';
+      else sn.textContent = '자동 판별 → ' + (num(cur) <= 0 ? '전량 소진 (0)' : '보관 (다음 사용)');
+    }
+  }
+  /* 잔량 직접 수정·처리 선택 때는 자동 계산을 다시 돌리지 않고 안내만 갱신 */
+  function updateStateNote() {
+    var sn = $('#fLeftStateNote'), elL = $('#fLeft'), st = $('#fLeftState');
+    if (!sn || !elL) return;
+    sn.className = 'fnote';
+    if (st && st.value) sn.textContent = '선택: ' + (STATE_NOTE[st.value] || st.value);
+    else if (elL.value === '') sn.textContent = '자동 판별 — 잔량을 넣으면 정해집니다';
+    else sn.textContent = '자동 판별 → ' + (num(elL.value) <= 0 ? '전량 소진 (0)' : '보관 (다음 사용)');
+  }
+  function addRow() {
+    var dv = $('#fDate').value;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dv)) dv = today();
+    var leftStr = ($('#fLeft').value || '').trim();
+    var r = {
+      id: ++seq, date: dv,
+      pet: ($('#fPet').value || '').trim(), owner: ($('#fOwner').value || '').trim(),
+      rrn: rrnFmt($('#fRrn').value), weight: ($('#fWeight').value || '').trim(),
+      drug: $('#fDrug').value, qty: fmtQty($('#fQty').value), unit: $('#fUnit').value,
+      left: leftStr === '' ? '' : fmtQty(leftStr),
+      leftState: resolveLeftState($('#fLeftState') ? $('#fLeftState').value : '', leftStr),
+      purpose: $('#fPurpose').value,
+      disease: ($('#fDisease').value || '').trim(), vet: ($('#fVet').value || S.cfg.vet || '').trim(),
+      bottle: ($('#fBottle').value || '').trim(), species: $('#fSpecies').value,
+      lot: ($('#fLot') && $('#fLot').value !== '__new__') ? $('#fLot').value : '',
+      gid: ($('#fGid') ? ($('#fGid').value || '').trim() : ''),
+      memo: '', done: false, rid: '', rx: '', doneDate: ''
+    };
+    if (!r.pet) { G.toast('아이 이름을 넣어 주세요'); $('#fPet').focus(); return; }
+    if (!r.qty || num(r.qty) <= 0) { G.toast('사용량을 숫자로 넣어 주세요'); $('#fQty').focus(); return; }
+    if (r.leftState === '폐기 예정' && r.left === '') { G.toast('폐기 예정이면 잔량을 적어 주세요 — 폐기량을 확인해야 합니다'); $('#fLeft').focus(); return; }
+    if (r.drug === '하나페노바르비탈정' && rrnDigits(r.rrn).length !== 13) {
+      G.toast('페노바비탈은 보호자 주민등록번호 13자리가 필요합니다');
+      $('#fRrn').focus(); return;
+    }
+    S.rows.push(r);
+    saveState();
+    ['fPet', 'fOwner', 'fRrn', 'fWeight', 'fQty', 'fLeft', 'fBottle', 'fDisease', 'fGid'].forEach(function (id) { var el = $('#' + id); if (el) el.value = ''; });
+    if ($('#fLeftState')) $('#fLeftState').value = '';
+    $('#fOwner').focus();
+    renderAll();
+    var dt = dueOf(r);
+    G.toast('기록했습니다 — 보고 대기함에 올렸습니다' + (dt ? ' (기한 ' + dueText(dt) + ' · ' + dt.label + ')' : ''));
+  }
+
+  /* ---------- 완료 처리 ---------- */
+  function groupByIndex(i) { return lastGroups[parseInt(i, 10)] || null; }
+  function completeGroup(i) {
+    var g = groupByIndex(i);
+    if (!g) return;
+    var t = today();
+    var rid = makeRid(t, nextSerial(t));
+    var mode = 'serial';
+    var radio = $('input[data-rxm="' + i + '"]:checked');
+    if (radio) mode = radio.value;
+    g.rows.forEach(function (r) {
+      r.done = true; r.rid = rid; r.doneDate = t;
+      r.rx = (mode === 'rrn') ? rrnDigits(r.rrn) : ridToRx(rid);
+    });
+    saveState(); renderAll();
+    G.toast('보고 완료 — ' + rid + ' (' + g.rows.length + '줄). 엑셀 25칸을 복사해 관리대장에 붙여 넣으세요');
+  }
+  function undoGroup(rid) {
+    S.rows.forEach(function (r) { if (r.rid === rid) { r.done = false; r.rid = ''; r.rx = ''; r.doneDate = ''; } });
+    saveState(); renderAll();
+    G.toast(rid + ' 보고 완료를 되돌렸습니다');
+  }
+  /* ---------- 엑셀 25칸 복사 ----------
+     ⑪ 처방전발급번호(12자리)·⑰ 제품코드(13자리) 같은 긴 숫자가 엑셀에서 2.02612E+12로
+     바뀌지 않도록 표(HTML)로 복사하고, 그런 칸은 셀 서식을 '텍스트'로 지정합니다.
+     엑셀은 클립보드의 HTML을 먼저 쓰기 때문에 Ctrl+V 한 번에 서식이 그대로 들어갑니다. */
+  var TEXT_COLS = { 0: 1, 1: 1, 4: 1, 5: 1, 7: 1, 8: 1, 9: 1, 10: 1, 13: 1, 16: 1, 17: 1, 18: 1, 19: 1 };
+  function keepText(i, v) {
+    if (!TEXT_COLS[i]) return false;                       /* ㉑~㉕ 수량은 숫자 그대로 */
+    return /^[0-9]+$/.test(String(v == null ? '' : v));    /* ⑪·⑰·⑳ 등 긴 숫자만 텍스트 */
+  }
+  function sheetHTML(rows) {
+    var out = ['<table border="1" cellspacing="0" cellpadding="3" style="border-collapse:collapse;font-family:\'맑은 고딕\',\'Malgun Gothic\',sans-serif;font-size:10.5pt">'];
+    rows.forEach(function (cells) {
+      out.push('<tr>');
+      cells.forEach(function (v, i) {
+        var s = String(v == null ? '' : v);
+        var style = keepText(i, s) ? 'mso-number-format:\'\\@\';' : (i >= 20 ? 'mso-number-format:\'General\';' : '');
+        out.push('<td' + (style ? ' style="' + style + '"' : '') + '>' + (s ? esc(s) : '') + '</td>');
+      });
+      out.push('</tr>');
+    });
+    out.push('</table>');
+    return out.join('');
+  }
+  function copyRich(html, text) {
+    try {
+      if (navigator.clipboard && window.ClipboardItem) {
+        var item = new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([text], { type: 'text/plain' })
+        });
+        return navigator.clipboard.write([item]).then(function () { return true; }, function () { return richFallback(html); });
+      }
+    } catch (e) {}
+    return richFallback(html);
+  }
+  /* 클립보드 API가 막힌 환경 — 표를 선택해 복사 (엑셀에는 서식과 함께 들어갑니다) */
+  function richFallback(html) {
+    try {
+      var host = document.createElement('div');
+      host.setAttribute('contenteditable', 'true');
+      host.style.cssText = 'position:fixed;left:-9999px;top:0;width:10px;height:10px;overflow:hidden;';
+      host.innerHTML = html;
+      document.body.appendChild(host);
+      var range = document.createRange();
+      range.selectNodeContents(host);
+      var sel = window.getSelection();
+      sel.removeAllRanges(); sel.addRange(range);
+      var ok = document.execCommand('copy');
+      sel.removeAllRanges();
+      document.body.removeChild(host);
+      return Promise.resolve(!!ok);
+    } catch (e) { return Promise.resolve(false); }
+  }
+  function copyExcel(i) {
+    var g = groupByIndex(i);
+    if (!g) return;
+    var t = today();
+    /* 이미 보고한 묶음은 그때 받은 번호를 그대로, 아직이면 오늘 받을 번호를 미리 보여 줍니다 */
+    var allDone = g.rows.every(function (r) { return r.done && r.rid; });
+    var rid = allDone ? g.rows[0].rid : makeRid(t, nextSerial(t));
+    var mode = 'serial';
+    var radio = $('input[data-rxm="' + i + '"]:checked');
+    if (radio) mode = radio.value;
+    var cells = g.rows.map(function (r) {
+      var rx = (mode === 'rrn' && rrnDigits(r.rrn).length === 13) ? rrnDigits(r.rrn) : ridToRx(r.rid || rid);
+      var tmp = { date: r.date, rrn: r.rrn, gid: r.gid, owner: r.owner, drug: r.drug, qty: r.qty, disease: r.disease,
+        purpose: r.purpose, species: r.species, done: true, rid: r.rid || rid, lot: r.lot, rx: rx };
+      return nimsCells(tmp);
+    });
+    var text = cells.map(function (c) { return c.join('\t'); }).join('\n');
+    copyRich(sheetHTML(cells), text).then(function (ok) {
+      G.toast(ok ? '엑셀 25칸 복사 — 관리대장 4번째 줄에 붙여넣으세요 (⑪·⑰ 텍스트 유지)' : '복사가 막혔어요. 길게 눌러 직접 복사해 주세요');
+    });
+  }
+  function copyNumber(i) {
+    var g = groupByIndex(i);
+    if (!g) return;
+    var t = today();
+    var rid = makeRid(t, nextSerial(t));
+    var txt = '보고식별번호 ' + rid + ' (' + rid.length + '자리)\n처방전발급번호 ' + ridToRx(rid) + ' (' + ridToRx(rid).length + '자리, - 제외)\n취급일자 ' + ymd(g.date);
+    G.copy(txt).then(function (ok) { G.toast(ok ? '보고번호를 복사했습니다' : '복사가 막혔어요'); });
+  }
+
+  /* ---------- 예시 ---------- */
+  function sampleData() {
+    var tday = today();
+    var d1 = addDays(tday, -1);
+    var d0 = tday;
+    var base = [
+      { date: d0, pet: '보리', owner: '김서연', gid: '4626', rrn: '870512-2345678', weight: '5.2', drug: '프리폴-엔시티주(프로포폴)', qty: '0.5', unit: '병', left: '18', leftState: '보관', purpose: '마취 유도', disease: '스케일링', bottle: 'A-12', species: '개', memo: '예시' },
+      { date: d0, pet: '보리', owner: '김서연', gid: '4626', rrn: '870512-2345678', weight: '5.2', drug: '부토판주사', qty: '1', unit: '앰플', left: '0', leftState: '전량 소진', purpose: '마취 전처치', disease: '스케일링', bottle: 'A-12', species: '개', memo: '예시' },
+      { date: d1, pet: '나비', owner: '이준호', gid: '6356', rrn: '910203-1456789', weight: '4.1', drug: '하나페노바르비탈정', qty: '22', unit: '정', left: '', leftState: '', purpose: '기타', disease: '경련', bottle: '', species: '고양이', memo: '예시' }
+    ];
+    base.forEach(function (b) {
+      b.id = ++seq; b.vet = S.cfg.vet; b.done = false; b.rid = ''; b.rx = ''; b.doneDate = '';
+      S.rows.push(b);
+    });
+    saveState(); renderAll();
+    G.toast('예시 3건을 넣었습니다 — 확인 후 지워 주세요');
+  }
+  function clearSample() {
+    S.rows = S.rows.filter(function (r) { return r.memo !== '예시'; });
+    saveState(); renderAll();
+    G.toast('예시 데이터를 지웠습니다');
+  }
+
+  /* ---------- 전체 렌더 ---------- */
+  function renderAll() {
+    renderSummary(); renderAlert(); renderLedger(); renderQueue(); renderMonth(); renderProd(); renderCfgWarn(); refreshProdChips();
+    var hasSample = S.rows.some(function (r) { return r.memo === '예시'; });
+    if ($('#gnSampleClear')) $('#gnSampleClear').style.display = hasSample ? '' : 'none';
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bind() {
+    $('#fDate').value = today();
+    $('#fVet').value = S.cfg.vet || '';
+    fillSelects(); syncUnit();
+    $('#fDrug').addEventListener('change', syncUnit);
+    if ($('#fLot')) $('#fLot').addEventListener('change', function () {
+      if (this.value === '__new__') {
+        addLotTo($('#fDrug').value);
+        saveState();
+        renderLotSelect();
+        renderProd();
+        if ($('#fLotNo')) $('#fLotNo').focus();
+        G.toast('새 로트를 추가했습니다 — 제조번호·유효기한을 넣어 주세요');
+      } else {
+        loadLotFields();
+      }
+    });
+    [['fLotNo', 'lot'], ['fLotExp', 'exp'], ['fLotSerial', 'serial']].forEach(function (pair) {
+      var el = $('#' + pair[0]);
+      if (!el) return;
+      el.addEventListener('input', function () { writeLotField(pair[1], this.value); });
+      el.addEventListener('change', function () { renderProd(); });
+    });
+    $('#fAdd').addEventListener('click', addRow);
+    if ($('#fQty')) $('#fQty').addEventListener('input', updateLeftAuto);
+    if ($('#fBottle')) $('#fBottle').addEventListener('input', updateLeftAuto);
+    if ($('#fUnit')) $('#fUnit').addEventListener('change', updateLeftAuto);
+    if ($('#fLeft')) $('#fLeft').addEventListener('input', updateStateNote);
+    if ($('#fLeftState')) $('#fLeftState').addEventListener('change', updateStateNote);
+    $('#fRrn').addEventListener('blur', function () { this.value = rrnFmt(this.value); });
+    $('#gnFind').addEventListener('input', renderLedger);
+    $('#gnMonth').addEventListener('change', function () {
+      try { localStorage.setItem(MONTH_KEY, this.value); } catch (e) {}
+      renderMonth();
+    });
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.getAttribute) return;
+      var d;
+      if ((d = t.getAttribute('data-del'))) {
+        var row = S.rows.filter(function (r) { return String(r.id) === d; })[0];
+        if (!row) return;
+        if (!confirm((row.pet || '이 줄') + ' 기록을 지울까요?')) return;
+        S.rows = S.rows.filter(function (r) { return String(r.id) !== d; });
+        saveState(); renderAll();
+      } else if ((d = t.getAttribute('data-eye'))) {
+        var row2 = S.rows.filter(function (r) { return String(r.id) === d; })[0];
+        var cell = $('[data-rrn="' + d + '"]');
+        if (!row2 || !cell) return;
+        var masked = cell.getAttribute('data-shown') === '1';
+        cell.textContent = masked ? rrnMask(row2.rrn) : rrnFmt(row2.rrn);
+        cell.setAttribute('data-shown', masked ? '0' : '1');
+        t.textContent = masked ? '👁' : '🙈';
+      } else if ((d = t.getAttribute('data-done'))) {
+        completeGroup(d);
+      } else if ((d = t.getAttribute('data-copyex'))) {
+        copyExcel(d);
+      } else if ((d = t.getAttribute('data-copynum'))) {
+        copyNumber(d);
+      } else if ((d = t.getAttribute('data-lotadd'))) {
+        addLotTo(d); saveState(); renderProd(); renderLotSelect(); G.toast('로트를 추가했습니다 — 제조번호·유효기한을 넣어 주세요');
+      } else if ((d = t.getAttribute('data-lotdel'))) {
+        var dlid = t.getAttribute('data-lid');
+        var pp = prodOf(d);
+        if (pp.lots.length <= 1) { G.toast('로트는 최소 1개는 남겨 두세요'); return; }
+        if (!confirm('이 로트를 지울까요? 이 로트로 적은 기록은 그대로 남습니다')) return;
+        pp.lots = pp.lots.filter(function (x) { return x.id !== dlid; });
+        if (pp.pick === dlid) pp.pick = pp.lots[0].id;
+        saveState(); renderProd(); renderLotSelect(); renderQueue();
+      } else if (t.id === 'gnSample') {
+        sampleData();
+      } else if (t.id === 'gnSampleClear') {
+        clearSample();
+      } else if (t.id === 'gnPrint') {
+        window.print();
+      } else if (t.id === 'gnCSV') {
+        var m = monthValue();
+        var rows = monthRows(m);
+        if (!rows.length) { G.toast('이 달 기록이 없습니다'); return; }
+        downloadCSV(rows, 'NIMS-투약보고-' + m.replace('-', '') + '.csv', true);
+        G.toast(rows.length + '줄을 CSV로 내보냈습니다');
+      } else if (t.id === 'gnLeftCSV') {
+        var ml = monthValue();
+        var lr = monthRows(ml).filter(function (r) { return r.left !== '' && r.left != null; });
+        if (!lr.length) { G.toast('이 달 잔량 기록이 없습니다'); return; }
+        leftCSV(lr, 'NIMS-잔량대장-' + ml.replace('-', '') + '.csv');
+        G.toast(lr.length + '건을 잔량 대장 CSV로 내보냈습니다');
+      } else if (t.id === 'gnCopySum') {
+        var mm = monthValue();
+        var rs = monthRows(mm);
+        var byD = {};
+        rs.forEach(function (r) { byD[r.drug] = (byD[r.drug] || 0) + 1; });
+        var text = '[향정 월 마감] ' + mm.replace('-', '. ') + '\n' +
+          '· 사용 ' + rs.length + '건 · 보고 완료 ' + rs.filter(function (r) { return r.done; }).length + '건' +
+          (rs.length - rs.filter(function (r) { return r.done; }).length ? ' · 미보고 ' + (rs.length - rs.filter(function (r) { return r.done; }).length) + '건' : '') + '\n' +
+          Object.keys(byD).map(function (k) { return '· ' + k + ' ' + byD[k] + '건'; }).join('\n') +
+          '\n\n- ' + G.settings().hospital;
+        text = G.cut(text, 400);
+        G.copy(text).then(function (ok) { G.toast(ok ? '월 마감 요약을 복사했습니다' : '복사가 막혔어요'); });
+      } else if (t.id === 'gnWipe') {
+        if (!S.rows.length) { G.toast('지울 기록이 없습니다'); return; }
+        if (!confirm('이 기기에 저장된 기록 ' + S.rows.length + '건을 모두 지웁니다.\n먼저 월 마감에서 CSV로 내보내 두셨습니까?')) return;
+        if (!confirm('되돌릴 수 없습니다. 정말 지울까요?')) return;
+        S.rows = []; saveState(); renderAll(); G.toast('기록을 비웠습니다');
+      }
+    });
+
+    // 입력 중에도 배지·대기함이 바로 갱신되도록 (change를 기다리지 않음)
+    document.addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t || !t.getAttribute) return;
+      if (t.getAttribute('data-lot')) {
+        var dl = t.getAttribute('data-lot'), dlid = t.getAttribute('data-lid'), dlf = t.getAttribute('data-lf');
+        prodOf(dl).lots.forEach(function (x) { if (x.id === dlid) x[dlf] = t.value.trim(); });
+        saveState(); refreshProdChips(); renderQueue(); syncLotLabels();
+      } else if (t.getAttribute('data-prod')) {
+        prodOf(t.getAttribute('data-prod'))[t.getAttribute('data-f')] = t.value.trim();
+        saveState(); refreshProdChips(); renderQueue();
+      } else if (t.getAttribute('data-cfg')) {
+        S.cfg[t.getAttribute('data-cfg')] = t.value.trim();
+        saveState(); renderCfgWarn(); renderQueue();
+      }
+    });
+
+    document.addEventListener('change', function (e) {
+      var t = e.target;
+      if (!t || !t.getAttribute) return;
+      var lp = t.getAttribute('data-lotpick');
+      if (lp && t.checked) {
+        prodOf(lp).pick = t.value;
+        saveState(); renderProd(); renderLotSelect(); renderQueue();
+        return;
+      }
+      var rid = t.getAttribute('data-rid');
+      if (rid && t.value.trim()) {
+        var v = t.value.trim();
+        var serial = v.split('-')[1];
+        if (/^\d{8}-\d{4}$/.test(v)) {
+          S.rows.forEach(function (r) {
+            if (String(r.id) === rid) { r.done = true; r.rid = v; r.doneDate = v.slice(0, 8).replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3'); r.rx = ridToRx(v); }
+          });
+          saveState(); renderAll(); G.toast('보고번호 ' + v + ' 로 기록했습니다');
+        } else {
+          G.toast('번호는 20261128-0001 형식(8자리-4자리)으로 넣어 주세요');
+          t.value = '';
+        }
+        return;
+      }
+      var pid = t.getAttribute('data-prod');
+      if (pid) {
+        prodOf(pid)[t.getAttribute('data-f')] = t.value.trim();
+        saveState(); renderQueue(); refreshProdChips();
+        return;
+      }
+      var ck = t.getAttribute('data-cfg');
+      if (ck) {
+        S.cfg[ck] = (t.tagName === 'SELECT') ? t.value : t.value.trim();
+        if (ck === 'vet' && $('#fVet') && !$('#fVet').value) $('#fVet').value = S.cfg.vet;
+        saveState(); renderQueue(); renderCfgWarn();
+      }
+    });
+
+    // 보고 기본값 (처방의명·면허번호·처방기관코드·저장번호·식별번호 기준)
+    ['vet', 'lic', 'org', 'store'].forEach(function (k) {
+      var el = $('[data-cfg="' + k + '"]');
+      if (!el) return;
+      if (el.type === 'checkbox') el.checked = S.cfg[k] === 'gid';
+      else el.value = S.cfg[k] || '';
+    });
+
+    // 완료 취소 (대장에서 보고번호 클릭)
+    $('#gnBody').addEventListener('click', function (e) {
+      var el = e.target;
+      if (el && el.classList && el.classList.contains('done')) {
+        var rid = el.textContent.trim();
+        if (rid && confirm(rid + ' 보고 완료를 되돌릴까요? (대기함으로 돌아갑니다)')) undoGroup(rid);
+      }
+    });
+  }
+
+  /* ---------- 시작 ---------- */
+  function init() {
+    loadState();
+    try {
+      var m = localStorage.getItem(MONTH_KEY);
+      if ($('#gnMonth')) $('#gnMonth').value = m || ymd(today()).slice(0, 4) + '-' + ymd(today()).slice(4, 6);
+    } catch (e) {}
+    bind();
+    renderAll();
+    document.addEventListener('g-settings', renderAll);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
