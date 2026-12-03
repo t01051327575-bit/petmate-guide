@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>신제품 퀴즈 · 원무과·진료검사과 | 굿모닝펫 NEWCARE</title>
+<meta name="description" content="굿모닝펫 신제품 모음 60페이지에서 뽑은 원무과 20문항·진료검사과 20문항. 부서를 고르면 바로 채점되고, 한 문제마다 PDF 페이지 근거 해설이 나옵니다.">
+<meta name="theme-color" content="#eaf6fb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="굿모닝펫">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="굿모닝펫동물병원">
+<meta property="og:title" content="신제품 퀴즈 · 원무과 20 · 진료검사과 20 | 굿모닝펫">
+<meta property="og:description" content="신제품 모음 60페이지에서 뽑은 부서별 20문항. 즉시 채점, PDF 페이지 근거 해설, 틀린 문제 복습.">
+<meta property="og:url" content="https://t01051327575-bit.github.io/petmate-guide/newcare-quiz.html">
+<meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/g-common.css?v=20261129d">
+<link rel="stylesheet" href="assets/g-newpages.css?v=20261128k">
+<style>
+  .nq-tabs{display:grid;grid-template-columns:1fr;gap:9px;margin-top:6px}
+  @media(min-width:520px){.nq-tabs{grid-template-columns:1fr 1fr}}
+  .nq-tab{display:block;text-align:left;border:1px solid var(--line);background:#fff;border-radius:16px;padding:13px 14px;cursor:pointer;font:inherit;transition:border-color .15s,box-shadow .15s}
+  .nq-tab .t{display:block;font-size:15px;font-weight:900;color:var(--ink);line-height:1.35}
+  .nq-tab .e{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-top:3px;line-height:1.5}
+  .nq-tab .n{display:inline-block;font-size:11px;font-weight:900;color:var(--brand-d);background:var(--soft);border-radius:999px;padding:2px 8px;margin-bottom:6px}
+  .nq-tab.on{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);background:var(--soft2)}
+  .nq-tab:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .nq-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .nq-dept{font-size:13px;font-weight:900;color:var(--brand-d)}
+  .nq-count{font-size:13px;font-weight:900;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .nq-bar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden;margin:2px 0 14px}
+  .nq-bar i{display:block;height:100%;width:0;background:var(--brand);border-radius:999px;transition:width .25s ease}
+  .nq-tag{display:inline-block;font-size:11px;font-weight:900;color:var(--brand-d);background:var(--soft);border-radius:999px;padding:2px 9px;margin-bottom:8px}
+  .nq-q{font-size:16.5px;font-weight:800;line-height:1.55;letter-spacing:-.01em;margin-bottom:12px}
+  .nq-opts{display:grid;gap:8px}
+  .nq-opt{display:flex;gap:9px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:11px 12px;font:inherit;font-size:14px;line-height:1.55;color:var(--ink);cursor:pointer;transition:border-color .12s,background .12s}
+  .nq-opt .num{flex:0 0 20px;height:20px;border-radius:6px;background:var(--soft);color:var(--brand-d);font-weight:900;font-size:11.5px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .nq-opt:hover{border-color:var(--badge-line);background:var(--soft2)}
+  .nq-opt:disabled{cursor:default}
+  .nq-opt.correct{border-color:var(--ok);background:#f1fbf6;box-shadow:inset 0 0 0 1px var(--ok)}
+  .nq-opt.correct .num{background:var(--ok);color:#fff}
+  .nq-opt.wrong{border-color:var(--danger);background:#fff5f4;box-shadow:inset 0 0 0 1px var(--danger)}
+  .nq-opt.wrong .num{background:var(--danger);color:#fff}
+  .nq-opt.dim{opacity:.55}
+  .nq-fb{margin-top:13px;border-radius:14px;padding:12px 13px;font-size:13.5px;line-height:1.65;border:1px solid var(--line);background:var(--soft2)}
+  .nq-fb.ok{border-color:#c7e9d8;background:#f4fcf8}
+  .nq-fb.no{border-color:#f4d6d2;background:#fff6f5}
+  .nq-fb .verdict{display:block;font-size:14px;font-weight:900;margin-bottom:5px}
+  .nq-fb.ok .verdict{color:var(--ok)}
+  .nq-fb.no .verdict{color:var(--danger)}
+  .nq-fb .why{color:var(--ink-soft);font-weight:600}
+  .nq-src{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:800;color:var(--brand-d);background:#fff;border:1px solid var(--badge-line);border-radius:999px;padding:3px 9px}
+  .nq-score{text-align:center;padding:6px 0 2px}
+  .nq-score b{display:block;font-size:44px;line-height:1.1;font-weight:900;color:var(--brand-d);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .nq-score b small{font-size:17px;color:var(--muted);font-weight:800;letter-spacing:0}
+  .nq-score .grade{display:block;font-size:14.5px;font-weight:900;color:var(--ink);margin-top:6px}
+  .nq-score .sub{display:block;font-size:12.5px;color:var(--muted);font-weight:700;margin-top:4px}
+  .nq-wrong{margin-top:4px}
+  .nq-wrong .it{border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px;background:#fff}
+  .nq-wrong .h{font-size:13.5px;font-weight:800;line-height:1.5;margin-bottom:6px}
+  .nq-wrong .h span{display:inline-block;font-size:11px;font-weight:900;color:var(--brand-d);background:var(--soft);border-radius:6px;padding:1px 6px;margin-right:5px}
+  .nq-wrong .my{font-size:12.5px;color:var(--danger);font-weight:700;line-height:1.5}
+  .nq-wrong .an{font-size:12.5px;color:var(--ok);font-weight:800;line-height:1.5;margin-top:2px}
+  .nq-wrong .w{font-size:12.5px;color:var(--ink-soft);font-weight:600;line-height:1.6;margin-top:5px}
+  .nq-study .it{border-top:1px solid var(--line);padding:11px 0}
+  .nq-study .it:first-child{border-top:0}
+  .nq-study .h{font-size:13.5px;font-weight:800;line-height:1.5}
+  .nq-study .h span{display:inline-block;font-size:11px;font-weight:900;color:var(--brand-d);background:var(--soft);border-radius:6px;padding:1px 6px;margin-right:5px}
+  .nq-study .a{font-size:12.5px;font-weight:900;color:var(--ok);margin-top:4px;line-height:1.5}
+  .nq-study .w{font-size:12.5px;color:var(--ink-soft);font-weight:600;line-height:1.6;margin-top:4px}
+  .nq-study h3{font-size:14px;font-weight:900;color:var(--brand-d);margin:16px 0 2px}
+  .nq-mini{font-size:12.5px;color:var(--muted);font-weight:700}
+  .nq-inlink{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--brand-d);background:#fff;border:1px solid var(--badge-line);border-radius:999px;padding:5px 10px;text-decoration:none}
+  .nq-rowlinks{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body data-code="NEWCAREQ">
+<div id="g-top"></div>
+
+<div class="wrap">
+  <header class="page-hero">
+    <div class="hero-top">
+      <span class="code-chip">NEWCARE QUIZ</span>
+      <span class="eng-chip">신제품 퀴즈</span>
+    </div>
+    <h1>원무과 · 진료검사과<br><span class="em">신제품 퀴즈</span></h1>
+    <p>신제품 모음 60페이지에서 뽑은 부서별 20문항. 한 문제씩 풀면 바로 채점되고, 정답과 함께 <b>PDF 페이지 근거</b>가 나옵니다.</p>
+    <div class="marks"><span>부서별 20문항</span><span>즉시 채점</span><span>PDF 근거</span><span>틀린 문제 복습</span></div>
+  </header>
+
+  <section class="card" id="startCard">
+    <div class="sec-head"><span class="num">1</span><h2>부서를 고르세요<small>고르면 바로 20문제가 시작됩니다</small></h2></div>
+    <div class="nq-tabs" id="deptTabs">
+      <button class="nq-tab on" type="button" data-dept="desk" aria-pressed="true">
+        <span class="n">20문항 · 약 8분</span>
+        <span class="t">원무과</span>
+        <span class="e">판매가·규격·급여량·제품 간 차이. 보호자께 바로 안내하는 숫자를 확인합니다.</span>
+      </button>
+      <button class="nq-tab" type="button" data-dept="lab" aria-pressed="false">
+        <span class="n">20문항 · 약 8분</span>
+        <span class="t">진료검사과</span>
+        <span class="e">성분·작용 원리·추천 대상·주의점. 왜 이 제품을 권하는지 설명하는 근거를 확인합니다.</span>
+      </button>
+    </div>
+    <div class="field" style="margin-top:14px"><label>이름 <span class="hint">선택 · 결과 문구에 들어갑니다</span></label><input id="who" type="text" placeholder="예) 김간호" autocomplete="name"></div>
+    <div class="btns"><button class="btn solid wide" id="startBtn" type="button">퀴즈 시작</button></div>
+    <p class="note" id="bestNote"></p>
+    <div class="nq-rowlinks">
+      <a class="nq-inlink" href="newcare.html">신제품 설명 칸 (NEWCARE)</a>
+      <a class="nq-inlink" href="gqn.html">보고 퀴즈 칸 (GQN)</a>
+    </div>
+  </section>
+
+  <section class="card" id="quizCard" hidden>
+    <div class="nq-head">
+      <div><span class="nq-dept" id="qDept">원무과</span> <span class="nq-mini" id="qTag"></span></div>
+      <span class="nq-count" id="qCount">1 / 20</span>
+    </div>
+    <div class="nq-bar"><i id="qBar"></i></div>
+    <div id="qBody">
+      <span class="nq-tag" id="qTopic"></span>
+      <div class="nq-q" id="qText"></div>
+      <div class="nq-opts" id="qOpts"></div>
+      <div class="nq-fb" id="qFb" hidden></div>
+    </div>
+    <div class="btns">
+      <button class="btn solid wide" id="nextBtn" type="button" hidden>다음 문제</button>
+      <button class="btn ghost" id="quitBtn" type="button">그만두기</button>
+    </div>
+  </section>
+
+  <section class="card" id="resultCard" hidden>
+    <div class="sec-head"><span class="num">2</span><h2>채점 결과<small>틀린 문제만 골라 다시 풀 수 있습니다</small></h2></div>
+    <div class="nq-score">
+      <b id="scoreNum">0<small> / 20</small></b>
+      <span class="grade" id="scoreGrade"></span>
+      <span class="sub" id="scoreSub"></span>
+    </div>
+    <div id="wrongWrap">
+      <h3 style="font-size:14px;font-weight:900;color:var(--brand-d);margin:16px 0 8px" id="wrongTitle">틀린 문제</h3>
+      <div class="nq-wrong" id="wrongList"></div>
+    </div>
+    <div class="btns">
+      <button class="btn solid wide" id="retryWrong" type="button">틀린 문제만 다시 풀기</button>
+      <button class="btn ghost" id="retryAll" type="button">이 부서 처음부터</button>
+      <button class="btn ghost" id="otherDept" type="button">다른 부서 풀기</button>
+      <button class="btn primary" id="copyResult" type="button">결과 복사 (실장님께)</button>
+    </div>
+  </section>
+
+  <section class="card flat">
+    <div class="sec-head"><span class="num">3</span><h2>문항·해설 전체 보기<small>학습용 · 정답 포함</small></h2></div>
+    <p class="np-lead">틀린 문제를 넘겨 보기 전에, 어떤 근거로 이 답이 나왔는지 확인하세요. 모든 해설에 PDF 페이지가 붙어 있습니다.</p>
+    <details style="margin-top:10px">
+      <summary style="cursor:pointer;font-size:13.5px;font-weight:900;color:var(--brand-d)">원무과 20문항 펼치기</summary>
+      <div class="nq-study" id="studyDesk"></div>
+    </details>
+    <details style="margin-top:10px">
+      <summary style="cursor:pointer;font-size:13.5px;font-weight:900;color:var(--brand-d)">진료검사과 20문항 펼치기</summary>
+      <div class="nq-study" id="studyLab"></div>
+    </details>
+    <p class="note">출처: <b>굿모닝펫_원무과_신제품_모음_60페이지.pdf</b>. PDF에 적힌 수치·성분·급여량만 문제로 냈고, PDF에 성분이 <b>확인 불가</b>로 적힌 제품은 문항에서 뺐습니다.</p>
+  </section>
+
+  <nav class="webnav" aria-label="이웃 칸">
+    <a class="prev" href="newcare.html"><span class="k">◀ 이전 칸 · NEWCARE</span><span class="v">신제품 보호자 설명</span></a>
+    <a class="next" href="gqn.html"><span class="k">다음 칸 · GQN ▶</span><span class="v">보고 퀴즈</span></a>
+  </nav>
+
+  <div class="philo">
+    <div class="q">굿모닝펫 A~Z 그물망 시리즈 · 평생 주치의 시스템</div>
+    <div class="d" style="font-weight:800;color:#2f6f7e;margin-top:-2px">굿모닝펫동물병원 유희진 진심경영멘토</div>
+    <div class="d">직원마다 다른 가격과 다른 설명을 하지 않도록, 신제품이 들어오면 같은 근거로 퀴즈를 돌립니다. 5분의 오답이 현장의 착오를 막습니다.</div>
+    <div class="three"><span>직원도 편하고</span><span>보호자도 편하고</span><span>병원에도 좋은</span></div>
+  </div>
+
+  <div id="g-footer"></div>
+</div>
+
+<script src="assets/g-common.js?v=20261201a"></script>
+<script>
+/* =======================================================================
+   신제품 퀴즈 · 원무과(desk) / 진료검사과(lab)
+   출처: 굿모닝펫_원무과_신제품_모음_60페이지.pdf (60p)
+   ======================================================================= */
+var NQ_DATA = {"desk": [{"q": "시그니처바이 오엑스 프로 30g(1g×30포)의 판매가는 얼마인가요?", "a": "48,000원", "w": ["38,000원", "55,000원", "28,800원"], "why": "입고 28,800원 · 판매 48,000원입니다. 비뇨기·방광·결석 관리와 소변 pH 관리용이라, \"결석이 걱정된다\"는 보호자께 먼저 꺼내는 제품입니다.", "src": "p.5 · 시그니처바이 오엑스 프로", "tag": "비뇨기"}, {"q": "벨릭서 유리너리 예프씨(9g×30개)의 판매가는 얼마인가요?", "a": "24,500원", "w": ["14,000원", "27,000원", "43,000원"], "why": "입고 14,000원 · 판매 24,500원입니다. D-만노오스·크랜베리·석류·강황·우슬추출분말이 들어 요로 건강을 돕습니다. 같은 비교표의 벨릭서 유리너리 씨300(27,000원)과 헷갈리지 마세요.", "src": "p.5 · 벨릭서 유리너리", "tag": "비뇨기"}, {"q": "관절 영양제 4종 중 판매가가 가장 낮은 제품은 무엇인가요?", "a": "닥터마스터 프로 관절 (25,000원)", "w": ["펫보이스 관절 (36,000원)", "플렉사딘 어드밴스 BJ (45,000원)", "런어게인 (58,000원)"], "why": "판매가는 플렉사딘 어드밴스 BJ 45,000원, 런어게인 58,000원, 펫보이스 관절 36,000원, 닥터마스터 프로 관절 25,000원입니다. 가장 낮은 것은 닥터마스터 프로 관절입니다.", "src": "p.14 · 관절 영양제 4종 비교", "tag": "관절"}, {"q": "플렉사딘 어드밴스 BJ 한 통의 판매가는 얼마인가요?", "a": "45,000원", "w": ["43,000원", "58,000원", "36,000원"], "why": "공급 21,780원 · 판매 45,000원입니다. GCN 품목 등록 화면에도 입고 21,780원(부가세 포함) · 판매 45,000원(부가세 포함)으로 올라가 있습니다.", "src": "p.14 · p.22 · 플렉사딘 어드밴스 BJ", "tag": "관절"}, {"q": "더모센트 바이오밤 50ml와 아톱세븐 하이드라크림 50ml의 판매가를 바르게 묶은 것은?", "a": "바이오밤 38,000원 · 아톱세븐 59,000원", "w": ["바이오밤 59,000원 · 아톱세븐 38,000원", "둘 다 38,000원", "둘 다 59,000원"], "why": "바이오밤은 입고 20,000원·판매 38,000원, 아톱세븐은 입고 19,000원·판매 59,000원입니다. 입고가는 비슷한데 판매가가 21,000원 차이 나므로 안내할 때 특히 조심해야 합니다.", "src": "p.38 · 더모센트 비교표", "tag": "피부"}, {"q": "어댑틸 트랜스포트 스프레이와 펠리웨이 클래식 스프레이의 판매가는 각각 얼마인가요?", "a": "둘 다 43,000원", "w": ["어댑틸 43,000원 · 펠리웨이 38,000원", "어댑틸 38,000원 · 펠리웨이 43,000원", "둘 다 36,550원"], "why": "두 제품 모두 공급 36,550원 · 판매 43,000원으로 같습니다. 다른 것은 대상 동물입니다 — 어댑틸은 강아지, 펠리웨이는 고양이입니다.", "src": "p.12 · 어댑틸·펠리웨이 비교표", "tag": "행동"}, {"q": "어댑틸 트랜스포트 스프레이를 차에 뿌린 뒤 강아지를 태우기까지 기다리는 시간은?", "a": "약 15분", "w": ["바로 태운다", "약 1시간", "약 3분"], "why": "1회 약 8~10회 분사하고 15분 기다린 뒤 아이를 넣습니다. 효과는 약 4~5시간 지속되어 장거리 이동은 4~5시간마다 다시 뿌립니다. 아이에게 직접 분사하지 않습니다.", "src": "p.12 · p.13 · 어댑틸 트랜스포트 스프레이", "tag": "행동"}, {"q": "파로돈겔 치약(33,000원)과 덴탈벡스 오랄겔(39,000원)의 가격 차이는?", "a": "6,000원", "w": ["3,000원", "9,000원", "같다"], "why": "파로돈겔 33,000원, 덴탈벡스 오랄겔 39,000원으로 6,000원 차이입니다. 덴탈벡스는 강아지용과 고양이용이 따로 나오니 어느 쪽인지 확인하고 안내하세요.", "src": "p.16 · 파로돈겔·덴탈벡스 비교표", "tag": "치과"}, {"q": "산양삼 영양스튜 850g(85g×10개) 한 통의 판매가는?", "a": "55,000원", "w": ["5,900원", "45,000원", "59,000원"], "why": "850g 한 통은 55,000원, 낱개 85g은 5,900원입니다. 오리·단호박·전복·닭 4종입니다.", "src": "p.1 · 산양삼 영양스튜", "tag": "영양"}, {"q": "셀레-큐 8g×30포의 판매가는?", "a": "49,500원", "w": ["39,000원", "23,100원", "59,000원"], "why": "입고 23,100원 · 판매 49,500원입니다. 39,000원은 다른 제품(벨릭서 셀러스-핏 30캡슐)의 판매가라 헷갈리기 쉬우니 주의하세요.", "src": "p.4 · 셀레-큐", "tag": "셀레늄"}, {"q": "FMT 마이크로바이옴 1달 캡슐의 판매가로 맞는 것은?", "a": "S(5kg 미만) 590,000원 · L(5kg 이상) 690,000원", "w": ["S 690,000원 · L 590,000원", "둘 다 590,000원", "S 450,000원 · L 590,000원"], "why": "1달 캡슐은 S(5kg 미만) 590,000원, L(5kg 이상) 690,000원입니다. 기준은 5kg입니다. 엠바이옴 캐닌 FMT 7,500mg 30캡슐은 450,000원입니다.", "src": "p.3 · FMT 마이크로바이옴", "tag": "장내미생물"}, {"q": "로얄캐닌 캣 얼리레널이 400g에서 1.5kg으로 바뀌면서 달라진 점은?", "a": "그램당 가격이 내려갔다", "w": ["그램당 가격이 올랐다", "처방 대상이 IRIS 4단계까지 넓어졌다", "캔에서 파우치로 바뀌었다"], "why": "용량이 커지면서 그램당 가격이 내려갔습니다(그램당 가격 DOWN). 처방 대상은 그대로 IRIS 1단계~2단계 초기이고, 레널 사료가 IRIS 1~4단계입니다.", "src": "p.10 · 로얄캐닌 캣 얼리레널", "tag": "처방식"}, {"q": "수퍼벳 안티콜록 60캡슐의 판매가는?", "a": "35,000원", "w": ["19,460원", "30,000원", "39,000원"], "why": "공급 19,460원 · 판매 35,000원입니다. 60캡슐(75g, 250mg×60캡슐) 제품입니다.", "src": "p.47 · 수퍼벳 안티콜록", "tag": "호흡기"}, {"q": "수퍼벳 안티콜록을 11kg 미만 아이에게 급여할 때 1일 양은?", "a": "2캡슐", "w": ["1캡슐", "3캡슐", "4캡슐"], "why": "급여량은 5kg 미만 1캡슐, 11kg 미만 2캡슐, 21kg 미만 3캡슐, 22kg 이상 4개입니다.", "src": "p.47 · 수퍼벳 안티콜록", "tag": "호흡기"}, {"q": "뉴키토펫을 20kg 이상 아이가 건강유지 목적으로 먹을 때 1일 급여량은?", "a": "5~7정", "w": ["1~2정", "3~5정", "7~15정"], "why": "20kg 이상 건강유지 5~7정입니다. 같은 체중에서 피부(알레르기)·관절(진통)·신장질환은 5~8정, 악성종양은 7~15정입니다. 7~15정을 건강유지로 안내하면 안 됩니다.", "src": "p.46 · 뉴키토펫 급여표", "tag": "키토산"}, {"q": "세정티슈 3종의 판매가를 바르게 묶은 것은?", "a": "차오르 버블시트 20매 4,000원 · 매일원터슈 100매 3,000원 · 닥터티슈 이지케어 30매 3,900원", "w": ["차오르 3,000원 · 매일원터슈 4,000원 · 닥터티슈 3,900원", "차오르 4,000원 · 매일원터슈 3,900원 · 닥터티슈 3,000원", "세 제품 모두 4,000원"], "why": "입고가는 차오르 2,400원 · 매일원터슈 1,500원 · 닥터티슈 1,650원이고, 판매가는 4,000원 · 3,000원 · 3,900원입니다. 매수가 아니라 판매가로 안내하세요.", "src": "p.48 · 세정티슈 3종", "tag": "위생"}, {"q": "도카 퓨어트릿 3종 중 판매가가 16,000원인 제품은?", "a": "프리 & 프로바이오틱스", "w": ["조인트 & 스킨", "아이 & 바디", "데일리케어 리얼 이지하이드 트릿"], "why": "조인트&스킨과 아이&바디는 각 17,000원, 프리&프로바이오틱스만 16,000원입니다. 이지하이드 트릿 13,900원, 벳릭서 필리즈 14,000원입니다.", "src": "p.19 · 도카 퓨어트릿 비교표", "tag": "간식"}, {"q": "처방캔 6종 중 판매가가 가장 낮은 제품은?", "a": "다터헬메딕스 D/L 인테스티널 로우펫 160g (5,900원)", "w": ["벳큐어 로우펫-누 180g (10,000원)", "로얄캐닌 독 가스트로인테스티널 420g (8,000원)", "시그니처바이 GI/A 240g (14,000원)"], "why": "판매가는 로우펫-누 180g 10,000원, 300g 13,100원, GI/A 시그니처 240g 14,000원, 다터헬메딕스 D/L 160g 5,900원, 로얄캐닌 가스트로인테스티널 420g·400g 각 8,000원입니다.", "src": "p.58 · 처방캔 6종 비교", "tag": "처방식"}, {"q": "냉동 수제간식 오리안심트릿 100g(3개입)의 판매가는?", "a": "12,900원", "w": ["10,900원", "5,300원", "15,900원"], "why": "입고 5,300원 · 판매 12,900원입니다. 빌베리코트릿도 12,900원, 닭가슴살트릿 100g(3개입)은 10,900원입니다.", "src": "p.57 · p.60 · 냉동·수제간식", "tag": "간식"}, {"q": "크루제 알약투여기 10개입 한 통의 판매가는?", "a": "29,700원", "w": ["5,000원", "2,970원", "25,000원"], "why": "10개입 한 통은 29,700원, 낱개는 5,000원입니다. 10개입이 낱개 10개(50,000원)보다 훨씬 쌉니다.", "src": "p.37 · p.39 · 크루제 알약투여기", "tag": "도구"}], "lab": [{"q": "셀레-큐에 들어 있는 셀레늄의 형태와 비율로 맞는 것은?", "a": "유기 셀레늄 98% 이상 · SeMet 63% 초과 (Lallemand 원료)", "w": ["무기 셀레늄 100%", "유기 셀레늄 50% + 무기 셀레늄 50%", "셀레늄 대신 아연"], "why": "셀레-큐는 Lallemand 원료의 유기 셀레늄 제품으로, 유기 셀레늄이 98% 이상이고 그중 SeMet이 63%를 넘습니다. 무기 셀레늄이 아니라 유기 셀레늄입니다.", "src": "p.9 · 셀레-큐", "tag": "셀레늄"}, {"q": "셀레늄 결핍이 노년기 아이에게 나타나는 증상으로 맞는 것은?", "a": "근육 약화 심화 · 관절 문제 증가 · 신경계 이상", "w": ["성장 지연 · 근육 약화 (성장기 증상)", "피부 각질 · 탈모만 나타난다", "눈물 과다 · 결막 충혈"], "why": "결핍 증상은 시기에 따라 다릅니다. 성장기는 성장 지연·근육 약화·운동 불능, 성년기는 피로·면역력 저하·피부 문제·탈모·소화기 이상, 노년기는 전반적 기능 저하와 함께 근육 약화 심화·관절 문제 증가·신경계 이상입니다.", "src": "p.8 · 셀레늄 결핍 증상", "tag": "셀레늄"}, {"q": "베티움 체중의 작용 원리로 맞는 것은?", "a": "락토바실러스 플란타룸 NCHBL-004 포스트바이오틱스가 GLP-1 생성을 돕는다", "w": ["카페인이 지방 연소를 돕는다", "식이섬유가 포만감만 준다", "유산균이 장내 가스를 줄여 배출을 돕는다"], "why": "베티움은 락토바실러스 플란타룸 NCHBL-004 포스트바이오틱스로 GLP-1 생성을 도와 고지방 식이로 인한 체중 증가를 억제하고, 혈당 조절·간 기능 개선을 보인 것으로 소개됩니다(SCI급 국제 학술지 Nutrition 게재, 제16회 국제 유산균 학술대회 최우수포스터상).", "src": "p.6 · p.7 · 베티움 체중", "tag": "체중"}, {"q": "베티움 체중 한 포에 들어 있는 유익균 수와 치커리식이섬유 양은?", "a": "100억 CFU · 치커리식이섬유 30g", "w": ["10억 CFU · 치커리식이섬유 3g", "100억 CFU · 치커리식이섬유 3g", "500억 CFU · 치커리식이섬유 30g"], "why": "한 포장당 균수 100억 CFU, 치커리식이섬유 30g, 바나나잎추출분말 450mg이 들어 있고 합성첨가물·방부제는 넣지 않았습니다.", "src": "p.7 · 베티움 체중", "tag": "체중"}, {"q": "엠바이옴 캐닌 FMT 7,500mg 30캡슐의 1일 급여량은?", "a": "1일 1캡슐", "w": ["1일 2캡슐", "1일 3캡슐", "격일 1캡슐"], "why": "7,500mg 30캡슐은 1일 1캡슐 급여입니다. 장내미생물(분변) 이식 캡슐로, 유익균이 0.8×10¹¹ CFU/g 이상 들어 있는 제품입니다.", "src": "p.3 · 엠바이옴 캐닌 FMT", "tag": "장내미생물"}, {"q": "어댑틸 트랜스포트 스프레이에 들어 있는 페로몬은?", "a": "강아지 모성 페로몬(DAP)", "w": ["고양이 얼굴 페로몬", "합성 진정 성분", "라벤더 에센셜오일"], "why": "어댑틸은 강아지 어미개 페로몬(appeasing pheromone)을 활용합니다. 고양이 얼굴 페로몬을 모방한 것은 펠리웨이입니다.", "src": "p.12 · p.13 · 어댑틸", "tag": "행동"}, {"q": "펠리웨이 클래식 스프레이 사용법으로 맞는 것은?", "a": "분사 후 15분 기다린 뒤 고양이를 넣는다", "w": ["고양이에게 직접 뿌린다", "스크래칭 포스트에 뿌려 쓴다", "뿌린 즉시 고양이를 들여보낸다"], "why": "이동장·집·차량에 분사한 뒤 15분 기다렸다가 고양이를 넣습니다. 직접 분사하지 않고, 스크래칭 포스트에는 사용하지 않습니다.", "src": "p.12 · 펠리웨이 클래식 스프레이", "tag": "행동"}, {"q": "파로돈겔 치약의 사용 방법은?", "a": "칫솔이나 손가락에 적당량을 묻혀 치아와 잇몸에 도포하거나 양치한다", "w": ["물에 타서 먹인다", "사료에 섞어 급여한다", "귀에 발라 문지른다"], "why": "파로돈겔은 치약/젤 타입으로 반려동물 전 연령에 사용할 수 있습니다. 칫솔이나 손가락에 묻혀 치아와 잇몸에 도포하거나 양치합니다.", "src": "p.16 · 파로돈겔 치약", "tag": "치과"}, {"q": "플렉사딘 어드밴스 BJ의 하루 급여량은?", "a": "10kg 이하 1개 · 10kg 초과 2개", "w": ["체중과 상관없이 1개", "5kg 이하 2개 · 10kg 초과 3개", "20kg까지 1개"], "why": "하루 1개 세대로, 체중 10kg 이하 1개·10kg 초과 2개입니다. 간식처럼 급여하거나 사료와 함께 줍니다.", "src": "p.14 · 플렉사딘 어드밴스 BJ", "tag": "관절"}, {"q": "닥터마스터 프로 관절에 들어 있는 글루코사민 함량은?", "a": "1,600mg", "w": ["200mg", "700mg", "20mg"], "why": "글루코사민 1,600mg 고함량이 특징입니다. 체중별 급여는 5kg 15개, 5~10kg 30개, 10~25kg 60개, 25~50kg 120개입니다.", "src": "p.14 · 닥터마스터 프로 관절", "tag": "관절"}, {"q": "수퍼벳 안티콜록의 적응증에 가장 가까운 것은?", "a": "기관지 · 협착증 · 기침감기 · 켁켁거림 보조", "w": ["관절 통증", "피부 알레르기", "신장질환"], "why": "캡슐제형 기관지·협착증·기침감기·켁켁거림 보조제입니다. 비교품은 브레스츄입니다.", "src": "p.34 · p.47 · 수퍼벳 안티콜록", "tag": "호흡기"}, {"q": "뉴키토펫의 키토산이 흡수되기 쉽도록 만든 특징은?", "a": "탈아세틸화도 95% 이상 · 100만 원자량 이하의 저분자 수용성", "w": ["고분자 키토산을 그대로 사용", "알코올에 녹여 흡수", "캡슐 코팅으로 위에서 녹지 않게"], "why": "보통 키토산은 분자량 100만 이상의 고분자라 물에 잘 녹지 않습니다. 뉴키토펫은 탈아세틸화도 95% 이상, 100만 원자량 이하로 저분자화해 체내 흡수를 높였습니다.", "src": "p.46 · 뉴키토펫", "tag": "키토산"}, {"q": "뉴키토펫을 5~10kg 아이가 신장질환으로 먹을 때 1일 급여량은?", "a": "2~5정", "w": ["1~2정", "3~6정", "7~15정"], "why": "신장질환 칸은 2~5kg 1~3정, 5~10kg 2~5정, 10~20kg 3~6정, 20kg 이상 5~8정입니다. 3~6정은 10~20kg 구간입니다.", "src": "p.46 · 뉴키토펫 급여표", "tag": "키토산"}, {"q": "콜라겐플러스 아이즈에 들어 있는 핵심 성분 3가지는?", "a": "콜라겐 · 루테인 · 아스타잔틴", "w": ["콜라겐 · 글루코사민 · MSM", "루테인 · 키토산 · 오메가3", "비타민C · 아연 · 철분"], "why": "콜라겐플러스 아이즈는 피부·눈 건강·항산화를 함께 보는 제품으로 콜라겐·루테인·아스타잔틴이 핵심입니다. 26,000원, 동물병원 전용입니다.", "src": "p.30 · 콜라겐플러스 아이즈", "tag": "눈·피부"}, {"q": "아스트레인 호흡기 BREATH의 단백질 원료는?", "a": "남극해 청정지역 크릴 단백질", "w": ["국내산 닭가슴살", "연어 단백질", "대두 단백"], "why": "남극해 청정지역에서 얻은 크릴 단백질을 원료로 한 호흡기 제품입니다. 31,000원입니다.", "src": "p.32 · 아스트레인 호흡기", "tag": "호흡기"}, {"q": "웰케어 D/A 사료드레싱의 쓰임으로 맞는 것은?", "a": "밥을 안 먹거나 사료를 삼키는 아이에게 사료 위에 짜서 준다", "w": ["물에 타서 마시게 한다", "피부에 발라 흡수시킨다", "귀 세정에 쓴다"], "why": "식욕증진과 소화촉진을 함께하는 사료 드레싱입니다. 짜서 사료 위에 주고, 강아지·고양이 겸용 25g입니다. 한국·미국·일본 특허 제형입니다.", "src": "p.36 · 웰케어 D/A", "tag": "소화"}, {"q": "go! Solutions 체중관리+관절 사료에 들어 있는 글루코사민 함량은?", "a": "700mg/kg", "w": ["100mg/kg", "1,600mg/kg", "200mg/kg"], "why": "글루코사민 700mg/kg, 콘드로이틴 100mg/kg, 오메가6 2% 이상입니다. 100mg/kg은 콘드로이틴 함량입니다.", "src": "p.23 · go! Solutions", "tag": "사료"}, {"q": "로얄캐닌 캣 얼리레널을 권장하는 아이는?", "a": "IRIS 1단계~2단계 초기의 초기 만성신장질환 고양이", "w": ["IRIS 4단계 말기 신부전 고양이", "성장기 새끼 고양이", "임신·수유 중인 고양이"], "why": "초기 만성신장질환(IRIS 1단계에서 2단계 초기)과 7세 이상 노령묘의 두드러진 노화 증상 관리에 권장합니다. 크레아티닌이 정상범위를 벗어나면 레널 사료로 바꿉니다.", "src": "p.10 · p.11 · 로얄캐닌 캣 얼리레널", "tag": "처방식"}, {"q": "로얄캐닌 캣 얼리레널의 권장하지 않는 상황은?", "a": "성장기 · 임신 및 수유기", "w": ["7세 이상 노령묘", "중성화한 성묘", "실내에서만 지내는 고양이"], "why": "캣 얼리레널은 성장기, 임신 및 수유기에는 권장하지 않습니다. 노령묘는 오히려 권장 대상입니다.", "src": "p.11 · 로얄캐닌 캣 얼리레널", "tag": "처방식"}, {"q": "일반 성견용 습식사료와 비교해 로얄캐닌 글리코밸런스의 특징은?", "a": "전분 50% 이상 감소 · 높은 단백질", "w": ["지방 50% 이상 증가", "단백질 50% 이상 감소", "전분 2배 증가"], "why": "일반 성견용 습식사료 대비 전분을 50% 이상 줄이고 단백질 함량을 높인 수의사 처방식 캔 사료입니다. 기호성을 고려해 일정한 식사 섭취를 돕습니다.", "src": "p.2 · 로얄캐닌 글리코밸런스", "tag": "처방식"}]};
+
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var DEPT_LABEL = { desk: '원무과', lab: '진료검사과' };
+  var KEY_BEST = 'nq_best_v1';
+  var state = { dept: 'desk', order: [], idx: 0, answers: [], review: false, started: false };
+
+  /* ---------- 저장(이 기기) ---------- */
+  function loadBest() {
+    try { var r = localStorage.getItem(KEY_BEST); return r ? JSON.parse(r) : {}; } catch (e) { return {}; }
+  }
+  function saveBest(dept, score, total) {
+    var b = loadBest();
+    var prev = b[dept];
+    if (!prev || score > prev.score) { b[dept] = { score: score, total: total, at: new Date().toISOString().slice(0, 10) }; }
+    try { localStorage.setItem(KEY_BEST, JSON.stringify(b)); } catch (e) {}
+  }
+  function renderBest() {
+    var b = loadBest();
+    var parts = [];
+    ['desk', 'lab'].forEach(function (d) {
+      if (b[d]) parts.push(DEPT_LABEL[d] + ' 최고 ' + b[d].score + '/' + b[d].total + ' (' + b[d].at + ')');
+    });
+    var el = $('#bestNote');
+    if (!el) return;
+    el.textContent = parts.length ? '이 기기에 저장된 기록 — ' + parts.join(' · ') : '점수는 이 기기에만 저장됩니다. 이름을 비워도 풀 수 있습니다.';
+  }
+
+  /* ---------- 도구 ---------- */
+  function shuffle(a) {
+    var arr = a.slice();
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  /* ---------- 부서 선택 ---------- */
+  function selectDept(d) {
+    state.dept = d;
+    Array.prototype.forEach.call(document.querySelectorAll('.nq-tab'), function (b) {
+      var on = b.getAttribute('data-dept') === d;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.nq-tab'), function (b) {
+    b.addEventListener('click', function () { if (!state.started) selectDept(b.getAttribute('data-dept')); });
+  });
+
+  /* ---------- 시작 ---------- */
+  function startRun(indices) {
+    var pool = indices && indices.length ? indices.slice() : NQ_DATA[state.dept].map(function (_, i) { return i; });
+    state.order = shuffle(pool);
+    state.idx = 0;
+    state.answers = [];
+    state.review = !!(indices && indices.length);
+    state.started = true;
+    $('#startCard').hidden = true;
+    $('#resultCard').hidden = true;
+    $('#quizCard').hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    renderQuestion();
+  }
+  $('#startBtn').addEventListener('click', function () { startRun(null); });
+  $('#quitBtn').addEventListener('click', function () {
+    if (!confirm('지금까지 푼 문제를 버리고 처음 화면으로 돌아갈까요?')) return;
+    state.started = false;
+    $('#quizCard').hidden = true;
+    $('#resultCard').hidden = true;
+    $('#startCard').hidden = false;
+    renderBest();
+  });
+
+  /* ---------- 문제 렌더 ---------- */
+  function currentItem() { return NQ_DATA[state.dept][state.order[state.idx]]; }
+
+  function renderQuestion() {
+    var it = currentItem();
+    var total = state.order.length;
+    $('#qDept').textContent = DEPT_LABEL[state.dept] + (state.review ? ' · 오답 복습' : '');
+    $('#qTag').textContent = '';
+    $('#qCount').textContent = (state.idx + 1) + ' / ' + total;
+    $('#qBar').style.width = Math.round((state.idx / total) * 100) + '%';
+    $('#qTopic').textContent = it.tag || '신제품';
+    $('#qText').textContent = it.q;
+    var fb = $('#qFb');
+    fb.hidden = true;
+    fb.className = 'nq-fb';
+    fb.textContent = '';
+    $('#nextBtn').hidden = true;
+    $('#nextBtn').textContent = (state.idx + 1 === total) ? '결과 보기' : '다음 문제';
+
+    var host = $('#qOpts');
+    host.innerHTML = '';
+    var opts = shuffle([it.a].concat(it.w));
+    opts.forEach(function (text, i) {
+      var b = el('button', 'nq-opt');
+      b.type = 'button';
+      b.setAttribute('data-opt', String(i));
+      b.appendChild(el('span', 'num', String(i + 1)));
+      b.appendChild(el('span', 'txt', text));
+      b.addEventListener('click', function () { answer(text, opts); });
+      host.appendChild(b);
+    });
+  }
+
+  function answer(picked, opts) {
+    var it = currentItem();
+    var ok = picked === it.a;
+    var buttons = document.querySelectorAll('#qOpts .nq-opt');
+    Array.prototype.forEach.call(buttons, function (b) {
+      var txt = b.querySelector('.txt').textContent;
+      b.disabled = true;
+      if (txt === it.a) b.classList.add('correct');
+      else if (txt === picked) b.classList.add('wrong');
+      else b.classList.add('dim');
+    });
+    state.answers.push({ q: it.q, picked: picked, answer: it.a, ok: ok, why: it.why, src: it.src, tag: it.tag });
+
+    var fb = $('#qFb');
+    fb.hidden = false;
+    fb.className = 'nq-fb ' + (ok ? 'ok' : 'no');
+    fb.innerHTML = '';
+    fb.appendChild(el('span', 'verdict', ok ? '정답입니다' : '틀렸습니다 — 정답은 ' + it.a));
+    fb.appendChild(el('span', 'why', it.why));
+    fb.appendChild(el('span', 'nq-src', '근거 · ' + it.src));
+
+    $('#nextBtn').hidden = false;
+  }
+
+  $('#nextBtn').addEventListener('click', function () {
+    state.idx++;
+    if (state.idx >= state.order.length) finish();
+    else renderQuestion();
+  });
+
+  /* ---------- 결과 ---------- */
+  function finish() {
+    var total = state.answers.length;
+    var right = state.answers.filter(function (a) { return a.ok; }).length;
+    $('#quizCard').hidden = true;
+    $('#resultCard').hidden = false;
+    $('#scoreNum').innerHTML = '';
+    $('#scoreNum').appendChild(document.createTextNode(String(right)));
+    var small = el('small', null, ' / ' + total);
+    $('#scoreNum').appendChild(small);
+
+    var grade, sub;
+    if (right === total) { grade = '만점 — 이 부서 신제품은 다 설명할 수 있습니다'; }
+    else if (right >= total * 0.9) { grade = '아주 좋습니다 — 현장에서 바로 안내할 수 있습니다'; }
+    else if (right >= total * 0.7) { grade = '기본은 잡혔습니다 — 틀린 문항만 다시 확인하세요'; }
+    else { grade = '해설을 먼저 읽고 다시 풀어 보세요'; }
+    $('#scoreGrade').textContent = grade;
+    sub = DEPT_LABEL[state.dept] + ' ' + total + '문항 · 정답 ' + right + ' · 오답 ' + (total - right);
+    var nm = ($('#who').value || '').trim();
+    if (nm) sub = nm + ' · ' + sub;
+    $('#scoreSub').textContent = sub;
+
+    if (!state.review) saveBest(state.dept, right, total);
+
+    var wrong = state.answers.filter(function (a) { return !a.ok; });
+    var list = $('#wrongList');
+    list.innerHTML = '';
+    $('#wrongTitle').textContent = wrong.length ? '틀린 문제 ' + wrong.length + '개' : '틀린 문제가 없습니다';
+    wrong.forEach(function (a, i) {
+      var box = el('div', 'it');
+      var h = el('div', 'h');
+      h.appendChild(el('span', null, 'Q' + (i + 1)));
+      h.appendChild(document.createTextNode(a.q));
+      box.appendChild(h);
+      box.appendChild(el('div', 'my', '내 답: ' + a.picked));
+      box.appendChild(el('div', 'an', '정답: ' + a.answer));
+      box.appendChild(el('div', 'w', a.why));
+      box.appendChild(el('span', 'nq-src', '근거 · ' + a.src));
+      list.appendChild(box);
+    });
+    if (!wrong.length) list.appendChild(el('p', 'np-muted', '전부 맞혔습니다. 다른 부서도 풀어 보세요.'));
+
+    $('#retryWrong').hidden = !wrong.length;
+    $('#retryWrong').textContent = '틀린 ' + wrong.length + '문제만 다시 풀기';
+    renderBest();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  $('#retryWrong').addEventListener('click', function () {
+    var idxs = [];
+    state.answers.forEach(function (a) {
+      if (a.ok) return;
+      var list = NQ_DATA[state.dept];
+      for (var i = 0; i < list.length; i++) if (list[i].q === a.q) { idxs.push(i); break; }
+    });
+    if (!idxs.length) return;
+    startRun(idxs);
+  });
+  $('#retryAll').addEventListener('click', function () { startRun(null); });
+  $('#otherDept').addEventListener('click', function () {
+    selectDept(state.dept === 'desk' ? 'lab' : 'desk');
+    state.started = false;
+    $('#quizCard').hidden = true;
+    $('#resultCard').hidden = true;
+    $('#startCard').hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  $('#copyResult').addEventListener('click', function () {
+    var total = state.answers.length;
+    var right = state.answers.filter(function (a) { return a.ok; }).length;
+    var nm = ($('#who').value || '').trim() || '(이름 없음)';
+    var lines = [];
+    lines.push('굿모닝펫 신제품 퀴즈 결과');
+    lines.push('');
+    lines.push('부서: ' + DEPT_LABEL[state.dept]);
+    lines.push('이름: ' + nm);
+    lines.push('점수: ' + right + ' / ' + total);
+    var wrong = state.answers.filter(function (a) { return !a.ok; });
+    if (wrong.length) {
+      lines.push('');
+      lines.push('틀린 문항');
+      wrong.forEach(function (a, i) { lines.push((i + 1) + '. ' + a.q + ' → 정답: ' + a.answer); });
+    } else {
+      lines.push('');
+      lines.push('틀린 문항 없음');
+    }
+    var text = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        if (window.G && G.toast) G.toast('결과를 복사했어요 — 실장님께 붙여넣으세요');
+      }, function () {
+        if (window.G && G.toast) G.toast('복사가 막혔어요. 화면을 길게 눌러 복사해 주세요');
+      });
+    } else if (window.G && G.copy) {
+      G.copy(text).then(function (ok) { if (G.toast) G.toast(ok ? '결과를 복사했어요' : '복사가 막혔어요'); });
+    }
+  });
+
+  /* ---------- 학습용 전체 문항 ---------- */
+  function renderStudy(host, list) {
+    host.innerHTML = '';
+    list.forEach(function (it, i) {
+      var box = el('div', 'it');
+      var h = el('div', 'h');
+      h.appendChild(el('span', null, 'Q' + (i + 1)));
+      h.appendChild(document.createTextNode(it.q));
+      box.appendChild(h);
+      box.appendChild(el('div', 'a', '정답 · ' + it.a));
+      box.appendChild(el('div', 'w', it.why));
+      box.appendChild(el('span', 'nq-src', '근거 · ' + it.src));
+      host.appendChild(box);
+    });
+  }
+  renderStudy($('#studyDesk'), NQ_DATA.desk);
+  renderStudy($('#studyLab'), NQ_DATA.lab);
+  renderBest();
+
+  /* 다른 페이지에서 부서를 지정해 열 수 있게: ?dept=lab */
+  try {
+    var pd = new URLSearchParams(location.search).get('dept');
+    if (pd === 'lab' || pd === 'desk') selectDept(pd);
+  } catch (e) {}
+})();
+</script>
+<script src="assets/pwa.js?v=20261128a"></script>
+</body>
+</html>
