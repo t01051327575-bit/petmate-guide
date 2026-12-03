@@ -941,7 +941,7 @@ body.cardmode .wrap{padding:0 12px 28px;max-width:560px}
     <p class="tip"><b>⑩ 처방기관코드는 기본 공란</b>입니다 — 업로드에 비워 두면 NIMS가 자사 처방기관코드로 자동 입력합니다(2026-12-03 진료검사과 확인). 저장번호 <b>S0001</b>은 매뉴얼 화면 예시값이니 실제와 다르면 고쳐 주세요.</p>
     <hr class="hr">
     <div class="prod" id="gnProd"></div>
-    <p class="tip"><b>같은 약, 여러 로트</b> — 병마다 제조번호·유효기한·제조일련번호가 다르면 <b>＋ 로트 추가</b>로 하나 더 만들고, 기록할 때 <b>로트 선택</b>에서 그 병을 고르세요. <b>기본</b>에 표시한 로트가 새 기록에 먼저 잡히고, ⑱·⑲·⑳에는 그 기록의 로트 값이 들어갑니다. 로트를 지워도 그 로트로 적은 기록은 그대로 남습니다.</p>
+    <p class="tip"><b>같은 약, 여러 로트</b> — 병마다 제조번호·유효기한·제조일련번호가 다르면 <b>＋ 로트 추가</b>로 하나 더 만들고, 기록할 때 <b>로트 선택</b>에서 그 병을 고르세요. <b>기본</b>에 표시한 로트가 새 기록에 먼저 잡히고, ⑱·⑲·⑳에는 그 기록의 로트 값이 들어갑니다. 이 로트로 적은 기록이 남아 있으면 지워지지 않으니, 기록을 먼저 지워 주세요.</p>
     <p class="tip">제품코드·제조번호·유효기한·일련번호는 <b>NIMS 관리대장 ≫ 제품(의약품)별 재고 ≫ 제품상세정보</b>에서 확인합니다(p.251). 프로포폴은 <b>제조번호가 필수</b>입니다(p.253).</p>
   </section>
 
@@ -2818,7 +2818,9 @@ var G = (function () {
         var dlid = t.getAttribute('data-lid');
         var pp = prodOf(d);
         if (pp.lots.length <= 1) { G.toast('로트는 최소 1개는 남겨 두세요'); return; }
-        if (!confirm('이 로트를 지울까요? 이 로트로 적은 기록은 그대로 남습니다')) return;
+        var used = S.rows.filter(function (x) { return x.drug === d && x.lot === dlid; }).length;
+        if (used) { G.toast('이 로트로 적은 기록이 ' + used + '건이라 지울 수 없습니다 — 기록을 먼저 지워 주세요'); return; }
+        if (!confirm('이 로트를 지울까요?')) return;
         pp.lots = pp.lots.filter(function (x) { return x.id !== dlid; });
         if (pp.pick === dlid) pp.pick = pp.lots[0].id;
         saveState(); renderProd(); renderLotSelect(); renderQueue();
