@@ -975,7 +975,7 @@ body.cardmode .wrap{padding:0 12px 28px;max-width:560px}
         <tbody>
           <tr><td class="l">부토판주사1밀리그램/밀리리터<br><span class="small" style="color:#71858f">(주석산부토파놀)</span></td><td>일반관리대상<br><span class="small" style="color:#71858f">익월 10일</span></td><td class="l">1앰플 기준으로 투약보고</td><td>p.250</td></tr>
           <tr><td class="l">조레틸50주사(동물용)<br><span class="small" style="color:#71858f">(145.5mg)</span></td><td>일반관리대상<br><span class="small" style="color:#71858f">익월 10일</span></td><td class="l">1병에서 사용한 만큼 소수점으로</td><td>p.250</td></tr>
-          <tr><td class="l">프리폴-엔시티주(프로포폴)<br><span class="small" style="color:#71858f">(20ml)</span></td><td>중점관리대상<br><span class="small" style="color:#71858f">영업일 7일</span></td><td class="l">다른 멘트 없으면 1/2병 · 사용한 만큼 소수점</td><td>p.250 · 253</td></tr>
+          <tr><td class="l">비브라온 프로포폴주<br><span class="small" style="color:#71858f">(20ml)</span></td><td>중점관리대상<br><span class="small" style="color:#71858f">영업일 7일</span></td><td class="l">다른 멘트 없으면 1/2병 · 사용한 만큼 소수점</td><td>p.250 · 253</td></tr>
           <tr><td class="l">하나페노바르비탈정<br><span class="small" style="color:#71858f">(30mg)</span></td><td>일반관리대상<br><span class="small" style="color:#71858f">익월 10일</span></td><td class="l"><b class="red">병원 규칙 3일 내</b> · 총처방량 = 실제 사용한 알약 개수 · 화면에서 직접</td><td>p.244 · 247</td></tr>
         </tbody>
       </table>
@@ -1853,7 +1853,7 @@ var G = (function () {
     { id: '조레틸50주사', short: '조레틸', full: '조레틸50주사(동물용) (145.5mg)', unit: '병',
       code: '', grade: '일반관리대상', rule: '1병에서 사용한 만큼 소수점으로 보고',
       days: 0, legal: 'month10', screen: false, need: ['lot', 'exp', 'code'] },
-    { id: '프리폴-엔시티주(프로포폴)', short: '프로포폴', full: '프리폴-엔시티주(프로포폴) (20ml)', unit: '병',
+    { id: '프리폴-엔시티주(프로포폴)', short: '프로포폴', full: '비브라온 프로포폴주 (20ml)', unit: '병',
       code: '', grade: '중점관리대상', rule: '다른 멘트가 없으면 1/2병 · 사용한 만큼 소수점',
       days: 0, legal: 'biz7', screen: false, need: ['serial', 'lot'] },
     { id: '하나페노바르비탈정', short: '페노바비탈', full: '하나페노바르비탈정 (30mg)', unit: '정',
@@ -1904,6 +1904,23 @@ var G = (function () {
   function nextLotId() { lotSeq++; return 'L' + Date.now().toString(36) + lotSeq; }
   /* 약별 제품 정보 — 같은 약이라도 병(로트)마다 제조번호·유효기한·일련번호가 달라
      로트를 여러 개 만들어 두고 기록마다 골라 씁니다. */
+  function drugLabel(drugId) {
+    var p = (S && S.prod && S.prod[drugId]) || {};
+    var custom = String(p.name || "").trim();
+    if (custom) return custom;
+    if (drugId === "프리폴-엔시티주(프로포폴)") return "비브라온 프로포폴주";
+    var d = DRUG[drugId];
+    return d ? d.id : drugId;
+  }
+  /* 이름을 고치면 약명 선택·제품 카드 제목·기록·인쇄·월 마감에 바로 반영 */
+  function syncDrugLabel(id) {
+    var i, heads = $$('[data-phead]');
+    for (i = 0; i < heads.length; i++) {
+      if (heads[i].getAttribute('data-phead') === id) heads[i].textContent = drugLabel(id);
+    }
+    var sel = $('#fDrug');
+    if (sel) Array.prototype.forEach.call(sel.options, function (o) { if (o.value === id) o.textContent = drugLabel(id); });
+  }
   function prodOf(id) {
     if (!S.prod[id]) S.prod[id] = { code: (DRUG[id] ? DRUG[id].code : ''), lots: [], pick: '' };
     var p = S.prod[id];
@@ -2181,7 +2198,7 @@ var G = (function () {
           '<span class="sub">' + esc(r.owner || '보호자 —') + ' · ' + esc(r.species || '개') +
           ' <button class="eye" type="button" data-eye="' + r.id + '" aria-label="주민번호 보기">👁</button>' +
           '<span class="rrn" data-rrn="' + r.id + '">' + esc(rrnMask(r.rrn)) + '</span></span></td>' +
-        '<td class="l"><span class="nm">' + esc(r.drug) + '</span><span class="sub">' + esc(r.purpose || '') + (r.bottle ? ' · 병 ' + esc(r.bottle) : '') +
+        '<td class="l"><span class="nm">' + esc(drugLabel(r.drug)) + '</span><span class="sub">' + esc(r.purpose || '') + (r.bottle ? ' · 병 ' + esc(r.bottle) : '') +
           (lotOf(r.drug, r.lot).lot ? ' · 로트 ' + esc(lotOf(r.drug, r.lot).lot) : '') + '</span></td>' +
         '<td class="qty">' + esc(fmtQty(r.qty)) + ' ' + esc(r.unit || d.unit || '') + leftInfo + '</td>' +
         '<td>' + (r.weight ? esc(r.weight) + 'kg' : '—') + '</td>' +
@@ -2229,7 +2246,7 @@ var G = (function () {
         if (lot.exp) meta.push('유효 ' + lot.exp);
         if (lot.serial) meta.push('일련 ' + lot.serial);
         return '<div class="drugline">' +
-          '<div class="nm">' + esc(r.drug) + '<em>' + esc(r.purpose || '') + (r.bottle ? ' · 병·봉투 ' + esc(r.bottle) : '') + ' · ' + esc(r.vet || S.cfg.vet || '') + '</em></div>' +
+          '<div class="nm">' + esc(drugLabel(r.drug)) + '<em>' + esc(r.purpose || '') + (r.bottle ? ' · 병·봉투 ' + esc(r.bottle) : '') + ' · ' + esc(r.vet || S.cfg.vet || '') + '</em></div>' +
           '<div class="qt">' + esc(fmtQty(r.qty)) + ' ' + esc(r.unit || '') + '</div>' +
           '<div class="meta">' + esc(meta.filter(Boolean).join(' · ')) + '</div>' +
         '</div>';
@@ -2310,7 +2327,7 @@ var G = (function () {
     var dtable = Object.keys(byDrug).length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>약</th><th>건수</th><th>사용량 합계</th></tr></thead><tbody>' +
       Object.keys(byDrug).map(function (k) {
         var v = byDrug[k];
-        return '<tr><td class="l">' + esc(k) + '</td><td>' + v.n + '</td><td><b>' + esc(String(Math.round(v.q * 100) / 100)) + ' ' + esc(v.unit) + '</b></td></tr>';
+        return '<tr><td class="l">' + esc(drugLabel(k)) + '</td><td>' + v.n + '</td><td><b>' + esc(String(Math.round(v.q * 100) / 100)) + ' ' + esc(v.unit) + '</b></td></tr>';
       }).join('') + '</tbody></table></div>' : '<p class="tip">이 달 기록이 없습니다.</p>';
     var leftRows = rows.filter(function (r) { return r.left !== '' && r.left != null; });
     var dumps = leftRows.filter(function (r) { return r.leftState === '폐기 예정'; });
@@ -2354,10 +2371,12 @@ var G = (function () {
           '<button class="lotdel" type="button" data-lotdel="' + esc(d.id) + '" data-lid="' + esc(l.id) + '" title="이 로트 지우기">✕</button>' +
         '</div>';
       }).join('');
+      var dname = drugLabel(d.id);
       return '<div class="pcard">' +
-        '<div class="ph"><b>' + esc(d.id) + '</b><i>' + esc(d.grade) + ' · 기본 단위 ' + esc(d.unit) + ' · 로트 ' + p.lots.length + '개</i>' +
+        '<div class="ph"><b data-phead="' + esc(d.id) + '">' + esc(dname) + '</b><i>' + esc(d.grade) + ' · 기본 단위 ' + esc(d.unit) + ' · 로트 ' + p.lots.length + '개</i>' +
           '<span class="gn-badges" data-pchips="' + esc(d.id) + '">' + prodChips(d) + '</span></div>' +
         '<div class="g4">' +
+          '<div class="field"><label>제품 이름 (변경 가능)</label><input type="text" data-prod="' + d.id + '" data-f="name" value="' + esc(dname) + '"></div>' +
           '<div class="field"><label>제품코드</label><input type="text" inputmode="numeric" data-prod="' + d.id + '" data-f="code" value="' + esc(p.code) + '"></div>' +
         '</div>' +
         '<div class="lothead"><span>기본</span><span>제조번호</span><span>유효기한</span><span>제조일련번호</span><span></span></div>' +
@@ -2427,7 +2446,7 @@ var G = (function () {
     var lines = [head.map(csvCell).join(',')];
     rows.slice().sort(function (a, b) { return (a.date || '') < (b.date || '') ? -1 : 1; }).forEach(function (r) {
       lines.push([
-        ymd(r.date), r.drug, r.bottle || '', fmtQty(r.qty), r.unit || '',
+        ymd(r.date), drugLabel(r.drug), r.bottle || '', fmtQty(r.qty), r.unit || '',
         (r.left === '' || r.left == null ? '' : fmtQty(r.left)), r.leftState || '',
         r.pet || '', r.owner || '', r.vet || S.cfg.vet || '', r.rid || ''
       ].map(csvCell).join(','));
@@ -2439,7 +2458,7 @@ var G = (function () {
   function fillDrugSelect() {
     var sel = $('#fDrug');
     if (!sel) return;
-    sel.innerHTML = DRUGS.map(function (d) { return '<option value="' + d.id + '">' + d.id + '</option>'; }).join('');
+    sel.innerHTML = DRUGS.map(function (d) { return '<option value="' + esc(d.id) + '">' + esc(drugLabel(d.id)) + '</option>'; }).join('');
   }
   function fillSelects() {
     var p = $('#fPurpose');
@@ -2861,7 +2880,7 @@ var G = (function () {
         var text = '[향정 월 마감] ' + mm.replace('-', '. ') + '\n' +
           '· 사용 ' + rs.length + '건 · 보고 완료 ' + rs.filter(function (r) { return r.done; }).length + '건' +
           (rs.length - rs.filter(function (r) { return r.done; }).length ? ' · 미보고 ' + (rs.length - rs.filter(function (r) { return r.done; }).length) + '건' : '') + '\n' +
-          Object.keys(byD).map(function (k) { return '· ' + k + ' ' + byD[k] + '건'; }).join('\n') +
+          Object.keys(byD).map(function (k) { return '· ' + drugLabel(k) + ' ' + byD[k] + '건'; }).join('\n') +
           '\n\n- ' + G.settings().hospital;
         text = G.cut(text, 400);
         G.copy(text).then(function (ok) { G.toast(ok ? '월 마감 요약을 복사했습니다' : '복사가 막혔어요'); });
@@ -2883,6 +2902,7 @@ var G = (function () {
         saveState(); refreshProdChips(); renderQueue(); syncLotLabels();
       } else if (t.getAttribute('data-prod')) {
         prodOf(t.getAttribute('data-prod'))[t.getAttribute('data-f')] = t.value.trim();
+        if (t.getAttribute('data-f') === 'name') syncDrugLabel(t.getAttribute('data-prod'));
         saveState(); refreshProdChips(); renderQueue();
       } else if (t.getAttribute('data-cfg')) {
         S.cfg[t.getAttribute('data-cfg')] = t.value.trim();
@@ -2917,6 +2937,7 @@ var G = (function () {
       var pid = t.getAttribute('data-prod');
       if (pid) {
         prodOf(pid)[t.getAttribute('data-f')] = t.value.trim();
+        if (t.getAttribute('data-f') === 'name') syncDrugLabel(pid);
         saveState(); renderQueue(); refreshProdChips();
         return;
       }
