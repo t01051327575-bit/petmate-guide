@@ -2637,10 +2637,15 @@ var G = (function () {
      ⑪ 처방전발급번호(12자리)·⑰ 제품코드(13자리) 같은 긴 숫자가 엑셀에서 2.02612E+12로
      바뀌지 않도록 표(HTML)로 복사하고, 그런 칸은 셀 서식을 '텍스트'로 지정합니다.
      엑셀은 클립보드의 HTML을 먼저 쓰기 때문에 Ctrl+V 한 번에 서식이 그대로 들어갑니다. */
-  var TEXT_COLS = { 0: 1, 1: 1, 4: 1, 5: 1, 7: 1, 8: 1, 9: 1, 10: 1, 13: 1, 16: 1, 17: 1, 18: 1, 19: 1 };
+  /* ⑪ 처방전발급번호 · ⑰ 제품코드 · ⑱ 제조번호 · ⑳ 제조일련번호만 '텍스트'로 붙입니다.
+     나머지(② 취급일자·⑤ 보호자ID·⑧ 면허번호·수량)는 원래 엑셀처럼 숫자로 들어갑니다. */
+  var TEXT_COLS = { 10: 1, 16: 1, 17: 1, 19: 1 };
   function keepText(i, v) {
-    if (!TEXT_COLS[i]) return false;                       /* ㉑~㉕ 수량은 숫자 그대로 */
-    return /^[0-9]+$/.test(String(v == null ? '' : v));    /* ⑪·⑰·⑳ 등 긴 숫자만 텍스트 */
+    var s = String(v == null ? '' : v);
+    if (!s) return false;
+    if (i === 10) return true;                            /* ⑪은 늘 텍스트 */
+    if (TEXT_COLS[i] && /^[0-9]+$/.test(s)) return true;
+    return i < 20 && /^[0-9]{11,}$/.test(s);              /* 11자리 이상 숫자는 어디서든 텍스트 */
   }
   function sheetHTML(rows) {
     var out = ['<table border="1" cellspacing="0" cellpadding="3" style="border-collapse:collapse;font-family:\'맑은 고딕\',\'Malgun Gothic\',sans-serif;font-size:10.5pt">'];
