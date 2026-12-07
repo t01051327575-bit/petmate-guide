@@ -40,9 +40,10 @@ var G = (function () {
     slogan: 'since 2003 · 평생 주치의',
     theme: 'sky',
     tone: 'normal',
-    kakao: '',
-    phone: '031-715-7119'
+    kakao: ''
   };
+  /* 문의 창구 — 전화 대신 카톡·톡톡으로 통일 */
+  var CONTACT = '카톡 goodpet · 네이버 톡톡';
   var THEMES = [
     { id:'sky',   name:'하늘',   color:'#7cc6e8' },
     { id:'mint',  name:'민트',   color:'#5fc4ad' },
@@ -114,7 +115,7 @@ var G = (function () {
     var out = {};
     try {
       var sp = new URLSearchParams(window.location.search);
-      ['hospital', 'slogan', 'theme', 'tone', 'kakao', 'phone'].forEach(function (k) {
+      ['hospital', 'slogan', 'theme', 'tone', 'kakao'].forEach(function (k) {
         var v = sp.get(k);
         if (v) out[k] = v;
       });
@@ -159,7 +160,6 @@ var G = (function () {
     if (h.theme) sp.set('theme', h.theme);
     if (h.tone) sp.set('tone', h.tone);
     if (h.kakao) sp.set('kakao', h.kakao);
-    if (h.phone) sp.set('phone', h.phone);
     base.search = sp.toString();
     base.hash = '';
     return base.href;
@@ -167,7 +167,7 @@ var G = (function () {
   function syncUrl(h) {
     try {
       var u = new URL(window.location.href);
-      ['hospital', 'slogan', 'theme', 'tone', 'kakao', 'phone'].forEach(function (k) {
+      ['hospital', 'slogan', 'theme', 'tone', 'kakao'].forEach(function (k) {
         if (h && h[k]) u.searchParams.set(k, h[k]);
         else u.searchParams.delete(k);
       });
@@ -404,7 +404,6 @@ var G = (function () {
     feed: ['feed', 'food'],
     exam: ['exam', 'test'],
     care: ['care', 'manage'],
-    phone: ['phone'],
     hospital: ['hospital'],
     slogan: ['slogan']
   };
@@ -588,7 +587,6 @@ var G = (function () {
           '<div class="g-field"><label>병원명</label><input id="g-in-hosp" type="text" placeholder="우리 병원 이름" autocomplete="organization"></div>' +
           '<div class="g-field"><label>슬로건</label><input id="g-in-slogan" type="text" placeholder="since 2003 · 평생 주치의"></div>' +
           '<div class="g-field"><label>카톡 링크 <span class="hint">(선택 · 오픈채팅/채널 주소)</span></label><input id="g-in-kakao" type="text" placeholder="https://open.kakao.com/o/..." inputmode="url"></div>' +
-          '<div class="g-field"><label>대표 전화</label><input id="g-in-phone" type="tel" placeholder="031-000-0000" inputmode="tel"></div>' +
           '<div class="g-field"><label>배경 테마</label><div class="themes" id="g-themes"></div></div>' +
           '<div class="g-field"><label>색 진하기 <span class="hint">(같은 테마에서 글자·배경을 진하게 / 흐리게)</span></label><div class="tones" id="g-tones"></div></div>' +
           '<div class="btnrow"><button class="btn solid" id="g-save" type="button">저장</button><button class="btn ghost" id="g-reset" type="button">기본값</button></div>' +
@@ -601,8 +599,8 @@ var G = (function () {
     applyTone(s.tone);
     var nameEl = q('#g-hosp');
     if (nameEl) nameEl.textContent = s.hospital;
-    var ih = q('#g-in-hosp'), isg = q('#g-in-slogan'), ik = q('#g-in-kakao'), ip = q('#g-in-phone');
-    ih.value = s.hospital; isg.value = s.slogan; ik.value = s.kakao || ''; ip.value = s.phone || '';
+    var ih = q('#g-in-hosp'), isg = q('#g-in-slogan'), ik = q('#g-in-kakao');
+    ih.value = s.hospital; isg.value = s.slogan; ik.value = s.kakao || '';
 
     var th = q('#g-themes');
     THEMES.forEach(function (t) {
@@ -658,15 +656,14 @@ var G = (function () {
       cur.hospital = ih.value.trim() || DEFAULTS.hospital;
       cur.slogan = isg.value.trim();
       cur.kakao = ik.value.trim();
-      cur.phone = ip.value.trim();
-      applySettings({ hospital: cur.hospital, slogan: cur.slogan, kakao: cur.kakao, phone: cur.phone });
+      applySettings({ hospital: cur.hospital, slogan: cur.slogan, kakao: cur.kakao });
       panel.classList.remove('open');
       toast('저장했습니다 — 모든 페이지에 함께 적용됩니다');
       footer();
     });
     q('#g-reset').addEventListener('click', function () {
       resetSettings();
-      ih.value = DEFAULTS.hospital; isg.value = DEFAULTS.slogan; ik.value = ''; ip.value = DEFAULTS.phone;
+      ih.value = DEFAULTS.hospital; isg.value = DEFAULTS.slogan; ik.value = '';
       qa('.sw', th).forEach(function (x, i) { x.setAttribute('aria-pressed', THEMES[i].id === DEFAULTS.theme ? 'true' : 'false'); });
       var tn2 = q('#g-tones');
       if (tn2) qa('.tone', tn2).forEach(function (x, i) { x.setAttribute('aria-pressed', TONES[i].id === DEFAULTS.tone ? 'true' : 'false'); });
@@ -792,6 +789,6 @@ var G = (function () {
     money: money, today: today, addDays: addDays, fmtDate: fmtDate, isoDate: isoDate, dday: dday,
     norm: norm, hayOf: hayOf, hits: hits,
     copy: copy, share: share, shorten: shorten, baseUrl: baseUrl, prefill: prefill,
-    msgKit: msgKit, outKit: outKit, relate: relate
+    msgKit: msgKit, outKit: outKit, relate: relate, contact: function () { return CONTACT; }
   };
 })();

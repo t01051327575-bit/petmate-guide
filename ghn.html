@@ -144,7 +144,7 @@
   <div id="g-footer"></div>
 </div>
 
-<script src="assets/g-common.js?v=20261201a"></script>
+<script src="assets/g-common.js?v=20261207a"></script>
 <script>
 
 (function () {
@@ -197,7 +197,7 @@
         '· 집에서 확인: 식욕·음수·배변·구토·기침·활동량\n' +
         (($('#extra').value || '').trim() ? '· ' + $('#extra').value.trim() + '\n' : '');
       var tail = '\n진료는 월·화·수 09:00–12:00, 비대기 접수는 08:30–11:00입니다.\n' +
-        '오시기 전 카톡 한 줄 주시면 대기 상황을 알려 드립니다.\n문의: ' + (d.phone || '') + '\n- ' + d.hospital;
+        '오시기 전 카톡 한 줄 주시면 대기 상황을 알려 드립니다.\n문의: 카톡 goodpet · 네이버 톡톡\n- ' + d.hospital;
       var text = head + body + tail;
       return G.count(text) > 400 ? G.cut(head + body, 400 - G.count(tail) - 2) + tail : text;
     },

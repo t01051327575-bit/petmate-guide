@@ -11,7 +11,7 @@ var G_CARE = (function () {
   'use strict';
 
   var DISCLAIMER = '진단과 처방은 진료 후에 정해집니다. 이 안내는 병원 안내용이며 치료를 대신하지 않습니다.';
-  var PHONE = '031-715-7119';
+  var CONTACT = '카톡 goodpet · 네이버 톡톡';
   var HOSP = '굿모닝펫동물병원';
 
   /* ---------- 출처 ---------- */
@@ -489,7 +489,7 @@ var G_CARE = (function () {
   return {
     version: '2026-11-28a',
     hospital: HOSP,
-    phone: PHONE,
+    contact: CONTACT,
     disclaimer: DISCLAIMER,
     SOURCES: SOURCES,
     ITEMS: ITEMS,

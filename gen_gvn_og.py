@@ -66,7 +66,7 @@ sf2 = sans("SemiBold", 24)
 d.text((L, 448), "진료 시간 · 병원 소개 영상 · 오시는 길 · 지방에서 오는 방법", font=sf2, fill=(236, 243, 246))
 
 # 하단 브랜드
-d.text((L, H - 96), "경기 성남시 분당구 정자일로 55  ·  카톡 GoodPet  ·  031-715-7119",
+d.text((L, H - 96), "경기 성남시 분당구 정자일로 55  ·  카톡 goodpet  ·  네이버 톡톡",
        font=sans("Medium", 21), fill=(226, 235, 240))
 
 img.convert("RGB").save("assets/og-gvn.png", optimize=True)

@@ -119,7 +119,7 @@
   <div id="g-footer"></div>
 </div>
 
-<script src="assets/g-common.js?v=20261201a"></script>
+<script src="assets/g-common.js?v=20261207a"></script>
 <script>
 
 (function () {
@@ -195,7 +195,7 @@
         '· 준비물: ' + bring + '\n' +
         '· 첫날 안내: ' + buddy + '\n\n' +
         '첫 주에는 병원 소개 → 접수·수납 → 검사실 → 마감 순서로 함께 합니다. 모르는 것은 그때그때 물어보셔도 괜찮습니다.';
-      var tail = '\n주소: 성남시 분당구 정자일로 55 분당두산위브 108동 110호\n문의: ' + (d.phone || '') + '\n- ' + d.hospital;
+      var tail = '\n주소: 성남시 분당구 정자일로 55 분당두산위브 108동 110호\n문의: 카톡 goodpet · 네이버 톡톡\n- ' + d.hospital;
       var text = head + body + tail;
       return G.count(text) > 400 ? G.cut(head + body, 400 - G.count(tail) - 2) + tail : text;
     },

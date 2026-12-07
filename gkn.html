@@ -239,7 +239,7 @@
       <div class="gk-stat" id="wkBox"><div class="t">최근 7일 이행률</div><div class="v"><span id="wkPct">-</span> <small>%</small></div><div class="gk-bar"><i id="wkBar" style="width:0%"></i></div></div>
     </div>
 
-    <div class="callout warn"><b>복약을 놓쳤을 때:</b> 시간이 많이 지났으면 <b>두 배로 먹이지 말고</b> 병원에 전화하게 안내합니다. 임의 조정은 보호자 판단에 맡기지 않습니다. <b>031-715-7119</b></div>
+    <div class="callout warn"><b>복약을 놓쳤을 때:</b> 시간이 많이 지났으면 <b>두 배로 먹이지 말고</b> 카톡 goodpet으로 알려 주시게 안내합니다. 임의 조정은 보호자 판단에 맡기지 않습니다. <b>카톡 goodpet · 네이버 톡톡</b></div>
   </section>
 
   <section class="card" id="alarm">
@@ -325,7 +325,7 @@
 <div id="gk-view"><button class="x" type="button" id="gkViewX">✕</button><img id="gkViewImg" alt="약 사진"></div>
 <input type="file" id="photoIn" accept="image/*" capture="environment" hidden>
 
-<script src="assets/g-common.js?v=20261201a"></script>
+<script src="assets/g-common.js?v=20261207a"></script>
 <script>
 
 (function () {
@@ -372,7 +372,7 @@
     5: ['07:00', '11:00', '15:00', '19:00', '23:00'],
     6: ['07:00', '10:00', '13:00', '16:00', '19:00', '22:00']
   };
-  var HOSPITAL_PHONE = '031-715-7119';
+  var HOSPITAL_CONTACT = '카톡 goodpet · 네이버 톡톡';
 
   var params = new URLSearchParams(location.search);
   var qPet = (params.get('pet') || '').trim();
@@ -740,7 +740,7 @@
       el.className = 'callout bad';
       el.style.marginTop = '9px';
       el.innerHTML = '<b>아직 안 한 복약이 있습니다</b> — ' + G.esc(names) +
-        '<br>두 배로 먹이거나 넣지 말고, 병원에 먼저 전화해 주세요. <b>' + HOSPITAL_PHONE + '</b>';
+        '<br>두 배로 먹이거나 넣지 말고, 카톡 goodpet으로 먼저 알려 주세요. <b>' + HOSPITAL_CONTACT + '</b>';
       var anchor = $('#sched');
       if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(el, anchor.nextSibling);
     }
@@ -922,7 +922,7 @@
       L.push('RRULE:FREQ=DAILY;COUNT=' + days);
       L.push('SUMMARY:' + icsEsc('💊 ' + pet + ' 복약 ' + t + ' — ' + names));
       L.push('DESCRIPTION:' + icsEsc(desc));
-      L.push('LOCATION:' + icsEsc('굿모닝펫동물병원 ' + HOSPITAL_PHONE));
+      L.push('LOCATION:' + icsEsc('굿모닝펫동물병원'));
       L.push('BEGIN:VALARM', 'TRIGGER:PT0S', 'ACTION:DISPLAY',
         'DESCRIPTION:' + icsEsc(pet + ' 복약 시간입니다'), 'END:VALARM');
       L.push('END:VEVENT');
@@ -1238,9 +1238,9 @@
       var eyesN = (state.meds || []).filter(function (m) { return m.name && (m.kind === 'eye' || m.kind === 'ear'); }).length;
       var extra = (state.extra || '').trim();
       var tail = (eyesN > 1 ? '\n안약은 한꺼번에 넣지 말고 ' + state.interval + '분 간격으로 순서대로 넣어 주세요.' : '') +
-        '\n빠뜨렸으면 두 배로 먹이지 말고 병원에 먼저 전화해 주세요.' +
+        '\n빠뜨렸으면 두 배로 먹이지 말고 카톡으로 먼저 알려 주세요.' +
         (extra ? '\n' + extra : '') +
-        '\n문의: ' + (d.phone || HOSPITAL_PHONE) +
+        '\n문의: ' + HOSPITAL_CONTACT +
         '\n- ' + d.hospital +
         '\n체크표: ' + link;
       var text = head + lines.join('\n') + '\n' + tail;
@@ -1249,8 +1249,8 @@
       }
       if (G.count(text) > 400) {
         var t2 = (eyesN > 1 ? '\n안약은 ' + state.interval + '분 간격으로 순서대로.' : '') +
-          '\n놓치면 두 배로 먹이지 말고 병원에 전화해 주세요.' +
-          '\n' + (d.phone || HOSPITAL_PHONE) +
+          '\n놓치면 두 배로 먹이지 말고 카톡으로 알려 주세요.' +
+          '\n' + HOSPITAL_CONTACT +
           '\n체크표: ' + link;
         text = head + slotLines(true).join('\n') + '\n' + t2;
       }

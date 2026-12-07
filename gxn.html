@@ -115,7 +115,7 @@
   <div id="g-footer"></div>
 </div>
 
-<script src="assets/g-common.js?v=20261201a"></script>
+<script src="assets/g-common.js?v=20261207a"></script>
 <script>
 
 (function () {
@@ -168,7 +168,7 @@
           '아이가 아프거나 궁금한 점이 생기면 언제든 다시 연락 주세요. 처음처럼 봐 드리겠습니다.';
       }
       if (note) body += '\n\n· ' + note;
-      var tail = '\n\n진료는 월·화·수 09:00–12:00입니다.\n카톡 GoodPet · ' + (d.phone || '') + '\n- ' + d.hospital;
+      var tail = '\n\n진료는 월·화·수 09:00–12:00입니다.\n카톡 goodpet · 네이버 톡톡\n- ' + d.hospital;
       var text = head + body + tail;
       return G.count(text) > 400 ? G.cut(head + body, 400 - G.count(tail) - 2) + tail : text;
     },

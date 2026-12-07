@@ -277,7 +277,7 @@
   <div id="g-footer"></div>
 </div>
 
-<script src="assets/g-common.js?v=20261201a"></script>
+<script src="assets/g-common.js?v=20261207a"></script>
 <script>
 
 (function () {
@@ -388,7 +388,7 @@
         '일자: ' + ($('#date').value || G.today()).replace(/-/g, '. ') + '\n';
       var sum = '합계: ' + t.qty + '개 / ' + G.money(t.buy) + '원 (VAT ' + $('#vat').value + ')';
       var tail = ($('#hope').value ? '입고 희망: ' + $('#hope').value.replace(/-/g, '. ') + '\n' : '') +
-        '세금계산서: ' + $('#tax').value + '\n문의: ' + (G.settings().phone || '') + '\n- ' + G.settings().hospital;
+        '세금계산서: ' + $('#tax').value + '\n문의: 카톡 goodpet · 네이버 톡톡\n- ' + G.settings().hospital;
       var text = head + lines.join('\n') + '\n' + sum + '\n' + tail;
       if (!lines.length) text = head + '아직 품목을 넣지 않았습니다. 위 표에 품명을 적어 주세요.\n' + sum + '\n' + tail;
       return G.count(text) > 400 ? G.cut(head + lines.join('\n') + '\n' + sum, 398 - G.count(tail) - 2) + '\n' + tail : text;

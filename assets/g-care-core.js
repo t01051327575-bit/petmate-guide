@@ -10,6 +10,9 @@
 var G_CARE_CORE = (function () {
   'use strict';
 
+  /* 문의 창구 — 전화 대신 카톡·톡톡으로 통일 */
+  var CONTACT = '카톡 goodpet · 네이버 톡톡';
+
   function count(s) {
     s = String(s == null ? '' : s);
     if (typeof Array.from === 'function') return Array.from(s).length;
@@ -35,8 +38,7 @@ var G_CARE_CORE = (function () {
     var paras = (sym.kakao || []).slice();
     if (opt.seasonLine && paras.length > 1) paras[1] = opt.seasonLine + paras[1];
     var hospital = opt.hospital || '굿모닝펫동물병원';
-    var tail = opt.phone ? (hospital + ' · ' + opt.phone) : '';
-    if (tail) paras.push(tail);
+    paras.push(hospital + ' · ' + CONTACT);
 
     function text() { return paras.join('\n\n'); }
     /* 넘치면 가운데 설명 문단을 덜어내고 고지·연락처는 남깁니다 */
@@ -54,7 +56,6 @@ var G_CARE_CORE = (function () {
     opt = opt || {};
     var limit = opt.limit || 400;
     var hospital = opt.hospital || '굿모닝펫동물병원';
-    var phone = opt.phone || '';
 
     var parts = [];
     parts.push({ k: 'greet', v: '안녕하세요, ' + hospital + '입니다.' });
@@ -64,7 +65,7 @@ var G_CARE_CORE = (function () {
     parts.push({ k: 'hospital', v: '병원에서는 ' + mat.hospital });
     if (opt.link) parts.push({ k: 'link', v: '예약: ' + opt.link });
     parts.push({ k: 'disclaimer', v: opt.disclaimer || '진단과 처방은 진료 후에 정해집니다. 이 안내는 병원 안내용이며 치료를 대신하지 않습니다.' });
-    if (phone) parts.push({ k: 'tail', v: hospital + ' · ' + phone });
+    parts.push({ k: 'tail', v: hospital + ' · ' + CONTACT });
 
     function text() {
       return parts.map(function (p) { return p.v; }).filter(Boolean).join('\n\n');
@@ -96,7 +97,6 @@ var G_CARE_CORE = (function () {
     opt = opt || {};
     var season = opt.seasonLine || '';
     var hospital = opt.hospital || '굿모닝펫동물병원';
-    var phone = opt.phone || '031-715-7119';
 
     var title = mat.title;
     var p = [];
@@ -118,7 +118,7 @@ var G_CARE_CORE = (function () {
     /* 600자에 못 미치면 안내 문단을 차례로 더합니다 */
     var fillers = [
       '아이의 평소 모습을 가장 잘 아는 건 보호자님입니다. 조금이라도 달라졌다면 진료 때 함께 이야기해 주세요.',
-      '진료는 예약 후에 오시면 대기 시간이 짧습니다. 문의는 ' + phone + '로 주시면 됩니다.',
+      '진료는 예약 후에 오시면 대기 시간이 짧습니다. 문의는 카톡 goodpet 또는 네이버 톡톡으로 주시면 됩니다.',
       '진찰 후에는 결과를 함께 보고, 다음 검진 시기와 집에서 할 일을 정해 드립니다.',
       '진단과 처방은 진료 후에 정해집니다. 이 글은 병원 안내용이며 치료를 대신하지 않습니다.'
     ];
@@ -150,7 +150,6 @@ var G_CARE_CORE = (function () {
     opt = opt || {};
     var insta = mat.insta || {};
     var hospital = opt.hospital || '굿모닝펫동물병원';
-    var phone = opt.phone || '031-715-7119';
     return [
       {
         no: '1',
@@ -170,7 +169,7 @@ var G_CARE_CORE = (function () {
         no: '3',
         kind: '안내',
         title: insta.card3 || mat.subject,
-        lines: [insta.cta || '진료로 확인해 보세요', phone],
+        lines: [insta.cta || '진료로 확인해 보세요', CONTACT],
         foot: hospital
       }
     ];

@@ -245,7 +245,7 @@ body.hasbar{padding-bottom:78px}
 </div>
 
 <script src="assets/g-products.js?v=20261128b"></script>
-<script src="assets/g-common.js?v=20261201a"></script>
+<script src="assets/g-common.js?v=20261207a"></script>
 <script>
 (function () {
   'use strict';
@@ -262,7 +262,6 @@ body.hasbar{padding-bottom:78px}
 
   function val(id) { var el = $('#' + id); return el ? String(el.value || '').trim() : ''; }
   function hosp() { return G.settings().hospital || '굿모닝펫동물병원'; }
-  function phone() { return G.settings().phone || ''; }
   function kakao() { return G.settings().kakao || ''; }
   function petName() { return val('pet') || '우리 아이'; }
   function guardianName() { return val('guardian') || '보호자'; }
@@ -438,7 +437,7 @@ body.hasbar{padding-bottom:78px}
     while (lines.length && !lines[0].trim()) lines.shift();
     return lines.join('\n');
   }
-  function tail() { var p = phone(); return (p ? '문의 ' + p + '\n' : '') + '- ' + hosp(); }
+  function tail() { return '문의 카톡 goodpet · 네이버 톡톡\n' + '- ' + hosp(); }
   function nextLine() {
     var d = val('next'), it = val('nextItem');
     if (!d && !it) return '';

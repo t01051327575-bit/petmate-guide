@@ -144,7 +144,7 @@
   <div id="g-footer"></div>
 </div>
 
-<script src="assets/g-common.js?v=20261201a"></script>
+<script src="assets/g-common.js?v=20261207a"></script>
 <script>
 
 (function () {
@@ -241,7 +241,7 @@
       var next = needDoctor()
         ? '\n\n미용은 마쳤지만 이 부분은 원장님 진료로 한 번 확인하시는 게 좋겠습니다. ' + $('#when').value + ' 내원하시면 바로 봐 드립니다.'
         : '\n\n지금은 큰 문제는 아니어 보여 경과를 보시고, ' + $('#when').value + ' 다시 확인하겠습니다.';
-      var tail = '\n진료는 월·화·수 09:00–12:00, 비대기 접수 08:30–11:00입니다.\n문의: 카톡 GoodPet · ' + (d.phone || '') + '\n- ' + d.hospital;
+      var tail = '\n진료는 월·화·수 09:00–12:00, 비대기 접수 08:30–11:00입니다.\n문의: 카톡 goodpet · 네이버 톡톡\n- ' + d.hospital;
       var text = head + what + next + tail;
       return G.count(text) > 400 ? G.cut(text, 400) : text;
     },

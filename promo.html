@@ -56,7 +56,7 @@
 
     <div class="grid2">
       <div class="field"><label>계절·이슈</label><select id="season"></select></div>
-      <div class="field"><label>병원 전화 <span class="hint">문구 끝에 들어갑니다</span></label><input id="phone" type="tel" inputmode="tel" value="031-715-7119"></div>
+      <div class="field"><label>문의 안내 <span class="hint">문구 끝에 들어갑니다</span></label><div style="padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fbfdfe;font-weight:800;color:var(--brand-d);font-size:13px">💬 카톡 goodpet · 네이버 톡톡</div></div>
     </div>
 
     <div class="field"><label>예약·문의 링크 <span class="hint">선택 · 카톡에 넣을 때만</span></label>
@@ -64,7 +64,7 @@
         <input id="link" type="url" inputmode="url" placeholder="https://..." style="flex:1">
         <button class="btn ghost" id="shortBtn" type="button" style="white-space:nowrap">짧게</button>
       </div>
-      <p class="np-muted" id="linkNote">비워 두면 전화번호만 넣습니다. 긴 주소는 카톡 400자를 잡아먹으니 [짧게]로 줄여 주세요.</p>
+      <p class="np-muted" id="linkNote">비워 두면 카톡·톡톡 안내만 넣습니다. 긴 주소는 카톡 400자를 잡아먹으니 [짧게]로 줄여 주세요.</p>
     </div>
 
     <div class="field" style="margin-top:12px"><label>지난주 잘 팔린 품목 붙여넣기 <span class="hint">한 줄에 하나</span></label>
@@ -161,9 +161,9 @@
   <div id="g-footer"></div>
 </div>
 
-<script src="assets/g-common.js?v=20261201a"></script>
-<script src="assets/g-care-data.js?v=20261128h"></script>
-<script src="assets/g-care-core.js?v=20261128m"></script>
+<script src="assets/g-common.js?v=20261207a"></script>
+<script src="assets/g-care-data.js?v=20261207a"></script>
+<script src="assets/g-care-core.js?v=20261207a"></script>
 <script>
 (function () {
   var $ = G.q, C = G_CARE_CORE;
@@ -220,7 +220,6 @@
     return C.buildPromoKakao(mat, {
       seasonLine: seasonLine(),
       hospital: G_CARE.hospital,
-      phone: ($('#phone').value || '').trim(),
       link: state.link ? (state.short || state.link) : '',
       disclaimer: G_CARE.disclaimer
     });
@@ -239,7 +238,7 @@
 
   /* ---------- 카드 ---------- */
   function renderCards(mat) {
-    var cards = C.buildInsta(mat, { hospital: G_CARE.hospital, phone: ($('#phone').value || '').trim() });
+    var cards = C.buildInsta(mat, { hospital: G_CARE.hospital });
     var host = $('#instaCards');
     host.innerHTML = cards.map(function (c, i) {
       var cls = 'icard' + (i === 0 ? ' dark' : '');
@@ -278,7 +277,7 @@
     $('#kakaoNote').textContent = n > 400 ? '400자를 넘어 접힙니다 — 문단을 줄여 주세요' : (n < 250 ? '조금 짧습니다 — 문단을 한 줄 더해도 좋아요' : '카톡에 그대로 붙여넣으세요');
 
     /* 블로그 */
-    var blog = C.buildBlog(mat, { seasonLine: seasonLine(), hospital: G_CARE.hospital, phone: ($('#phone').value || '').trim() });
+    var blog = C.buildBlog(mat, { seasonLine: seasonLine(), hospital: G_CARE.hospital });
     $('#blogTitle').value = blog.title;
     $('#blogBody').value = blog.body;
     grow($('#blogBody'));
@@ -296,7 +295,6 @@
     }).join('');
     $('#jsonld').textContent = C.buildJsonLd(faq, {
       hospital: G_CARE.hospital,
-      phone: ($('#phone').value || '').trim(),
       url: 'https://t01051327575-bit.github.io/petmate-guide/promo.html',
       publisher: true
     });
@@ -333,7 +331,6 @@
     });
     sel.addEventListener('change', function () { state.season = sel.value; renderAll(); });
   })();
-  $('#phone').addEventListener('input', renderAll);
   $('#link').addEventListener('input', function () { state.link = $('#link').value.trim(); state.short = ''; renderAll(); });
   $('#shortBtn').addEventListener('click', function () {
     var long = $('#link').value.trim();
@@ -421,7 +418,7 @@
   });
   $('#copyInsta').addEventListener('click', function () {
     var mat = currentMat();
-    var cards = C.buildInsta(mat, { hospital: G_CARE.hospital, phone: ($('#phone').value || '').trim() });
+    var cards = C.buildInsta(mat, { hospital: G_CARE.hospital });
     G.copy(C.instaText(cards)).then(function (ok) { G.toast(ok ? '카드 문구 3장을 복사했어요' : '복사가 막혔어요'); });
   });
   $('#copyFaq').addEventListener('click', function () {

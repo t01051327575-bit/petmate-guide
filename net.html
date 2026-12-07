@@ -495,8 +495,6 @@ html.sheet-open body{overflow:hidden}
           <input id="setSlogan" type="text" maxlength="40" placeholder="예: since 2010 · 우리 아이 주치의"></div>
         <div><label for="setKakao">카톡·예약 링크 <span class="h">(선택)</span></label>
           <input id="setKakao" type="text" inputmode="url" placeholder="https://open.kakao.com/o/..."></div>
-        <div><label for="setPhone">대표 전화 <span class="h">(선택)</span></label>
-          <input id="setPhone" type="tel" inputmode="tel" placeholder="02-000-0000"></div>
       </div>
       <div class="setbtns">
         <button class="btn solid" id="setSave" type="button">저장하고 26칸에 적용</button>
@@ -517,7 +515,7 @@ html.sheet-open body{overflow:hidden}
   <section class="card">
     <div class="sec-head"><span class="num">1</span><h2>쓰는 방법은 세 가지뿐<small>세팅 한 번 → 벌집 한 번 → 문구 복사</small></h2></div>
     <div class="how">
-      <div><b>① 🏥 이름 넣기</b><p>위의 <b>우리 병원 이름으로 바꾸기</b>에 병원명·슬로건·카톡 주소·전화를 한 번 저장하면 26칸 전부와 400자 문구·페이지 제목에 그대로 적용됩니다.</p></div>
+      <div><b>① 🏥 이름 넣기</b><p>위의 <b>우리 병원 이름으로 바꾸기</b>에 병원명·슬로건·카톡 주소를 한 번 저장하면 26칸 전부와 400자 문구·페이지 제목에 그대로 적용됩니다.</p></div>
       <div><b>② 펼쳐서 벌집 클릭</b><p><b>전체 A~Z 펼쳐보기</b>를 눌러 26칸을 펼치고, 칸을 누르면 <b>특징·키워드·범용 3팁</b>과 3단계가 뜹니다. 🚀 페이지 열기로 바로 넘어갑니다.</p></div>
       <div><b>③ 문구 복사</b><p>각 페이지가 만든 400자 카톡 문구를 붙여넣기만 하면 끝. 링크는 자동으로 짧게 줄어듭니다.</p></div>
     </div>
@@ -575,7 +573,7 @@ html.sheet-open body{overflow:hidden}
   </div>
 </section>
 
-<script src="assets/g-common.js?v=20261201a"></script>
+<script src="assets/g-common.js?v=20261207a"></script>
 <script src="assets/g-tips.js?v=20261129e"></script>
 <script>
 (function () {
@@ -717,7 +715,6 @@ html.sheet-open body{overflow:hidden}
       sp.set('kakao', s.kakao);
       if (x.href === 'rebuy.html') sp.set('link', s.kakao);
     }
-    if (s.phone) sp.set('phone', s.phone);
     return x.href + '?' + sp.toString();
   }
 
@@ -977,7 +974,7 @@ html.sheet-open body{overflow:hidden}
   var setBody = $('#setBody'), setToggle = $('#setToggle');
   function customLink(h) {
     h = h || G.settings();
-    return G.settingsUrl({ hospital: h.hospital, slogan: h.slogan, theme: h.theme, kakao: h.kakao, phone: h.phone },
+    return G.settingsUrl({ hospital: h.hospital, slogan: h.slogan, theme: h.theme, kakao: h.kakao },
       window.location.pathname);
   }
   /* 화면에는 읽을 수 있는 형태로, 복사는 실제 주소(customLink)로 */
@@ -986,7 +983,6 @@ html.sheet-open body{overflow:hidden}
     if (h.hospital) parts.push('hospital=' + h.hospital);
     if (h.slogan) parts.push('slogan=' + h.slogan);
     if (h.kakao) parts.push('kakao=' + h.kakao);
-    if (h.phone) parts.push('phone=' + h.phone);
     return 'net.html?' + parts.join('&');
   }
   function panelFields() {
@@ -994,7 +990,6 @@ html.sheet-open body{overflow:hidden}
       hospital: ($('#setHosp').value || '').trim(),
       slogan: ($('#setSlogan').value || '').trim(),
       kakao: ($('#setKakao').value || '').trim(),
-      phone: ($('#setPhone').value || '').trim(),
       theme: G.settings().theme
     };
   }
@@ -1002,7 +997,6 @@ html.sheet-open body{overflow:hidden}
     $('#setHosp').value = h.hospital || '';
     $('#setSlogan').value = h.slogan || '';
     $('#setKakao').value = h.kakao || '';
-    $('#setPhone').value = h.phone || '';
   }
   function openBody(open) {
     setBody.classList.toggle('open', !!open);

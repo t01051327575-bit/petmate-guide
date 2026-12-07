@@ -131,7 +131,7 @@
   <div id="g-footer"></div>
 </div>
 
-<script src="assets/g-common.js?v=20261201a"></script>
+<script src="assets/g-common.js?v=20261207a"></script>
 <script>
 
 (function () {
@@ -167,7 +167,7 @@
         '· 오시는 길: 미금역 7·8번 출구에서 걸어서 약 10분(0.9km)\n\n' +
         '준비물: 신분증, 필기 도구, 편한 복장. 촬영은 어렵고, 10분 전에 도착해 주세요.' +
         (extra ? '\n' + extra : '') + '\n';
-      var tail = '\n주차는 분당두산위브 단지 내 상가 주차장, 3시간까지 무료입니다.\n문의: ' + (d.phone || '') + '\n- ' + d.hospital;
+      var tail = '\n주차는 분당두산위브 단지 내 상가 주차장, 3시간까지 무료입니다.\n문의: 카톡 goodpet · 네이버 톡톡\n- ' + d.hospital;
       var text = head + body + tail;
       return G.count(text) > 400 ? G.cut(head + body, 400 - G.count(tail) - 2) + tail : text;
     },

@@ -81,7 +81,21 @@
   .faq .a b{color:var(--brand-d)}
 
   .tbl td.l,.tbl th.l{text-align:left}
-  #apply,#way{scroll-margin-top:76px}
+  #apply,#way,#staffTools{scroll-margin-top:76px}
+
+  /* 직원용 칸 — 보호자 오인 방지: 기본 접힘 토글 */
+  .staff{margin-top:16px;border:1px dashed var(--badge-line);border-radius:14px;background:linear-gradient(160deg,#fbfdfe,#f2f9fc)}
+  .staff>summary{display:flex;align-items:center;gap:9px;list-style:none;cursor:pointer;padding:12px 14px;font-size:13.5px;font-weight:900;color:var(--brand-d);line-height:1.4;letter-spacing:-.01em}
+  .staff>summary::-webkit-details-marker{display:none}
+  .staff>summary .st-ico{flex:0 0 auto;font-size:15px;line-height:1;opacity:.9}
+  .staff>summary .st-t{flex:1 1 auto;min-width:0}
+  .staff>summary .st-t small{display:block;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:0;margin-top:2px}
+  .staff>summary .arw{flex:0 0 auto;color:var(--muted);font-weight:900;transition:transform .2s}
+  .staff[open]>summary{border-bottom:1px dashed var(--badge-line)}
+  .staff[open]>summary .arw{transform:rotate(180deg)}
+  .staff-body{padding:2px 14px 14px}
+  .staff-body>p:first-child{margin-top:10px}
+  .staff-body #out .card{background:transparent;border:0;border-top:1px dashed var(--line);border-radius:0;box-shadow:none;padding:14px 0 0;margin:14px 0 0}
 
   .routes{margin-top:10px}
   .rt{border-bottom:1px dashed var(--line);padding:10px 0}
@@ -114,7 +128,7 @@
     <div class="hero-cta">
       <a class="btn solid" href="https://docs.google.com/forms/d/e/1FAIpQLSeNPZIt6aPBGthw7cKAaVHEenQu8TTjJ2moXBPiYzPc4xH17w/viewform" target="_blank" rel="noopener">📅 진료 신청하기</a>
       <a class="btn ghost" href="#way">📍 오시는 길</a>
-      <a class="btn soft" href="#apply">✔ 접수 확인 문구 만들기</a>
+      <a class="btn soft" id="staffJump" href="#staffTools">🔒 직원용 · 접수 확인 문구</a>
     </div>
     <div class="marks"><span>월·화·수 진료</span><span>비대기 08:30–11:00</span><span>주차 3시간 무료</span></div>
   </header>
@@ -283,32 +297,39 @@
       <span class="fg-arrow" aria-hidden="true">›</span>
     </a>
 
-    <h3>접수 확인 문구 만들기</h3>
-    <p>접수 후 보호자님께 보낼 확인 문구를 만드는 칸입니다. 보호자·아이·증상·희망일을 넣으면 <b>언제 오시면 되는지</b>까지 담은 400자 이내 문구가 바로 나옵니다.</p>
-    <div class="grid2">
-      <div class="field"><label>보호자</label><input id="guardian" type="text" placeholder="예: 김민지"></div>
-      <div class="field"><label>아이</label><input id="pet" type="text" placeholder="예: 콩이"></div>
-    </div>
-    <div class="field"><label>증상·요청</label><input id="sym" type="text" placeholder="예: 어제부터 귀를 긁고 냄새가 나요"></div>
-    <div class="grid2">
-      <div class="field"><label>희망일</label><input id="date" type="date"></div>
-      <div class="field"><label>첫 방문인가요</label><select id="first"><option>재진</option><option>첫 방문</option></select></div>
-    </div>
-    <div class="field"><label>안내할 시간</label>
-      <select id="slot">
-        <option>오전 09:00–11:00 비대기 접수로 오시면 됩니다</option>
-        <option>오전 08:30에 오시면 가장 빨리 봅니다</option>
-        <option>예약 시간은 따로 안내드립니다</option>
-        <option>오늘은 조기 마감될 수 있어 먼저 카톡 주세요</option>
-      </select>
-    </div>
-    <div class="btns">
-      <a class="btn ghost" href="welcome.html">진료 시간·이용 가이드</a>
-      <a class="btn ghost" href="ghn.html">내원 전 건강관리표</a>
-    </div>
+    <details class="staff" id="staffTools">
+      <summary>
+        <span class="st-ico" aria-hidden="true">🔒</span>
+        <span class="st-t">직원용 · 접수 확인 문구 만들기<small>원무과에서 접수 확인 문구를 보낼 때만 여세요</small></span>
+        <span class="arw" aria-hidden="true">▾</span>
+      </summary>
+      <div class="staff-body">
+        <p class="note">이 칸은 <b>직원용</b>입니다. 보호자님은 위 <b>📝 진료 신청서</b>만 작성하시면 됩니다. 보호자·아이·증상·희망일을 넣으면 <b>언제 오시면 되는지</b>까지 담은 400자 이내 문구가 바로 나옵니다.</p>
+        <div class="grid2">
+          <div class="field"><label>보호자</label><input id="guardian" type="text" placeholder="예: 김민지"></div>
+          <div class="field"><label>아이</label><input id="pet" type="text" placeholder="예: 콩이"></div>
+        </div>
+        <div class="field"><label>증상·요청</label><input id="sym" type="text" placeholder="예: 어제부터 귀를 긁고 냄새가 나요"></div>
+        <div class="grid2">
+          <div class="field"><label>희망일</label><input id="date" type="date"></div>
+          <div class="field"><label>첫 방문인가요</label><select id="first"><option>재진</option><option>첫 방문</option></select></div>
+        </div>
+        <div class="field"><label>안내할 시간</label>
+          <select id="slot">
+            <option>오전 09:00–11:00 비대기 접수로 오시면 됩니다</option>
+            <option>오전 08:30에 오시면 가장 빨리 봅니다</option>
+            <option>예약 시간은 따로 안내드립니다</option>
+            <option>오늘은 조기 마감될 수 있어 먼저 카톡 주세요</option>
+          </select>
+        </div>
+        <div id="out"></div>
+        <div class="btns">
+          <a class="btn ghost" href="welcome.html">진료 시간·이용 가이드</a>
+          <a class="btn ghost" href="ghn.html">내원 전 건강관리표</a>
+        </div>
+      </div>
+    </details>
   </section>
-
-  <div id="out"></div>
 
   <section class="card flat">
     <div class="sec-head"><span class="num">10</span><h2>신청을 방문으로 바꾸는 3가지<small>안내가 한 번 더 있으면 달라집니다</small></h2></div>
@@ -335,7 +356,7 @@
   <div id="g-footer"></div>
 </div>
 
-<script src="assets/g-common.js?v=20261201a"></script>
+<script src="assets/g-common.js?v=20261207a"></script>
 <script>
 
 (function () {
@@ -370,6 +391,23 @@
   });
   function refresh() { if (kit) kit.refresh(); }
   refresh();
+
+  /* 직원용 칸 토글 — 상단 보조 버튼을 누르면 열고 그 자리로 이동 */
+  var staff = $('#staffTools');
+  if (staff) {
+    var openStaff = function (e) {
+      if (e) e.preventDefault();
+      staff.open = true;
+      staff.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try { history.replaceState(null, '', '#staffTools'); } catch (err) {}
+    };
+    var jump = $('#staffJump');
+    if (jump) jump.addEventListener('click', openStaff);
+    if (location.hash === '#staffTools') {
+      staff.open = true;
+      setTimeout(function () { staff.scrollIntoView({ block: 'start' }); }, 60);
+    }
+  }
 })();
 
 </script>
