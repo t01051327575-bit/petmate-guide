@@ -35,9 +35,9 @@
 
 /* 약별 사용 여부 */
 .c30-items{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:2px 0 4px}
-.c30-it{display:flex;gap:8px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:7px 9px 7px;cursor:pointer}
-.c30-it input{flex:0 0 auto;width:18px;height:18px;margin:21px 0 0;accent-color:var(--brand);cursor:pointer}
-.c30-it .ph{flex:0 0 auto;width:60px;height:60px;display:block;border-radius:10px;border:1px solid var(--line);background:#fff;object-fit:cover}
+.c30-it{display:flex;gap:9px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:7px 9px 7px;cursor:pointer}
+.c30-it input{flex:0 0 auto;width:18px;height:18px;margin:0;accent-color:var(--brand);cursor:pointer}
+.c30-it .ph{flex:0 0 auto;width:74px;height:74px;display:block;border-radius:10px;border:1px solid var(--line);background:#fff;object-fit:cover}
 .c30-it .tx{flex:1 1 auto;min-width:0;padding-top:2px}
 .c30-it .hd{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .c30-it .nm{font-size:12.5px;font-weight:900;color:var(--ink);letter-spacing:-.02em;line-height:1.25}
@@ -75,6 +75,9 @@ table.c30 .c30-wkbar th{position:sticky;top:52px;z-index:6;height:26px;padding:0
 .c30-wkbar th span{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:0}
 table.c30 .c30-hrow th{position:sticky;top:78px;z-index:5;background:#fff;color:var(--brand-d);font-size:10px;font-weight:900;padding:6px 1px;letter-spacing:-.035em;border-bottom:1px solid var(--badge-line);line-height:1.2}
 .c30-hrow th.d{font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:0}
+.c30-hrow th.d .wk-print{display:none}
+.c30-hrow th.d .wk-print b{display:block;font-size:5.9pt;color:#0f4f70;letter-spacing:-.02em;line-height:1.1}
+.c30-hrow th.d .wk-print span{display:block;font-size:5pt;font-weight:700;color:#40657a;line-height:1.12;letter-spacing:-.04em;white-space:nowrap}
 .c30-hrow th.ih.int{background:#fdeef4;color:#a8325a}
 .c30-hrow th.ih.film{background:#fff7ea;color:#8a5a12}
 table.c30 tbody th{background:#fbfdfe;font-weight:800;color:var(--ink-soft);padding:4px 1px;line-height:1.15}
@@ -89,14 +92,14 @@ table.c30 tbody tr.today th b{font-size:11px}
 table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:0}
 
 /* 칸 */
-.c30-c{appearance:none;-webkit-appearance:none;display:block;width:100%;height:34px;margin:0;border:1px solid var(--line);border-radius:8px;background:#fff;color:transparent;font-size:14px;font-weight:900;font-family:inherit;cursor:pointer;padding:0;line-height:32px;-webkit-tap-highlight-color:transparent}
+.c30-c{appearance:none;-webkit-appearance:none;display:block;width:100%;max-width:48px;height:34px;margin:0 auto;border:1px solid var(--line);border-radius:8px;background:#fff;color:transparent;font-size:14px;font-weight:900;font-family:inherit;cursor:pointer;padding:0;line-height:32px;-webkit-tap-highlight-color:transparent}
 .c30-c:active{transform:scale(.96)}
 .c30-c.hi{background:#fdeef4;border-color:#f7d3e2}
 .c30-c.film{background:#fff7ea;border-color:#f3e3c6}
 .c30-c.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 2px 6px rgba(47,134,181,.22)}
 .c30-c.hi.on{background:var(--accent);border-color:var(--accent);box-shadow:0 2px 6px rgba(226,86,127,.24)}
 .c30-c.film.on{background:#b47a1e;border-color:#b47a1e}
-.c30-off{display:block;height:34px;line-height:34px;color:#cdd9e0;font-size:12px}
+.c30-off{display:block;height:34px;line-height:34px;color:#cdd9e0;font-size:12px;text-align:center}
 
 /* 진행률 · 버튼 */
 .c30-bar{display:flex;align-items:center;gap:9px;margin:11px 0 2px;flex-wrap:wrap}
@@ -120,6 +123,22 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
 .c30-postopc .po-list li>span b{color:var(--ink);font-weight:900}
 .c30-postopc .po-url{display:inline-block;font-size:11px;font-weight:800;color:var(--brand-d);background:var(--soft);border:1px solid var(--badge-line);border-radius:7px;padding:1px 7px;margin-left:6px;letter-spacing:0}
 .c30-postopc a{color:var(--brand-d);font-weight:900;text-decoration:underline;text-underline-offset:2px}
+.c30-postopc .po-guides{display:grid;gap:6px}
+.c30-postopc .po-guides .g{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.c30-postopc .po-guides a{white-space:nowrap}
+
+/* 상세 안내 QR */
+.c30-qr{margin-top:10px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.c30-qr .qr-hd{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-bottom:7px}
+.c30-qr .qr-hd b{font-size:12px;font-weight:900;color:var(--brand-d);letter-spacing:-.02em}
+.c30-qr .qr-hd span{font-size:10.5px;font-weight:800;color:var(--muted)}
+.c30-qr .qr-row{display:flex;flex-wrap:wrap;gap:9px}
+.c30-qr figure{flex:1 1 150px;min-width:0;margin:0;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 8px}
+.c30-qr img{flex:0 0 auto;width:74px;height:74px;display:block;border-radius:4px;background:#fff}
+.c30-qr figure.sub img{width:62px;height:62px}
+.c30-qr figcaption{min-width:0}
+.c30-qr figcaption b{display:block;font-size:11.5px;font-weight:900;color:var(--ink);line-height:1.25;letter-spacing:-.02em}
+.c30-qr figcaption span{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-top:2px;word-break:break-all}
 
 /* 인쇄 머리 */
 .c30-printhead{display:none}
@@ -130,8 +149,7 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
 @media (max-width:420px){
   .c30-set{grid-template-columns:1fr}
   .c30-items{grid-template-columns:1fr}
-  .c30-it .ph{width:64px;height:64px}
-  .c30-it input{margin-top:23px}
+  .c30-it .ph{width:78px;height:78px}
   table.c30 col.d{width:46px}
   .c30-title{font-size:14px}
   table.c30 .c30-wkbar th{top:48px;height:24px;padding:0 8px;font-size:10.5px}
@@ -162,43 +180,47 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
   .sec-head h2{font-size:11pt!important;line-height:1.2}
   .sec-head h2 small{font-size:7.5pt}
   .c30-printhead{display:block;border-bottom:1.1pt solid #1f6f96;padding-bottom:1.2mm;margin-bottom:1.5mm}
-  .c30-printhead b{display:block;font-size:12pt;color:#123;letter-spacing:-.02em;line-height:1.15}
-  .c30-printhead span{display:block;font-size:8pt;color:#333;margin-top:.5mm;line-height:1.2}
-  .c30-printhead em{display:block;font-size:7pt;color:#666;font-style:normal;margin-top:.4mm;line-height:1.2}
-  .c30-items{grid-template-columns:repeat(3,1fr)!important;gap:1mm!important;margin:0 0 1.5mm!important}
-  .c30-it{background:none!important;border:.4pt solid #bbb!important;padding:.6mm 1.2mm!important;min-height:0!important;border-radius:1.2mm;opacity:1!important;gap:1.2mm}
+  .c30-printhead b{display:block;font-size:11pt;color:#123;letter-spacing:-.02em;line-height:1.15}
+  .c30-printhead span{display:block;font-size:7.4pt;color:#333;margin-top:.5mm;line-height:1.2}
+  .c30-printhead em{display:block;font-size:6.4pt;color:#666;font-style:normal;margin-top:.4mm;line-height:1.2}
+  .c30-items{grid-template-columns:repeat(3,1fr)!important;gap:1.6mm 2.6mm!important;margin:0 0 1.6mm!important}
+  .c30-it{background:none!important;border:.5pt solid #a9c3d4!important;padding:1mm 1.4mm!important;min-height:0!important;border-radius:1.6mm;opacity:1!important;gap:2mm;align-items:center!important}
   .c30-it input{display:none}
-  .c30-it .ph{width:8mm!important;height:8mm!important;border-radius:1mm;border:.3pt solid #ddd;background:#fff!important}
+  .c30-it .ph{width:18mm!important;height:18mm!important;border-radius:1.2mm;border:.4pt solid #ccc;background:#fff!important}
   .c30-it .tx{padding-top:0}
-  .c30-it .hd{gap:1mm}
-  .c30-it .nm{font-size:7.2pt;line-height:1.15}
-  .c30-it .rl{font-size:5.9pt;line-height:1.15;margin-top:.1mm}
-  .c30-it .sc{font-size:5.9pt;padding:0;border:0;background:none!important;color:#1f6f96!important;line-height:1.15}
+  .c30-it .hd{gap:1.2mm}
+  .c30-it .nm{font-size:9.2pt;line-height:1.18}
+  .c30-it .rl{font-size:6.5pt;line-height:1.22;margin-top:.5mm;color:#444!important}
+  .c30-it .sc{font-size:6.4pt;padding:0;border:0;background:none!important;color:#1f6f96!important;line-height:1.18;font-weight:900}
   .c30-sum{background:none!important;border:0;border-bottom:.4pt solid #ccc;border-radius:0;padding:0 0 .5mm;margin:0 0 1mm}
   .c30-sum .who{font-size:9pt;line-height:1.2}
   .c30-sum .per{font-size:7.2pt;line-height:1.2}
   .c30-sum .now{color:#a8325a!important;background:none!important;padding:0;font-size:7.5pt}
   .c30-legend{display:none}
   table.c30{font-size:7.4pt;border:.5pt solid #b9cddb;border-radius:0}
-  table.c30 col.d{width:15mm}
+  table.c30 col.d{width:17mm}
   .c30-weeks{display:block}
   .c30-wk{margin:0 0 1.2mm}
   .c30-wk:last-child{margin-bottom:0}
+  table.c30 .c30-wkbar{display:none}
+  .c30-hrow th.d .wk-web{display:none}
+  .c30-hrow th.d .wk-print{display:block}
   table.c30 .c30-wkbar th{position:static;height:auto;padding:.3mm 1.2mm;font-size:6.8pt;text-align:left;background:#e9f4fa!important;color:#0f4f70!important;border:.4pt solid #b9cddb;border-radius:0;white-space:nowrap;line-height:1.15}
   .c30-wkbar th b{font-size:7pt;margin-right:1.4mm}
   .c30-wkbar th span{font-size:6.2pt;color:#40657a!important}
-  table.c30 .c30-hrow th{position:static;padding:.55mm .3mm;font-size:6.2pt;background:#f2f9fd!important;border:.4pt solid #b9cddb;letter-spacing:-.03em;line-height:1.15}
+  table.c30 .c30-hrow th{position:static;padding:.22mm .3mm;font-size:6.1pt;background:#f2f9fd!important;border:.4pt solid #b9cddb;letter-spacing:-.03em;line-height:1.12}
   .c30-hrow th.d{font-size:6pt;color:#40657a!important}
   .c30-hrow th.ih.int{background:#fdeef4!important;color:#a8325a!important}
   .c30-hrow th.ih.film{background:#fff7ea!important;color:#8a5a12!important}
   table.c30 tbody th{background:#f6fafc!important;border:.4pt solid #d8e5ee;padding:.1mm .3mm!important}
-  table.c30 tbody th b{font-size:6.3pt;line-height:1}
-  table.c30 tbody th span{font-size:5.7pt;line-height:1;margin-top:0}
+  table.c30 tbody th b{font-size:5.9pt;line-height:2mm}
+  table.c30 tbody th span{font-size:5.2pt;line-height:1.8mm;margin-top:0}
   table.c30 tbody tr.today th b{font-size:6.3pt}
-  table.c30 tbody td{padding:.1mm .4mm;border:.4pt solid #e2edf4}
+  table.c30 tbody td{padding:0 .4mm;border:.4pt solid #e2edf4}
   table.c30 tbody tr:nth-child(even) td,table.c30 tbody tr:nth-child(even) th{background:#fff!important}
   table.c30 tbody tr.today th{background:#eef7fc!important}
-  .c30-c,.c30-off{height:4.9mm;line-height:4.7mm;border-radius:.9mm;border:.4pt solid #cfdde7;font-size:7.4pt;box-shadow:none!important;color:transparent!important}
+  .c30-c{display:block;width:8.2mm!important;height:3.9mm!important;line-height:3.7mm!important;margin:0 auto!important;border-radius:.7mm;border:.4pt solid #cfdde7;font-size:6.8pt;box-shadow:none!important;color:transparent!important;text-align:center}
+  .c30-off{display:block;height:3.9mm!important;line-height:3.7mm!important;font-size:7pt;text-align:center!important}
   .c30-c.on{color:#0f3b52!important}
   .c30-off{color:#c3d2db!important}
   table.c30 tbody th{line-height:1!important}
@@ -216,12 +238,26 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
   .c30-postopc .po-head b{font-size:7.6pt;color:#0f4f70!important;line-height:1.2}
   .c30-postopc .po-head span{font-size:6.2pt;color:#555!important;line-height:1.2}
   .c30-postopc .po-list{display:block;gap:0}
-  .c30-postopc .po-list li{display:flex;gap:1.4mm;padding:.3mm 1mm;margin:0 0 .25mm;background:none!important;border:.3pt solid #dbe8f1;border-radius:.7mm;align-items:flex-start}
+  .c30-postopc .po-list li{display:flex;flex-direction:row!important;gap:1.4mm;padding:.3mm 1mm;margin:0 0 .25mm;background:none!important;border:.3pt solid #dbe8f1;border-radius:.7mm;align-items:flex-start}
   .c30-postopc .po-list li>b{flex:0 0 14mm;font-size:6pt;line-height:1.25;color:#0f4f70!important;white-space:nowrap}
   .c30-postopc .po-list li>span{font-size:6pt;line-height:1.25;color:#222!important;font-weight:600}
   .c30-postopc .po-list li>span b{color:#111!important}
   .c30-postopc .po-url{font-size:5.8pt;padding:0 1mm;margin-left:1.2mm;background:none!important;border:0;color:#333!important}
   .c30-postopc a{color:#0f4f70!important}
+  .c30-postopc .po-guides{display:inline!important}
+  .c30-postopc .po-guides .g{display:inline!important}
+  .c30-postopc .po-guides .g+.g::before{content:" · ";color:#888;font-weight:700}
+  .c30-qr{margin:1mm 0 0!important;padding:1.2mm 0 0!important;border:0;border-top:.4pt dashed #b9cddb;border-radius:0;display:block}
+  .c30-qr .qr-hd{display:flex;align-items:baseline;gap:2mm;margin:0 0 .8mm}
+  .c30-qr .qr-hd b{display:inline;font-size:6.4pt;color:#0f4f70;line-height:1.2;letter-spacing:-.02em}
+  .c30-qr .qr-hd span{display:inline;font-size:5.6pt;color:#666;margin:0}
+  .c30-qr .qr-row{display:flex;gap:4mm;flex-wrap:nowrap;align-items:center;justify-content:space-between}
+  .c30-qr figure{flex:1 1 0;min-width:0;gap:1.8mm;padding:0;background:none!important;border:0;border-radius:0}
+  .c30-qr figure figcaption{min-width:0}
+  .c30-qr img{width:15.5mm!important;height:15.5mm!important;border-radius:0}
+  .c30-qr figure.sub img{width:13mm!important;height:13mm!important}
+  .c30-qr figcaption b{font-size:6.4pt;line-height:1.15;color:#111!important}
+  .c30-qr figcaption span{font-size:5.4pt;line-height:1.15;color:#555!important;margin-top:.2mm}
 }
 .c30-note-print{display:none}
 </style>
@@ -323,8 +359,20 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     <ul class="po-list">
       <li><b>식사</b><span>소화가 잘 되는 <b>부드러운 음식</b>을 주시고, 진통소염제는 <b>식후 30분</b> 뒤에 급여합니다.</span></li>
       <li><b>마취 후 반응</b><span>눈 보호용 액상 겔로 눈이 젖을 수 있고, 당일 컥컥거림·발치 후 1–2일 침흘림/소량 출혈, 영양 수액 후 소변량 증가·진한 색은 <b>자연스러운 과정</b>입니다.</span></li>
-      <li><b>상세 안내</b><span><a href="https://m.pet-mate.net/g8uofgk7" target="_blank" rel="noopener">수술 후 안내문 보기 →</a><span class="po-url">m.pet-mate.net/g8uofgk7</span></span></li>
+      <li class="po-links"><b>상세 안내</b><span class="po-guides">
+        <span class="g"><a href="https://m.pet-mate.net/g8uofgk7" target="_blank" rel="noopener">수술 후 안내문</a><span class="po-url">m.pet-mate.net/g8uofgk7</span></span>
+        <span class="g"><a href="https://m.pet-mate.net/o695aik3" target="_blank" rel="noopener">스케일링 후 홈케어</a><span class="po-url">m.pet-mate.net/o695aik3</span></span>
+        <span class="g"><a href="https://m.pet-mate.net/e8w2ot8b" target="_blank" rel="noopener">수술 후 안내사항·약 먹이는 법</a><span class="po-url">m.pet-mate.net/e8w2ot8b</span></span>
+      </span></li>
     </ul>
+    <div class="c30-qr">
+      <div class="qr-hd"><b>폰 카메라로 찍으면 바로 열립니다</b><span>QR · 짧은 주소</span></div>
+      <div class="qr-row">
+        <figure><img src="assets/meds/qr-scaler.png" alt="스케일링 후 홈케어 가이드 QR 코드" width="700" height="700" loading="lazy"><figcaption><b>스케일링 후 홈케어</b><span>m.pet-mate.net/o695aik3</span></figcaption></figure>
+        <figure><img src="assets/meds/qr-aftercare.png" alt="수술 후 안내사항·약 먹이는 법 QR 코드" width="700" height="700" loading="lazy"><figcaption><b>수술 후 안내사항 · 약 먹이는 법</b><span>m.pet-mate.net/e8w2ot8b</span></figcaption></figure>
+        <figure class="sub"><img src="assets/meds/qr-postop.png" alt="수술 후 안내문 QR 코드" width="700" height="700" loading="lazy"><figcaption><b>수술 후 안내문</b><span>m.pet-mate.net/g8uofgk7</span></figcaption></figure>
+      </div>
+    </div>
   </section>
 
   <section class="card flat c30-help">
@@ -334,6 +382,7 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
       <li><b>인터페론은 총 3회</b> — 3일에 1번씩 <b>Day 1·4·7</b> 세 번만 합니다. 표에 분홍색으로 표시됩니다. 실온보관이며 치아에 도포하거나 급여합니다.</li>
       <li><b>덴탈필름은 1주 뒤 3일분</b> — Day 8·9·10에만 합니다. 그 전에 미리 붙이지 않습니다.</li>
       <li><b>진통소염제는 식후 30분</b> — 정한 일수(Day 1~5 등)만 활성 칸이 남고, 끝나면 표에서 빠집니다.</li>
+      <li><b>수술 후 3일은 식사·대소변도</b> — 1주차 표 왼쪽 두 칸에 Day 1~3만 체크 칸이 있습니다. 잘 먹고 잘 보는지 한눈에 남겨 두세요.</li>
     </ul>
     <div class="callout warn">
       <b>빠뜨린 날은 두 배로 먹이지 마세요.</b> 진통소염제·인터페론 모두 마찬가지입니다. 다음 시간을 그대로 지키고, 걱정되면 카톡 <b>goodpet</b>으로 먼저 물어 주세요. 사람용 진통제·소염제는 절대 먹이지 않습니다.
@@ -377,6 +426,11 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
       photo: 'med-dental-film.webp', alt: '프리미엄 덴탈필름 포장 사진' }
   ];
   var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+  /* Day 1~3 수술 후 컨디션 체크 — 1주차 표에만 들어갑니다 */
+  var EXTRA = [
+    { id: 'meal',   ko: '식사',   short: '식사',   role: '수술 후 3일 · 식사 여부',   sched: 'postop3' },
+    { id: 'toilet', ko: '대소변', short: '대소변', role: '수술 후 3일 · 대소변 여부', sched: 'postop3' }
+  ];
   var WEEKS = [
     { n: '1주차',           from: 1,  to: 7  },
     { n: '2주차',           from: 8,  to: 14 },
@@ -420,6 +474,7 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
       case 'daily': return true;
       case 'every3': return day === 1 || day === 4 || day === 7;
       case 'film': return day >= 8 && day <= 10;
+      case 'postop3': return day <= 3;
       default: return false;
     }
   }
@@ -428,7 +483,16 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     if (it.sched === 'daily') return 'Day 1~30 · ' + (it.dose || '하루 1회');
     if (it.sched === 'every3') return '3일에 1번 · 총 3회 (Day 1·4·7)';
     if (it.sched === 'film') return 'Day 8·9·10';
+    if (it.sched === 'postop3') return 'Day 1~3';
     return '';
+  }
+  /* 주차마다 그 주에 실제로 하는 약만 열로 남깁니다 — 1주차에 끝나는 약은 2주차부터 열이 사라집니다 */
+  function weekCols(w) {
+    var list = (w.from <= 3) ? EXTRA.slice() : [];
+    enabled().forEach(function (it) {
+      for (var d = w.from; d <= w.to; d++) { if (isActive(it, d)) { list.push(it); break; } }
+    });
+    return list;
   }
   function enabled() { return ITEMS.filter(function (it) { return state.on[it.id]; }); }
 
@@ -486,14 +550,14 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
   }
 
   function renderTable() {
-    var list = enabled();
-    var cols = '<col class="d">' + list.map(function () { return '<col>'; }).join('');
-    var hrow = '<tr class="c30-hrow"><th class="d">날짜</th>' + list.map(function (it) {
-      return '<th class="ih' + (it.tone ? ' ' + it.tone : '') + '" title="' + it.ko + ' · ' + it.role + '">' + it.short + '</th>';
-    }).join('') + '</tr>';
-
     var todayIso = dateOf(new Date());
     $('#weeks').innerHTML = WEEKS.map(function (w) {
+      var list = weekCols(w);
+      var cols = '<col class="d">' + list.map(function () { return '<col>'; }).join('');
+      var hrow = '<tr class="c30-hrow"><th class="d"><span class="wk-web">날짜</span>' +
+        '<span class="wk-print"><b>' + w.n + '</b><span>Day ' + w.from + '–' + w.to + '</span></span></th>' + list.map(function (it) {
+        return '<th class="ih' + (it.tone ? ' ' + it.tone : '') + '" title="' + it.ko + ' · ' + it.role + '">' + it.short + '</th>';
+      }).join('') + '</tr>';
       var a = dayDate(w.from), b = dayDate(w.to);
       var range = 'Day ' + w.from + '–' + w.to +
         (a && b ? ' · ' + md(a) + '(' + WEEK[a.getDay()] + ')~' + md(b) + '(' + WEEK[b.getDay()] + ')' : '');
@@ -577,14 +641,16 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
 
   function renderProgress() {
     var total = 0, done = 0;
-    var list = enabled();
-    for (var d = 1; d <= 30; d++) {
-      list.forEach(function (it) {
-        if (!isActive(it, d)) return;
-        total++;
-        if (state.checks['d' + d + '-' + it.id]) done++;
-      });
-    }
+    WEEKS.forEach(function (w) {
+      var list = weekCols(w);
+      for (var d = w.from; d <= w.to; d++) {
+        list.forEach(function (it) {
+          if (!isActive(it, d)) return;
+          total++;
+          if (state.checks['d' + d + '-' + it.id]) done++;
+        });
+      }
+    });
     $('#doneCnt').textContent = done;
     $('#dueCnt').textContent = total;
     $('#bar').style.width = (total ? Math.round(done / total * 100) : 0) + '%';
