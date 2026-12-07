@@ -64,7 +64,9 @@
 .c30-legend i{width:10px;height:10px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.1)}
 .c30-legend .k-int{background:#fdeef4;border-color:#f7d3e2}
 .c30-legend .k-film{background:#fff7ea;border-color:#f3e3c6}
-.c30-legend .k-on{background:var(--brand);border-color:var(--brand)}
+.c30-legend .k-on{background:#0fa27c;border-color:#0fa27c}
+.c30-legend .k-off{background:#fff;border:1.5px dashed #b6ccd9}
+.c30-legend .k-day{background:#e4f7ef;border-color:#bce6d8;color:#0b6b57}
 
 /* 표 · 1주일 단위 네 묶음 */
 .c30-wrap{overflow:visible;margin-top:2px}
@@ -101,15 +103,53 @@ table.c30 tbody tr.today th{background:var(--soft);color:var(--brand-d)}
 table.c30 tbody tr.today th b{font-size:11px}
 table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:0}
 
-/* 칸 */
-.c30-c{appearance:none;-webkit-appearance:none;display:block;width:100%;max-width:48px;height:34px;margin:0 auto;border:1px solid var(--line);border-radius:8px;background:#fff;color:transparent;font-size:14px;font-weight:900;font-family:inherit;cursor:pointer;padding:0;line-height:32px;-webkit-tap-highlight-color:transparent}
-.c30-c:active{transform:scale(.96)}
-.c30-c.hi{background:#fdeef4;border-color:#f7d3e2}
-.c30-c.film{background:#fff7ea;border-color:#f3e3c6}
-.c30-c.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 2px 6px rgba(47,134,181,.22)}
-.c30-c.hi.on{background:var(--accent);border-color:var(--accent);box-shadow:0 2px 6px rgba(226,86,127,.24)}
-.c30-c.film.on{background:#b47a1e;border-color:#b47a1e}
-.c30-off{display:block;height:34px;line-height:34px;color:#cdd9e0;font-size:12px;text-align:center}
+/* 칸 — 미완료는 점선 빈 칸, 완료는 진한 채움 + 흰 ✓ */
+.c30-c{appearance:none;-webkit-appearance:none;position:relative;display:block;width:100%;max-width:48px;height:34px;margin:0 auto;border:1.6px dashed #b6ccd9;border-radius:8px;background:#f8fbfd;color:transparent;font-size:15px;font-weight:900;font-family:inherit;cursor:pointer;padding:0;line-height:32px;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s,box-shadow .12s,transform .08s}
+.c30-c::before{content:"–";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#c6d6e0;font-size:12px;font-weight:700;line-height:1;pointer-events:none}
+.c30-c:active{transform:scale(.94)}
+.c30-c.hi{background:#fff6fa;border-color:#efb9cd}
+.c30-c.film{background:#fffaf0;border-color:#e8cf9f}
+.c30-c.on{background:linear-gradient(180deg,#18b58c,#0c8c6b);border:1.6px solid #0c8c6b;color:#fff;box-shadow:0 2px 8px rgba(12,140,107,.34);text-shadow:0 1px 1px rgba(0,0,0,.18);animation:c30pop .22s ease-out}
+.c30-c.on::before{display:none}
+.c30-c.hi.on{background:linear-gradient(180deg,#e2567f,#c33f68);border-color:#c33f68;box-shadow:0 2px 8px rgba(195,63,104,.32)}
+.c30-c.film.on{background:linear-gradient(180deg,#c8912f,#a5741a);border-color:#a5741a;box-shadow:0 2px 8px rgba(165,116,26,.32)}
+@keyframes c30pop{0%{transform:scale(.82)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.c30-off{display:block;height:34px;line-height:34px;color:#d3dfe6;font-size:12px;text-align:center}
+
+/* 하루 완료 배지 · 행 완료 톤 */
+.daydone{display:block;margin:1px 1px 0;padding:0 1px;font-size:7.6px;font-weight:900;font-style:normal;line-height:1.25;letter-spacing:-.02em;color:#fff;background:#0fa27c;border-radius:4px;white-space:nowrap;overflow:hidden;box-shadow:0 1px 3px rgba(15,162,124,.28)}
+table.c30 tbody tr.done td{background:#f2fbf7}
+table.c30 tbody tr.done th{background:#e4f7ef;color:#0b6b57}
+table.c30 tbody tr.done th b{color:#0b6b57}
+table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
+
+/* 진행률 · 자동 저장 */
+.c30-status{margin:8px 0 0;padding:9px 12px 11px;border:1px solid #c9e9dd;border-radius:14px;background:linear-gradient(180deg,#f4fcf9,#e9f7f2)}
+.c30-status .srow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 7px}
+.c30-status .sline{font-size:12.5px;font-weight:800;color:#45655d;letter-spacing:-.02em;line-height:1.35}
+.c30-status .sline b{font-size:14px;font-weight:900;color:#0a6f59;letter-spacing:-.01em}
+.c30-status .sep{color:#9dbdb3;font-weight:900;margin:0 1px}
+.c30-save{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:900;color:#0b7a60;background:#e2f6ef;border:1px solid #bce6d8;border-radius:999px;padding:3px 9px;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.c30-save::before{content:"";width:6px;height:6px;border-radius:50%;background:#12a37f;flex:0 0 auto}
+.c30-save.is-flash{background:#12a37f;border-color:#12a37f;color:#fff;box-shadow:0 0 0 3px rgba(18,163,127,.16)}
+.c30-save.is-flash::before{background:#fff}
+.c30-save.is-bad{background:#fdecef;border-color:#f3bfca;color:#b32b45}
+.c30-save.is-bad::before{background:#d4455f}
+.c30-ptrack{height:10px;border-radius:999px;background:#d9eee6;overflow:hidden}
+.c30-ptrack i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#25c69c,#0c8c6b);transition:width .35s ease}
+
+/* 약 알림 (.ics) */
+.c30-alarm{margin:9px 0 2px;padding:9px 10px 10px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.c30-alarm .ah{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:0 0 7px}
+.c30-alarm .ah b{font-size:12.5px;font-weight:900;color:var(--brand-d);letter-spacing:-.02em}
+.c30-alarm .ah span{font-size:10.5px;font-weight:700;color:var(--muted)}
+.c30-alarm .times{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.c30-alarm .tm{display:flex;align-items:center;gap:7px;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:5px 8px;cursor:pointer}
+.c30-alarm .tm b{flex:0 0 auto;font-size:11px;font-weight:900;color:var(--ink-soft);letter-spacing:-.02em;white-space:nowrap}
+.c30-alarm .tm input{flex:1 1 auto;min-width:0;width:100%;border:1px solid var(--line);border-radius:7px;background:#fff;padding:4px 5px;font-family:inherit;font-size:12.5px;font-weight:900;color:var(--brand-d)}
+.c30-alarm .btn{width:100%;min-height:46px;margin-top:7px;font-size:13px}
+.c30-alarm .icsinfo{margin:6px 0 0;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.45}
+.c30-alarm .icsinfo b{color:var(--brand-d)}
 
 /* 진행률 · 버튼 */
 .c30-bar{display:flex;align-items:center;gap:9px;margin:11px 0 2px;flex-wrap:wrap}
@@ -173,7 +213,13 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
   .c30-postopc .po-head b{font-size:14px}
   .c30-postopc .po-list li{flex-direction:column;gap:2px;padding:8px 10px}
   .c30-postopc .po-list li>b{flex:none}
-  .c30-tools{grid-template-columns:1fr}
+  .c30-alarm .times{grid-template-columns:1fr}
+  .c30-alarm .tm b{font-size:11.5px}
+  .c30-status .sline{font-size:11.5px}
+  .c30-status .sline b{font-size:13px}
+  .c30-save{font-size:10px;padding:3px 7px}
+  .c30-tools{grid-template-columns:1fr 1fr}
+  .c30-tools .btn{font-size:12px;padding:0 6px}
   #grid-card{padding-left:10px;padding-right:10px}
 }
 
@@ -239,7 +285,12 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
   .nxb{font-size:5.5pt;line-height:1.1;padding:0;margin:.2mm 0 0;border:0;border-radius:0;background:none!important;color:#a8325a!important;font-weight:900;font-style:normal;letter-spacing:0;word-spacing:3pt;white-space:nowrap;overflow:visible}
   .nxb .wb{display:none}
   .nxb .pb{display:inline}
-  .c30-c{display:block;width:8.2mm!important;height:3.9mm!important;line-height:3.7mm!important;margin:0 auto!important;border-radius:.7mm;border:.4pt solid #cfdde7;font-size:6.8pt;box-shadow:none!important;color:transparent!important;text-align:center}
+  .c30-c{display:block;width:8.2mm!important;height:3.9mm!important;line-height:3.7mm!important;margin:0 auto!important;border-radius:.7mm;border:.4pt solid #cfdde7;font-size:6.8pt;box-shadow:none!important;color:transparent!important;text-align:center;background:#fff!important;animation:none!important}
+  .c30-c::before{display:none!important}
+  .daydone{display:none!important}
+  table.c30 tbody tr.done td,table.c30 tbody tr.done th{background:#fff!important}
+  table.c30 tbody tr.done td:nth-child(even){background:#fff!important}
+  .c30-status,.c30-alarm{display:none!important}
   .c30-off{display:block;height:3.9mm!important;line-height:3.7mm!important;font-size:7pt;text-align:center!important}
   .c30-c.on{color:#0f3b52!important}
   .c30-off{color:#c3d2db!important}
@@ -354,10 +405,30 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
       <span class="now" id="sumNow" hidden></span>
     </div>
 
+    <div class="c30-status c30-noprint" id="status">
+      <div class="srow">
+        <span class="sline" id="stLine">오늘(Day 1) <b>0/0</b> 완료 <span class="sep">·</span> 전체 <b>0%</b> (0/0)</span>
+        <span class="c30-save" id="saveBadge" role="status" aria-live="polite">자동 저장됨</span>
+      </div>
+      <div class="c30-ptrack" id="pTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pbar"></i></div>
+    </div>
+
+    <div class="c30-alarm c30-noprint" id="alarm">
+      <div class="ah"><b>📅 내 캘린더에 약 알림 넣기</b><span>무료 · 폰 캘린더에 그대로 들어갑니다</span></div>
+      <div class="times">
+        <label class="tm"><b>💊 약 먹을 시간</b><input type="time" id="tMed" value="09:00" step="300" aria-label="약 먹을 시간"></label>
+        <label class="tm"><b>🪥 약 바를 시간</b><input type="time" id="tApply" value="21:00" step="300" aria-label="약 바를 시간"></label>
+      </div>
+      <button class="btn solid" id="icsBtn" type="button">📅 약 알림 파일 받기 (.ics)</button>
+      <p class="icsinfo" id="icsInfo">처치일과 처방에 맞춰 알림을 만듭니다.</p>
+    </div>
+
     <div class="c30-legend">
+      <span><i class="k-off"></i>아직 안 함</span>
+      <span><i class="k-on"></i>완료한 칸</span>
+      <span><i class="k-day"></i>하루 다 함</span>
       <span><i class="k-int"></i>인터페론 먹이는 날</span>
       <span><i class="k-film"></i>덴탈필름 1주 뒤 3일</span>
-      <span><i class="k-on"></i>체크한 칸</span>
     </div>
 
     <h3 class="c30-title" id="gridTitle">30일 복약·홈케어 체크표<small id="gridSub"></small></h3>
@@ -367,16 +438,16 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     </div>
     <p class="c30-note-print">✓ = 한 날 · 색 칸 = 반드시 하는 날 · 빠뜨렸을 때는 두 배로 먹이지 말고 병원(카톡 goodpet)에 먼저 물어 주세요.</p>
 
-    <div class="c30-bar">
-      <span class="cnt"><b id="doneCnt">0</b> / <span id="dueCnt">0</span> <small>칸 체크</small></span>
-      <div class="track"><i id="bar"></i></div>
-      <button class="btn ghost" id="reset" type="button">체크 지우기</button>
+    <div class="c30-bar c30-noprint">
+      <button class="btn ghost" id="reset" type="button">🗑 체크 지우기</button>
     </div>
     <div class="c30-tools c30-noprint">
-      <button class="btn solid" id="printBtn" type="button">🖨 A4 1장 인쇄 / PDF 저장</button>
+      <button class="btn solid" id="printBtn" type="button">🖨 A4 1장 인쇄</button>
       <a class="btn ghost" id="goMsg" href="#msgcard" style="display:flex;align-items:center;justify-content:center">💬 보호자 카톡 안내</a>
+      <button class="btn ghost" id="shareLink" type="button">🔗 기록 링크 복사</button>
+      <button class="btn ghost" id="shareText" type="button">📋 기록 요약 복사</button>
     </div>
-    <p class="note c30-noprint">표의 칸을 누르면 <b>✓</b>가 찍히고 이 폰에 저장됩니다. 인쇄는 A4 세로 한 장에 맞춰져 있어 냉장고에 붙여 두고 펜으로 체크해도 됩니다.</p>
+    <p class="note c30-noprint">표의 칸을 누르면 <b>✓</b>가 찍히고 이 폰에 바로 저장됩니다. <b>기록 링크</b>를 보내면 가족 폰에서도 같은 체크표가 열리고, 병원 상담 때 그대로 보여줄 수 있습니다. 인쇄는 A4 세로 한 장이라 냉장고에 붙여 두고 펜으로 체크해도 됩니다.</p>
   </section>
 
   <div id="msgcard"></div>
@@ -473,6 +544,8 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     days: 5,
     next: '',
     nx: null,
+    tMed: '09:00',
+    tApply: '21:00',
     on: { med: true, oralis: true, balance: true, paste: true, ifn: true, film: true },
     checks: {}
   };
@@ -481,7 +554,7 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function pad(n) { return ('0' + n).slice(-2); }
   function storeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
-  function storeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function storeSet(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
 
   function dateOf(d) {
     if (!(d instanceof Date) || isNaN(d.getTime())) return '';
@@ -589,6 +662,46 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
   }
   function enabled() { return ITEMS.filter(function (it) { return state.on[it.id]; }); }
 
+  /* 그날 실제로 해야 하는 항목 — 수술 후 3일은 식사·대소변도 포함 */
+  function itemsForDay(d) {
+    var list = (d <= 3) ? EXTRA.slice() : [];
+    enabled().forEach(function (it) { if (isActive(it, d)) list.push(it); });
+    return list;
+  }
+  function dayStats(d) {
+    var list = itemsForDay(d), done = 0;
+    list.forEach(function (it) { if (state.checks['d' + d + '-' + it.id]) done++; });
+    return { due: list.length, done: done };
+  }
+  function allStats() {
+    var total = 0, done = 0;
+    for (var d = 1; d <= 30; d++) { var s = dayStats(d); total += s.due; done += s.done; }
+    return { total: total, done: done, pct: total ? Math.round(done / total * 100) : 0 };
+  }
+  function ngTime(v) { return /^([01]\d|2[0-3]):[0-5]\d$/.test(String(v || '')); }
+  function timeOr(v, dflt) { return ngTime(v) ? String(v) : dflt; }
+
+  /* 저장 상태 배지 — 체크할 때마다 "방금 저장됨 ✓"로 반짝 */
+  var saveTimer = null;
+  function markSaved(ok) {
+    var el = $('#saveBadge');
+    if (!el) return;
+    clearTimeout(saveTimer);
+    if (ok === false) {
+      el.classList.remove('is-flash');
+      el.classList.add('is-bad');
+      el.textContent = '저장 안 됨 — 브라우저 설정 확인';
+      return;
+    }
+    el.classList.remove('is-bad');
+    el.classList.add('is-flash');
+    el.textContent = '방금 저장됨 ✓';
+    saveTimer = setTimeout(function () {
+      el.classList.remove('is-flash');
+      el.textContent = '자동 저장됨';
+    }, 1800);
+  }
+
   /* ---------- 저장 ---------- */
   function loadCfg() {
     var raw = storeGet(CFG_KEY);
@@ -599,6 +712,8 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
         if (typeof o.pet === 'string') state.pet = o.pet;
         if (typeof o.date === 'string') state.date = o.date;
         if (typeof o.next === 'string') state.next = o.next;
+        if (ngTime(o.tMed)) state.tMed = o.tMed;
+        if (ngTime(o.tApply)) state.tApply = o.tApply;
         if (o.days) state.days = Math.min(14, Math.max(3, parseInt(o.days, 10) || 5));
         if (o.on && typeof o.on === 'object') {
           ITEMS.forEach(function (it) {
@@ -608,8 +723,10 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
       }
     } catch (e) {}
   }
-  function saveCfg() {
-    storeSet(CFG_KEY, JSON.stringify({ pet: state.pet, date: state.date, days: state.days, next: state.next, on: state.on }));
+  function saveCfg(silent) {
+    var ok = storeSet(CFG_KEY, JSON.stringify({ pet: state.pet, date: state.date, days: state.days, next: state.next, tMed: state.tMed, tApply: state.tApply, on: state.on }));
+    if (!silent) markSaved(ok);
+    return ok;
   }
   function loadChecks() {
     var raw = storeGet(keyFor(state.pet, state.date));
@@ -618,8 +735,8 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     state.checks = (o && typeof o === 'object') ? o : {};
   }
   function saveChecks() {
-    if (!state.date) return;
-    storeSet(keyFor(state.pet, state.date), JSON.stringify(state.checks));
+    if (!state.date) return false;
+    return storeSet(keyFor(state.pet, state.date), JSON.stringify(state.checks));
   }
 
   /* ---------- 그리기 ---------- */
@@ -660,13 +777,17 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
       for (var d = w.from; d <= w.to; d++) {
         var dt = dayDate(d);
         var iso = dt ? dateOf(dt) : '';
+        var ds = dayStats(d);
+        var dayDone = ds.due > 0 && ds.done === ds.due;
         var cls = [];
         if (d === w.to) cls.push('end');
         if (iso && iso === todayIso) cls.push('today');
         if (d === nxDay) cls.push('nx');
+        if (dayDone) cls.push('done');
         rows += '<tr' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') + ' data-day="' + d + '">';
         rows += '<th><b>Day ' + d + '</b><span>' + (dt ? md(dt) + ' ' + WEEK[dt.getDay()] : '–') + '</span>' +
-          (d === nxDay ? '<i class="nxb" title="다음 예약 ' + state.nx.text + '"><span class="wb">🏥 ' + (state.nx.time || '예약') + '</span><span class="pb">' + state.nx.badge + '</span></i>' : '') + '</th>';
+          (d === nxDay ? '<i class="nxb" title="다음 예약 ' + state.nx.text + '"><span class="wb">🏥 ' + (state.nx.time || '예약') + '</span><span class="pb">' + state.nx.badge + '</span></i>' : '') +
+          (dayDone ? '<i class="daydone">✓ 완료</i>' : '') + '</th>';
         list.forEach(function (it) {
           if (!isActive(it, d)) {
             rows += '<td><span class="c30-off" aria-hidden="true">·</span></td>';
@@ -743,20 +864,46 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
   }
 
   function renderProgress() {
-    var total = 0, done = 0;
-    WEEKS.forEach(function (w) {
-      var list = weekCols(w);
-      for (var d = w.from; d <= w.to; d++) {
-        list.forEach(function (it) {
-          if (!isActive(it, d)) return;
-          total++;
-          if (state.checks['d' + d + '-' + it.id]) done++;
-        });
+    var a = allStats();
+    var t = todayDay();
+    var s = t ? dayStats(t) : { due: 0, done: 0 };
+    var line = $('#stLine');
+    if (line) {
+      if (!state.date) {
+        line.innerHTML = '처치일을 넣으면 오늘 진행률이 보입니다 <span class="sep">·</span> 전체 <b>0%</b> (0/0)';
+      } else if (!t) {
+        line.innerHTML = '오늘은 기간 밖 <span class="sep">·</span> 전체 <b>' + a.pct + '%</b> (' + a.done + '/' + a.total + ')';
+      } else {
+        line.innerHTML = '오늘(Day ' + t + ') <b>' + s.done + '/' + s.due + '</b> 완료 <span class="sep">·</span> 전체 <b>' + a.pct + '%</b> (' + a.done + '/' + a.total + ')';
       }
-    });
-    $('#doneCnt').textContent = done;
-    $('#dueCnt').textContent = total;
-    $('#bar').style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+    }
+    var bar = $('#pbar');
+    if (bar) bar.style.width = a.pct + '%';
+    var tr = $('#pTrack');
+    if (tr) tr.setAttribute('aria-valuenow', String(a.pct));
+    updateIcsInfo();
+  }
+
+  /* 체크할 때마다 그 날짜 줄의 ✓ 완료 배지·행 색만 다시 칩니다 (표 전체를 다시 그리지 않아 스크롤이 튀지 않습니다) */
+  function updateDayRow(d) {
+    var row = $('#weeks tr[data-day="' + d + '"]');
+    if (!row) return;
+    var s = dayStats(d);
+    var all = s.due > 0 && s.done === s.due;
+    row.classList.toggle('done', all);
+    var th = row.querySelector('th');
+    if (!th) return;
+    var b = th.querySelector('.daydone');
+    if (all) {
+      if (!b) {
+        b = document.createElement('i');
+        b.className = 'daydone';
+        b.textContent = '✓ 완료';
+        th.appendChild(b);
+      }
+    } else if (b) {
+      b.parentNode.removeChild(b);
+    }
   }
 
   function render() {
@@ -775,8 +922,11 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     if (state.checks[k]) delete state.checks[k]; else state.checks[k] = 1;
     b.classList.toggle('on', !!state.checks[k]);
     b.setAttribute('aria-pressed', state.checks[k] ? 'true' : 'false');
-    saveChecks();
+    var ok = saveChecks();
+    var d = parseInt(String(k).replace(/^d/, '').split('-')[0], 10);
+    updateDayRow(d);
     renderProgress();
+    markSaved(ok);
     kit && kit.refresh();
   });
 
@@ -784,8 +934,9 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     if (!state.checks || !Object.keys(state.checks).length) { G.toast('지울 체크가 없습니다'); return; }
     if (!window.confirm('이 아이의 체크 표시를 모두 지울까요? 되돌릴 수 없습니다.')) return;
     state.checks = {};
-    saveChecks();
+    var ok = saveChecks();
     render();
+    markSaved(ok);
     G.toast('체크를 지웠습니다');
   });
 
@@ -797,6 +948,8 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     state.days = Math.min(14, Math.max(3, parseInt($('#days').value, 10) || 5));
     state.next = ($('#next').value || '').trim();
     state.nx = parseNext(state.next);
+    state.tMed = timeOr($('#tMed') && $('#tMed').value, '09:00');
+    state.tApply = timeOr($('#tApply') && $('#tApply').value, '21:00');
   }
   var petTimer = null;
   $('#pet').addEventListener('input', function () {
@@ -821,6 +974,13 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
   });
   $('#days').addEventListener('change', function () {
     syncFromInputs(); saveCfg(); render();
+  });
+  ['tMed', 'tApply'].forEach(function (id) {
+    var el = $('#' + id);
+    if (!el) return;
+    el.addEventListener('change', function () {
+      syncFromInputs(); markSaved(saveCfg(true)); renderProgress();
+    });
   });
   $('#toToday').addEventListener('click', function () {
     $('#date').value = dateOf(new Date());
@@ -850,6 +1010,223 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     G.copy(linkFor()).then(function (ok) {
       G.toast(ok ? '아이 링크를 복사했습니다 — 그대로 붙여넣어 보내세요' : '복사하지 못했습니다. 주소창의 주소를 복사해 주세요');
     });
+  });
+
+  /* ---------- 체크 기록 백업 · 가족 공유 ---------- */
+  function recordUrl() {
+    var keys = Object.keys(state.checks).filter(function (k) { return state.checks[k]; });
+    var u = linkFor();
+    if (keys.length) u += '#r=' + encodeURIComponent(keys.join('~'));
+    return u;
+  }
+  function recordSummary() {
+    var pet = state.pet || '우리 아이';
+    var a = allStats(), t = todayDay();
+    var L = ['🐾 ' + pet + ' 30일 복약·홈케어 기록'];
+    var d1 = dayDate(1), d30 = dayDate(30);
+    if (state.date) L.push('처치일 ' + state.date + ' (Day 1)' + (d1 && d30 ? ' · ' + md(d1) + '~' + md(d30) : ''));
+    if (t) { var s = dayStats(t); L.push('오늘 Day ' + t + ' · ' + s.done + '/' + s.due + ' 완료 · 전체 ' + a.pct + '% (' + a.done + '/' + a.total + ')'); }
+    else L.push('전체 ' + a.pct + '% (' + a.done + '/' + a.total + ')');
+    if (state.nx) L.push('다음 예약 ' + state.nx.text);
+    L.push('');
+    var any = false;
+    for (var d = 1; d <= 30; d++) {
+      var ds = dayStats(d);
+      if (!ds.done) continue;
+      any = true;
+      var yes = [], no = [];
+      itemsForDay(d).forEach(function (it) {
+        (state.checks['d' + d + '-' + it.id] ? yes : no).push(it.ko);
+      });
+      L.push('Day ' + d + ': ' + yes.join(', ') + ' ✓' + (no.length ? ' / 아직 ' + no.join(', ') : ''));
+    }
+    if (!any) L.push('아직 체크한 칸이 없습니다.');
+    L.push('', '기록 링크: ' + recordUrl(), '굿모닝펫동물병원 유희진 진심경영멘토');
+    return L.join('\n');
+  }
+  $('#shareLink').addEventListener('click', function () {
+    G.copy(recordUrl()).then(function (ok) {
+      G.toast(ok ? '기록 링크를 복사했습니다 — 가족 폰에서 같은 체크표가 열립니다' : '복사하지 못했습니다. 주소창의 주소를 복사해 주세요');
+    });
+  });
+  $('#shareText').addEventListener('click', function () {
+    G.copy(recordSummary()).then(function (ok) {
+      G.toast(ok ? '기록 요약을 복사했습니다 — 가족이나 병원에 붙여넣어 보내세요' : '복사하지 못했습니다. 다시 한 번 눌러 주세요');
+    });
+  });
+  /* 가족이 보낸 기록 링크(#r=) — 이 폰 기록에 합칩니다 */
+  function applyHashRecord() {
+    var m = String(window.location.hash || '').match(/^#r=(.+)$/);
+    if (!m) return;
+    var raw = '';
+    try { raw = decodeURIComponent(m[1]); } catch (e) { raw = ''; }
+    var add = 0;
+    raw.split('~').forEach(function (k) {
+      if (/^d(?:[1-9]|[12]\d|30)-[a-z]+$/.test(k) && !state.checks[k]) { state.checks[k] = 1; add++; }
+    });
+    if (add) saveChecks();
+    try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+    if (add) G.toast('가족이 보낸 체크 기록 ' + add + '칸을 불러왔습니다');
+  }
+
+  /* ---------- 내 캘린더 약 알림 (.ics · 이 폰에서 바로 생성, 서버 없음) ---------- */
+  function icsPad(n) { return ('0' + n).slice(-2); }
+  function icsStamp() { return new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
+  function icsFmt(dt) {
+    return dt.getFullYear() + icsPad(dt.getMonth() + 1) + icsPad(dt.getDate()) + 'T' + icsPad(dt.getHours()) + icsPad(dt.getMinutes()) + '00';
+  }
+  function icsEsc(s) {
+    return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  }
+  function icsBytes(ch) { var c = ch.codePointAt(0); return c < 0x80 ? 1 : c < 0x800 ? 2 : c < 0x10000 ? 3 : 4; }
+  function icsFold(line) {
+    var out = [], cur = '', n = 0;
+    Array.from(line).forEach(function (ch) {
+      var b = icsBytes(ch);
+      if (n + b > 75) { out.push(cur); cur = ' ' + ch; n = 1 + b; }
+      else { cur += ch; n += b; }
+    });
+    out.push(cur);
+    return out.join('\r\n');
+  }
+  function icsEvent(uid, dt, time, mins, summary, desc, alarms, stamp) {
+    if (!dt || isNaN(dt.getTime())) return [];
+    var hh = parseInt(String(time).slice(0, 2), 10), mm = parseInt(String(time).slice(3, 5), 10);
+    var s = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate(), hh, mm);
+    if (isNaN(s.getTime())) return [];
+    var e = new Date(s.getTime() + (mins || 15) * 60000);
+    var L = ['BEGIN:VEVENT',
+      'UID:' + uid + '@t01051327575-bit.github.io',
+      'DTSTAMP:' + (stamp || icsStamp()),
+      'DTSTART;TZID=Asia/Seoul:' + icsFmt(s),
+      'DTEND;TZID=Asia/Seoul:' + icsFmt(e),
+      'SUMMARY:' + icsEsc(summary)];
+    if (desc) L.push('DESCRIPTION:' + icsEsc(desc));
+    L.push('STATUS:CONFIRMED', 'TRANSP:TRANSPARENT');
+    (alarms && alarms.length ? alarms : ['PT0M']).forEach(function (tr) {
+      L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:' + tr, 'DESCRIPTION:' + icsEsc(summary), 'END:VALARM');
+    });
+    L.push('END:VEVENT');
+    return L;
+  }
+  function icsPlan() {
+    var pet = state.pet || '우리 아이';
+    var ev = [], stamp = icsStamp();
+    var d1 = dayDate(1);
+    if (!d1) return { ev: ev, takes: 0, applies: 0, appt: 0 };
+    var tMed = timeOr(state.tMed, '09:00'), tApp = timeOr(state.tApply, '21:00');
+    var link = linkFor();
+    var tail = '빠뜨린 날은 두 배로 먹이지 말고 카톡 goodpet에 먼저 물어 주세요. 체크표: ' + link;
+    var takes = 0, applies = 0, appt = 0;
+    var i, d, dt;
+
+    /* 💊 먹는 시간 — 진통소염제 Day 1~복용일수 */
+    if (state.on.med) {
+      for (d = 1; d <= state.days; d++) {
+        dt = dayDate(d);
+        ev = ev.concat(icsEvent('care30-' + state.date + '-d' + d + '-med', dt, tMed, 15,
+          '💊 진통소염제 (식후 30분) — ' + pet,
+          'Day ' + d + ' · 식후 30분에 급여합니다. ' + tail, null, stamp));
+        takes++;
+      }
+    }
+    /* 💊 먹는 시간 — 오랄리스·밸런스 매일 1캡슐 */
+    var caps = [];
+    if (state.on.oralis) caps.push('오랄리스');
+    if (state.on.balance) caps.push('밸런스');
+    if (caps.length) {
+      var capName = caps.join('·');
+      for (d = 1; d <= 30; d++) {
+        dt = dayDate(d);
+        ev = ev.concat(icsEvent('care30-' + state.date + '-d' + d + '-caps', dt, tMed, 15,
+          '💊 ' + capName + ' 하루 1캡슐 — ' + pet,
+          'Day ' + d + ' · 하루 1캡슐. ' + tail, null, stamp));
+        takes++;
+      }
+    }
+    /* 🪥 바르는 시간 — 치약 매일 1회 */
+    if (state.on.paste) {
+      for (d = 1; d <= 30; d++) {
+        dt = dayDate(d);
+        ev = ev.concat(icsEvent('care30-' + state.date + '-d' + d + '-paste', dt, tApp, 15,
+          '🪥 치약(덴탈벡스·파로돈겔) 바르기 — ' + pet,
+          'Day ' + d + ' · 하루 1회 양치 후 발라 줍니다. ' + tail, null, stamp));
+        applies++;
+      }
+    }
+    /* 🪥 바르는 시간 — 인터페론 Day 1·4·7 */
+    if (state.on.ifn) {
+      [1, 4, 7].forEach(function (day, n) {
+        dt = dayDate(day);
+        ev = ev.concat(icsEvent('care30-' + state.date + '-d' + day + '-ifn', dt, tApp, 15,
+          '💉 인터페론 도포·급여 (' + (n + 1) + '/3) — ' + pet,
+          'Day ' + day + ' · 인터페론 총 3회 중 ' + (n + 1) + '번째입니다. 실온보관. ' + tail, null, stamp));
+        applies++;
+      });
+    }
+    /* 🪥 바르는 시간 — 덴탈필름 Day 8·9·10 */
+    if (state.on.film) {
+      [8, 9, 10].forEach(function (day, n) {
+        dt = dayDate(day);
+        ev = ev.concat(icsEvent('care30-' + state.date + '-d' + day + '-film', dt, tApp, 15,
+          '✨ 덴탈필름 붙이는 날 (' + (n + 1) + '/3) — ' + pet,
+          'Day ' + day + ' · 1주 뒤 3일분 중 ' + (n + 1) + '일째입니다. ' + tail, null, stamp));
+        applies++;
+      });
+    }
+    /* 🏥 다음 예약 — 1일 전 + 2시간 전 알림 */
+    if (state.nx) {
+      var nd = new Date(state.nx.date + 'T00:00:00');
+      var nt = state.nx.time || '09:00';
+      ev = ev.concat(icsEvent('care30-' + state.date + '-nextappt', nd, nt, 30,
+        '🏥 굿모닝펫동물병원 다음 예약 (' + pet + ')',
+        '다음 예약 ' + state.nx.text + (state.nx.time ? '' : ' (시간 미정)') + ' · ' + link,
+        ['-P1D', '-PT2H'], stamp));
+      appt++;
+    }
+    return { ev: ev, takes: takes, applies: applies, appt: appt };
+  }
+  function buildIcs() {
+    var plan = icsPlan();
+    if (!plan.ev.length) return null;
+    var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Goodmorningpet//CARE30//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'X-WR-CALNAME:' + icsEsc((state.pet || '우리 아이') + ' 30일 약 알림'), 'X-WR-TIMEZONE:Asia/Seoul',
+      'BEGIN:VTIMEZONE', 'TZID:Asia/Seoul', 'BEGIN:STANDARD', 'DTSTART:19700101T000000',
+      'TZOFFSETFROM:+0900', 'TZOFFSETTO:+0900', 'TZNAME:KST', 'END:STANDARD', 'END:VTIMEZONE'];
+    plan.ev.forEach(function (e) { L = L.concat(e); });
+    L.push('END:VCALENDAR');
+    return L.map(icsFold).join('\r\n') + '\r\n';
+  }
+  function updateIcsInfo() {
+    var el = $('#icsInfo');
+    if (!el) return;
+    if (!state.date) { el.innerHTML = '처치일을 넣으면 그 날짜에 맞춰 알림을 만듭니다.'; return; }
+    var plan = icsPlan();
+    var total = plan.takes + plan.applies + plan.appt;
+    el.innerHTML = '💊 먹는 알림 <b>' + plan.takes + '</b>개 · 🪥 바르는 알림 <b>' + plan.applies + '</b>개' +
+      (plan.appt ? ' · 🏥 예약 <b>1</b>개' : '') + ' — 모두 <b>' + total + '</b>개 · ' +
+      timeOr(state.tMed, '09:00') + ' / ' + timeOr(state.tApply, '21:00');
+  }
+  $('#icsBtn').addEventListener('click', function () {
+    var plan = icsPlan();
+    var text = buildIcs();
+    if (!text || !plan.ev.length) { G.toast('알림으로 넣을 일정이 없습니다 — 처치일과 약을 확인해 주세요'); return; }
+    var name = (state.pet || '우리아이').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '') + '_30일_약알림.ics';
+    try {
+      var blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 1600);
+      var n = plan.ev.filter(function (l) { return l === 'BEGIN:VEVENT'; }).length;
+      G.toast(n + '개 알림을 담았습니다 — 내려받은 .ics를 캘린더에서 열어 주세요');
+    } catch (e) {
+      G.toast('파일을 만들지 못했습니다. 다른 브라우저에서 다시 시도해 주세요');
+    }
   });
 
   /* ---------- 카톡 안내 ---------- */
@@ -921,6 +1298,8 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     $('#date').value = state.date;
     $('#days').value = String(state.days);
     $('#next').value = state.next;
+    if ($('#tMed')) $('#tMed').value = timeOr(state.tMed, '09:00');
+    if ($('#tApply')) $('#tApply').value = timeOr(state.tApply, '21:00');
 
     /* 주소로 들어온 값 (?pet=&date=&days=&next=) — 링크로 받은 값이 먼저입니다 */
     try {
@@ -936,8 +1315,9 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     } catch (e) {}
 
     syncFromInputs();
-    saveCfg();
+    saveCfg(true);
     loadChecks();
+    applyHashRecord();
     render();
   }
 
