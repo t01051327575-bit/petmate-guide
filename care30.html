@@ -143,11 +143,11 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
 .c30-alarm .ah{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:0 0 7px}
 .c30-alarm .ah b{font-size:12.5px;font-weight:900;color:var(--brand-d);letter-spacing:-.02em}
 .c30-alarm .ah span{font-size:10.5px;font-weight:700;color:var(--muted)}
-.c30-alarm .times{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.c30-alarm .times{display:grid;grid-template-columns:1fr;gap:7px}
 .c30-alarm .gnote{margin:0 0 8px;padding:7px 9px;border-radius:10px;background:#fff8e9;border:1px solid #f2ddb2;font-size:11px;font-weight:800;color:#7d5406;line-height:1.5}
 .c30-alarm .gnote b{color:#6b4705}
 .c30-alarm .gnote[hidden]{display:none!important}
-.c30-alarm .gcal{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0 0}
+.c30-alarm .gcal{display:grid;grid-template-columns:1fr;gap:7px;margin:8px 0 0}
 .c30-alarm .gcal .btn{width:100%;min-height:46px;font-size:12.5px;padding:0 6px;text-decoration:none;text-align:center}
 .c30-alarm .gcal .wide{grid-column:1/-1}
 .c30-alarm .gcal a[hidden]{display:none!important}
@@ -434,15 +434,13 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       <div class="ah"><b>📅 내 캘린더에 약 알림 넣기</b><span>무료 · 폰 캘린더에 그대로 들어갑니다</span></div>
       <p class="gnote" id="kakaoNote" hidden>💬 카톡에서는 <b>.ics 파일이 열리지 않습니다.</b> 아래 <b>구글 캘린더</b> 버튼을 눌러 주세요 — 캘린더 앱이 바로 열리고 알림이 그대로 들어갑니다.</p>
       <div class="times">
-        <label class="tm"><b>💊 약 먹을 시간</b><input type="time" id="tMed" value="09:00" step="300" aria-label="약 먹을 시간"></label>
-        <label class="tm"><b>🪥 약 바를 시간</b><input type="time" id="tApply" value="21:00" step="300" aria-label="약 바를 시간"></label>
+        <label class="tm"><b>⏰ 약 챙길 시간</b><input type="time" id="tAlarm" value="09:00" step="300" aria-label="약 챙길 시간"></label>
       </div>
       <div class="gcal">
-        <a class="btn solid" id="gcalMed" href="#" target="_blank" rel="noopener">💊 먹는 약 매일 알림</a>
-        <a class="btn solid" id="gcalApply" href="#" target="_blank" rel="noopener">🪥 바르는 약 매일 알림</a>
-        <a class="btn solid wide" id="gcalNext" href="#" target="_blank" rel="noopener" hidden>🏥 다음 예약일 추가</a>
+        <a class="btn solid wide" id="gcalAll" href="#" target="_blank" rel="noopener">📅 매일 약 알림 추가 (30일)</a>
+        <a class="btn ghost wide" id="gcalNext" href="#" target="_blank" rel="noopener" hidden>🏥 다음 예약일 추가</a>
       </div>
-      <p class="ghint">👍 카톡·폰에서 바로 — 누르면 구글 캘린더에 <b>하루 1번 알림</b>으로 들어갑니다</p>
+      <p class="ghint">👍 카톡·폰에서 바로 — 먹는 약·바르는 약을 <b>하루 한 번, 정한 시간에</b> 한꺼번에 알려 줍니다</p>
       <button class="btn ghost" id="icsBtn" type="button">📅 약 알림 파일 받기 (.ics)</button>
       <p class="icsinfo" id="icsInfo">처치일과 처방에 맞춰 알림을 만듭니다.</p>
     </div>
@@ -568,8 +566,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     days: 5,
     next: '',
     nx: null,
-    tMed: '09:00',
-    tApply: '21:00',
+    tAlarm: '09:00',
     on: { med: true, oralis: true, balance: true, paste: true, ifn: true, film: true },
     checks: {}
   };
@@ -736,8 +733,10 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
         if (typeof o.pet === 'string') state.pet = o.pet;
         if (typeof o.date === 'string') state.date = o.date;
         if (typeof o.next === 'string') state.next = o.next;
-        if (ngTime(o.tMed)) state.tMed = o.tMed;
-        if (ngTime(o.tApply)) state.tApply = o.tApply;
+        /* 예전에 먹는/바르는 시간을 따로 저장한 폰은 하나로 합쳐 이어받습니다 */
+        if (ngTime(o.tAlarm)) state.tAlarm = o.tAlarm;
+        else if (ngTime(o.tMed)) state.tAlarm = o.tMed;
+        else if (ngTime(o.tApply)) state.tAlarm = o.tApply;
         if (o.days) state.days = Math.min(14, Math.max(3, parseInt(o.days, 10) || 5));
         if (o.on && typeof o.on === 'object') {
           ITEMS.forEach(function (it) {
@@ -748,7 +747,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     } catch (e) {}
   }
   function saveCfg(silent) {
-    var ok = storeSet(CFG_KEY, JSON.stringify({ pet: state.pet, date: state.date, days: state.days, next: state.next, tMed: state.tMed, tApply: state.tApply, on: state.on }));
+    var ok = storeSet(CFG_KEY, JSON.stringify({ pet: state.pet, date: state.date, days: state.days, next: state.next, tAlarm: state.tAlarm, on: state.on }));
     if (!silent) markSaved(ok);
     return ok;
   }
@@ -973,8 +972,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     state.days = Math.min(14, Math.max(3, parseInt($('#days').value, 10) || 5));
     state.next = ($('#next').value || '').trim();
     state.nx = parseNext(state.next);
-    state.tMed = timeOr($('#tMed') && $('#tMed').value, '09:00');
-    state.tApply = timeOr($('#tApply') && $('#tApply').value, '21:00');
+    state.tAlarm = timeOr($('#tAlarm') && $('#tAlarm').value, '09:00');
   }
   var petTimer = null;
   $('#pet').addEventListener('input', function () {
@@ -1000,7 +998,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   $('#days').addEventListener('change', function () {
     syncFromInputs(); saveCfg(); render();
   });
-  ['tMed', 'tApply'].forEach(function (id) {
+  ['tAlarm'].forEach(function (id) {
     var el = $('#' + id);
     if (!el) return;
     el.addEventListener('change', function () {
@@ -1114,7 +1112,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     out.push(cur);
     return out.join('\r\n');
   }
-  function icsEvent(uid, dt, time, mins, summary, desc, alarms, stamp) {
+  function icsEvent(uid, dt, time, mins, summary, desc, alarms, stamp, rrule) {
     if (!dt || isNaN(dt.getTime())) return [];
     var hh = parseInt(String(time).slice(0, 2), 10), mm = parseInt(String(time).slice(3, 5), 10);
     var s = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate(), hh, mm);
@@ -1127,6 +1125,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       'DTEND;TZID=Asia/Seoul:' + icsFmt(e),
       'SUMMARY:' + icsEsc(summary)];
     if (desc) L.push('DESCRIPTION:' + icsEsc(desc));
+    if (rrule) L.push('RRULE:' + rrule);
     L.push('STATUS:CONFIRMED', 'TRANSP:TRANSPARENT');
     (alarms && alarms.length ? alarms : ['PT0M']).forEach(function (tr) {
       L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:' + tr, 'DESCRIPTION:' + icsEsc(summary), 'END:VALARM');
@@ -1138,68 +1137,21 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     var pet = state.pet || '우리 아이';
     var ev = [], stamp = icsStamp();
     var d1 = dayDate(1);
-    if (!d1) return { ev: ev, takes: 0, applies: 0, appt: 0 };
-    var tMed = timeOr(state.tMed, '09:00'), tApp = timeOr(state.tApply, '21:00');
+    if (!d1) return { ev: ev, items: 0, appt: 0 };
+    var t = timeOr(state.tAlarm, '09:00');
     var link = linkFor();
-    var tail = '빠뜨린 날은 두 배로 먹이지 말고 카톡 goodpet에 먼저 물어 주세요. 체크표: ' + link;
-    var takes = 0, applies = 0, appt = 0;
-    var i, d, dt;
+    var list = alarmItems();
 
-    /* 💊 먹는 시간 — 진통소염제 Day 1~복용일수 */
-    if (state.on.med) {
-      for (d = 1; d <= state.days; d++) {
-        dt = dayDate(d);
-        ev = ev.concat(icsEvent('care30-' + state.date + '-d' + d + '-med', dt, tMed, 15,
-          '💊 진통소염제 (식후 30분) — ' + pet,
-          'Day ' + d + ' · 식후 30분에 급여합니다. ' + tail, null, stamp));
-        takes++;
-      }
-    }
-    /* 💊 먹는 시간 — 오랄리스·밸런스 매일 1캡슐 */
-    var caps = [];
-    if (state.on.oralis) caps.push('오랄리스');
-    if (state.on.balance) caps.push('밸런스');
-    if (caps.length) {
-      var capName = caps.join('·');
-      for (d = 1; d <= 30; d++) {
-        dt = dayDate(d);
-        ev = ev.concat(icsEvent('care30-' + state.date + '-d' + d + '-caps', dt, tMed, 15,
-          '💊 ' + capName + ' 하루 1캡슐 — ' + pet,
-          'Day ' + d + ' · 하루 1캡슐. ' + tail, null, stamp));
-        takes++;
-      }
-    }
-    /* 🪥 바르는 시간 — 치약 매일 1회 */
-    if (state.on.paste) {
-      for (d = 1; d <= 30; d++) {
-        dt = dayDate(d);
-        ev = ev.concat(icsEvent('care30-' + state.date + '-d' + d + '-paste', dt, tApp, 15,
-          '🪥 치약(덴탈벡스·파로돈겔) 바르기 — ' + pet,
-          'Day ' + d + ' · 하루 1회 양치 후 발라 줍니다. ' + tail, null, stamp));
-        applies++;
-      }
-    }
-    /* 🪥 바르는 시간 — 인터페론 Day 1·4·7 */
-    if (state.on.ifn) {
-      [1, 4, 7].forEach(function (day, n) {
-        dt = dayDate(day);
-        ev = ev.concat(icsEvent('care30-' + state.date + '-d' + day + '-ifn', dt, tApp, 15,
-          '💉 인터페론 도포·급여 (' + (n + 1) + '/3) — ' + pet,
-          'Day ' + day + ' · 인터페론 총 3회 중 ' + (n + 1) + '번째입니다. 실온보관. ' + tail, null, stamp));
-        applies++;
-      });
-    }
-    /* 🪥 바르는 시간 — 덴탈필름 Day 8·9·10 */
-    if (state.on.film) {
-      [8, 9, 10].forEach(function (day, n) {
-        dt = dayDate(day);
-        ev = ev.concat(icsEvent('care30-' + state.date + '-d' + day + '-film', dt, tApp, 15,
-          '✨ 덴탈필름 붙이는 날 (' + (n + 1) + '/3) — ' + pet,
-          'Day ' + day + ' · 1주 뒤 3일분 중 ' + (n + 1) + '일째입니다. ' + tail, null, stamp));
-        applies++;
-      });
+    /* ⏰ 하루 한 번 — 먹는 약·바르는 약을 한 알림에 모두 담습니다 */
+    if (list.length) {
+      ev = ev.concat(icsEvent('care30-' + state.date + '-alarm', d1, t, 15,
+        alarmTitle(),
+        '한 번에 챙길 약·홈케어\n' + list.join('\n') +
+        '\n빠뜨린 날은 두 배로 먹이지 말고 카톡 goodpet에 먼저 물어 주세요.\n체크표: ' + link,
+        ['PT0M'], stamp, 'FREQ=DAILY;COUNT=30'));
     }
     /* 🏥 다음 예약 — 1일 전 + 2시간 전 알림 */
+    var appt = 0;
     if (state.nx) {
       var nd = new Date(state.nx.date + 'T00:00:00');
       var nt = state.nx.time || '09:00';
@@ -1209,7 +1161,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
         ['-P1D', '-PT2H'], stamp));
       appt++;
     }
-    return { ev: ev, takes: takes, applies: applies, appt: appt };
+    return { ev: ev, items: list.length, appt: appt };
   }
   function buildIcs() {
     var plan = icsPlan();
@@ -1222,26 +1174,14 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     L.push('END:VCALENDAR');
     return L.map(icsFold).join('\r\n') + '\r\n';
   }
-  function icsCounts() {
-    var takes = 0, applies = 0, appt = 0;
-    if (state.date) {
-      if (state.on.med) takes += Math.min(state.days, 30);
-      if (state.on.oralis || state.on.balance) takes += 30;
-      if (state.on.paste) applies += 30;
-      if (state.on.ifn) applies += 3;
-      if (state.on.film) applies += 3;
-      if (state.nx) appt = 1;
-    }
-    return { takes: takes, applies: applies, appt: appt, total: takes + applies + appt };
-  }
   function updateIcsInfo() {
     var el = $('#icsInfo');
     if (!el) return;
     if (!state.date) { el.innerHTML = '처치일을 넣으면 그 날짜에 맞춰 알림을 만듭니다.'; return; }
-    var c = icsCounts();
-    el.innerHTML = '💊 먹는 알림 <b>' + c.takes + '</b>개 · 🪥 바르는 알림 <b>' + c.applies + '</b>개' +
-      (c.appt ? ' · 🏥 예약 <b>1</b>개' : '') + ' — 모두 <b>' + c.total + '</b>개 · ' +
-      timeOr(state.tMed, '09:00') + ' / ' + timeOr(state.tApply, '21:00');
+    var n = alarmItems().length;
+    if (!n) { el.innerHTML = '처방에 있는 약을 위에서 하나 이상 켜 주세요.'; return; }
+    el.innerHTML = '⏰ <b>' + timeOr(state.tAlarm, '09:00') + '</b> 하루 한 번 · 30일 반복 — 약·홈케어 <b>' + n + '</b>가지를 알림 <b>1</b>개에 담습니다' +
+      (state.nx ? ' · 🏥 예약 <b>1</b>개' : '');
   }
   /* ---------- 구글 캘린더 바로 추가 ----------
      카톡 인앱 브라우저는 blob(.ics) 내려받기를 막습니다. 구글 캘린더 TEMPLATE 링크는
@@ -1270,42 +1210,35 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   function gcalTail() {
     return '빠뜨린 날은 두 배로 먹이지 말고 카톡 goodpet에 먼저 물어 주세요.\n체크표: ' + linkFor();
   }
-  function takePlanText() {
+  /* 한 번에 챙길 약·홈케어 — 먹는 약·바르는 약을 한 목록에 모읍니다 */
+  function alarmItems() {
     var p = [];
-    if (state.on.med) p.push('진통소염제 Day 1~' + state.days + ' · 식후 30분');
+    if (state.on.med) p.push('· 진통소염제 — Day 1~' + state.days + ' · 식후 30분');
     var caps = [];
     if (state.on.oralis) caps.push('오랄리스');
     if (state.on.balance) caps.push('밸런스');
-    if (caps.length) p.push(caps.join('·') + ' 하루 1캡슐 · Day 1~30');
-    return p.join('\n');
+    if (caps.length) p.push('· ' + caps.join('·') + ' — 하루 1캡슐 · Day 1~30');
+    if (state.on.paste) p.push('· 치약(덴탈벡스·파로돈겔) — 하루 1회 · Day 1~30');
+    if (state.on.ifn) p.push('· 인터페론 — Day 1·4·7 총 3회');
+    if (state.on.film) p.push('· 덴탈필름 — Day 8·9·10 · 1주 뒤 3일');
+    return p;
   }
-  function applyPlanText() {
-    var p = [];
-    if (state.on.paste) p.push('치약(덴탈벡스·파로돈겔) 하루 1회 · Day 1~30');
-    if (state.on.ifn) p.push('인터페론 3일에 1번 총 3회 · Day 1·4·7');
-    if (state.on.film) p.push('덴탈필름 1주 뒤 3일 · Day 8·9·10');
-    return p.join('\n');
+  function alarmTitle() {
+    return '💊 [' + (state.pet || '우리 아이') + '] 약·홈케어 챙길 시간';
   }
   function updateGcal() {
     var pet = state.pet || '우리 아이';
-    var take = $('#gcalMed'), app = $('#gcalApply'), nxB = $('#gcalNext');
-    var takeText = takePlanText(), appText = applyPlanText();
+    var all = $('#gcalAll'), nxB = $('#gcalNext');
+    var list = alarmItems();
 
-    if (take) {
-      var u1 = (state.date && takeText) ? gcalUrl({
-        start: gcalStart(1, state.tMed), mins: 10, recur: 'RRULE:FREQ=DAILY;COUNT=30',
-        title: '💊 [' + pet + '] 약 먹을 시간', details: takeText + '\n\n' + gcalTail()
+    if (all) {
+      var u1 = (state.date && list.length) ? gcalUrl({
+        start: gcalStart(1, state.tAlarm), mins: 10, recur: 'RRULE:FREQ=DAILY;COUNT=30',
+        title: alarmTitle(),
+        details: '한 번에 챙길 약·홈케어\n' + list.join('\n') + '\n\n' + gcalTail()
       }) : '';
-      take.href = u1 || '#';
-      take.hidden = !u1;
-    }
-    if (app) {
-      var u2 = (state.date && appText) ? gcalUrl({
-        start: gcalStart(1, state.tApply), mins: 10, recur: 'RRULE:FREQ=DAILY;COUNT=30',
-        title: '🪥 [' + pet + '] 약 바를 시간', details: appText + '\n\n' + gcalTail()
-      }) : '';
-      app.href = u2 || '#';
-      app.hidden = !u2;
+      all.href = u1 || '#';
+      all.hidden = !u1;
     }
     if (nxB) {
       var u3 = '';
@@ -1318,11 +1251,9 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
           details: '다음 예약 ' + state.nx.text + (state.nx.time ? '' : ' (시간 미정)') + '\n' + linkFor()
         });
       }
-      // 다음 예약일이 없으면 버튼 자체를 숨기고, 먹는·바르는 버튼은 나란히 꽉 차게
+      // 다음 예약일이 있을 때만 버튼을 보입니다(없으면 약 알림 버튼 하나만 남습니다)
       nxB.href = u3 || '#';
       nxB.hidden = !u3;
-      var grid = nxB.parentNode;
-      if (grid) grid.classList.toggle('no-next', !u3);
     }
   }
 
@@ -1422,8 +1353,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     $('#date').value = state.date;
     $('#days').value = String(state.days);
     $('#next').value = state.next;
-    if ($('#tMed')) $('#tMed').value = timeOr(state.tMed, '09:00');
-    if ($('#tApply')) $('#tApply').value = timeOr(state.tApply, '21:00');
+    if ($('#tAlarm')) $('#tAlarm').value = timeOr(state.tAlarm, '09:00');
 
     /* 주소로 들어온 값 (?pet=&date=&days=&next=) — 링크로 받은 값이 먼저입니다 */
     try {
