@@ -1180,7 +1180,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     if (!state.date) { el.innerHTML = '처치일을 넣으면 그 날짜에 맞춰 알림을 만듭니다.'; return; }
     var n = alarmItems().length;
     if (!n) { el.innerHTML = '처방에 있는 약을 위에서 하나 이상 켜 주세요.'; return; }
-    el.innerHTML = '⏰ <b>' + timeOr(state.tAlarm, '09:00') + '</b> 하루 한 번 · 30일 반복 — 약·홈케어 <b>' + n + '</b>가지를 알림 <b>1</b>개에 담습니다' +
+    el.innerHTML = '⏰ <b>' + timeOr(state.tAlarm, '09:00') + '</b> 하루 1번 · 30일 반복 · 약·홈케어 <b>' + n + '</b>가지' +
       (state.nx ? ' · 🏥 예약 <b>1</b>개' : '');
   }
   /* ---------- 구글 캘린더 바로 추가 ----------
