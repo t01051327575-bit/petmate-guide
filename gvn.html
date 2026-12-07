@@ -34,14 +34,15 @@
   .page-hero .hero-cta .btn.solid{background:var(--brand);color:#fff;border-color:var(--brand)}
   .page-hero .hero-cta .btn.soft{grid-column:1 / -1;background:rgba(255,255,255,.75);color:var(--brand-d);border-color:var(--badge-line);font-size:12.5px;min-height:42px;padding:9px 12px;box-shadow:none}
 
-  .formgo{display:flex;gap:11px;align-items:flex-start;margin-top:10px;padding:14px;border-radius:16px;text-decoration:none;background:linear-gradient(135deg,var(--soft),var(--soft2));border:1px solid var(--badge-line);box-shadow:0 8px 20px rgba(47,134,181,.10)}
+  .formgo{display:flex;gap:11px;align-items:flex-start;margin-top:10px;padding:15px 16px;border-radius:16px;text-decoration:none;background:linear-gradient(135deg,var(--brand),var(--brand-d));border:1px solid transparent;box-shadow:0 10px 22px rgba(31,111,150,.20)}
   .formgo:active{transform:scale(.99)}
   .formgo .fg-ico{font-size:22px;line-height:1.15;flex:0 0 auto}
   .formgo .fg-body{flex:1 1 auto;min-width:0}
-  .formgo .fg-t{display:block;font-size:15px;font-weight:900;color:var(--brand-d);letter-spacing:-.02em;line-height:1.35}
-  .formgo .fg-pill{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:800;color:var(--brand-d);background:#fff;border:1px solid var(--badge-line);border-radius:999px;padding:1px 7px;vertical-align:2px;letter-spacing:0}
-  .formgo .fg-d{display:block;font-size:12.5px;color:var(--ink-soft);line-height:1.55;margin-top:3px}
-  .formgo .fg-d b{color:var(--brand-d)}
+  .formgo .fg-t{display:block;font-size:15.5px;font-weight:900;color:#fff;letter-spacing:-.02em;line-height:1.35}
+  .formgo .fg-pill{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:800;color:#fff;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.42);border-radius:999px;padding:1px 7px;vertical-align:2px;letter-spacing:0}
+  .formgo .fg-d{display:block;font-size:12.5px;color:rgba(255,255,255,.92);line-height:1.55;margin-top:3px}
+  .formgo .fg-d b{color:#fff}
+  .formgo .fg-arrow{align-self:center;flex:0 0 auto;font-size:22px;font-weight:900;line-height:1;color:rgba(255,255,255,.95)}
 
   .stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
   .stat{background:linear-gradient(160deg,var(--soft),var(--soft2));border:1px solid var(--badge-line);border-radius:14px;padding:12px}
@@ -279,6 +280,7 @@
         <span class="fg-t">진료 신청서 열기<span class="fg-pill">구글 폼 · 새 창</span></span>
         <span class="fg-d">보호자 성함·연락처, 아이 이름·증상, 희망일을 적어 제출하시면 접수됩니다.<br>카톡·문자로 보내실 때는 짧은 주소 <b>is.gd/gmpet_jinryo</b></span>
       </span>
+      <span class="fg-arrow" aria-hidden="true">›</span>
     </a>
 
     <h3>접수 확인 문구 만들기</h3>
