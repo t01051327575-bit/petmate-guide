@@ -625,7 +625,7 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     $('#sumPet').textContent = nameWithI(state.pet) +
       (state.on.med ? ' · 진통소염제 ' + state.days + '일 (식후 30분)' : '') +
       (dailyDoseText(false) ? ' · ' + dailyDoseText(false) : '');
-    $('#sumPer').textContent = dayRangeText();
+    $('#sumPer').textContent = '· ' + dayRangeText();
     var n = todayDay();
     var badge = $('#sumNow');
     if (n) { badge.hidden = false; badge.textContent = '오늘 Day ' + n; badge.setAttribute('role', 'button'); }
