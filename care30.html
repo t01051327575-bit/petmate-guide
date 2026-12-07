@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="굿모닝펫동물병원">
 <meta property="og:title" content="30일 복약·홈케어 체크표 | 굿모닝펫 G-시리즈">
-<meta property="og:description" content="수술·치과 처치 후 한 달. 진통소염제·오랄리스·밸런스·덴탈벡스·인터페론·덴탈필름을 한 표에. 인터페론 3회와 덴탈필름 3일은 색으로 표시됩니다.">
+<meta property="og:description" content="수술·치과 처치 후 한 달. 진통소염제·오랄리스·밸런스·덴탈벡스·파로돈겔·인터페론·덴탈필름을 한 표에. 오랄리스·밸런스는 하루 1캡슐, 인터페론 3회와 덴탈필름 3일은 색으로 표시됩니다.">
 <meta property="og:url" content="https://t01051327575-bit.github.io/petmate-guide/care30.html">
 <meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
 <meta property="og:image:width" content="1200">
@@ -35,9 +35,10 @@
 
 /* 약별 사용 여부 */
 .c30-items{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:2px 0 4px}
-.c30-it{display:flex;gap:8px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 9px 7px;cursor:pointer}
-.c30-it input{flex:0 0 auto;width:18px;height:18px;margin:3px 0 0;accent-color:var(--brand);cursor:pointer}
-.c30-it .tx{flex:1 1 auto;min-width:0}
+.c30-it{display:flex;gap:8px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:7px 9px 7px;cursor:pointer}
+.c30-it input{flex:0 0 auto;width:18px;height:18px;margin:21px 0 0;accent-color:var(--brand);cursor:pointer}
+.c30-it .ph{flex:0 0 auto;width:60px;height:60px;display:block;border-radius:10px;border:1px solid var(--line);background:#fff;object-fit:cover}
+.c30-it .tx{flex:1 1 auto;min-width:0;padding-top:2px}
 .c30-it .hd{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .c30-it .nm{font-size:12.5px;font-weight:900;color:var(--ink);letter-spacing:-.02em;line-height:1.25}
 .c30-it .rl{display:block;font-size:10.5px;color:var(--muted);line-height:1.35;margin-top:1px}
@@ -129,6 +130,8 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
 @media (max-width:420px){
   .c30-set{grid-template-columns:1fr}
   .c30-items{grid-template-columns:1fr}
+  .c30-it .ph{width:64px;height:64px}
+  .c30-it input{margin-top:23px}
   table.c30 col.d{width:46px}
   .c30-title{font-size:14px}
   table.c30 .c30-wkbar th{top:48px;height:24px;padding:0 8px;font-size:10.5px}
@@ -163,8 +166,10 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
   .c30-printhead span{display:block;font-size:8pt;color:#333;margin-top:.5mm;line-height:1.2}
   .c30-printhead em{display:block;font-size:7pt;color:#666;font-style:normal;margin-top:.4mm;line-height:1.2}
   .c30-items{grid-template-columns:repeat(3,1fr)!important;gap:1mm!important;margin:0 0 1.5mm!important}
-  .c30-it{background:none!important;border:.4pt solid #bbb!important;padding:.45mm 1.2mm!important;min-height:0!important;border-radius:1.2mm;opacity:1!important}
+  .c30-it{background:none!important;border:.4pt solid #bbb!important;padding:.6mm 1.2mm!important;min-height:0!important;border-radius:1.2mm;opacity:1!important;gap:1.2mm}
   .c30-it input{display:none}
+  .c30-it .ph{width:8mm!important;height:8mm!important;border-radius:1mm;border:.3pt solid #ddd;background:#fff!important}
+  .c30-it .tx{padding-top:0}
   .c30-it .hd{gap:1mm}
   .c30-it .nm{font-size:7.2pt;line-height:1.15}
   .c30-it .rl{font-size:5.9pt;line-height:1.15;margin-top:.1mm}
@@ -232,7 +237,7 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     </div>
     <h1>한 달은 길어서,<br><span class="em">한 장</span>에 담았습니다</h1>
     <p>아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>인터페론 3회와 덴탈필름 3일은 표에 색으로 표시됩니다.</p>
-    <div class="marks"><span>진통소염제</span><span>오랄리스</span><span>밸런스</span><span>덴탈벡스</span><span>인터페론</span><span>덴탈필름</span></div>
+    <div class="marks"><span>진통소염제</span><span>오랄리스</span><span>밸런스</span><span>덴탈벡스·파로돈겔</span><span>인터페론</span><span>덴탈필름</span></div>
   </header>
 
   <section class="card c30-set-card">
@@ -323,8 +328,9 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
   </section>
 
   <section class="card flat c30-help">
-    <div class="sec-head"><span class="num">4</span><h2>이렇게 쓰세요<small>헷갈리는 세 가지만 남겼습니다</small></h2></div>
+    <div class="sec-head"><span class="num">4</span><h2>이렇게 쓰세요<small>헷갈리는 네 가지만 남겼습니다</small></h2></div>
     <ul class="clean">
+      <li><b>오랄리스·밸런스는 하루 1캡슐</b> — Day 1~30 매일 한 캡슐씩입니다. 둘 다 흰 캡슐이라 비슷하니, <b>밸런스</b> 판 왼쪽 위 <b>빨간 V 표시</b>로 구분해 주세요.</li>
       <li><b>인터페론은 총 3회</b> — 3일에 1번씩 <b>Day 1·4·7</b> 세 번만 합니다. 표에 분홍색으로 표시됩니다. 실온보관이며 치아에 도포하거나 급여합니다.</li>
       <li><b>덴탈필름은 1주 뒤 3일분</b> — Day 8·9·10에만 합니다. 그 전에 미리 붙이지 않습니다.</li>
       <li><b>진통소염제는 식후 30분</b> — 정한 일수(Day 1~5 등)만 활성 칸이 남고, 끝나면 표에서 빠집니다.</li>
@@ -357,12 +363,18 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
   var G = window.G;
 
   var ITEMS = [
-    { id: 'med',      ko: '진통소염제',     short: '진통소염제', role: '수술·치과 처치 후 통증·염증',       sched: 'med' },
-    { id: 'oralis',   ko: '오랄리스',       short: '오랄리스', role: '치과 처치 후 · 치태·구강관리',      sched: 'daily' },
-    { id: 'balance',  ko: '밸런스',         short: '밸런스',   role: '수술 후 · 면역·항산화·장내환경',    sched: 'daily' },
-    { id: 'paste',    ko: '덴탈벡스 치약',  short: '치약',     role: '염증·통증 완화',                  sched: 'daily' },
-    { id: 'ifn',      ko: '인터페론',       short: '인터페론', role: '실온보관 · 치아 도포 또는 급여',    sched: 'every3', tone: 'int' },
-    { id: 'film',     ko: '덴탈필름',       short: '덴탈필름', role: '1주 뒤 총 3일분',                 sched: 'film',   tone: 'film' }
+    { id: 'med',      ko: '진통소염제',     short: '진통소염제', role: '수술·치과 처치 후 통증·염증',       sched: 'med',
+      photo: 'med-painkiller.webp', alt: '굿모닝펫 진통소염제 조제 봉투 사진' },
+    { id: 'oralis',   ko: '오랄리스',       short: '오랄리스', role: '치과 처치 후 · 치태·구강관리',      sched: 'daily', dose: '하루 1캡슐',
+      photo: 'med-oralis.webp', alt: '오랄리스 흰 캡슐 10정 판 — 표시 없음' },
+    { id: 'balance',  ko: '밸런스',         short: '밸런스',   role: '수술 후 · 면역·항산화·장내환경',    sched: 'daily', dose: '하루 1캡슐',
+      photo: 'med-balance.webp', alt: '밸런스 흰 캡슐 10정 판 — 왼쪽 위 빨간 V 표시' },
+    { id: 'paste',    ko: '덴탈벡스·파로돈겔', short: '치약',   role: '치약·구강겔 · 염증·통증 완화',      sched: 'daily', dose: '하루 1회',
+      photo: 'med-dental-gel.webp', alt: '유한양행 파로돈겔 구강겔 상자 — 덴탈벡스 치약 자리' },
+    { id: 'ifn',      ko: '인터페론',       short: '인터페론', role: '실온보관 · 치아 도포 또는 급여',    sched: 'every3', tone: 'int',
+      photo: 'med-interferon.webp', alt: '인터페론 조제 봉투 3포 사진' },
+    { id: 'film',     ko: '덴탈필름',       short: '덴탈필름', role: '1주 뒤 총 3일분',                 sched: 'film',   tone: 'film',
+      photo: 'med-dental-film.webp', alt: '프리미엄 덴탈필름 포장 사진' }
   ];
   var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
   var WEEKS = [
@@ -413,7 +425,7 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
   }
   function schedText(it) {
     if (it.sched === 'med') return 'Day 1~' + state.days + ' · 식후 30분';
-    if (it.sched === 'daily') return 'Day 1~30 · 매일' + (it.id === 'paste' ? ' 1회' : '');
+    if (it.sched === 'daily') return 'Day 1~30 · ' + (it.dose || '하루 1회');
     if (it.sched === 'every3') return '3일에 1번 · 총 3회 (Day 1·4·7)';
     if (it.sched === 'film') return 'Day 8·9·10';
     return '';
@@ -457,10 +469,11 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     var host = $('#items');
     host.innerHTML = ITEMS.map(function (it) {
       return '<label class="c30-it' + (state.on[it.id] ? '' : ' is-off') + '"' + (it.tone ? ' data-tone="' + it.tone + '"' : '') + '>' +
-        '<input type="checkbox" data-item="' + it.id + '"' + (state.on[it.id] ? ' checked' : '') + '>' +
+        '<img class="ph" src="assets/meds/' + it.photo + '" alt="' + it.alt + '" width="360" height="360" decoding="async" onerror="this.style.visibility=&#39;hidden&#39;">' +
         '<span class="tx"><span class="hd"><b class="nm">' + it.ko + '</b>' +
         '<span class="sc">' + schedText(it) + '</span></span>' +
         '<span class="rl">' + it.role + '</span></span>' +
+        '<input type="checkbox" data-item="' + it.id + '"' + (state.on[it.id] ? ' checked' : '') + '>' +
       '</label>';
     }).join('');
     $$('input[data-item]', host).forEach(function (cb) {
@@ -534,8 +547,20 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     return 0;
   }
 
+  function dailyDoseText(withPaste) {
+    var p = [];
+    var caps = [];
+    if (state.on.oralis) caps.push('오랄리스');
+    if (state.on.balance) caps.push('밸런스');
+    if (caps.length) p.push(caps.join('·') + ' 하루 1캡슐');
+    if (withPaste && state.on.paste) p.push('치약 하루 1회');
+    return p.join(' · ');
+  }
+
   function renderSummary() {
-    $('#sumPet').textContent = nameWithI(state.pet) + (state.on.med ? ' · 진통소염제 ' + state.days + '일 (식후 30분)' : '');
+    $('#sumPet').textContent = nameWithI(state.pet) +
+      (state.on.med ? ' · 진통소염제 ' + state.days + '일 (식후 30분)' : '') +
+      (dailyDoseText(false) ? ' · ' + dailyDoseText(false) : '');
     $('#sumPer').textContent = dayRangeText();
     var n = todayDay();
     var badge = $('#sumNow');
@@ -546,7 +571,8 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     $('#gridSub').textContent = dayRangeText();
     $('#printTitle').textContent = titleFor();
     $('#printSub').textContent = (state.pet || '이름 미기재') + ' · 처치일 ' + (state.date || '-') +
-      ' (Day 1) · 진통소염제 ' + state.days + '일 (식후 30분)';
+      ' (Day 1) · 진통소염제 ' + state.days + '일 (식후 30분)' +
+      (dailyDoseText(true) ? ' · ' + dailyDoseText(true) : '');
   }
 
   function renderProgress() {
@@ -660,8 +686,8 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     var daily = [];
     if (state.on.oralis) daily.push('오랄리스');
     if (state.on.balance) daily.push('밸런스');
-    if (state.on.paste) daily.push('덴탈벡스 치약');
-    if (daily.length) lines.push('· ' + daily.join('·') + ' — 매일 (Day 1~30)');
+    if (daily.length) lines.push('· ' + daily.join('·') + ' — 하루 1캡슐씩, Day 1~30');
+    if (state.on.paste) lines.push('· 치약(덴탈벡스·파로돈겔) — 하루 1회, Day 1~30');
     if (state.on.ifn) lines.push('· 인터페론 — 3일에 1번, 총 3회: Day 1·4·7');
     if (state.on.film) lines.push('· 덴탈필름 — 1주 뒤 8·9·10일');
 
