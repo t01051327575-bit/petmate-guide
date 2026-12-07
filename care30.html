@@ -53,6 +53,10 @@
 .c30-sum .who{font-size:13.5px;font-weight:900;color:var(--brand-d);letter-spacing:-.02em}
 .c30-sum .per{font-size:11.5px;font-weight:700;color:var(--ink-soft)}
 .c30-sum .now{margin-left:auto;font-size:11px;font-weight:900;color:#fff;background:var(--accent);border-radius:999px;padding:3px 9px}
+.c30-sum .nxt{display:inline-flex;align-items:center;font-size:11.5px;font-weight:900;color:#a8325a;background:#fdeef4;border:1px solid #f7d3e2;border-radius:999px;padding:3px 9px;letter-spacing:-.015em;line-height:1.3;white-space:nowrap}
+.c30-sum .nxt[hidden]{display:none!important}
+.c30-nxfield{grid-column:1/-1}
+.c30-nxhint{color:#b8324a;margin:4px 0 0;font-size:11px}
 
 /* 범례 */
 .c30-legend{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 9px}
@@ -85,6 +89,12 @@ table.c30 tbody th b{display:block;font-size:10px;color:var(--brand-d);letter-sp
 table.c30 tbody th span{display:block;font-size:9px;font-weight:700;color:var(--muted);margin-top:1px;letter-spacing:-.01em}
 table.c30 tbody td{padding:3px 2px}
 table.c30 tbody tr:nth-child(even) td,table.c30 tbody tr:nth-child(even) th{background:#fafdff}
+table.c30 tbody tr.nx th{background:#fff1f6}
+table.c30 tbody tr.nx td{background:#fffafc}
+table.c30 tbody tr.nx th b{color:#a8325a}
+.nxb{display:block;font-size:7.5px;font-weight:900;color:#a8325a;background:#fdeef4;border:1px solid #f7d3e2;border-radius:4px;margin:1px 1px 0;padding:0 1px;line-height:1.15;white-space:nowrap;overflow:hidden;font-style:normal}
+.nxb .pb{display:none}
+.nxb .wb,.nxb .pb{color:inherit;font-style:normal}
 table.c30 tbody tr.wk td,table.c30 tbody tr.wk th{box-shadow:inset 0 1px 0 var(--badge-line)}
 table.c30 tbody tr.end th,table.c30 tbody tr.end td{border-bottom:0}
 table.c30 tbody tr.today th{background:var(--soft);color:var(--brand-d)}
@@ -159,6 +169,7 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
   table.c30 tbody th b{font-size:9.5px}
   table.c30 tbody th span{font-size:8.5px}
   .c30-c,.c30-off{height:32px;line-height:30px;border-radius:7px}
+  .nxb{white-space:normal;font-size:7.2px;line-height:1.12;padding:0}
   .c30-postopc .po-head b{font-size:14px}
   .c30-postopc .po-list li{flex-direction:column;gap:2px;padding:8px 10px}
   .c30-postopc .po-list li>b{flex:none}
@@ -196,6 +207,9 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
   .c30-sum .who{font-size:9pt;line-height:1.2}
   .c30-sum .per{font-size:7.2pt;line-height:1.2}
   .c30-sum .now{color:#a8325a!important;background:none!important;padding:0;font-size:7.5pt}
+  .c30-sum .nxt{color:#a8325a!important;background:none!important;border:0;padding:0;font-size:7.5pt;font-weight:900;white-space:normal}
+  .c30-printhead .pnx{display:block;font-size:7.4pt;font-weight:900;color:#a8325a;margin-top:.5mm;line-height:1.2;letter-spacing:-.01em}
+  .c30-printhead .pnx:empty{display:none}
   .c30-legend{display:none}
   table.c30{font-size:7.4pt;border:.5pt solid #b9cddb;border-radius:0}
   table.c30 col.d{width:17mm}
@@ -219,6 +233,12 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
   table.c30 tbody td{padding:0 .4mm;border:.4pt solid #e2edf4}
   table.c30 tbody tr:nth-child(even) td,table.c30 tbody tr:nth-child(even) th{background:#fff!important}
   table.c30 tbody tr.today th{background:#eef7fc!important}
+  table.c30 tbody tr.nx th{background:#fdf1f7!important}
+  table.c30 tbody tr.nx td{background:#fffafc!important}
+  table.c30 tbody tr.nx th b{color:#a8325a!important}
+  .nxb{font-size:5.5pt;line-height:1.1;padding:0;margin:.2mm 0 0;border:0;border-radius:0;background:none!important;color:#a8325a!important;font-weight:900;font-style:normal;letter-spacing:0;word-spacing:3pt;white-space:nowrap;overflow:visible}
+  .nxb .wb{display:none}
+  .nxb .pb{display:inline}
   .c30-c{display:block;width:8.2mm!important;height:3.9mm!important;line-height:3.7mm!important;margin:0 auto!important;border-radius:.7mm;border:.4pt solid #cfdde7;font-size:6.8pt;box-shadow:none!important;color:transparent!important;text-align:center}
   .c30-off{display:block;height:3.9mm!important;line-height:3.7mm!important;font-size:7pt;text-align:center!important}
   .c30-c.on{color:#0f3b52!important}
@@ -287,6 +307,11 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
         <label for="date">처치일 (Day 1)</label>
         <input id="date" type="date">
       </div>
+      <div class="field c30-nxfield">
+        <label for="next">다음 예약일 <span class="hint">(선택 · 비우면 표시하지 않습니다)</span></label>
+        <input id="next" type="text" placeholder="예: 2027-01-05 09:30" autocomplete="off" maxlength="40" inputmode="text">
+        <p class="note c30-nxhint" id="nextHint" hidden>날짜를 읽지 못했습니다. <b>2027-01-05 09:30</b> 처럼 넣어 주세요.</p>
+      </div>
     </div>
     <div class="c30-days">
       <div class="field">
@@ -309,13 +334,14 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
       <button class="btn ghost" id="toToday" type="button">오늘로</button>
       <button class="btn ghost" id="copyLink" type="button">아이 링크 복사</button>
     </div>
-    <p class="note">링크를 직원이 보내면 <b>아이 이름·처치일·복용 일수</b>가 그대로 열립니다. 체크한 표시는 이 폰 브라우저에 저장됩니다.</p>
+    <p class="note">링크를 직원이 보내면 <b>아이 이름·처치일·복용 일수·다음 예약일</b>이 그대로 열립니다. 체크한 표시는 이 폰 브라우저에 저장됩니다.</p>
   </section>
 
   <section class="card" id="grid-card">
     <div class="c30-printhead" id="printHead">
       <b id="printTitle">30일 복약·홈케어 체크표</b>
       <span id="printSub">아이 · 처치일 · 진통소염제 일수</span>
+      <span class="pnx" id="printNext"></span>
       <em>굿모닝펫동물병원 유희진 진심경영멘토</em>
     </div>
     <div class="sec-head c30-noprint"><span class="num">2</span><h2>약별 사용 여부<small>처방에 없는 약은 체크를 끄면 표에서 빠집니다</small></h2></div>
@@ -324,6 +350,7 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     <div class="c30-sum">
       <span class="who" id="sumPet">우리 아이</span>
       <span class="per" id="sumPer">처치일을 넣어 주세요</span>
+      <span class="nxt" id="sumNext" hidden></span>
       <span class="now" id="sumNow" hidden></span>
     </div>
 
@@ -444,6 +471,8 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     pet: '',
     date: '',
     days: 5,
+    next: '',
+    nx: null,
     on: { med: true, oralis: true, balance: true, paste: true, ifn: true, film: true },
     checks: {}
   };
@@ -467,6 +496,70 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
   }
   function md(d) { return (d.getMonth() + 1) + '/' + d.getDate(); }
   function keyFor(pet, date) { return KEY_PREFIX + (pet || '-') + '|' + (date || '-'); }
+
+  /* ---------- 다음 예약일 ----------
+     '2027-01-05 09:30' · '2027-01-05(화) 09:30' · '2027.1.5 오후 2시' · '1/5 09:30' 모두 받습니다.
+     비어 있으면 아무것도 표시하지 않고, Day 1~30 안에 들면 그 날짜 줄에 예약 배지를 답니다. */
+  function isoOf(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseNext(raw) {
+    var s = String(raw || '').replace(/[\u00a0]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!s) return null;
+    var rest = s, y = 0, mo = 0, da = 0, m;
+    m = rest.match(/^(\d{4})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})\s*일?/);
+    if (m) {
+      y = parseInt(m[1], 10); mo = parseInt(m[2], 10); da = parseInt(m[3], 10);
+      rest = rest.slice(m[0].length);
+    } else {
+      m = rest.match(/^(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})\s*일?/);
+      if (!m) return null;
+      mo = parseInt(m[1], 10); da = parseInt(m[2], 10);
+      rest = rest.slice(m[0].length);
+    }
+    /* 괄호 안·뒤의 요일은 읽지 않고 버립니다 — '01-05(화) 09:30' */
+    rest = rest.replace(/^[\s(\[（]*[일월화수목금토](?:요일)?[\s)\]）]*/, '');
+
+    var hh = 0, mm = 0, hasTime = false;
+    if (rest.trim()) {
+      var t = rest.trim().match(/^(오전|오후|am|pm)?\s*(\d{1,2})\s*[:시.\s]\s*(\d{1,2})?\s*분?/i);
+      if (t) {
+        hh = parseInt(t[2], 10);
+        mm = t[3] ? parseInt(t[3], 10) : 0;
+        var ap = String(t[1] || '').toLowerCase();
+        if ((ap === '오후' || ap === 'pm') && hh < 12) hh += 12;
+        if ((ap === '오전' || ap === 'am') && hh === 12) hh = 0;
+        if (hh > 23 || mm > 59) return null;
+        hasTime = true;
+      } else {
+        return null;
+      }
+    }
+    if (mo < 1 || mo > 12 || da < 1 || da > 31) return null;
+
+    var d1 = dayDate(1);
+    if (!y) {
+      var base = (d1 && !isNaN(d1.getTime())) ? d1 : new Date();
+      y = base.getFullYear();
+      /* 해를 안 적었을 때 — 처치일보다 반년 넘게 앞이면 내년으로 */
+      if (new Date(y, mo - 1, da) - base < -180 * 864e5) y += 1;
+    }
+    var dt = new Date(y, mo - 1, da);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== da) return null;
+
+    var day = 0;
+    if (d1 && !isNaN(d1.getTime())) {
+      var diff = Math.round((dt - new Date(d1.getFullYear(), d1.getMonth(), d1.getDate())) / 864e5) + 1;
+      if (diff >= 1 && diff <= 30) day = diff;
+    }
+    var time = hasTime ? pad(hh) + ':' + pad(mm) : '';
+    return {
+      date: isoOf(dt),
+      day: day,
+      time: time,
+      text: isoOf(dt) + '(' + WEEK[dt.getDay()] + ')' + (time ? ' ' + time : ''),
+      iso: isoOf(dt) + (time ? ' ' + time : ''),
+      badge: (time ? '예약 ' + time : '예약')
+    };
+  }
 
   function isActive(it, day) {
     switch (it.sched) {
@@ -505,6 +598,7 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
       if (o && typeof o === 'object') {
         if (typeof o.pet === 'string') state.pet = o.pet;
         if (typeof o.date === 'string') state.date = o.date;
+        if (typeof o.next === 'string') state.next = o.next;
         if (o.days) state.days = Math.min(14, Math.max(3, parseInt(o.days, 10) || 5));
         if (o.on && typeof o.on === 'object') {
           ITEMS.forEach(function (it) {
@@ -515,7 +609,7 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     } catch (e) {}
   }
   function saveCfg() {
-    storeSet(CFG_KEY, JSON.stringify({ pet: state.pet, date: state.date, days: state.days, on: state.on }));
+    storeSet(CFG_KEY, JSON.stringify({ pet: state.pet, date: state.date, days: state.days, next: state.next, on: state.on }));
   }
   function loadChecks() {
     var raw = storeGet(keyFor(state.pet, state.date));
@@ -551,6 +645,7 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
 
   function renderTable() {
     var todayIso = dateOf(new Date());
+    var nxDay = state.nx ? state.nx.day : 0;
     $('#weeks').innerHTML = WEEKS.map(function (w) {
       var list = weekCols(w);
       var cols = '<col class="d">' + list.map(function () { return '<col>'; }).join('');
@@ -568,8 +663,10 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
         var cls = [];
         if (d === w.to) cls.push('end');
         if (iso && iso === todayIso) cls.push('today');
+        if (d === nxDay) cls.push('nx');
         rows += '<tr' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') + ' data-day="' + d + '">';
-        rows += '<th><b>Day ' + d + '</b><span>' + (dt ? md(dt) + ' ' + WEEK[dt.getDay()] : '–') + '</span></th>';
+        rows += '<th><b>Day ' + d + '</b><span>' + (dt ? md(dt) + ' ' + WEEK[dt.getDay()] : '–') + '</span>' +
+          (d === nxDay ? '<i class="nxb" title="다음 예약 ' + state.nx.text + '"><span class="wb">🏥 ' + (state.nx.time || '예약') + '</span><span class="pb">' + state.nx.badge + '</span></i>' : '') + '</th>';
         list.forEach(function (it) {
           if (!isActive(it, d)) {
             rows += '<td><span class="c30-off" aria-hidden="true">·</span></td>';
@@ -626,6 +723,12 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
       (state.on.med ? ' · 진통소염제 ' + state.days + '일 (식후 30분)' : '') +
       (dailyDoseText(false) ? ' · ' + dailyDoseText(false) : '');
     $('#sumPer').textContent = '· ' + dayRangeText();
+    var sn = $('#sumNext');
+    if (state.nx) { sn.hidden = false; sn.textContent = '· 다음 예약 ' + state.nx.text; }
+    else { sn.hidden = true; sn.textContent = ''; }
+    $('#printNext').textContent = state.nx ? '· 다음 예약 ' + state.nx.text : '';
+    var nh = $('#nextHint');
+    if (nh) nh.hidden = !(state.next && !state.nx);
     var n = todayDay();
     var badge = $('#sumNow');
     if (n) { badge.hidden = false; badge.textContent = '오늘 Day ' + n; badge.setAttribute('role', 'button'); }
@@ -692,6 +795,8 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     var v = $('#date').value;
     state.date = /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
     state.days = Math.min(14, Math.max(3, parseInt($('#days').value, 10) || 5));
+    state.next = ($('#next').value || '').trim();
+    state.nx = parseNext(state.next);
   }
   var petTimer = null;
   $('#pet').addEventListener('input', function () {
@@ -705,6 +810,14 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
   });
   $('#date').addEventListener('change', function () {
     syncFromInputs(); saveCfg(); loadChecks(); render();
+  });
+  var nextTimer = null;
+  $('#next').addEventListener('input', function () {
+    clearTimeout(nextTimer);
+    nextTimer = setTimeout(function () { syncFromInputs(); saveCfg(); render(); }, 420);
+  });
+  $('#next').addEventListener('change', function () {
+    clearTimeout(nextTimer); syncFromInputs(); saveCfg(); render();
   });
   $('#days').addEventListener('change', function () {
     syncFromInputs(); saveCfg(); render();
@@ -730,6 +843,7 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     if (state.pet) q.push('pet=' + encodeURIComponent(state.pet));
     if (state.date) q.push('date=' + encodeURIComponent(state.date));
     q.push('days=' + state.days);
+    if (state.nx) q.push('next=' + encodeURIComponent(state.nx.iso));
     return G.baseUrl() + '?' + q.join('&');
   }
   $('#copyLink').addEventListener('click', function () {
@@ -744,7 +858,7 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     var head = '🐾 ' + pet + ' 30일 복약·홈케어';
     var first = '';
     var n = todayDay();
-    if (n) first = '처치일 ' + md(dayDate(1)) + ' 기준, 오늘은 Day ' + n + '입니다.';
+    if (n) first = '처치일 ' + md(dayDate(1)) + ', 오늘은 Day ' + n + '입니다.';
     else if (state.date) first = '처치일 ' + md(dayDate(1)) + '(Day 1)부터 30일입니다.';
 
     var lines = [];
@@ -752,21 +866,26 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     var daily = [];
     if (state.on.oralis) daily.push('오랄리스');
     if (state.on.balance) daily.push('밸런스');
-    if (daily.length) lines.push('· ' + daily.join('·') + ' — 하루 1캡슐씩, Day 1~30');
-    if (state.on.paste) lines.push('· 치약(덴탈벡스·파로돈겔) — 하루 1회, Day 1~30');
-    if (state.on.ifn) lines.push('· 인터페론 — 3일에 1번, 총 3회: Day 1·4·7');
+    if (daily.length) lines.push('· ' + daily.join('·') + ' — 하루 1캡슐');
+    if (state.on.paste) lines.push('· 치약(덴탈벡스·파로돈겔) — 하루 1회');
+    if (state.on.ifn) lines.push('· 인터페론 — 총 3회: Day 1·4·7');
     if (state.on.film) lines.push('· 덴탈필름 — 1주 뒤 8·9·10일');
 
     var body = lines.join('\n');
-    var tail = '체크표에서 그날 한 것에 ✓ 하시면 기록이 남습니다.\n빠뜨린 날은 두 배로 먹이지 마시고 카톡 goodpet으로 먼저 물어 주세요.';
+    var nxLine = state.nx ? '* 다음 예약: ' + state.nx.text : '';
+    var tail = '체크표에 ✓ 하면 기록됩니다.\n빠뜨린 날은 두 배로 먹이지 말고 카톡 goodpet에 물어 주세요.';
     var url = linkFor();
     var sign = '굿모닝펫동물병원';
+    var headBlock = head + '\n\n' + (first ? first + '\n\n' : '');
 
-    var text = head + '\n\n' + (first ? first + '\n\n' : '') + body + '\n\n' + tail + '\n' + url + '\n' + sign;
-    if (G.count(text) <= 400) return text;
-    text = head + '\n\n' + (first ? first + '\n\n' : '') + body + '\n' + url + '\n' + sign;
-    if (G.count(text) <= 400) return text;
-    return G.cut(text, 400);
+    var cands = [
+      headBlock + body + '\n\n' + tail + (nxLine ? '\n' + nxLine : '') + '\n' + url + '\n' + sign,
+      headBlock + body + '\n' + tail + (nxLine ? '\n' + nxLine : '') + '\n' + url + '\n' + sign,
+      head + '\n\n' + body + '\n' + tail + (nxLine ? '\n' + nxLine : '') + '\n' + url + '\n' + sign,
+      head + '\n\n' + body + (nxLine ? '\n' + nxLine : '') + '\n' + url + '\n' + sign
+    ];
+    for (var i = 0; i < cands.length; i++) { if (G.count(cands[i]) <= 400) return cands[i]; }
+    return G.cut(cands[cands.length - 1], 400);
   }
 
   var kit = G.outKit({
@@ -801,16 +920,19 @@ table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:
     $('#pet').value = state.pet;
     $('#date').value = state.date;
     $('#days').value = String(state.days);
+    $('#next').value = state.next;
 
-    /* 주소로 들어온 값 (?pet=&date=&days=) — 링크로 받은 값이 먼저입니다 */
+    /* 주소로 들어온 값 (?pet=&date=&days=&next=) — 링크로 받은 값이 먼저입니다 */
     try {
       var sp = new URLSearchParams(window.location.search);
       var qp = (sp.get('pet') || '').trim();
       var qd = sp.get('date') || '';
       var qn = parseInt(sp.get('days'), 10);
+      var qx = (sp.get('next') || '').replace(/\+/g, ' ').trim();
       if (qp) $('#pet').value = qp;
       if (/^\d{4}-\d{2}-\d{2}$/.test(qd)) $('#date').value = qd;
       if (qn >= 3 && qn <= 14) $('#days').value = String(qn);
+      if (qx) $('#next').value = qx;
     } catch (e) {}
 
     syncFromInputs();
