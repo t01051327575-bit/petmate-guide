@@ -27,12 +27,26 @@
 <link rel="stylesheet" href="assets/g-common.css?v=20261129d">
 <style>
   /* GVN 확장 — 병원 소개 · 영상 · 오시는 길 */
-  .page-hero .hero-photo{margin:16px -8px 0;border-radius:16px;overflow:hidden;box-shadow:0 10px 24px rgba(23,58,72,.14);position:relative;z-index:1}
+  .page-hero .hero-photo{margin:12px -8px 0;border-radius:14px;overflow:hidden;box-shadow:0 10px 24px rgba(23,58,72,.14);position:relative;z-index:1}
   .page-hero .hero-photo img{display:block;width:100%;height:auto}
-  .page-hero .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .page-hero .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
   .page-hero .hero-cta .btn{font-size:13.5px}
   .page-hero .hero-cta .btn.solid{background:var(--brand);color:#fff;border-color:var(--brand)}
-  .page-hero .hero-cta .btn.soft{grid-column:1 / -1;background:rgba(255,255,255,.75);color:var(--brand-d);border-color:var(--badge-line);font-size:12.5px;min-height:42px;padding:9px 12px;box-shadow:none}
+
+  /* 모바일 첫 화면 — 배너를 낮추고, 스크롤 전에 1번 '23년의 기록' 흐름이 걸리게 */
+  @media (max-width:599px){
+    .page-hero{padding:14px 18px 14px;margin-bottom:12px;border-radius:0 0 22px 22px}
+    .page-hero::after{opacity:.12;right:-58px;bottom:-74px}
+    .page-hero h1{margin:8px 0 5px;font-size:26px}
+    .page-hero p{font-size:12.5px;line-height:1.5}
+    .page-hero .hero-photo{margin-top:10px;height:160px}
+    .page-hero .hero-photo img{height:100%;object-fit:cover;object-position:50% 64%}
+    .page-hero .hero-cta{margin-top:10px}
+    .page-hero .marks{margin-top:9px}
+    .page-hero .marks span{padding:4px 9px;font-size:11px}
+    .card{margin:9px 0}
+    .wrap > .card:first-of-type{padding-top:16px;margin-top:9px}
+  }
 
   .formgo{display:flex;gap:11px;align-items:flex-start;margin-top:10px;padding:15px 16px;border-radius:16px;text-decoration:none;background:linear-gradient(135deg,var(--brand),var(--brand-d));border:1px solid transparent;box-shadow:0 10px 22px rgba(31,111,150,.20)}
   .formgo:active{transform:scale(.99)}
@@ -105,9 +119,12 @@
   .rt-time{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--brand-d);background:var(--soft);border:1px solid var(--badge-line);border-radius:999px;padding:2px 9px}
   .rt-path{font-size:12.5px;color:var(--ink-soft);margin-top:3px;line-height:1.55}
   .tbl td .s{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-top:1px}
-  @media (max-width:380px){
+  @media (max-width:359px){
     .stats{grid-template-columns:1fr}
     .page-hero .hero-cta{grid-template-columns:1fr}
+    .page-hero h1{font-size:23px}
+    .page-hero p{font-size:12px}
+    .page-hero .hero-photo{height:144px}
   }
 </style>
 </head>
@@ -128,7 +145,6 @@
     <div class="hero-cta">
       <a class="btn solid" href="https://docs.google.com/forms/d/e/1FAIpQLSeNPZIt6aPBGthw7cKAaVHEenQu8TTjJ2moXBPiYzPc4xH17w/viewform" target="_blank" rel="noopener">📅 진료 신청하기</a>
       <a class="btn ghost" href="#way">📍 오시는 길</a>
-      <a class="btn soft" id="staffJump" href="#staffTools">🔒 직원용 · 접수 확인 문구</a>
     </div>
     <div class="marks"><span>월·화·수 진료</span><span>비대기 08:30–11:00</span><span>주차 3시간 무료</span></div>
   </header>
@@ -392,17 +408,9 @@
   function refresh() { if (kit) kit.refresh(); }
   refresh();
 
-  /* 직원용 칸 토글 — 상단 보조 버튼을 누르면 열고 그 자리로 이동 */
+  /* 직원용 칸 토글 — 8번 영역의 접힘 토글에서 직접 열고, '#staffTools' 링크로 들어오면 펼침 */
   var staff = $('#staffTools');
   if (staff) {
-    var openStaff = function (e) {
-      if (e) e.preventDefault();
-      staff.open = true;
-      staff.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      try { history.replaceState(null, '', '#staffTools'); } catch (err) {}
-    };
-    var jump = $('#staffJump');
-    if (jump) jump.addEventListener('click', openStaff);
     if (location.hash === '#staffTools') {
       staff.open = true;
       setTimeout(function () { staff.scrollIntoView({ block: 'start' }); }, 60);
