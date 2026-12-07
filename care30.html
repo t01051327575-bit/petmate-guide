@@ -1197,14 +1197,25 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     L.push('END:VCALENDAR');
     return L.map(icsFold).join('\r\n') + '\r\n';
   }
+  function icsCounts() {
+    var takes = 0, applies = 0, appt = 0;
+    if (state.date) {
+      if (state.on.med) takes += Math.min(state.days, 30);
+      if (state.on.oralis || state.on.balance) takes += 30;
+      if (state.on.paste) applies += 30;
+      if (state.on.ifn) applies += 3;
+      if (state.on.film) applies += 3;
+      if (state.nx) appt = 1;
+    }
+    return { takes: takes, applies: applies, appt: appt, total: takes + applies + appt };
+  }
   function updateIcsInfo() {
     var el = $('#icsInfo');
     if (!el) return;
     if (!state.date) { el.innerHTML = '처치일을 넣으면 그 날짜에 맞춰 알림을 만듭니다.'; return; }
-    var plan = icsPlan();
-    var total = plan.takes + plan.applies + plan.appt;
-    el.innerHTML = '💊 먹는 알림 <b>' + plan.takes + '</b>개 · 🪥 바르는 알림 <b>' + plan.applies + '</b>개' +
-      (plan.appt ? ' · 🏥 예약 <b>1</b>개' : '') + ' — 모두 <b>' + total + '</b>개 · ' +
+    var c = icsCounts();
+    el.innerHTML = '💊 먹는 알림 <b>' + c.takes + '</b>개 · 🪥 바르는 알림 <b>' + c.applies + '</b>개' +
+      (c.appt ? ' · 🏥 예약 <b>1</b>개' : '') + ' — 모두 <b>' + c.total + '</b>개 · ' +
       timeOr(state.tMed, '09:00') + ' / ' + timeOr(state.tApply, '21:00');
   }
   $('#icsBtn').addEventListener('click', function () {
