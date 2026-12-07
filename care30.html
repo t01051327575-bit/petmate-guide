@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="굿모닝펫동물병원">
 <meta property="og:title" content="30일 복약·홈케어 체크표 | 굿모닝펫 G-시리즈">
-<meta property="og:description" content="수술·치과 처치 후 한 달. 내복약·오랄리스·밸런스·덴탈벡스·인터페론·덴탈필름을 한 표에. 먹이는 날과 1주 뒤 3일은 색으로 표시됩니다.">
+<meta property="og:description" content="수술·치과 처치 후 한 달. 진통소염제·오랄리스·밸런스·덴탈벡스·인터페론·덴탈필름을 한 표에. 먹이는 날과 1주 뒤 3일은 색으로 표시됩니다.">
 <meta property="og:url" content="https://t01051327575-bit.github.io/petmate-guide/care30.html">
 <meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
 <meta property="og:image:width" content="1200">
@@ -61,25 +61,31 @@
 .c30-legend .k-film{background:#fff7ea;border-color:#f3e3c6}
 .c30-legend .k-on{background:var(--brand);border-color:var(--brand)}
 
-/* 표 */
+/* 표 · 1주일 단위 네 묶음 */
 .c30-wrap{overflow:visible;margin-top:2px}
+.c30-title{font-size:15.5px;font-weight:900;color:var(--brand-d);letter-spacing:-.03em;line-height:1.32;margin:2px 0 9px;padding:0 2px}
+.c30-title small{display:block;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:0;margin-top:3px}
+.c30-weeks{display:flex;flex-direction:column;gap:11px}
 table.c30{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:12px;border:1px solid var(--line);border-radius:12px}
-table.c30 col.d{width:52px}
+table.c30 col.d{width:56px}
 table.c30 th,table.c30 td{padding:0;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
-table.c30 thead th{position:sticky;top:52px;z-index:5;background:var(--soft);color:var(--brand-d);font-size:10.5px;font-weight:900;padding:7px 1px;letter-spacing:-.02em;border-bottom:1px solid var(--badge-line);line-height:1.25}
-table.c30 thead th.d{font-size:9.5px;letter-spacing:.02em;border-top-left-radius:10px}
-table.c30 thead th.ih:last-child{border-top-right-radius:10px}
-table.c30 thead th.ih.int{background:#fdeef4;color:#a8325a}
-table.c30 thead th.ih.film{background:#fff7ea;color:#8a5a12}
+table.c30 .c30-wkbar th{position:sticky;top:52px;z-index:6;height:26px;padding:0 10px;text-align:left;background:var(--soft);color:var(--brand-d);font-size:11px;font-weight:900;letter-spacing:-.02em;border-bottom:1px solid var(--badge-line);border-radius:11px 11px 0 0;line-height:1.1;white-space:nowrap;overflow:hidden}
+.c30-wkbar th b{font-size:11.5px;margin-right:6px}
+.c30-wkbar th span{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:0}
+table.c30 .c30-hrow th{position:sticky;top:78px;z-index:5;background:#fff;color:var(--brand-d);font-size:10px;font-weight:900;padding:6px 1px;letter-spacing:-.035em;border-bottom:1px solid var(--badge-line);line-height:1.2}
+.c30-hrow th.d{font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:0}
+.c30-hrow th.ih.int{background:#fdeef4;color:#a8325a}
+.c30-hrow th.ih.film{background:#fff7ea;color:#8a5a12}
 table.c30 tbody th{background:#fbfdfe;font-weight:800;color:var(--ink-soft);padding:4px 1px;line-height:1.15}
 table.c30 tbody th b{display:block;font-size:10px;color:var(--brand-d);letter-spacing:.01em}
 table.c30 tbody th span{display:block;font-size:9px;font-weight:700;color:var(--muted);margin-top:1px;letter-spacing:-.01em}
 table.c30 tbody td{padding:3px 2px}
 table.c30 tbody tr:nth-child(even) td,table.c30 tbody tr:nth-child(even) th{background:#fafdff}
 table.c30 tbody tr.wk td,table.c30 tbody tr.wk th{box-shadow:inset 0 1px 0 var(--badge-line)}
+table.c30 tbody tr.end th,table.c30 tbody tr.end td{border-bottom:0}
 table.c30 tbody tr.today th{background:var(--soft);color:var(--brand-d)}
 table.c30 tbody tr.today th b{font-size:11px}
-table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
+table.c30 tbody tr:last-child td,table.c30 tbody tr:last-child th{border-bottom:0}
 
 /* 칸 */
 .c30-c{appearance:none;-webkit-appearance:none;display:block;width:100%;height:34px;margin:0;border:1px solid var(--line);border-radius:8px;background:#fff;color:transparent;font-size:14px;font-weight:900;font-family:inherit;cursor:pointer;padding:0;line-height:32px;-webkit-tap-highlight-color:transparent}
@@ -101,6 +107,19 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
 .c30-tools{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
 .c30-tools .btn{min-height:46px;font-size:13px}
 
+/* 수술 후 관리 */
+.c30-postopc{margin-top:2px}
+.c30-postopc .po-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.c30-postopc .po-head b{font-size:15px;font-weight:900;color:var(--brand-d);letter-spacing:-.03em}
+.c30-postopc .po-head span{font-size:11.5px;font-weight:700;color:var(--muted)}
+.c30-postopc .po-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.c30-postopc .po-list li{display:flex;gap:9px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.c30-postopc .po-list li>b{flex:0 0 74px;font-size:12px;font-weight:900;color:var(--brand-d);letter-spacing:-.02em;line-height:1.45}
+.c30-postopc .po-list li>span{flex:1 1 auto;min-width:0;font-size:12.5px;line-height:1.6;color:var(--ink-soft);font-weight:600}
+.c30-postopc .po-list li>span b{color:var(--ink);font-weight:900}
+.c30-postopc .po-url{display:inline-block;font-size:11px;font-weight:800;color:var(--brand-d);background:var(--soft);border:1px solid var(--badge-line);border-radius:7px;padding:1px 7px;margin-left:6px;letter-spacing:0}
+.c30-postopc a{color:var(--brand-d);font-weight:900;text-decoration:underline;text-underline-offset:2px}
+
 /* 인쇄 머리 */
 .c30-printhead{display:none}
 
@@ -111,10 +130,17 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
   .c30-set{grid-template-columns:1fr}
   .c30-items{grid-template-columns:1fr}
   table.c30 col.d{width:46px}
-  table.c30 thead th{font-size:9.5px;top:48px}
+  .c30-title{font-size:14px}
+  table.c30 .c30-wkbar th{top:48px;height:24px;padding:0 8px;font-size:10.5px}
+  .c30-wkbar th b{font-size:11px;margin-right:4px}
+  .c30-wkbar th span{font-size:9.5px}
+  table.c30 .c30-hrow th{font-size:9px;top:72px}
   table.c30 tbody th b{font-size:9.5px}
   table.c30 tbody th span{font-size:8.5px}
   .c30-c,.c30-off{height:32px;line-height:30px;border-radius:7px}
+  .c30-postopc .po-head b{font-size:14px}
+  .c30-postopc .po-list li{flex-direction:column;gap:2px;padding:8px 10px}
+  .c30-postopc .po-list li>b{flex:none}
   .c30-tools{grid-template-columns:1fr}
   #grid-card{padding-left:10px;padding-right:10px}
 }
@@ -125,48 +151,72 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
   html,body{background:#fff!important}
   body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #g-top,.page-hero,.webnav,.philo,#g-footer,#g-toast,
-  .c30-noprint,.card.c30-msgcard,.card.c30-help,#msgcard .card,.c30-set-card,.c30-set,.c30-days .btn,.c30-btnrow{display:none!important}
+  .c30-noprint,.card.c30-msgcard,.card.c30-help,#msgcard .card,.c30-set-card,.c30-set,.c30-days .btn,.c30-btnrow,.c30-title{display:none!important}
   .wrap{max-width:none;margin:0;padding:0}
   .card{box-shadow:none!important;border:0!important;padding:0!important;margin:0!important;border-radius:0!important}
   .sec-head{margin:0 0 2mm!important}
   .sec-head .num{display:none}
   .sec-head h2{font-size:11pt!important;line-height:1.2}
   .sec-head h2 small{font-size:7.5pt}
-  .c30-printhead{display:block;border-bottom:1.2pt solid #1f6f96;padding-bottom:1.6mm;margin-bottom:2mm}
-  .c30-printhead b{display:block;font-size:13pt;color:#123;letter-spacing:-.02em}
-  .c30-printhead span{display:block;font-size:8.5pt;color:#333;margin-top:.8mm}
-  .c30-printhead em{display:block;font-size:7.5pt;color:#666;font-style:normal;margin-top:.6mm}
-  .c30-items{grid-template-columns:repeat(3,1fr)!important;gap:1.2mm!important;margin:0 0 2mm!important}
-  .c30-it{background:none!important;border:.4pt solid #bbb!important;padding:.8mm 1.4mm!important;min-height:0!important;border-radius:1.4mm;opacity:1!important}
+  .c30-printhead{display:block;border-bottom:1.1pt solid #1f6f96;padding-bottom:1.2mm;margin-bottom:1.5mm}
+  .c30-printhead b{display:block;font-size:12pt;color:#123;letter-spacing:-.02em;line-height:1.15}
+  .c30-printhead span{display:block;font-size:8pt;color:#333;margin-top:.5mm;line-height:1.2}
+  .c30-printhead em{display:block;font-size:7pt;color:#666;font-style:normal;margin-top:.4mm;line-height:1.2}
+  .c30-items{grid-template-columns:repeat(3,1fr)!important;gap:1mm!important;margin:0 0 1.5mm!important}
+  .c30-it{background:none!important;border:.4pt solid #bbb!important;padding:.45mm 1.2mm!important;min-height:0!important;border-radius:1.2mm;opacity:1!important}
   .c30-it input{display:none}
   .c30-it .hd{gap:1mm}
-  .c30-it .nm{font-size:7.8pt;line-height:1.2}
-  .c30-it .rl{font-size:6.4pt;line-height:1.25;margin-top:.2mm}
-  .c30-it .sc{font-size:6.2pt;padding:0;border:0;background:none!important;color:#1f6f96!important}
-  .c30-sum{background:none!important;border:0;border-bottom:.4pt solid #ccc;border-radius:0;padding:0 0 .8mm;margin:0 0 1.4mm}
-  .c30-sum .who{font-size:9.5pt}
-  .c30-sum .per{font-size:7.5pt}
+  .c30-it .nm{font-size:7.2pt;line-height:1.15}
+  .c30-it .rl{font-size:5.9pt;line-height:1.15;margin-top:.1mm}
+  .c30-it .sc{font-size:5.9pt;padding:0;border:0;background:none!important;color:#1f6f96!important;line-height:1.15}
+  .c30-sum{background:none!important;border:0;border-bottom:.4pt solid #ccc;border-radius:0;padding:0 0 .5mm;margin:0 0 1mm}
+  .c30-sum .who{font-size:9pt;line-height:1.2}
+  .c30-sum .per{font-size:7.2pt;line-height:1.2}
   .c30-sum .now{color:#a8325a!important;background:none!important;padding:0;font-size:7.5pt}
   .c30-legend{display:none}
-  table.c30{font-size:7.6pt;border:.5pt solid #b9cddb;border-radius:0}
-  table.c30 col.d{width:14mm}
-  table.c30 thead th{position:static;padding:1.2mm .4mm;font-size:6.8pt;border:.4pt solid #b9cddb}
-  table.c30 tbody th{background:#f6fafc!important;border:.4pt solid #d8e5ee;padding:.6mm .4mm}
-  table.c30 tbody th b{font-size:6.8pt}
-  table.c30 tbody th span{font-size:6pt}
-  table.c30 tbody td{padding:.3mm .45mm;border:.4pt solid #e2edf4}
+  table.c30{font-size:7.4pt;border:.5pt solid #b9cddb;border-radius:0}
+  table.c30 col.d{width:15mm}
+  .c30-weeks{display:block}
+  .c30-wk{margin:0 0 1.2mm}
+  .c30-wk:last-child{margin-bottom:0}
+  table.c30 .c30-wkbar th{position:static;height:auto;padding:.3mm 1.2mm;font-size:6.8pt;text-align:left;background:#e9f4fa!important;color:#0f4f70!important;border:.4pt solid #b9cddb;border-radius:0;white-space:nowrap;line-height:1.15}
+  .c30-wkbar th b{font-size:7pt;margin-right:1.4mm}
+  .c30-wkbar th span{font-size:6.2pt;color:#40657a!important}
+  table.c30 .c30-hrow th{position:static;padding:.55mm .3mm;font-size:6.2pt;background:#f2f9fd!important;border:.4pt solid #b9cddb;letter-spacing:-.03em;line-height:1.15}
+  .c30-hrow th.d{font-size:6pt;color:#40657a!important}
+  .c30-hrow th.ih.int{background:#fdeef4!important;color:#a8325a!important}
+  .c30-hrow th.ih.film{background:#fff7ea!important;color:#8a5a12!important}
+  table.c30 tbody th{background:#f6fafc!important;border:.4pt solid #d8e5ee;padding:.1mm .3mm!important}
+  table.c30 tbody th b{font-size:6.3pt;line-height:1}
+  table.c30 tbody th span{font-size:5.7pt;line-height:1;margin-top:0}
+  table.c30 tbody tr.today th b{font-size:6.3pt}
+  table.c30 tbody td{padding:.1mm .4mm;border:.4pt solid #e2edf4}
   table.c30 tbody tr:nth-child(even) td,table.c30 tbody tr:nth-child(even) th{background:#fff!important}
   table.c30 tbody tr.today th{background:#eef7fc!important}
-  .c30-c,.c30-off{height:5.7mm;line-height:5.5mm;border-radius:1mm;border:.4pt solid #cfdde7;font-size:8pt;box-shadow:none!important}
+  .c30-c,.c30-off{height:4.9mm;line-height:4.7mm;border-radius:.9mm;border:.4pt solid #cfdde7;font-size:7.4pt;box-shadow:none!important;color:transparent!important}
+  .c30-c.on{color:#0f3b52!important}
   .c30-off{color:#c3d2db!important}
-  table.c30 tbody th{padding:.3mm .3mm!important;line-height:1.15!important}
-  table.c30 tbody th b{line-height:1.15!important;margin:0!important}
-  table.c30 tbody th span{line-height:1.15!important;margin:0!important}
+  table.c30 tbody th{line-height:1!important}
+  table.c30 tbody th b{line-height:1!important;margin:0!important}
+  table.c30 tbody th span{line-height:1!important;margin:0!important}
   .c30-c.on{background:#dceef8!important;border-color:#7fb2cc!important;color:#0f3b52!important}
-  .c30-c.hi,.c30-c.hi.on{background:#fbe3ec!important;border-color:#e4a8bd!important;color:#8a2447!important}
-  .c30-c.film,.c30-c.film.on{background:#fdf1dd!important;border-color:#e0bd85!important;color:#7a4c0c!important}
+  .c30-c.hi{background:#fbe3ec!important;border-color:#e4a8bd!important;color:transparent!important}
+  .c30-c.hi.on{background:#fbe3ec!important;border-color:#e4a8bd!important;color:#8a2447!important}
+  .c30-c.film{background:#fdf1dd!important;border-color:#e0bd85!important;color:transparent!important}
+  .c30-c.film.on{background:#fdf1dd!important;border-color:#e0bd85!important;color:#7a4c0c!important}
   .c30-bar{display:none}
-  .c30-note-print{display:block!important;font-size:6.6pt;color:#555;margin-top:1.6mm;line-height:1.35}
+  .c30-note-print{display:block!important;font-size:6.4pt;color:#555;margin-top:1.4mm;line-height:1.35}
+  .c30-postopc{margin:1.5mm 0 0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+  .c30-postopc .po-head{margin:0 0 .5mm;gap:1.5mm}
+  .c30-postopc .po-head b{font-size:7.6pt;color:#0f4f70!important;line-height:1.2}
+  .c30-postopc .po-head span{font-size:6.2pt;color:#555!important;line-height:1.2}
+  .c30-postopc .po-list{display:block;gap:0}
+  .c30-postopc .po-list li{display:flex;gap:1.4mm;padding:.3mm 1mm;margin:0 0 .25mm;background:none!important;border:.3pt solid #dbe8f1;border-radius:.7mm;align-items:flex-start}
+  .c30-postopc .po-list li>b{flex:0 0 14mm;font-size:6pt;line-height:1.25;color:#0f4f70!important;white-space:nowrap}
+  .c30-postopc .po-list li>span{font-size:6pt;line-height:1.25;color:#222!important;font-weight:600}
+  .c30-postopc .po-list li>span b{color:#111!important}
+  .c30-postopc .po-url{font-size:5.8pt;padding:0 1mm;margin-left:1.2mm;background:none!important;border:0;color:#333!important}
+  .c30-postopc a{color:#0f4f70!important}
 }
 .c30-note-print{display:none}
 </style>
@@ -182,7 +232,7 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
     </div>
     <h1>한 달은 길어서,<br><span class="em">한 장</span>에 담았습니다</h1>
     <p>아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>먹이는 날과 1주 뒤 3일은 표에 색으로 표시됩니다.</p>
-    <div class="marks"><span>내복약</span><span>오랄리스</span><span>밸런스</span><span>덴탈벡스</span><span>인터페론</span><span>덴탈필름</span></div>
+    <div class="marks"><span>진통소염제</span><span>오랄리스</span><span>밸런스</span><span>덴탈벡스</span><span>인터페론</span><span>덴탈필름</span></div>
   </header>
 
   <section class="card c30-set-card">
@@ -190,7 +240,7 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
     <div class="c30-set">
       <div class="field">
         <label for="pet">아이 이름</label>
-        <input id="pet" type="text" placeholder="예: 코코" autocomplete="off" maxlength="20">
+        <input id="pet" type="text" placeholder="예: 마랑" autocomplete="off" maxlength="20">
       </div>
       <div class="field">
         <label for="date">처치일 (Day 1)</label>
@@ -199,7 +249,7 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
     </div>
     <div class="c30-days">
       <div class="field">
-        <label for="days">내복약 복용 일수 <span class="hint">식후 30분 · Day 1부터</span></label>
+        <label for="days">진통소염제 복용 일수 <span class="hint">식후 30분 · Day 1부터</span></label>
         <select id="days">
           <option value="3">3일</option>
           <option value="4">4일</option>
@@ -222,6 +272,11 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
   </section>
 
   <section class="card" id="grid-card">
+    <div class="c30-printhead" id="printHead">
+      <b id="printTitle">30일 복약·홈케어 체크표</b>
+      <span id="printSub">아이 · 처치일 · 진통소염제 일수</span>
+      <em>굿모닝펫동물병원 유희진 진심경영멘토</em>
+    </div>
     <div class="sec-head c30-noprint"><span class="num">2</span><h2>약별 사용 여부<small>처방에 없는 약은 체크를 끄면 표에서 빠집니다</small></h2></div>
     <div class="c30-items" id="items"></div>
 
@@ -237,18 +292,10 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
       <span><i class="k-on"></i>체크한 칸</span>
     </div>
 
-    <div class="c30-printhead" id="printHead">
-      <b>수술·치과 처치 후 30일 복약·홈케어 체크표</b>
-      <span id="printSub">아이 · 처치일 · 내복약 일수</span>
-      <em>굿모닝펫동물병원 유희진 진심경영멘토</em>
-    </div>
+    <h3 class="c30-title" id="gridTitle">30일 복약·홈케어 체크표<small id="gridSub"></small></h3>
 
     <div class="c30-wrap">
-      <table class="c30" id="grid" aria-label="30일 복약 체크표">
-        <colgroup id="cols"><col class="d"><col><col><col><col><col><col></colgroup>
-        <thead><tr id="theadRow"><th class="d">Day</th></tr></thead>
-        <tbody id="tbody"></tbody>
-      </table>
+      <div class="c30-weeks" id="weeks"></div>
     </div>
     <p class="c30-note-print">✓ = 한 날 · 색 칸 = 반드시 하는 날 · 빠뜨렸을 때는 두 배로 먹이지 말고 병원(카톡 goodpet)에 먼저 물어 주세요.</p>
 
@@ -266,15 +313,24 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
 
   <div id="msgcard"></div>
 
+  <section class="card c30-postopc">
+    <div class="po-head"><b>수술 후 관리 안내</b><span>마취에서 깬 뒤 1~2일, 이 세 가지만 보시면 됩니다</span></div>
+    <ul class="po-list">
+      <li><b>식사</b><span>소화가 잘 되는 <b>부드러운 음식</b>을 주시고, 진통소염제는 <b>식후 30분</b> 뒤에 급여합니다.</span></li>
+      <li><b>마취 후 반응</b><span>눈 보호용 액상 겔로 눈이 젖을 수 있고, 당일 컥컥거림·발치 후 1–2일 침흘림/소량 출혈, 영양 수액 후 소변량 증가·진한 색은 <b>자연스러운 과정</b>입니다.</span></li>
+      <li><b>상세 안내</b><span><a href="https://m.pet-mate.net/g8uofgk7" target="_blank" rel="noopener">수술 후 안내문 보기 →</a><span class="po-url">m.pet-mate.net/g8uofgk7</span></span></li>
+    </ul>
+  </section>
+
   <section class="card flat c30-help">
     <div class="sec-head"><span class="num">4</span><h2>이렇게 쓰세요<small>헷갈리는 세 가지만 남겼습니다</small></h2></div>
     <ul class="clean">
-      <li><b>인터페론은 3일에 1번</b> — Day 1·4·7·10·13·16·19·22·25·28, 표에 색으로 표시됩니다. 실온보관이며 치아에 도포하거나 급여합니다.</li>
+      <li><b>인터페론은 총 3회</b> — 3일에 1번씩 <b>Day 1·4·7</b> 세 번만 합니다. 표에 분홍색으로 표시됩니다. 실온보관이며 치아에 도포하거나 급여합니다.</li>
       <li><b>덴탈필름은 1주 뒤 3일분</b> — Day 8·9·10에만 합니다. 그 전에 미리 붙이지 않습니다.</li>
-      <li><b>내복약은 식후 30분</b> — 정한 일수(Day 1~5 등)만 활성 칸이 남고, 끝나면 표에서 빠집니다.</li>
+      <li><b>진통소염제는 식후 30분</b> — 정한 일수(Day 1~5 등)만 활성 칸이 남고, 끝나면 표에서 빠집니다.</li>
     </ul>
     <div class="callout warn">
-      <b>빠뜨린 날은 두 배로 먹이지 마세요.</b> 내복약·인터페론 모두 마찬가지입니다. 다음 시간을 그대로 지키고, 걱정되면 카톡 <b>goodpet</b>으로 먼저 물어 주세요. 사람용 진통제·소염제는 절대 먹이지 않습니다.
+      <b>빠뜨린 날은 두 배로 먹이지 마세요.</b> 진통소염제·인터페론 모두 마찬가지입니다. 다음 시간을 그대로 지키고, 걱정되면 카톡 <b>goodpet</b>으로 먼저 물어 주세요. 사람용 진통제·소염제는 절대 먹이지 않습니다.
     </div>
     <p class="note">이 페이지는 처방을 대신하지 않습니다. 약 이름·용량·일수는 병원 처방과 다르면 <b>처방이 우선</b>입니다.</p>
   </section>
@@ -301,7 +357,7 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
   var G = window.G;
 
   var ITEMS = [
-    { id: 'med',      ko: '내복약',         short: '내복약',   role: '진통·소염 등',                    sched: 'med' },
+    { id: 'med',      ko: '진통소염제',     short: '진통소염제', role: '수술·치과 처치 후 통증·염증',       sched: 'med' },
     { id: 'oralis',   ko: '오랄리스',       short: '오랄리스', role: '치과 처치 후 · 치태·구강관리',      sched: 'daily' },
     { id: 'balance',  ko: '밸런스',         short: '밸런스',   role: '수술 후 · 면역·항산화·장내환경',    sched: 'daily' },
     { id: 'paste',    ko: '덴탈벡스 치약',  short: '치약',     role: '염증·통증 완화',                  sched: 'daily' },
@@ -309,6 +365,12 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
     { id: 'film',     ko: '덴탈필름',       short: '덴탈필름', role: '1주 뒤 총 3일분',                 sched: 'film',   tone: 'film' }
   ];
   var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+  var WEEKS = [
+    { n: '1주차',           from: 1,  to: 7  },
+    { n: '2주차',           from: 8,  to: 14 },
+    { n: '3주차',           from: 15, to: 21 },
+    { n: '4주차 · 마무리',  from: 22, to: 30 }
+  ];
   var CFG_KEY = 'care30.cfg.v1';
   var KEY_PREFIX = 'care30.v1|';
 
@@ -344,7 +406,7 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
     switch (it.sched) {
       case 'med': return day <= state.days;
       case 'daily': return true;
-      case 'every3': return (day - 1) % 3 === 0;
+      case 'every3': return day === 1 || day === 4 || day === 7;
       case 'film': return day >= 8 && day <= 10;
       default: return false;
     }
@@ -352,7 +414,7 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
   function schedText(it) {
     if (it.sched === 'med') return 'Day 1~' + state.days + ' · 식후 30분';
     if (it.sched === 'daily') return 'Day 1~30 · 매일' + (it.id === 'paste' ? ' 1회' : '');
-    if (it.sched === 'every3') return '3일에 1번 · 1·4·7…28일';
+    if (it.sched === 'every3') return '3일에 1번 · 총 3회 (Day 1·4·7)';
     if (it.sched === 'film') return 'Day 8·9·10';
     return '';
   }
@@ -412,35 +474,51 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
 
   function renderTable() {
     var list = enabled();
-    var cols = $('#cols');
-    cols.innerHTML = '<col class="d">' + list.map(function () { return '<col>'; }).join('');
-    var head = $('#theadRow');
-    head.innerHTML = '<th class="d">Day</th>' + list.map(function (it) {
+    var cols = '<col class="d">' + list.map(function () { return '<col>'; }).join('');
+    var hrow = '<tr class="c30-hrow"><th class="d">날짜</th>' + list.map(function (it) {
       return '<th class="ih' + (it.tone ? ' ' + it.tone : '') + '" title="' + it.ko + ' · ' + it.role + '">' + it.short + '</th>';
-    }).join('');
+    }).join('') + '</tr>';
 
     var todayIso = dateOf(new Date());
-    var html = '';
-    for (var d = 1; d <= 30; d++) {
-      var dt = dayDate(d);
-      var iso = dt ? dateOf(dt) : '';
-      var isToday = iso && iso === todayIso;
-      html += '<tr' + (d % 7 === 0 ? ' class="wk"' : '') + (isToday ? (d % 7 === 0 ? ' today' : ' class="today"') : '') + ' data-day="' + d + '">';
-      html += '<th><b>Day ' + d + '</b><span>' + (dt ? md(dt) + ' ' + WEEK[dt.getDay()] : '–') + '</span></th>';
-      list.forEach(function (it) {
-        if (!isActive(it, d)) {
-          html += '<td><span class="c30-off" aria-hidden="true">·</span></td>';
-          return;
-        }
-        var k = 'd' + d + '-' + it.id;
-        var cls = 'c30-c' + (it.tone === 'int' ? ' hi' : it.tone === 'film' ? ' film' : '') + (state.checks[k] ? ' on' : '');
-        html += '<td><button class="' + cls + '" type="button" data-k="' + k + '" aria-pressed="' + (state.checks[k] ? 'true' : 'false') +
-          '" aria-label="Day ' + d + ' ' + it.ko + '">✓</button></td>';
-      });
-      html += '</tr>';
-    }
-    $('#tbody').innerHTML = html;
+    $('#weeks').innerHTML = WEEKS.map(function (w) {
+      var a = dayDate(w.from), b = dayDate(w.to);
+      var range = 'Day ' + w.from + '–' + w.to +
+        (a && b ? ' · ' + md(a) + '(' + WEEK[a.getDay()] + ')~' + md(b) + '(' + WEEK[b.getDay()] + ')' : '');
+      var rows = '';
+      for (var d = w.from; d <= w.to; d++) {
+        var dt = dayDate(d);
+        var iso = dt ? dateOf(dt) : '';
+        var cls = [];
+        if (d === w.to) cls.push('end');
+        if (iso && iso === todayIso) cls.push('today');
+        rows += '<tr' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') + ' data-day="' + d + '">';
+        rows += '<th><b>Day ' + d + '</b><span>' + (dt ? md(dt) + ' ' + WEEK[dt.getDay()] : '–') + '</span></th>';
+        list.forEach(function (it) {
+          if (!isActive(it, d)) {
+            rows += '<td><span class="c30-off" aria-hidden="true">·</span></td>';
+            return;
+          }
+          var k = 'd' + d + '-' + it.id;
+          var c = 'c30-c' + (it.tone === 'int' ? ' hi' : it.tone === 'film' ? ' film' : '') + (state.checks[k] ? ' on' : '');
+          rows += '<td><button class="' + c + '" type="button" data-k="' + k + '" aria-pressed="' + (state.checks[k] ? 'true' : 'false') +
+            '" aria-label="Day ' + d + ' ' + it.ko + '">✓</button></td>';
+        });
+        rows += '</tr>';
+      }
+      return '<div class="c30-wk"><table class="c30" aria-label="' + w.n + ' Day ' + w.from + '~' + w.to + ' 복약 체크포"><colgroup>' + cols + '</colgroup>' +
+        '<thead><tr class="c30-wkbar"><th colspan="' + (list.length + 1) + '"><b>' + w.n + '</b><span>' + range + '</span></th></tr>' + hrow + '</thead>' +
+        '<tbody>' + rows + '</tbody></table></div>';
+    }).join('');
   }
+
+  function nameWithI(n) {
+    n = (n || '').trim();
+    if (!n) return '우리 아이';
+    var c = n.charCodeAt(n.length - 1);
+    if (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0) return n + '이';
+    return n;
+  }
+  function titleFor() { return nameWithI(state.pet) + ' 건강관리를 위한 30일 복약·홈케어 체크표'; }
 
   function dayRangeText() {
     var a = dayDate(1), b = dayDate(30);
@@ -457,15 +535,18 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
   }
 
   function renderSummary() {
-    $('#sumPet').textContent = (state.pet || '우리 아이') + (state.on.med ? ' · 내복약 ' + state.days + '일' : '');
+    $('#sumPet').textContent = nameWithI(state.pet) + (state.on.med ? ' · 진통소염제 ' + state.days + '일 (식후 30분)' : '');
     $('#sumPer').textContent = dayRangeText();
     var n = todayDay();
     var badge = $('#sumNow');
     if (n) { badge.hidden = false; badge.textContent = '오늘 Day ' + n; badge.setAttribute('role', 'button'); }
     else { badge.hidden = true; }
 
+    $('#gridTitle').firstChild ? ($('#gridTitle').firstChild.nodeValue = titleFor()) : ($('#gridTitle').textContent = titleFor());
+    $('#gridSub').textContent = dayRangeText();
+    $('#printTitle').textContent = titleFor();
     $('#printSub').textContent = (state.pet || '이름 미기재') + ' · 처치일 ' + (state.date || '-') +
-      ' (Day 1) · 내복약 ' + state.days + '일';
+      ' (Day 1) · 진통소염제 ' + state.days + '일 (식후 30분)';
   }
 
   function renderProgress() {
@@ -492,7 +573,7 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
   }
 
   /* ---------- 체크 ---------- */
-  $('#tbody').addEventListener('click', function (e) {
+  $('#weeks').addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('button.c30-c') : null;
     if (!b) return;
     var k = b.getAttribute('data-k');
@@ -543,7 +624,7 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
   });
   $('#sumNow').addEventListener('click', function () {
     var n = todayDay();
-    var row = n ? $('#tbody tr[data-day="' + n + '"]') : null;
+    var row = n ? $('#weeks tr[data-day="' + n + '"]') : null;
     if (row) row.scrollIntoView({ block: 'center' });
   });
 
@@ -575,13 +656,13 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
     else if (state.date) first = '처치일 ' + md(dayDate(1)) + '(Day 1)부터 30일입니다.';
 
     var lines = [];
-    if (state.on.med) lines.push('· 내복약 — Day 1~' + state.days + ', 식후 30분');
+    if (state.on.med) lines.push('· 진통소염제 — Day 1~' + state.days + ', 식후 30분');
     var daily = [];
     if (state.on.oralis) daily.push('오랄리스');
     if (state.on.balance) daily.push('밸런스');
     if (state.on.paste) daily.push('덴탈벡스 치약');
     if (daily.length) lines.push('· ' + daily.join('·') + ' — 매일 (Day 1~30)');
-    if (state.on.ifn) lines.push('· 인터페론 — 3일에 1번: 1·4·7·10·13·16·19·22·25·28일');
+    if (state.on.ifn) lines.push('· 인터페론 — 3일에 1번, 총 3회: Day 1·4·7');
     if (state.on.film) lines.push('· 덴탈필름 — 1주 뒤 8·9·10일');
 
     var body = lines.join('\n');
