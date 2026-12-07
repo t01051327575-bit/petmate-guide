@@ -34,10 +34,10 @@
 .c30-days .btn{flex:0 0 auto;min-height:44px;padding:0 13px;font-size:12.5px}
 
 /* 약별 사용 여부 */
-.c30-items{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:2px 0 4px}
-.c30-it{display:flex;gap:9px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:7px 9px 7px;cursor:pointer}
+.c30-items{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:2px 0 4px}
+.c30-it{display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px 8px;cursor:pointer}
 .c30-it input{flex:0 0 auto;width:18px;height:18px;margin:0;accent-color:var(--brand);cursor:pointer}
-.c30-it .ph{flex:0 0 auto;width:74px;height:74px;display:block;border-radius:10px;border:1px solid var(--line);background:#fff;object-fit:cover}
+.c30-it .ph{flex:0 0 auto;width:120px;height:120px;display:block;border-radius:10px;border:1px solid var(--line);background:#fff;object-fit:contain;padding:4px;box-sizing:border-box}
 .c30-it .tx{flex:1 1 auto;min-width:0;padding-top:2px}
 .c30-it .hd{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .c30-it .nm{font-size:12.5px;font-weight:900;color:var(--ink);letter-spacing:-.02em;line-height:1.25}
@@ -144,6 +144,15 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
 .c30-alarm .ah b{font-size:12.5px;font-weight:900;color:var(--brand-d);letter-spacing:-.02em}
 .c30-alarm .ah span{font-size:10.5px;font-weight:700;color:var(--muted)}
 .c30-alarm .times{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.c30-alarm .gnote{margin:0 0 8px;padding:7px 9px;border-radius:10px;background:#fff8e9;border:1px solid #f2ddb2;font-size:11px;font-weight:800;color:#7d5406;line-height:1.5}
+.c30-alarm .gnote b{color:#6b4705}
+.c30-alarm .gnote[hidden]{display:none!important}
+.c30-alarm .gcal{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0 0}
+.c30-alarm .gcal .btn{width:100%;min-height:46px;font-size:12.5px;padding:0 6px;text-decoration:none;text-align:center}
+.c30-alarm .gcal .wide{grid-column:1/-1}
+.c30-alarm .gcal a[hidden]{display:none!important}
+.c30-alarm .ghint{margin:5px 0 0;font-size:10.5px;font-weight:800;color:#0b7a60;line-height:1.4}
+.c30-alarm .ghint b{color:#0a6f59}
 .c30-alarm .tm{display:flex;align-items:center;gap:7px;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:5px 8px;cursor:pointer}
 .c30-alarm .tm b{flex:0 0 auto;font-size:11px;font-weight:900;color:var(--ink-soft);letter-spacing:-.02em;white-space:nowrap}
 .c30-alarm .tm input{flex:1 1 auto;min-width:0;width:100%;border:1px solid var(--line);border-radius:7px;background:#fff;padding:4px 5px;font-family:inherit;font-size:12.5px;font-weight:900;color:var(--brand-d)}
@@ -196,10 +205,15 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
 /* 카톡 문구 */
 #msg{font-size:13.5px;line-height:1.72}
 
+@media (max-width:900px){
+  .c30-items{grid-template-columns:1fr 1fr;gap:7px}
+  .c30-it{gap:9px;padding:7px 9px}
+  .c30-it .ph{width:96px;height:96px;padding:3px}
+}
 @media (max-width:420px){
   .c30-set{grid-template-columns:1fr}
   .c30-items{grid-template-columns:1fr}
-  .c30-it .ph{width:78px;height:78px}
+  .c30-it .ph{width:108px;height:108px;padding:3px}
   table.c30 col.d{width:46px}
   .c30-title{font-size:14px}
   table.c30 .c30-wkbar th{top:48px;height:24px;padding:0 8px;font-size:10.5px}
@@ -214,6 +228,8 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   .c30-postopc .po-list li{flex-direction:column;gap:2px;padding:8px 10px}
   .c30-postopc .po-list li>b{flex:none}
   .c30-alarm .times{grid-template-columns:1fr}
+  .c30-alarm .gcal{grid-template-columns:1fr}
+  .c30-alarm .gcal .btn{font-size:12px}
   .c30-alarm .tm b{font-size:11.5px}
   .c30-status .sline{font-size:11.5px}
   .c30-status .sline b{font-size:13px}
@@ -225,7 +241,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
 
 /* ===== 인쇄 — A4 세로 1장 ===== */
 @media print{
-  @page{size:A4 portrait;margin:9mm 9mm 8mm}
+  @page{size:A4 portrait;margin:8mm 8mm 6.5mm}
   html,body{background:#fff!important}
   body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #g-top,.page-hero,.webnav,.philo,#g-footer,#g-toast,
@@ -236,31 +252,32 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   .sec-head .num{display:none}
   .sec-head h2{font-size:11pt!important;line-height:1.2}
   .sec-head h2 small{font-size:7.5pt}
-  .c30-printhead{display:block;border-bottom:1.1pt solid #1f6f96;padding-bottom:1.2mm;margin-bottom:1.5mm}
-  .c30-printhead b{display:block;font-size:11pt;color:#123;letter-spacing:-.02em;line-height:1.15}
-  .c30-printhead span{display:block;font-size:7.4pt;color:#333;margin-top:.5mm;line-height:1.2}
-  .c30-printhead em{display:block;font-size:6.4pt;color:#666;font-style:normal;margin-top:.4mm;line-height:1.2}
-  .c30-items{grid-template-columns:repeat(3,1fr)!important;gap:1.6mm 2.6mm!important;margin:0 0 1.6mm!important}
-  .c30-it{background:none!important;border:.5pt solid #a9c3d4!important;padding:1mm 1.4mm!important;min-height:0!important;border-radius:1.6mm;opacity:1!important;gap:2mm;align-items:center!important}
+  .c30-printhead{display:block;border-bottom:1.1pt solid #1f6f96;padding-bottom:.6mm;margin-bottom:1mm}
+  .c30-printhead b{display:block;font-size:10.2pt;color:#123;letter-spacing:-.02em;line-height:1.08}
+  .c30-printhead span{display:block;font-size:6.8pt;color:#333;margin-top:.2mm;line-height:1.12}
+  .c30-printhead em{position:absolute;right:0;bottom:.7mm;font-size:5.6pt;color:#666;font-style:normal;line-height:1.05}
+  .c30-printhead{position:relative}
+  .c30-items{grid-template-columns:repeat(3,1fr)!important;gap:1.2mm 2mm!important;margin:0 0 1.2mm!important}
+  .c30-it{background:none!important;border:.5pt solid #a9c3d4!important;padding:.5mm 1mm!important;min-height:0!important;border-radius:1.4mm;opacity:1!important;gap:1.6mm;align-items:center!important}
   .c30-it input{display:none}
-  .c30-it .ph{width:18mm!important;height:18mm!important;border-radius:1.2mm;border:.4pt solid #ccc;background:#fff!important}
-  .c30-it .tx{padding-top:0}
-  .c30-it .hd{gap:1.2mm}
-  .c30-it .nm{font-size:9.2pt;line-height:1.18}
-  .c30-it .rl{font-size:6.5pt;line-height:1.22;margin-top:.5mm;color:#444!important}
-  .c30-it .sc{font-size:6.4pt;padding:0;border:0;background:none!important;color:#1f6f96!important;line-height:1.18;font-weight:900}
-  .c30-sum{background:none!important;border:0;border-bottom:.4pt solid #ccc;border-radius:0;padding:0 0 .5mm;margin:0 0 1mm}
-  .c30-sum .who{font-size:9pt;line-height:1.2}
-  .c30-sum .per{font-size:7.2pt;line-height:1.2}
-  .c30-sum .now{color:#a8325a!important;background:none!important;padding:0;font-size:7.5pt}
-  .c30-sum .nxt{color:#a8325a!important;background:none!important;border:0;padding:0;font-size:7.5pt;font-weight:900;white-space:normal}
+  .c30-it .ph{width:30mm!important;height:30mm!important;padding:.3mm!important;box-sizing:border-box!important;object-fit:contain!important;border-radius:1.2mm;border:.5pt solid #b9cddb;background:#fff!important}
+  .c30-it .tx{padding-top:0;align-self:center}
+  .c30-it .hd{gap:1mm;flex-direction:column;align-items:flex-start}
+  .c30-it .nm{font-size:9.4pt;line-height:1.14;letter-spacing:-.03em}
+  .c30-it .rl{font-size:6.4pt;line-height:1.22;margin-top:.6mm;color:#444!important}
+  .c30-it .sc{font-size:6.2pt;padding:0;border:0;background:none!important;color:#1f6f96!important;line-height:1.15;font-weight:900;white-space:normal}
+  .c30-sum{background:none!important;border:0;border-bottom:.4pt solid #ccc;border-radius:0;padding:0 0 .3mm;margin:0 0 .6mm}
+  .c30-sum .who{font-size:8.4pt;line-height:1.05}
+  .c30-sum .per{font-size:6.8pt;line-height:1.05}
+  .c30-sum .now{color:#a8325a!important;background:none!important;padding:0;font-size:7.2pt;line-height:1.05}
+  .c30-sum .nxt{color:#a8325a!important;background:none!important;border:0;padding:0;font-size:7.2pt;font-weight:900;white-space:normal;line-height:1.05}
   .c30-printhead .pnx{display:block;font-size:7.4pt;font-weight:900;color:#a8325a;margin-top:.5mm;line-height:1.2;letter-spacing:-.01em}
   .c30-printhead .pnx:empty{display:none}
   .c30-legend{display:none}
   table.c30{font-size:7.4pt;border:.5pt solid #b9cddb;border-radius:0}
   table.c30 col.d{width:17mm}
-  .c30-weeks{display:block}
-  .c30-wk{margin:0 0 1.2mm}
+  .c30-weeks{display:block;gap:0!important}
+  .c30-wk{margin:0 0 .5mm}
   .c30-wk:last-child{margin-bottom:0}
   table.c30 .c30-wkbar{display:none}
   .c30-hrow th.d .wk-web{display:none}
@@ -268,15 +285,15 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   table.c30 .c30-wkbar th{position:static;height:auto;padding:.3mm 1.2mm;font-size:6.8pt;text-align:left;background:#e9f4fa!important;color:#0f4f70!important;border:.4pt solid #b9cddb;border-radius:0;white-space:nowrap;line-height:1.15}
   .c30-wkbar th b{font-size:7pt;margin-right:1.4mm}
   .c30-wkbar th span{font-size:6.2pt;color:#40657a!important}
-  table.c30 .c30-hrow th{position:static;padding:.22mm .3mm;font-size:6.1pt;background:#f2f9fd!important;border:.4pt solid #b9cddb;letter-spacing:-.03em;line-height:1.12}
+  table.c30 .c30-hrow th{position:static;padding:.1mm .3mm;font-size:5.9pt;background:#f2f9fd!important;border:.4pt solid #b9cddb;letter-spacing:-.03em;line-height:1.05}
   .c30-hrow th.d{font-size:6pt;color:#40657a!important}
   .c30-hrow th.ih.int{background:#fdeef4!important;color:#a8325a!important}
   .c30-hrow th.ih.film{background:#fff7ea!important;color:#8a5a12!important}
-  table.c30 tbody th{background:#f6fafc!important;border:.4pt solid #d8e5ee;padding:.1mm .3mm!important}
-  table.c30 tbody th b{font-size:5.9pt;line-height:2mm}
-  table.c30 tbody th span{font-size:5.2pt;line-height:1.8mm;margin-top:0}
+  table.c30 tbody th{background:#f6fafc!important;border:.4pt solid #d8e5ee;padding:0 .3mm!important}
+  table.c30 tbody th b{font-size:5.9pt;line-height:1.95mm}
+  table.c30 tbody th span{font-size:5.1pt;line-height:1.7mm;margin-top:0}
   table.c30 tbody tr.today th b{font-size:6.3pt}
-  table.c30 tbody td{padding:0 .4mm;border:.4pt solid #e2edf4}
+  table.c30 tbody td{padding:0 .4mm;border:.4pt solid #e2edf4;line-height:0}
   table.c30 tbody tr:nth-child(even) td,table.c30 tbody tr:nth-child(even) th{background:#fff!important}
   table.c30 tbody tr.today th{background:#eef7fc!important}
   table.c30 tbody tr.nx th{background:#fdf1f7!important}
@@ -303,13 +320,13 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   .c30-c.film{background:#fdf1dd!important;border-color:#e0bd85!important;color:transparent!important}
   .c30-c.film.on{background:#fdf1dd!important;border-color:#e0bd85!important;color:#7a4c0c!important}
   .c30-bar{display:none}
-  .c30-note-print{display:block!important;font-size:6.4pt;color:#555;margin-top:1.4mm;line-height:1.35}
-  .c30-postopc{margin:1.5mm 0 0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+  .c30-note-print{display:block!important;font-size:6.2pt;color:#555;margin-top:.7mm;line-height:1.2}
+  .c30-postopc{margin:1.2mm 0 0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
   .c30-postopc .po-head{margin:0 0 .5mm;gap:1.5mm}
   .c30-postopc .po-head b{font-size:7.6pt;color:#0f4f70!important;line-height:1.2}
   .c30-postopc .po-head span{font-size:6.2pt;color:#555!important;line-height:1.2}
   .c30-postopc .po-list{display:block;gap:0}
-  .c30-postopc .po-list li{display:flex;flex-direction:row!important;gap:1.4mm;padding:.3mm 1mm;margin:0 0 .25mm;background:none!important;border:.3pt solid #dbe8f1;border-radius:.7mm;align-items:flex-start}
+  .c30-postopc .po-list li{display:flex;flex-direction:row!important;gap:1.4mm;padding:.2mm 1mm;margin:0 0 .2mm;background:none!important;border:.3pt solid #dbe8f1;border-radius:.7mm;align-items:flex-start}
   .c30-postopc .po-list li>b{flex:0 0 14mm;font-size:6pt;line-height:1.25;color:#0f4f70!important;white-space:nowrap}
   .c30-postopc .po-list li>span{font-size:6pt;line-height:1.25;color:#222!important;font-weight:600}
   .c30-postopc .po-list li>span b{color:#111!important}
@@ -318,15 +335,15 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   .c30-postopc .po-guides{display:inline!important}
   .c30-postopc .po-guides .g{display:inline!important}
   .c30-postopc .po-guides .g+.g::before{content:" · ";color:#888;font-weight:700}
-  .c30-qr{margin:1mm 0 0!important;padding:1.2mm 0 0!important;border:0;border-top:.4pt dashed #b9cddb;border-radius:0;display:block}
+  .c30-qr{margin:.8mm 0 0!important;padding:.8mm 0 0!important;border:0;border-top:.4pt dashed #b9cddb;border-radius:0;display:block}
   .c30-qr .qr-hd{display:flex;align-items:baseline;gap:2mm;margin:0 0 .8mm}
   .c30-qr .qr-hd b{display:inline;font-size:6.4pt;color:#0f4f70;line-height:1.2;letter-spacing:-.02em}
   .c30-qr .qr-hd span{display:inline;font-size:5.6pt;color:#666;margin:0}
   .c30-qr .qr-row{display:flex;gap:4mm;flex-wrap:nowrap;align-items:center;justify-content:space-between}
   .c30-qr figure{flex:1 1 0;min-width:0;gap:1.8mm;padding:0;background:none!important;border:0;border-radius:0}
   .c30-qr figure figcaption{min-width:0}
-  .c30-qr img{width:15.5mm!important;height:15.5mm!important;border-radius:0}
-  .c30-qr figure.sub img{width:13mm!important;height:13mm!important}
+  .c30-qr img{width:13.2mm!important;height:13.2mm!important;border-radius:0}
+  .c30-qr figure.sub img{width:11.4mm!important;height:11.4mm!important}
   .c30-qr figcaption b{font-size:6.4pt;line-height:1.15;color:#111!important}
   .c30-qr figcaption span{font-size:5.4pt;line-height:1.15;color:#555!important;margin-top:.2mm}
 }
@@ -415,11 +432,18 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
 
     <div class="c30-alarm c30-noprint" id="alarm">
       <div class="ah"><b>📅 내 캘린더에 약 알림 넣기</b><span>무료 · 폰 캘린더에 그대로 들어갑니다</span></div>
+      <p class="gnote" id="kakaoNote" hidden>💬 카톡에서는 <b>.ics 파일이 열리지 않습니다.</b> 아래 <b>구글 캘린더</b> 버튼을 눌러 주세요 — 캘린더 앱이 바로 열리고 알림이 그대로 들어갑니다.</p>
       <div class="times">
         <label class="tm"><b>💊 약 먹을 시간</b><input type="time" id="tMed" value="09:00" step="300" aria-label="약 먹을 시간"></label>
         <label class="tm"><b>🪥 약 바를 시간</b><input type="time" id="tApply" value="21:00" step="300" aria-label="약 바를 시간"></label>
       </div>
-      <button class="btn solid" id="icsBtn" type="button">📅 약 알림 파일 받기 (.ics)</button>
+      <div class="gcal">
+        <a class="btn solid" id="gcalMed" href="#" target="_blank" rel="noopener">💊 먹는 약 매일 알림</a>
+        <a class="btn solid" id="gcalApply" href="#" target="_blank" rel="noopener">🪥 바르는 약 매일 알림</a>
+        <a class="btn solid wide" id="gcalNext" href="#" target="_blank" rel="noopener" hidden>🏥 다음 예약일 추가</a>
+      </div>
+      <p class="ghint">👍 카톡·폰에서 바로 — 누르면 구글 캘린더에 <b>하루 1번 알림</b>으로 들어갑니다</p>
+      <button class="btn ghost" id="icsBtn" type="button">📅 약 알림 파일 받기 (.ics)</button>
       <p class="icsinfo" id="icsInfo">처치일과 처방에 맞춰 알림을 만듭니다.</p>
     </div>
 
@@ -882,6 +906,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     var tr = $('#pTrack');
     if (tr) tr.setAttribute('aria-valuenow', String(a.pct));
     updateIcsInfo();
+    updateGcal();
   }
 
   /* 체크할 때마다 그 날짜 줄의 ✓ 완료 배지·행 색만 다시 칩니다 (표 전체를 다시 그리지 않아 스크롤이 튀지 않습니다) */
@@ -1218,6 +1243,89 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       (c.appt ? ' · 🏥 예약 <b>1</b>개' : '') + ' — 모두 <b>' + c.total + '</b>개 · ' +
       timeOr(state.tMed, '09:00') + ' / ' + timeOr(state.tApply, '21:00');
   }
+  /* ---------- 구글 캘린더 바로 추가 ----------
+     카톡 인앱 브라우저는 blob(.ics) 내려받기를 막습니다. 구글 캘린더 TEMPLATE 링크는
+     카톡에서도 캘린더 앱으로 바로 넘어가 알림까지 그대로 들어갑니다. */
+  function gcalPad(n) { return ('0' + n).slice(-2); }
+  function gcalStamp(d) {
+    return d.getFullYear() + gcalPad(d.getMonth() + 1) + gcalPad(d.getDate()) + 'T' +
+      gcalPad(d.getHours()) + gcalPad(d.getMinutes()) + '00';
+  }
+  function gcalStart(day, time) {
+    var dt = dayDate(day);
+    if (!dt || isNaN(dt.getTime())) return null;
+    var t = timeOr(time, '09:00');
+    return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate(), parseInt(t.slice(0, 2), 10), parseInt(t.slice(3, 5), 10));
+  }
+  function gcalUrl(o) {
+    if (!o || !o.start || isNaN(o.start.getTime())) return '';
+    var e = new Date(o.start.getTime() + (o.mins || 10) * 60000);
+    var q = ['action=TEMPLATE', 'text=' + encodeURIComponent(o.title),
+      'dates=' + gcalStamp(o.start) + '/' + gcalStamp(e), 'ctz=Asia/Seoul'];
+    if (o.details) q.push('details=' + encodeURIComponent(o.details));
+    if (o.recur) q.push('recur=' + encodeURIComponent(o.recur));
+    q.push('location=' + encodeURIComponent('굿모닝펫동물병원'));
+    return 'https://calendar.google.com/calendar/render?' + q.join('&');
+  }
+  function gcalTail() {
+    return '빠뜨린 날은 두 배로 먹이지 말고 카톡 goodpet에 먼저 물어 주세요.\n체크표: ' + linkFor();
+  }
+  function takePlanText() {
+    var p = [];
+    if (state.on.med) p.push('진통소염제 Day 1~' + state.days + ' · 식후 30분');
+    var caps = [];
+    if (state.on.oralis) caps.push('오랄리스');
+    if (state.on.balance) caps.push('밸런스');
+    if (caps.length) p.push(caps.join('·') + ' 하루 1캡슐 · Day 1~30');
+    return p.join('\n');
+  }
+  function applyPlanText() {
+    var p = [];
+    if (state.on.paste) p.push('치약(덴탈벡스·파로돈겔) 하루 1회 · Day 1~30');
+    if (state.on.ifn) p.push('인터페론 3일에 1번 총 3회 · Day 1·4·7');
+    if (state.on.film) p.push('덴탈필름 1주 뒤 3일 · Day 8·9·10');
+    return p.join('\n');
+  }
+  function updateGcal() {
+    var pet = state.pet || '우리 아이';
+    var take = $('#gcalMed'), app = $('#gcalApply'), nxB = $('#gcalNext');
+    var takeText = takePlanText(), appText = applyPlanText();
+
+    if (take) {
+      var u1 = (state.date && takeText) ? gcalUrl({
+        start: gcalStart(1, state.tMed), mins: 10, recur: 'RRULE:FREQ=DAILY;COUNT=30',
+        title: '💊 [' + pet + '] 약 먹을 시간', details: takeText + '\n\n' + gcalTail()
+      }) : '';
+      take.href = u1 || '#';
+      take.hidden = !u1;
+    }
+    if (app) {
+      var u2 = (state.date && appText) ? gcalUrl({
+        start: gcalStart(1, state.tApply), mins: 10, recur: 'RRULE:FREQ=DAILY;COUNT=30',
+        title: '🪥 [' + pet + '] 약 바를 시간', details: appText + '\n\n' + gcalTail()
+      }) : '';
+      app.href = u2 || '#';
+      app.hidden = !u2;
+    }
+    if (nxB) {
+      var u3 = '';
+      if (state.nx) {
+        var nd = new Date(state.nx.date + 'T00:00:00');
+        var nt = state.nx.time || '09:00';
+        u3 = gcalUrl({
+          start: new Date(nd.getFullYear(), nd.getMonth(), nd.getDate(), parseInt(nt.slice(0, 2), 10), parseInt(nt.slice(3, 5), 10)),
+          mins: 30, title: '🏥 굿모닝펫동물병원 다음 예약 (' + pet + ')',
+          details: '다음 예약 ' + state.nx.text + (state.nx.time ? '' : ' (시간 미정)') + '\n' + linkFor()
+        });
+      }
+      // 다음 예약일이 없으면 버튼 자체를 숨기고, 먹는·바르는 버튼은 나란히 꽉 차게
+      nxB.href = u3 || '#';
+      nxB.hidden = !u3;
+      var grid = nxB.parentNode;
+      if (grid) grid.classList.toggle('no-next', !u3);
+    }
+  }
+
   $('#icsBtn').addEventListener('click', function () {
     var plan = icsPlan();
     var text = buildIcs();
@@ -1304,6 +1412,11 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   /* ---------- 시작 ---------- */
   function boot() {
     loadCfg();
+    /* 카톡 인앱 브라우저 — .ics 내려받기가 막히므로 구글 캘린더 버튼을 먼저 권합니다 */
+    if (/KAKAOTALK/i.test(navigator.userAgent)) {
+      var kn = $('#kakaoNote');
+      if (kn) kn.hidden = false;
+    }
     if (!state.date) state.date = dateOf(new Date());
     $('#pet').value = state.pet;
     $('#date').value = state.date;
