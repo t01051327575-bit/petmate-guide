@@ -30,6 +30,7 @@
 .c30-set .field{margin:0}
 .c30-days{display:flex;gap:6px;align-items:flex-end;margin-top:9px;flex-wrap:wrap}
 .c30-days .field{flex:1 1 120px;margin:0}
+.c30-days .field label .hint{display:block;margin-left:0;font-size:11px;font-weight:700}
 .c30-days .btn{flex:0 0 auto;min-height:44px;padding:0 13px;font-size:12.5px}
 
 /* 약별 사용 여부 */
@@ -43,8 +44,8 @@
 .c30-it .sc{display:inline-block;font-size:9.5px;font-weight:900;color:var(--brand-d);background:var(--soft);border:1px solid var(--badge-line);border-radius:999px;padding:1px 6px;letter-spacing:0;white-space:nowrap}
 .c30-it[data-tone="int"] .sc{color:#a8325a;background:#fdeef4;border-color:#f7d3e2}
 .c30-it[data-tone="film"] .sc{color:#8a5a12;background:#fff7ea;border-color:#f3e3c6}
-.c30-it:has(input:not(:checked)){opacity:.5}
-.c30-it:has(input:not(:checked)) .sc{text-decoration:line-through}
+.c30-it:has(input:not(:checked)),.c30-it.is-off{opacity:.52}
+.c30-it:has(input:not(:checked)) .sc,.c30-it.is-off .sc{text-decoration:line-through}
 
 /* 요약 */
 .c30-sum{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px;padding:9px 11px;border-radius:12px;background:var(--soft2);border:1px solid var(--badge-line)}
@@ -104,7 +105,7 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
 .c30-printhead{display:none}
 
 /* 카톡 문구 */
-#msg{min-height:150px}
+#msg{font-size:13.5px;line-height:1.72}
 
 @media (max-width:420px){
   .c30-set{grid-template-columns:1fr}
@@ -124,7 +125,7 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
   html,body{background:#fff!important}
   body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #g-top,.page-hero,.webnav,.philo,#g-footer,#g-toast,
-  .c30-noprint,.card.c30-msgcard,.card.c30-help,.c30-set-card,.c30-set,.c30-days .btn,.c30-btnrow{display:none!important}
+  .c30-noprint,.card.c30-msgcard,.card.c30-help,#msgcard .card,.c30-set-card,.c30-set,.c30-days .btn,.c30-btnrow{display:none!important}
   .wrap{max-width:none;margin:0;padding:0}
   .card{box-shadow:none!important;border:0!important;padding:0!important;margin:0!important;border-radius:0!important}
   .sec-head{margin:0 0 2mm!important}
@@ -263,10 +264,7 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
     <p class="note c30-noprint">표의 칸을 누르면 <b>✓</b>가 찍히고 이 폰에 저장됩니다. 인쇄는 A4 세로 한 장에 맞춰져 있어 냉장고에 붙여 두고 펜으로 체크해도 됩니다.</p>
   </section>
 
-  <section class="card c30-msgcard" id="msgcard">
-    <div class="sec-head"><span class="num">3</span><h2>보호자에게 보낼 카톡 안내<small>400자 이내 · 그대로 복사해서 보냅니다</small></h2></div>
-    <div id="out"></div>
-  </section>
+  <div id="msgcard"></div>
 
   <section class="card flat c30-help">
     <div class="sec-head"><span class="num">4</span><h2>이렇게 쓰세요<small>헷갈리는 세 가지만 남겼습니다</small></h2></div>
@@ -396,7 +394,7 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
   function renderItems() {
     var host = $('#items');
     host.innerHTML = ITEMS.map(function (it) {
-      return '<label class="c30-it"' + (it.tone ? ' data-tone="' + it.tone + '"' : '') + '>' +
+      return '<label class="c30-it' + (state.on[it.id] ? '' : ' is-off') + '"' + (it.tone ? ' data-tone="' + it.tone + '"' : '') + '>' +
         '<input type="checkbox" data-item="' + it.id + '"' + (state.on[it.id] ? ' checked' : '') + '>' +
         '<span class="tx"><span class="hd"><b class="nm">' + it.ko + '</b>' +
         '<span class="sc">' + schedText(it) + '</span></span>' +
@@ -599,14 +597,29 @@ table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
   }
 
   var kit = G.outKit({
-    num: '',
-    title: '보호자에게 보낼 안내',
-    sub: '400자 이내 · 복사해서 그대로',
+    mount: '#msgcard',
+    num: '3',
+    title: '보호자에게 보낼 카톡 안내',
+    sub: '400자 이내 · 그대로 복사해서 보냅니다',
     build: buildMsg,
     noShort: true,
     copyLabel: '📋 안내 문구 복사',
     note: '처방에 없는 약은 위에서 체크를 꺼 두면 문구에서도 빠집니다. 링크를 함께 보내면 보호자 폰에서 같은 표가 열립니다.'
   });
+
+  /* 문구 상자를 내용에 맞게 — 마지막 줄이 잘려 보이지 않게 */
+  function autosize() {
+    var ta = $('#msg');
+    if (!ta) return;
+    ta.style.height = 'auto';
+    ta.style.height = Math.min(560, Math.max(170, ta.scrollHeight + 2)) + 'px';
+  }
+  if (kit) {
+    var kitRefresh = kit.refresh;
+    kit.refresh = function (force) { kitRefresh(force); autosize(); };
+    var ta = $('#msg');
+    if (ta) ta.addEventListener('input', autosize);
+  }
 
   /* ---------- 시작 ---------- */
   function boot() {
