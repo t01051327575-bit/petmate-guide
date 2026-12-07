@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>30일 복약·홈케어 체크표 | 굿모닝펫 G-시리즈</title>
+<meta name="description" content="수술·치과 처치 후 한 달(30일) 복약과 홈케어를 한 장에. 아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워지고, 인터페론은 3일에 1번·덴탈필름은 1주 뒤 3일이 색으로 표시됩니다. 폰으로 체크하고 A4 한 장으로 인쇄합니다.">
+<meta name="theme-color" content="#eaf6fb">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="30일 체크표">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="굿모닝펫동물병원">
+<meta property="og:title" content="30일 복약·홈케어 체크표 | 굿모닝펫 G-시리즈">
+<meta property="og:description" content="수술·치과 처치 후 한 달. 내복약·오랄리스·밸런스·덴탈벡스·인터페론·덴탈필름을 한 표에. 먹이는 날과 1주 뒤 3일은 색으로 표시됩니다.">
+<meta property="og:url" content="https://t01051327575-bit.github.io/petmate-guide/care30.html">
+<meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="30일 복약·홈케어 체크표">
+<meta name="twitter:description" content="처치일만 넣으면 30일 날짜가 저절로. 인터페론 3일에 1번, 덴탈필름 1주 뒤 3일을 색으로.">
+<meta name="twitter:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
+<link rel="stylesheet" href="assets/g-common.css?v=20261129d">
+<style>
+/* ===== CARE30 · 30일 복약·홈케어 체크표 ===== */
+.c30-set{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.c30-set .field{margin:0}
+.c30-days{display:flex;gap:6px;align-items:flex-end;margin-top:9px;flex-wrap:wrap}
+.c30-days .field{flex:1 1 120px;margin:0}
+.c30-days .btn{flex:0 0 auto;min-height:44px;padding:0 13px;font-size:12.5px}
+
+/* 약별 사용 여부 */
+.c30-items{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:2px 0 4px}
+.c30-it{display:flex;gap:8px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 9px 7px;cursor:pointer}
+.c30-it input{flex:0 0 auto;width:18px;height:18px;margin:3px 0 0;accent-color:var(--brand);cursor:pointer}
+.c30-it .tx{flex:1 1 auto;min-width:0}
+.c30-it .hd{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.c30-it .nm{font-size:12.5px;font-weight:900;color:var(--ink);letter-spacing:-.02em;line-height:1.25}
+.c30-it .rl{display:block;font-size:10.5px;color:var(--muted);line-height:1.35;margin-top:1px}
+.c30-it .sc{display:inline-block;font-size:9.5px;font-weight:900;color:var(--brand-d);background:var(--soft);border:1px solid var(--badge-line);border-radius:999px;padding:1px 6px;letter-spacing:0;white-space:nowrap}
+.c30-it[data-tone="int"] .sc{color:#a8325a;background:#fdeef4;border-color:#f7d3e2}
+.c30-it[data-tone="film"] .sc{color:#8a5a12;background:#fff7ea;border-color:#f3e3c6}
+.c30-it:has(input:not(:checked)){opacity:.5}
+.c30-it:has(input:not(:checked)) .sc{text-decoration:line-through}
+
+/* 요약 */
+.c30-sum{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px;padding:9px 11px;border-radius:12px;background:var(--soft2);border:1px solid var(--badge-line)}
+.c30-sum .who{font-size:13.5px;font-weight:900;color:var(--brand-d);letter-spacing:-.02em}
+.c30-sum .per{font-size:11.5px;font-weight:700;color:var(--ink-soft)}
+.c30-sum .now{margin-left:auto;font-size:11px;font-weight:900;color:#fff;background:var(--accent);border-radius:999px;padding:3px 9px}
+
+/* 범례 */
+.c30-legend{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 9px}
+.c30-legend span{font-size:10.5px;font-weight:800;color:var(--ink-soft);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 8px;display:inline-flex;align-items:center;gap:5px}
+.c30-legend i{width:10px;height:10px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.1)}
+.c30-legend .k-int{background:#fdeef4;border-color:#f7d3e2}
+.c30-legend .k-film{background:#fff7ea;border-color:#f3e3c6}
+.c30-legend .k-on{background:var(--brand);border-color:var(--brand)}
+
+/* 표 */
+.c30-wrap{overflow:visible;margin-top:2px}
+table.c30{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:12px}
+table.c30 col.d{width:52px}
+table.c30 th,table.c30 td{padding:0;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+table.c30 thead th{position:sticky;top:52px;z-index:5;background:var(--soft);color:var(--brand-d);font-size:10.5px;font-weight:900;padding:7px 1px;letter-spacing:-.02em;border-bottom:1px solid var(--badge-line);line-height:1.25}
+table.c30 thead th.d{font-size:9.5px;letter-spacing:.02em;border-top-left-radius:10px}
+table.c30 thead th.ih:last-child{border-top-right-radius:10px}
+table.c30 thead th.ih.int{background:#fdeef4;color:#a8325a}
+table.c30 thead th.ih.film{background:#fff7ea;color:#8a5a12}
+table.c30 tbody th{background:#fbfdfe;font-weight:800;color:var(--ink-soft);padding:4px 1px;line-height:1.15}
+table.c30 tbody th b{display:block;font-size:10px;color:var(--brand-d);letter-spacing:.01em}
+table.c30 tbody th span{display:block;font-size:9px;font-weight:700;color:var(--muted);margin-top:1px;letter-spacing:-.01em}
+table.c30 tbody td{padding:3px 2px}
+table.c30 tbody tr:nth-child(even) td,table.c30 tbody tr:nth-child(even) th{background:#fafdff}
+table.c30 tbody tr.wk td,table.c30 tbody tr.wk th{box-shadow:inset 0 1px 0 var(--badge-line)}
+table.c30 tbody tr.today th{background:var(--soft);color:var(--brand-d)}
+table.c30 tbody tr.today th b{font-size:11px}
+table.c30 tr:last-child td,table.c30 tr:last-child th{border-bottom:0}
+
+/* 칸 */
+.c30-c{appearance:none;-webkit-appearance:none;display:block;width:100%;height:34px;margin:0;border:1px solid var(--line);border-radius:8px;background:#fff;color:transparent;font-size:14px;font-weight:900;font-family:inherit;cursor:pointer;padding:0;line-height:32px;-webkit-tap-highlight-color:transparent}
+.c30-c:active{transform:scale(.96)}
+.c30-c.hi{background:#fdeef4;border-color:#f7d3e2}
+.c30-c.film{background:#fff7ea;border-color:#f3e3c6}
+.c30-c.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 2px 6px rgba(47,134,181,.22)}
+.c30-c.hi.on{background:var(--accent);border-color:var(--accent);box-shadow:0 2px 6px rgba(226,86,127,.24)}
+.c30-c.film.on{background:#b47a1e;border-color:#b47a1e}
+.c30-off{display:block;height:34px;line-height:34px;color:#cdd9e0;font-size:12px}
+
+/* 진행률 · 버튼 */
+.c30-bar{display:flex;align-items:center;gap:9px;margin:11px 0 2px;flex-wrap:wrap}
+.c30-bar .cnt{font-size:12.5px;font-weight:900;color:var(--brand-d)}
+.c30-bar .cnt small{font-size:11px;font-weight:700;color:var(--muted)}
+.c30-bar .track{flex:1 1 120px;height:8px;border-radius:999px;background:var(--line);overflow:hidden;min-width:100px}
+.c30-bar .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:999px;transition:width .3s}
+.c30-bar .btn{min-height:40px;font-size:12.5px;padding:0 12px}
+.c30-tools{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.c30-tools .btn{min-height:46px;font-size:13px}
+
+/* 인쇄 머리 */
+.c30-printhead{display:none}
+
+/* 카톡 문구 */
+#msg{min-height:150px}
+
+@media (max-width:420px){
+  .c30-set{grid-template-columns:1fr}
+  .c30-items{grid-template-columns:1fr}
+  table.c30 col.d{width:46px}
+  table.c30 thead th{font-size:9.5px;top:48px}
+  table.c30 tbody th b{font-size:9.5px}
+  table.c30 tbody th span{font-size:8.5px}
+  .c30-c,.c30-off{height:32px;line-height:30px;border-radius:7px}
+  .c30-tools{grid-template-columns:1fr}
+  #grid-card{padding-left:10px;padding-right:10px}
+}
+
+/* ===== 인쇄 — A4 세로 1장 ===== */
+@media print{
+  @page{size:A4 portrait;margin:9mm 9mm 8mm}
+  html,body{background:#fff!important}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #g-top,.page-hero,.webnav,.philo,#g-footer,#g-toast,
+  .c30-noprint,.card.c30-msgcard,.card.c30-help,.c30-set-card,.c30-set,.c30-days .btn,.c30-btnrow{display:none!important}
+  .wrap{max-width:none;margin:0;padding:0}
+  .card{box-shadow:none!important;border:0!important;padding:0!important;margin:0!important;border-radius:0!important}
+  .sec-head{margin:0 0 2mm!important}
+  .sec-head .num{display:none}
+  .sec-head h2{font-size:11pt!important;line-height:1.2}
+  .sec-head h2 small{font-size:7.5pt}
+  .c30-printhead{display:block;border-bottom:1.2pt solid #1f6f96;padding-bottom:1.6mm;margin-bottom:2mm}
+  .c30-printhead b{display:block;font-size:13pt;color:#123;letter-spacing:-.02em}
+  .c30-printhead span{display:block;font-size:8.5pt;color:#333;margin-top:.8mm}
+  .c30-printhead em{display:block;font-size:7.5pt;color:#666;font-style:normal;margin-top:.6mm}
+  .c30-items{grid-template-columns:repeat(3,1fr)!important;gap:1.2mm!important;margin:0 0 2mm!important}
+  .c30-it{background:none!important;border:.4pt solid #bbb!important;padding:.8mm 1.4mm!important;min-height:0!important;border-radius:1.4mm;opacity:1!important}
+  .c30-it input{display:none}
+  .c30-it .hd{gap:1mm}
+  .c30-it .nm{font-size:7.8pt;line-height:1.2}
+  .c30-it .rl{font-size:6.4pt;line-height:1.25;margin-top:.2mm}
+  .c30-it .sc{font-size:6.2pt;padding:0;border:0;background:none!important;color:#1f6f96!important}
+  .c30-sum{background:none!important;border:0;border-bottom:.4pt solid #ccc;border-radius:0;padding:0 0 .8mm;margin:0 0 1.4mm}
+  .c30-sum .who{font-size:9.5pt}
+  .c30-sum .per{font-size:7.5pt}
+  .c30-sum .now{color:#a8325a!important;background:none!important;padding:0;font-size:7.5pt}
+  .c30-legend{display:none}
+  table.c30{font-size:7.6pt}
+  table.c30 col.d{width:14mm}
+  table.c30 thead th{position:static;padding:1.2mm .4mm;font-size:6.8pt;border:.4pt solid #b9cddb}
+  table.c30 tbody th{background:#f6fafc!important;border:.4pt solid #d8e5ee;padding:.6mm .4mm}
+  table.c30 tbody th b{font-size:6.8pt}
+  table.c30 tbody th span{font-size:6pt}
+  table.c30 tbody td{padding:.3mm .45mm;border:.4pt solid #e2edf4}
+  table.c30 tbody tr:nth-child(even) td,table.c30 tbody tr:nth-child(even) th{background:#fff!important}
+  table.c30 tbody tr.today th{background:#eef7fc!important}
+  .c30-c,.c30-off{height:5.0mm;line-height:4.8mm;border-radius:1mm;border:.4pt solid #cfdde7;font-size:8pt;box-shadow:none!important}
+  .c30-off{color:#c3d2db!important}
+  table.c30 tbody th{padding:.3mm .3mm!important;line-height:1.15!important}
+  table.c30 tbody th b{line-height:1.15!important;margin:0!important}
+  table.c30 tbody th span{line-height:1.15!important;margin:0!important}
+  .c30-c.on{background:#dceef8!important;border-color:#7fb2cc!important;color:#0f3b52!important}
+  .c30-c.hi,.c30-c.hi.on{background:#fbe3ec!important;border-color:#e4a8bd!important;color:#8a2447!important}
+  .c30-c.film,.c30-c.film.on{background:#fdf1dd!important;border-color:#e0bd85!important;color:#7a4c0c!important}
+  .c30-bar{display:none}
+  .c30-note-print{display:block!important;font-size:6.6pt;color:#555;margin-top:1.6mm;line-height:1.35}
+}
+.c30-note-print{display:none}
+</style>
+</head>
+<body data-code="CARE30">
+<div id="g-top"></div>
+
+<div class="wrap">
+  <header class="page-hero">
+    <div class="hero-top">
+      <span class="code-chip">CARE 30</span>
+      <span class="eng-chip">수술 · 치과 처치 후</span>
+    </div>
+    <h1>한 달은 길어서,<br><span class="em">한 장</span>에 담았습니다</h1>
+    <p>아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>먹이는 날과 1주 뒤 3일은 표에 색으로 표시됩니다.</p>
+    <div class="marks"><span>내복약</span><span>오랄리스</span><span>밸런스</span><span>덴탈벡스</span><span>인터페론</span><span>덴탈필름</span></div>
+  </header>
+
+  <section class="card c30-set-card">
+    <div class="sec-head"><span class="num">1</span><h2>아이와 처치일<small>처치일이 Day 1입니다 · 날짜는 저절로 채워집니다</small></h2></div>
+    <div class="c30-set">
+      <div class="field">
+        <label for="pet">아이 이름</label>
+        <input id="pet" type="text" placeholder="예: 코코" autocomplete="off" maxlength="20">
+      </div>
+      <div class="field">
+        <label for="date">처치일 (Day 1)</label>
+        <input id="date" type="date">
+      </div>
+    </div>
+    <div class="c30-days">
+      <div class="field">
+        <label for="days">내복약 복용 일수 <span class="hint">식후 30분 · Day 1부터</span></label>
+        <select id="days">
+          <option value="3">3일</option>
+          <option value="4">4일</option>
+          <option value="5" selected>5일</option>
+          <option value="6">6일</option>
+          <option value="7">7일</option>
+          <option value="8">8일</option>
+          <option value="9">9일</option>
+          <option value="10">10일</option>
+          <option value="11">11일</option>
+          <option value="12">12일</option>
+          <option value="13">13일</option>
+          <option value="14">14일</option>
+        </select>
+      </div>
+      <button class="btn ghost" id="toToday" type="button">오늘로</button>
+      <button class="btn ghost" id="copyLink" type="button">아이 링크 복사</button>
+    </div>
+    <p class="note">링크를 직원이 보내면 <b>아이 이름·처치일·복용 일수</b>가 그대로 열립니다. 체크한 표시는 이 폰 브라우저에 저장됩니다.</p>
+  </section>
+
+  <section class="card" id="grid-card">
+    <div class="sec-head c30-noprint"><span class="num">2</span><h2>약별 사용 여부<small>처방에 없는 약은 체크를 끄면 표에서 빠집니다</small></h2></div>
+    <div class="c30-items" id="items"></div>
+
+    <div class="c30-sum">
+      <span class="who" id="sumPet">우리 아이</span>
+      <span class="per" id="sumPer">처치일을 넣어 주세요</span>
+      <span class="now" id="sumNow" hidden></span>
+    </div>
+
+    <div class="c30-legend">
+      <span><i class="k-int"></i>인터페론 먹이는 날</span>
+      <span><i class="k-film"></i>덴탈필름 1주 뒤 3일</span>
+      <span><i class="k-on"></i>체크한 칸</span>
+    </div>
+
+    <div class="c30-printhead" id="printHead">
+      <b>수술·치과 처치 후 30일 복약·홈케어 체크표</b>
+      <span id="printSub">아이 · 처치일 · 내복약 일수</span>
+      <em>굿모닝펫동물병원 유희진 진심경영멘토</em>
+    </div>
+
+    <div class="c30-wrap">
+      <table class="c30" id="grid" aria-label="30일 복약 체크표">
+        <colgroup id="cols"><col class="d"><col><col><col><col><col><col></colgroup>
+        <thead><tr id="theadRow"><th class="d">Day</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="c30-note-print">✓ = 한 날 · 색 칸 = 반드시 하는 날 · 빠뜨렸을 때는 두 배로 먹이지 말고 병원(카톡 goodpet)에 먼저 물어 주세요.</p>
+
+    <div class="c30-bar">
+      <span class="cnt"><b id="doneCnt">0</b> / <span id="dueCnt">0</span> <small>칸 체크</small></span>
+      <div class="track"><i id="bar"></i></div>
+      <button class="btn ghost" id="reset" type="button">체크 지우기</button>
+    </div>
+    <div class="c30-tools c30-noprint">
+      <button class="btn solid" id="printBtn" type="button">🖨 A4 1장 인쇄 / PDF 저장</button>
+      <a class="btn ghost" id="goMsg" href="#msgcard" style="display:flex;align-items:center;justify-content:center">💬 보호자 카톡 안내</a>
+    </div>
+    <p class="note c30-noprint">표의 칸을 누르면 <b>✓</b>가 찍히고 이 폰에 저장됩니다. 인쇄는 A4 세로 한 장에 맞춰져 있어 냉장고에 붙여 두고 펜으로 체크해도 됩니다.</p>
+  </section>
+
+  <section class="card c30-msgcard" id="msgcard">
+    <div class="sec-head"><span class="num">3</span><h2>보호자에게 보낼 카톡 안내<small>400자 이내 · 그대로 복사해서 보냅니다</small></h2></div>
+    <div id="out"></div>
+  </section>
+
+  <section class="card flat c30-help">
+    <div class="sec-head"><span class="num">4</span><h2>이렇게 쓰세요<small>헷갈리는 세 가지만 남겼습니다</small></h2></div>
+    <ul class="clean">
+      <li><b>인터페론은 3일에 1번</b> — Day 1·4·7·10·13·16·19·22·25·28, 표에 색으로 표시됩니다. 실온보관이며 치아에 도포하거나 급여합니다.</li>
+      <li><b>덴탈필름은 1주 뒤 3일분</b> — Day 8·9·10에만 합니다. 그 전에 미리 붙이지 않습니다.</li>
+      <li><b>내복약은 식후 30분</b> — 정한 일수(Day 1~5 등)만 활성 칸이 남고, 끝나면 표에서 빠집니다.</li>
+    </ul>
+    <div class="callout warn">
+      <b>빠뜨린 날은 두 배로 먹이지 마세요.</b> 내복약·인터페론 모두 마찬가지입니다. 다음 시간을 그대로 지키고, 걱정되면 카톡 <b>goodpet</b>으로 먼저 물어 주세요. 사람용 진통제·소염제는 절대 먹이지 않습니다.
+    </div>
+    <p class="note">이 페이지는 처방을 대신하지 않습니다. 약 이름·용량·일수는 병원 처방과 다르면 <b>처방이 우선</b>입니다.</p>
+  </section>
+
+  <nav class="webnav" aria-label="이어지는 칸">
+    <a class="prev" href="gkn.html"><span class="k">◀ GKN 처방·복약</span><span class="v">내복약·안약 시간표</span></a>
+    <a class="next" href="net.html"><span class="k">A~Z 그물망 ▶</span><span class="v">26칸 벌집 포털</span></a>
+  </nav>
+
+  <div class="philo">
+    <div class="q">굿모닝펫 A~Z 그물망 시리즈 · 평생 주치의 시스템</div>
+    <div class="d" style="font-weight:800;color:#2f6f7e;margin-top:-2px">굿모닝펫동물병원 유희진 진심경영멘토</div>
+    <div class="d">한 달을 종이 한 장에 붙여 두면, 약을 빠뜨리는 일이 줄고 보호자의 질문도 줄어듭니다. 직원은 같은 설명을 반복하지 않아도 됩니다.</div>
+    <div class="three"><span>직원도 편하고</span><span>보호자도 편하고</span><span>병원에도 좋은</span></div>
+  </div>
+
+  <div id="g-footer"></div>
+</div>
+
+<script src="assets/g-common.js?v=20261207a"></script>
+<script>
+(function () {
+  'use strict';
+  var G = window.G;
+
+  var ITEMS = [
+    { id: 'med',      ko: '내복약',         short: '내복약',   role: '진통·소염 등',                    sched: 'med' },
+    { id: 'oralis',   ko: '오랄리스',       short: '오랄리스', role: '치과 처치 후 · 치태·구강관리',      sched: 'daily' },
+    { id: 'balance',  ko: '밸런스',         short: '밸런스',   role: '수술 후 · 면역·항산화·장내환경',    sched: 'daily' },
+    { id: 'paste',    ko: '덴탈벡스 치약',  short: '치약',     role: '염증·통증 완화',                  sched: 'daily' },
+    { id: 'ifn',      ko: '인터페론',       short: '인터페론', role: '실온보관 · 치아 도포 또는 급여',    sched: 'every3', tone: 'int' },
+    { id: 'film',     ko: '덴탈필름',       short: '덴탈필름', role: '1주 뒤 총 3일분',                 sched: 'film',   tone: 'film' }
+  ];
+  var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+  var CFG_KEY = 'care30.cfg.v1';
+  var KEY_PREFIX = 'care30.v1|';
+
+  var state = {
+    pet: '',
+    date: '',
+    days: 5,
+    on: { med: true, oralis: true, balance: true, paste: true, ifn: true, film: true },
+    checks: {}
+  };
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function pad(n) { return ('0' + n).slice(-2); }
+  function storeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+
+  function dateOf(d) {
+    if (!(d instanceof Date) || isNaN(d.getTime())) return '';
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function dayDate(n) {
+    if (!state.date) return null;
+    var base = new Date(state.date + 'T00:00:00');
+    if (isNaN(base.getTime())) return null;
+    base.setDate(base.getDate() + (n - 1));
+    return base;
+  }
+  function md(d) { return (d.getMonth() + 1) + '/' + d.getDate(); }
+  function keyFor(pet, date) { return KEY_PREFIX + (pet || '-') + '|' + (date || '-'); }
+
+  function isActive(it, day) {
+    switch (it.sched) {
+      case 'med': return day <= state.days;
+      case 'daily': return true;
+      case 'every3': return (day - 1) % 3 === 0;
+      case 'film': return day >= 8 && day <= 10;
+      default: return false;
+    }
+  }
+  function schedText(it) {
+    if (it.sched === 'med') return 'Day 1~' + state.days + ' · 식후 30분';
+    if (it.sched === 'daily') return 'Day 1~30 · 매일' + (it.id === 'paste' ? ' 1회' : '');
+    if (it.sched === 'every3') return '3일에 1번 · 1·4·7…28일';
+    if (it.sched === 'film') return 'Day 8·9·10';
+    return '';
+  }
+  function enabled() { return ITEMS.filter(function (it) { return state.on[it.id]; }); }
+
+  /* ---------- 저장 ---------- */
+  function loadCfg() {
+    var raw = storeGet(CFG_KEY);
+    if (!raw) return;
+    try {
+      var o = JSON.parse(raw);
+      if (o && typeof o === 'object') {
+        if (typeof o.pet === 'string') state.pet = o.pet;
+        if (typeof o.date === 'string') state.date = o.date;
+        if (o.days) state.days = Math.min(14, Math.max(3, parseInt(o.days, 10) || 5));
+        if (o.on && typeof o.on === 'object') {
+          ITEMS.forEach(function (it) {
+            if (typeof o.on[it.id] === 'boolean') state.on[it.id] = o.on[it.id];
+          });
+        }
+      }
+    } catch (e) {}
+  }
+  function saveCfg() {
+    storeSet(CFG_KEY, JSON.stringify({ pet: state.pet, date: state.date, days: state.days, on: state.on }));
+  }
+  function loadChecks() {
+    var raw = storeGet(keyFor(state.pet, state.date));
+    var o = null;
+    try { o = raw ? JSON.parse(raw) : null; } catch (e) {}
+    state.checks = (o && typeof o === 'object') ? o : {};
+  }
+  function saveChecks() {
+    if (!state.date) return;
+    storeSet(keyFor(state.pet, state.date), JSON.stringify(state.checks));
+  }
+
+  /* ---------- 그리기 ---------- */
+  function renderItems() {
+    var host = $('#items');
+    host.innerHTML = ITEMS.map(function (it) {
+      return '<label class="c30-it"' + (it.tone ? ' data-tone="' + it.tone + '"' : '') + '>' +
+        '<input type="checkbox" data-item="' + it.id + '"' + (state.on[it.id] ? ' checked' : '') + '>' +
+        '<span class="tx"><span class="hd"><b class="nm">' + it.ko + '</b>' +
+        '<span class="sc">' + schedText(it) + '</span></span>' +
+        '<span class="rl">' + it.role + '</span></span>' +
+      '</label>';
+    }).join('');
+    $$('input[data-item]', host).forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        state.on[cb.getAttribute('data-item')] = cb.checked;
+        saveCfg();
+        render();
+      });
+    });
+  }
+
+  function renderTable() {
+    var list = enabled();
+    var cols = $('#cols');
+    cols.innerHTML = '<col class="d">' + list.map(function () { return '<col>'; }).join('');
+    var head = $('#theadRow');
+    head.innerHTML = '<th class="d">Day</th>' + list.map(function (it) {
+      return '<th class="ih' + (it.tone ? ' ' + it.tone : '') + '" title="' + it.ko + ' · ' + it.role + '">' + it.short + '</th>';
+    }).join('');
+
+    var todayIso = dateOf(new Date());
+    var html = '';
+    for (var d = 1; d <= 30; d++) {
+      var dt = dayDate(d);
+      var iso = dt ? dateOf(dt) : '';
+      var isToday = iso && iso === todayIso;
+      html += '<tr' + (d % 7 === 0 ? ' class="wk"' : '') + (isToday ? (d % 7 === 0 ? ' today' : ' class="today"') : '') + ' data-day="' + d + '">';
+      html += '<th><b>Day ' + d + '</b><span>' + (dt ? md(dt) + ' ' + WEEK[dt.getDay()] : '–') + '</span></th>';
+      list.forEach(function (it) {
+        if (!isActive(it, d)) {
+          html += '<td><span class="c30-off" aria-hidden="true">·</span></td>';
+          return;
+        }
+        var k = 'd' + d + '-' + it.id;
+        var cls = 'c30-c' + (it.tone === 'int' ? ' hi' : it.tone === 'film' ? ' film' : '') + (state.checks[k] ? ' on' : '');
+        html += '<td><button class="' + cls + '" type="button" data-k="' + k + '" aria-pressed="' + (state.checks[k] ? 'true' : 'false') +
+          '" aria-label="Day ' + d + ' ' + it.ko + '">✓</button></td>';
+      });
+      html += '</tr>';
+    }
+    $('#tbody').innerHTML = html;
+  }
+
+  function dayRangeText() {
+    var a = dayDate(1), b = dayDate(30);
+    if (!a || !b) return '처치일을 넣어 주세요';
+    return md(a) + '(' + WEEK[a.getDay()] + ') ~ ' + md(b) + '(' + WEEK[b.getDay()] + ') · 30일';
+  }
+  function todayDay() {
+    var t = new Date(); t.setHours(0, 0, 0, 0);
+    for (var d = 1; d <= 30; d++) {
+      var dt = dayDate(d);
+      if (dt && dt.getTime() === t.getTime()) return d;
+    }
+    return 0;
+  }
+
+  function renderSummary() {
+    $('#sumPet').textContent = (state.pet || '우리 아이') + (state.on.med ? ' · 내복약 ' + state.days + '일' : '');
+    $('#sumPer').textContent = dayRangeText();
+    var n = todayDay();
+    var badge = $('#sumNow');
+    if (n) { badge.hidden = false; badge.textContent = '오늘 Day ' + n; badge.setAttribute('role', 'button'); }
+    else { badge.hidden = true; }
+
+    $('#printSub').textContent = (state.pet || '이름 미기재') + ' · 처치일 ' + (state.date || '-') +
+      ' (Day 1) · 내복약 ' + state.days + '일';
+  }
+
+  function renderProgress() {
+    var total = 0, done = 0;
+    var list = enabled();
+    for (var d = 1; d <= 30; d++) {
+      list.forEach(function (it) {
+        if (!isActive(it, d)) return;
+        total++;
+        if (state.checks['d' + d + '-' + it.id]) done++;
+      });
+    }
+    $('#doneCnt').textContent = done;
+    $('#dueCnt').textContent = total;
+    $('#bar').style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+  }
+
+  function render() {
+    renderItems();
+    renderTable();
+    renderSummary();
+    renderProgress();
+    kit && kit.refresh();
+  }
+
+  /* ---------- 체크 ---------- */
+  $('#tbody').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button.c30-c') : null;
+    if (!b) return;
+    var k = b.getAttribute('data-k');
+    if (state.checks[k]) delete state.checks[k]; else state.checks[k] = 1;
+    b.classList.toggle('on', !!state.checks[k]);
+    b.setAttribute('aria-pressed', state.checks[k] ? 'true' : 'false');
+    saveChecks();
+    renderProgress();
+    kit && kit.refresh();
+  });
+
+  $('#reset').addEventListener('click', function () {
+    if (!state.checks || !Object.keys(state.checks).length) { G.toast('지울 체크가 없습니다'); return; }
+    if (!window.confirm('이 아이의 체크 표시를 모두 지울까요? 되돌릴 수 없습니다.')) return;
+    state.checks = {};
+    saveChecks();
+    render();
+    G.toast('체크를 지웠습니다');
+  });
+
+  /* ---------- 입력 ---------- */
+  function syncFromInputs() {
+    state.pet = ($('#pet').value || '').trim();
+    var v = $('#date').value;
+    state.date = /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
+    state.days = Math.min(14, Math.max(3, parseInt($('#days').value, 10) || 5));
+  }
+  var petTimer = null;
+  $('#pet').addEventListener('input', function () {
+    clearTimeout(petTimer);
+    petTimer = setTimeout(function () {
+      syncFromInputs(); saveCfg(); loadChecks(); render();
+    }, 420);
+  });
+  $('#pet').addEventListener('change', function () {
+    clearTimeout(petTimer); syncFromInputs(); saveCfg(); loadChecks(); render();
+  });
+  $('#date').addEventListener('change', function () {
+    syncFromInputs(); saveCfg(); loadChecks(); render();
+  });
+  $('#days').addEventListener('change', function () {
+    syncFromInputs(); saveCfg(); render();
+  });
+  $('#toToday').addEventListener('click', function () {
+    $('#date').value = dateOf(new Date());
+    syncFromInputs(); saveCfg(); loadChecks(); render();
+    G.toast('처치일을 오늘로 했습니다');
+  });
+  $('#sumNow').addEventListener('click', function () {
+    var n = todayDay();
+    var row = n ? $('#tbody tr[data-day="' + n + '"]') : null;
+    if (row) row.scrollIntoView({ block: 'center' });
+  });
+
+  /* ---------- 인쇄 · 링크 ---------- */
+  $('#printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  function linkFor() {
+    var q = [];
+    if (state.pet) q.push('pet=' + encodeURIComponent(state.pet));
+    if (state.date) q.push('date=' + encodeURIComponent(state.date));
+    q.push('days=' + state.days);
+    return G.baseUrl() + '?' + q.join('&');
+  }
+  $('#copyLink').addEventListener('click', function () {
+    G.copy(linkFor()).then(function (ok) {
+      G.toast(ok ? '아이 링크를 복사했습니다 — 그대로 붙여넣어 보내세요' : '복사하지 못했습니다. 주소창의 주소를 복사해 주세요');
+    });
+  });
+
+  /* ---------- 카톡 안내 ---------- */
+  function buildMsg() {
+    var pet = state.pet || '우리 아이';
+    var head = '🐾 ' + pet + ' 30일 복약·홈케어';
+    var first = '';
+    var n = todayDay();
+    if (n) first = '처치일 ' + md(dayDate(1)) + ' 기준, 오늘은 Day ' + n + '입니다.';
+    else if (state.date) first = '처치일 ' + md(dayDate(1)) + '(Day 1)부터 30일입니다.';
+
+    var lines = [];
+    if (state.on.med) lines.push('· 내복약 — Day 1~' + state.days + ', 식후 30분');
+    var daily = [];
+    if (state.on.oralis) daily.push('오랄리스');
+    if (state.on.balance) daily.push('밸런스');
+    if (state.on.paste) daily.push('덴탈벡스 치약');
+    if (daily.length) lines.push('· ' + daily.join('·') + ' — 매일 (Day 1~30)');
+    if (state.on.ifn) lines.push('· 인터페론 — 3일에 1번: 1·4·7·10·13·16·19·22·25·28일');
+    if (state.on.film) lines.push('· 덴탈필름 — 1주 뒤 8·9·10일');
+
+    var body = lines.join('\n');
+    var tail = '체크표에서 그날 한 것에 ✓ 하시면 기록이 남습니다.\n빠뜨린 날은 두 배로 먹이지 마시고 카톡 goodpet으로 먼저 물어 주세요.';
+    var url = linkFor();
+    var sign = '굿모닝펫동물병원';
+
+    var text = head + '\n\n' + (first ? first + '\n\n' : '') + body + '\n\n' + tail + '\n' + url + '\n' + sign;
+    if (G.count(text) <= 400) return text;
+    text = head + '\n\n' + (first ? first + '\n\n' : '') + body + '\n' + url + '\n' + sign;
+    if (G.count(text) <= 400) return text;
+    return G.cut(text, 400);
+  }
+
+  var kit = G.outKit({
+    num: '',
+    title: '보호자에게 보낼 안내',
+    sub: '400자 이내 · 복사해서 그대로',
+    build: buildMsg,
+    noShort: true,
+    copyLabel: '📋 안내 문구 복사',
+    note: '처방에 없는 약은 위에서 체크를 꺼 두면 문구에서도 빠집니다. 링크를 함께 보내면 보호자 폰에서 같은 표가 열립니다.'
+  });
+
+  /* ---------- 시작 ---------- */
+  function boot() {
+    loadCfg();
+    if (!state.date) state.date = dateOf(new Date());
+    $('#pet').value = state.pet;
+    $('#date').value = state.date;
+    $('#days').value = String(state.days);
+
+    /* 주소로 들어온 값 (?pet=&date=&days=) — 링크로 받은 값이 먼저입니다 */
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      var qp = (sp.get('pet') || '').trim();
+      var qd = sp.get('date') || '';
+      var qn = parseInt(sp.get('days'), 10);
+      if (qp) $('#pet').value = qp;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(qd)) $('#date').value = qd;
+      if (qn >= 3 && qn <= 14) $('#days').value = String(qn);
+    } catch (e) {}
+
+    syncFromInputs();
+    saveCfg();
+    loadChecks();
+    render();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<script src="assets/pwa.js?v=20261128a"></script>
+</body>
+</html>
