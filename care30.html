@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>30일 복약·홈케어 체크표 | 굿모닝펫 G-시리즈</title>
-<meta name="description" content="수술·치과 처치 후 한 달(30일) 복약과 홈케어를 한 장에. 아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워지고, 인터페론은 3일에 1번 총 3회, 덴탈필름은 1주 뒤 3일이 색으로 표시됩니다. 폰으로 체크하고 A4 한 장으로 인쇄합니다.">
+<meta name="description" content="수술·처치 후 한 달(30일) 복약과 홈케어를 한 장에. 치과·중성화수술·혹제거·관절·결석 4가지 종류를 고르면 아이 이름과 처치일만으로 Day 1~30 날짜와 약 항목이 저절로 채워집니다. 폰으로 체크하고 A4 한 장으로 인쇄합니다.">
 <meta name="theme-color" content="#eaf6fb">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="icon" href="assets/icon-192.png" sizes="192x192">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="굿모닝펫동물병원">
 <meta property="og:title" content="30일 복약·홈케어 체크표 | 굿모닝펫 G-시리즈">
-<meta property="og:description" content="수술·치과 처치 후 한 달. 진통소염제·오랄리스·밸런스·덴탈벡스·파로돈겔·인터페론·덴탈필름을 한 표에. 오랄리스·밸런스는 하루 1캡슐, 인터페론 3회와 덴탈필름 3일은 색으로 표시됩니다.">
+<meta property="og:description" content="치과·중성화수술·혹제거·관절·결석 4가지 중 하나를 고르면 진통소염제·오랄리스·밸런스·파로돈겔·인터페론·덴탈필름·포비겔이 그 처방에 맞게 한 표에. 오랄리스·밸런스는 하루 1캡슐, 인터페론 3회와 덴탈필름 3일은 색으로 표시됩니다.">
 <meta property="og:url" content="https://t01051327575-bit.github.io/petmate-guide/care30.html">
 <meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
 <meta property="og:image:width" content="1200">
@@ -33,6 +33,25 @@
 .c30-days .field label .hint{display:block;margin-left:0;font-size:11px;font-weight:700}
 .c30-days .btn{flex:0 0 auto;min-height:44px;padding:0 13px;font-size:12.5px}
 
+/* 처치 종류 선택 */
+.c30-typebar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 4px}
+.c30-tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:76px;padding:9px 6px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s,box-shadow .12s,transform .08s}
+.c30-tb .ic{font-size:19px;line-height:1.15}
+.c30-tb .lb{font-size:12.5px;font-weight:900;letter-spacing:-.03em;line-height:1.25;white-space:nowrap}
+.c30-tb .ds{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+.c30-tb:active{transform:scale(.97)}
+.c30-tb.is-on{background:var(--brand);border-color:var(--brand);box-shadow:0 3px 10px rgba(31,111,150,.24);color:#fff}
+.c30-tb.is-on .ds{color:rgba(255,255,255,.88)}
+.c30-tb:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.c30-typenote{margin:8px 0 0;padding:8px 11px;border-radius:11px;background:var(--soft2);border:1px solid var(--badge-line);font-size:11.5px;font-weight:700;color:var(--ink-soft);line-height:1.5}
+.c30-typenote b{color:var(--brand-d);font-weight:900}
+.is-hid{display:none!important}
+@media (max-width:520px){
+  .c30-typebar{grid-template-columns:1fr 1fr}
+  .c30-tb{min-height:64px}
+  .c30-tb .lb{font-size:12px}
+}
+
 /* 약별 사용 여부 */
 .c30-items{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:2px 0 4px}
 .c30-it{display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px 8px;cursor:pointer}
@@ -47,6 +66,9 @@
 .c30-it[data-tone="film"] .sc{color:#8a5a12;background:#fff7ea;border-color:#f3e3c6}
 .c30-it:has(input:not(:checked)),.c30-it.is-off{opacity:.52}
 .c30-it:has(input:not(:checked)) .sc,.c30-it.is-off .sc{text-decoration:line-through}
+.c30-it .ph-none{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#f2f8fc;border:1px dashed #b6ccd9}
+.c30-it .ph-none b{font-size:11.5px;font-weight:900;color:var(--brand-d);letter-spacing:-.03em;line-height:1.2;text-align:center}
+.c30-it .ph-none span{font-size:9px;font-weight:700;color:var(--muted);letter-spacing:0;line-height:1.2;text-align:center}
 
 /* 요약 */
 .c30-sum{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px;padding:9px 11px;border-radius:12px;background:var(--soft2);border:1px solid var(--badge-line)}
@@ -261,6 +283,9 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   .c30-it{background:none!important;border:.5pt solid #a9c3d4!important;padding:.5mm 1mm!important;min-height:0!important;border-radius:1.4mm;opacity:1!important;gap:1.6mm;align-items:center!important}
   .c30-it input{display:none}
   .c30-it .ph{width:30mm!important;height:30mm!important;padding:.3mm!important;box-sizing:border-box!important;object-fit:contain!important;border-radius:1.2mm;border:.5pt solid #b9cddb;background:#fff!important}
+  .c30-it .ph-none{display:flex!important;flex-direction:column;align-items:center;justify-content:center;border:.5pt dashed #a9c3d4!important}
+  .c30-it .ph-none b{font-size:8.6pt;line-height:1.15}
+  .c30-it .ph-none span{font-size:5.8pt;line-height:1.15}
   .c30-it .tx{padding-top:0;align-self:center}
   .c30-it .hd{gap:1mm;flex-direction:column;align-items:flex-start}
   .c30-it .nm{font-size:9.4pt;line-height:1.14;letter-spacing:-.03em}
@@ -332,8 +357,9 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   .c30-postopc .po-list li>span b{color:#111!important}
   .c30-postopc .po-url{font-size:5.8pt;padding:0 1mm;margin-left:1.2mm;background:none!important;border:0;color:#333!important}
   .c30-postopc a{color:#0f4f70!important}
-  .c30-postopc .po-guides{display:inline!important}
-  .c30-postopc .po-guides .g{display:inline!important}
+  .c30-postopc .po-guides{display:inline}
+  .c30-postopc .po-guides .g{display:inline}
+  .c30-postopc .po-guides .g.is-hid{display:none!important}
   .c30-postopc .po-guides .g+.g::before{content:" · ";color:#888;font-weight:700}
   .c30-qr{margin:.8mm 0 0!important;padding:.8mm 0 0!important;border:0;border-top:.4pt dashed #b9cddb;border-radius:0;display:block}
   .c30-qr .qr-hd{display:flex;align-items:baseline;gap:2mm;margin:0 0 .8mm}
@@ -357,15 +383,26 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   <header class="page-hero">
     <div class="hero-top">
       <span class="code-chip">CARE 30</span>
-      <span class="eng-chip">수술 · 치과 처치 후</span>
+      <span class="eng-chip" id="heroChip">수술 · 치과 처치 후</span>
     </div>
     <h1>한 달은 길어서,<br><span class="em">한 장</span>에 담았습니다</h1>
-    <p>아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>인터페론 3회와 덴탈필름 3일은 표에 색으로 표시됩니다.</p>
-    <div class="marks"><span>진통소염제</span><span>오랄리스</span><span>밸런스</span><span>덴탈벡스·파로돈겔</span><span>인터페론</span><span>덴탈필름</span></div>
+    <p id="heroLead">아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>인터페론 3회와 덴탈필름 3일은 표에 색으로 표시됩니다.</p>
+    <div class="marks" id="heroMarks"><span>진통소염제</span><span>오랄리스</span><span>밸런스</span><span>파로돈겔</span><span>인터페론</span><span>덴탈필름</span></div>
   </header>
 
+  <section class="card c30-type-card c30-noprint" id="typeCard">
+    <div class="sec-head"><span class="num">1</span><h2>수술·처치 종류<small>고르면 약 사진·체크표·인쇄·카톡 문구가 한 번에 바뀝니다</small></h2></div>
+    <div class="c30-typebar" id="typeBar" role="tablist" aria-label="수술·처치 종류">
+      <button type="button" class="c30-tb is-on" data-type="dental" role="tab" aria-selected="true"><span class="ic">🦷</span><span class="lb">치과</span><span class="ds">스케일링·발치</span></button>
+      <button type="button" class="c30-tb" data-type="neuter" role="tab" aria-selected="false"><span class="ic">✂️</span><span class="lb">중성화수술</span><span class="ds">중성화 후 회복</span></button>
+      <button type="button" class="c30-tb" data-type="mass" role="tab" aria-selected="false"><span class="ic">🩺</span><span class="lb">혹제거</span><span class="ds">종괴 제거 후</span></button>
+      <button type="button" class="c30-tb" data-type="joint" role="tab" aria-selected="false"><span class="ic">🦴</span><span class="lb">관절·결석</span><span class="ds">관절·결석 처치 후</span></button>
+    </div>
+    <p class="c30-typenote" id="typeNote">🦷 <b>치과</b> 처방으로 맞춰 놓았습니다 · 진통소염제·오랄리스·밸런스·파로돈겔·인터페론·덴탈필름</p>
+  </section>
+
   <section class="card c30-set-card">
-    <div class="sec-head"><span class="num">1</span><h2>아이와 처치일<small>처치일이 Day 1입니다 · 날짜는 저절로 채워집니다</small></h2></div>
+    <div class="sec-head"><span class="num">2</span><h2>아이와 처치일<small>처치일이 Day 1입니다 · 날짜는 저절로 채워집니다</small></h2></div>
     <div class="c30-set">
       <div class="field">
         <label for="pet">아이 이름</label>
@@ -412,7 +449,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       <span class="pnx" id="printNext"></span>
       <em>굿모닝펫동물병원 유희진 진심경영멘토</em>
     </div>
-    <div class="sec-head c30-noprint"><span class="num">2</span><h2>약별 사용 여부<small>처방에 없는 약은 체크를 끄면 표에서 빠집니다</small></h2></div>
+    <div class="sec-head c30-noprint"><span class="num">3</span><h2>약별 사용 여부<small id="itemsSub">처방에 없는 약은 체크를 끄면 표에서 빠집니다</small></h2></div>
     <div class="c30-items" id="items"></div>
 
     <div class="c30-sum">
@@ -449,8 +486,8 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       <span><i class="k-off"></i>아직 안 함</span>
       <span><i class="k-on"></i>완료한 칸</span>
       <span><i class="k-day"></i>하루 다 함</span>
-      <span><i class="k-int"></i>인터페론 먹이는 날</span>
-      <span><i class="k-film"></i>덴탈필름 1주 뒤 3일</span>
+      <span data-need="ifn"><i class="k-int"></i>인터페론 먹이는 날</span>
+      <span data-need="film"><i class="k-film"></i>덴탈필름 1주 뒤 3일</span>
     </div>
 
     <h3 class="c30-title" id="gridTitle">30일 복약·홈케어 체크표<small id="gridSub"></small></h3>
@@ -481,14 +518,14 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       <li><b>마취 후 반응</b><span>눈 보호용 액상 겔로 눈이 젖을 수 있고, 당일 컥컥거림·발치 후 1–2일 침흘림/소량 출혈, 영양 수액 후 소변량 증가·진한 색은 <b>자연스러운 과정</b>입니다.</span></li>
       <li class="po-links"><b>상세 안내</b><span class="po-guides">
         <span class="g"><a href="https://m.pet-mate.net/g8uofgk7" target="_blank" rel="noopener">수술 후 안내문</a><span class="po-url">m.pet-mate.net/g8uofgk7</span></span>
-        <span class="g"><a href="https://m.pet-mate.net/o695aik3" target="_blank" rel="noopener">스케일링 후 홈케어</a><span class="po-url">m.pet-mate.net/o695aik3</span></span>
         <span class="g"><a href="https://m.pet-mate.net/e8w2ot8b" target="_blank" rel="noopener">수술 후 안내사항·약 먹이는 법</a><span class="po-url">m.pet-mate.net/e8w2ot8b</span></span>
+        <span class="g" data-only-type="dental"><a href="https://m.pet-mate.net/o695aik3" target="_blank" rel="noopener">스케일링 후 홈케어</a><span class="po-url">m.pet-mate.net/o695aik3</span></span>
       </span></li>
     </ul>
     <div class="c30-qr">
       <div class="qr-hd"><b>폰 카메라로 찍으면 바로 열립니다</b><span>QR · 짧은 주소</span></div>
       <div class="qr-row">
-        <figure><img src="assets/meds/qr-scaler.png" alt="스케일링 후 홈케어 가이드 QR 코드" width="700" height="700" loading="lazy"><figcaption><b>스케일링 후 홈케어</b><span>m.pet-mate.net/o695aik3</span></figcaption></figure>
+        <figure data-only-type="dental"><img src="assets/meds/qr-scaler.png" alt="스케일링 후 홈케어 가이드 QR 코드" width="700" height="700" loading="lazy"><figcaption><b>스케일링 후 홈케어</b><span>m.pet-mate.net/o695aik3</span></figcaption></figure>
         <figure><img src="assets/meds/qr-aftercare.png" alt="수술 후 안내사항·약 먹이는 법 QR 코드" width="700" height="700" loading="lazy"><figcaption><b>수술 후 안내사항 · 약 먹이는 법</b><span>m.pet-mate.net/e8w2ot8b</span></figcaption></figure>
         <figure class="sub"><img src="assets/meds/qr-postop.png" alt="수술 후 안내문 QR 코드" width="700" height="700" loading="lazy"><figcaption><b>수술 후 안내문</b><span>m.pet-mate.net/g8uofgk7</span></figcaption></figure>
       </div>
@@ -496,11 +533,14 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   </section>
 
   <section class="card flat c30-help">
-    <div class="sec-head"><span class="num">4</span><h2>이렇게 쓰세요<small>헷갈리는 네 가지만 남겼습니다</small></h2></div>
-    <ul class="clean">
-      <li><b>오랄리스·밸런스는 하루 1캡슐</b> — Day 1~30 매일 한 캡슐씩입니다. 둘 다 흰 캡슐이라 비슷하니, <b>밸런스</b> 판 왼쪽 위 <b>빨간 V 표시</b>로 구분해 주세요.</li>
-      <li><b>인터페론은 총 3회</b> — 3일에 1번씩 <b>Day 1·4·7</b> 세 번만 합니다. 표에 분홍색으로 표시됩니다. 실온보관이며 치아에 도포하거나 급여합니다.</li>
-      <li><b>덴탈필름은 1주 뒤 3일분</b> — Day 8·9·10에만 합니다. 그 전에 미리 붙이지 않습니다.</li>
+    <div class="sec-head"><span class="num">5</span><h2>이렇게 쓰세요<small id="helpSub">헷갈리는 몇 가지만 남겼습니다</small></h2></div>
+    <ul class="clean" id="helpList">
+      <li data-need="oralis"><b>오랄리스는 하루 1캡슐</b> — 치과 처치 후 치태·구강관리용입니다. 밸런스와 함께 흰 캡슐이라 비슷하니, <b>밸런스</b> 판 왼쪽 위 <b>빨간 V 표시</b>로 구분해 주세요.</li>
+      <li data-need="balance"><b>밸런스는 하루 1캡슐</b> — Day 1~30 매일 한 캡슐씩입니다. 흰 캡슐이고 판 왼쪽 위에 <b>빨간 V 표시</b>가 있습니다.</li>
+      <li data-need="paste"><b>파로돈겔은 하루 1회</b> — 치약(덴탈벡스)으로 닦은 뒤 구강겔을 얇게 발라 줍니다. 발치·발치 부위는 특히 부드럽게 닿게 해 주세요.</li>
+      <li data-need="ifn"><b>인터페론은 총 3회</b> — 3일에 1번씩 <b>Day 1·4·7</b> 세 번만 합니다. 표에 심홍색으로 표시됩니다. 실온보관이며 치아에 도포하거나 급여합니다.</li>
+      <li data-need="film"><b>덴탈필름은 1주 뒤 3일분</b> — Day 8·9·10에만 합니다. 그 전에 미리 붙이지 않습니다.</li>
+      <li data-need="povigel"><b>포비겔은 수술 부위에만</b> — 처방받은 횟수대로 얇게 도포합니다. 발라 준 뒤에는 아이가 핥지 않도록 잠시 살펴 주세요.</li>
       <li><b>진통소염제는 식후 30분</b> — 정한 일수(Day 1~5 등)만 활성 칸이 남고, 끝나면 표에서 빠집니다.</li>
       <li><b>수술 후 3일은 식사·대소변도</b> — 1주차 표 왼쪽 두 칸에 Day 1~3만 체크 칸이 있습니다. 잘 먹고 잘 보는지 한눈에 남겨 두세요.</li>
     </ul>
@@ -538,12 +578,32 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       photo: 'med-oralis.webp', alt: '오랄리스 흰 캡슐 10정 판 — 표시 없음' },
     { id: 'balance',  ko: '밸런스',         short: '밸런스',   role: '수술 후 · 면역·항산화·장내환경',    sched: 'daily', dose: '하루 1캡슐',
       photo: 'med-balance.webp', alt: '밸런스 흰 캡슐 10정 판 — 왼쪽 위 빨간 V 표시' },
-    { id: 'paste',    ko: '덴탈벡스·파로돈겔', short: '치약',   role: '치약·구강겔 · 염증·통증 완화',      sched: 'daily', dose: '하루 1회',
-      photo: 'med-dental-gel.webp', alt: '유한양행 파로돈겔 구강겔 상자 — 덴탈벡스 치약 자리' },
+    { id: 'paste',    ko: '파로돈겔',       short: '파로돈겔', role: '치약(덴탈벡스)·구강겔 · 염증·통증 완화', sched: 'daily', dose: '하루 1회',
+      photo: 'med-dental-gel.webp', alt: '유한양행 파로돈겔 구강겔 상자' },
     { id: 'ifn',      ko: '인터페론',       short: '인터페론', role: '실온보관 · 치아 도포 또는 급여',    sched: 'every3', tone: 'int',
       photo: 'med-interferon.webp', alt: '인터페론 조제 봉투 3포 사진' },
     { id: 'film',     ko: '덴탈필름',       short: '덴탈필름', role: '1주 뒤 총 3일분',                 sched: 'film',   tone: 'film',
-      photo: 'med-dental-film.webp', alt: '프리미엄 덴탈필름 포장 사진' }
+      photo: 'med-dental-film.webp', alt: '프리미엄 덴탈필름 포장 사진' },
+    { id: 'povigel',  ko: '포비겔',         short: '포비겔',   role: '수술 부위 도포 · 항생·소독',       sched: 'daily', dose: '처방 횟수대로',
+      photo: '', alt: '', phLabel: '겔 · 연고' }
+  ];
+
+  /* ---------- 수술·처치 종류 ----------
+     부원장님 지시 4종: 치과 · 중성화수술 · 혹제거 · 관절·결석
+     고른 종류에 따라 약 사진·30일 표 열·인쇄 제목·카톡 문구가 함께 바뀝니다. */
+  var TYPES = [
+    { id: 'dental', ko: '치과', icon: '🦷', chip: '치과 처치 후', tag: '치과 처치 후', ds: '스케일링·발치',
+      items: ['med', 'oralis', 'balance', 'paste', 'ifn', 'film'],
+      lead: '아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>인터페론 3회와 덴탈필름 3일은 표에 색으로 표시됩니다.' },
+    { id: 'neuter', ko: '중성화수술', icon: '✂️', chip: '중성화수술 후', tag: '중성화수술 후', ds: '중성화 후 회복',
+      items: ['med', 'balance'],
+      lead: '아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>진통소염제는 정한 일수만, 밸런스는 30일 내내 체크합니다.' },
+    { id: 'mass', ko: '혹제거', icon: '🩺', chip: '혹 제거 후', tag: '혹 제거 후', ds: '종괴 제거 후',
+      items: ['med', 'balance', 'povigel'],
+      lead: '아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>진통소염제는 정한 일수만, 밸런스·포비겔은 30일 표에 함께 들어갑니다.' },
+    { id: 'joint', ko: '관절·결석', icon: '🦴', chip: '관절·결석 처치 후', tag: '관절·결석 처치 후', ds: '관절·결석 처치',
+      items: ['med', 'balance'],
+      lead: '아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>진통소염제는 정한 일수만, 밸런스는 30일 내내 체크합니다.' }
   ];
   var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
   /* Day 1~3 수술 후 컨디션 체크 — 1주차 표에만 들어갑니다 */
@@ -557,19 +617,46 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     { n: '3주차',           from: 15, to: 21 },
     { n: '4주차 · 마무리',  from: 22, to: 30 }
   ];
-  var CFG_KEY = 'care30.cfg.v1';
-  var KEY_PREFIX = 'care30.v1|';
+  var CFG_KEY = 'care30.cfg.v2';
+  var KEY_PREFIX = 'care30.v2|';
+  var OLD_PREFIX = 'care30.v1|';
 
   var state = {
+    type: 'dental',
     pet: '',
     date: '',
     days: 5,
     next: '',
     nx: null,
     tAlarm: '09:00',
-    on: { med: true, oralis: true, balance: true, paste: true, ifn: true, film: true },
+    onByType: {},
+    on: {},
     checks: {}
   };
+
+  function typeById(id) {
+    for (var i = 0; i < TYPES.length; i++) { if (TYPES[i].id === id) return TYPES[i]; }
+    return TYPES[0];
+  }
+  function curType() { return typeById(state.type); }
+  function typeItems() {
+    var t = curType();
+    return ITEMS.filter(function (it) { return t.items.indexOf(it.id) >= 0; });
+  }
+  /* 그 종류의 기본 처방 — 모두 켜진 상태에서 시작합니다 */
+  function presetOn(id) {
+    var t = typeById(id), m = {};
+    ITEMS.forEach(function (it) { m[it.id] = t.items.indexOf(it.id) >= 0; });
+    return m;
+  }
+  function mergeOn(id, saved) {
+    var t = typeById(id), m = {};
+    ITEMS.forEach(function (it) {
+      var own = t.items.indexOf(it.id) >= 0;
+      m[it.id] = own ? (saved && typeof saved[it.id] === 'boolean' ? saved[it.id] : true) : false;
+    });
+    return m;
+  }
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -589,7 +676,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     return base;
   }
   function md(d) { return (d.getMonth() + 1) + '/' + d.getDate(); }
-  function keyFor(pet, date) { return KEY_PREFIX + (pet || '-') + '|' + (date || '-'); }
+  function keyFor(pet, date) { return KEY_PREFIX + state.type + '|' + (pet || '-') + '|' + (date || '-'); }
 
   /* ---------- 다음 예약일 ----------
      '2027-01-05 09:30' · '2027-01-05(화) 09:30' · '2027.1.5 오후 2시' · '1/5 09:30' 모두 받습니다.
@@ -681,7 +768,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     });
     return list;
   }
-  function enabled() { return ITEMS.filter(function (it) { return state.on[it.id]; }); }
+  function enabled() { return typeItems().filter(function (it) { return state.on[it.id]; }); }
 
   /* 그날 실제로 해야 하는 항목 — 수술 후 3일은 식사·대소변도 포함 */
   function itemsForDay(d) {
@@ -738,21 +825,32 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
         else if (ngTime(o.tMed)) state.tAlarm = o.tMed;
         else if (ngTime(o.tApply)) state.tAlarm = o.tApply;
         if (o.days) state.days = Math.min(14, Math.max(3, parseInt(o.days, 10) || 5));
-        if (o.on && typeof o.on === 'object') {
-          ITEMS.forEach(function (it) {
-            if (typeof o.on[it.id] === 'boolean') state.on[it.id] = o.on[it.id];
+        if (typeof o.type === 'string') state.type = typeById(o.type).id;
+        if (o.onByType && typeof o.onByType === 'object') {
+          TYPES.forEach(function (t) {
+            if (o.onByType[t.id] && typeof o.onByType[t.id] === 'object') state.onByType[t.id] = o.onByType[t.id];
           });
+        } else if (o.on && typeof o.on === 'object') {
+          /* 예전(치과 하나뿐이던) 저장값은 치과 설정으로 이어받습니다 */
+          state.onByType.dental = o.on;
         }
       }
     } catch (e) {}
   }
   function saveCfg(silent) {
-    var ok = storeSet(CFG_KEY, JSON.stringify({ pet: state.pet, date: state.date, days: state.days, next: state.next, tAlarm: state.tAlarm, on: state.on }));
+    state.onByType[state.type] = state.on;
+    var ok = storeSet(CFG_KEY, JSON.stringify({ type: state.type, pet: state.pet, date: state.date, days: state.days, next: state.next, tAlarm: state.tAlarm, onByType: state.onByType }));
     if (!silent) markSaved(ok);
     return ok;
   }
   function loadChecks() {
-    var raw = storeGet(keyFor(state.pet, state.date));
+    var k = keyFor(state.pet, state.date);
+    var raw = storeGet(k);
+    /* 반영 전 치과 기록이 이 폰에 있으면 그대로 이어받습니다 */
+    if (raw === null && state.type === 'dental') {
+      var old = storeGet(OLD_PREFIX + (state.pet || '-') + '|' + (state.date || '-'));
+      if (old) { storeSet(k, old); raw = old; }
+    }
     var o = null;
     try { o = raw ? JSON.parse(raw) : null; } catch (e) {}
     state.checks = (o && typeof o === 'object') ? o : {};
@@ -765,9 +863,12 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   /* ---------- 그리기 ---------- */
   function renderItems() {
     var host = $('#items');
-    host.innerHTML = ITEMS.map(function (it) {
+    host.innerHTML = typeItems().map(function (it) {
+      var ph = it.photo
+        ? '<img class="ph" src="assets/meds/' + it.photo + '" alt="' + it.alt + '" width="360" height="360" decoding="async" onerror="this.style.visibility=&#39;hidden&#39;">'
+        : '<span class="ph ph-none" role="img" aria-label="' + it.ko + ' 제품 사진 준비 중"><b>' + it.ko + '</b><span>' + (it.phLabel || '') + '</span></span>';
       return '<label class="c30-it' + (state.on[it.id] ? '' : ' is-off') + '"' + (it.tone ? ' data-tone="' + it.tone + '"' : '') + '>' +
-        '<img class="ph" src="assets/meds/' + it.photo + '" alt="' + it.alt + '" width="360" height="360" decoding="async" onerror="this.style.visibility=&#39;hidden&#39;">' +
+        ph +
         '<span class="tx"><span class="hd"><b class="nm">' + it.ko + '</b>' +
         '<span class="sc">' + schedText(it) + '</span></span>' +
         '<span class="rl">' + it.role + '</span></span>' +
@@ -836,7 +937,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     if (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0) return n + '이';
     return n;
   }
-  function titleFor() { return nameWithI(state.pet) + ' 건강관리를 위한 30일 복약·홈케어 체크표'; }
+  function titleFor() { return nameWithI(state.pet) + ' ' + curType().tag + ' 30일 복약·홈케어 체크표'; }
 
   function dayRangeText() {
     var a = dayDate(1), b = dayDate(30);
@@ -853,17 +954,18 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   }
 
   function dailyDoseText(withPaste) {
-    var p = [];
+    var out = [];
     var caps = [];
     if (state.on.oralis) caps.push('오랄리스');
     if (state.on.balance) caps.push('밸런스');
-    if (caps.length) p.push(caps.join('·') + ' 하루 1캡슐');
-    if (withPaste && state.on.paste) p.push('치약 하루 1회');
-    return p.join(' · ');
+    if (caps.length) out.push(caps.join('·') + ' 하루 1캡슐');
+    if (withPaste && state.on.paste) out.push('파로돈겔 하루 1회');
+    if (withPaste && state.on.povigel) out.push('포비겔 처방 횟수대로');
+    return out.join(' · ');
   }
 
   function renderSummary() {
-    $('#sumPet').textContent = nameWithI(state.pet) +
+    $('#sumPet').textContent = nameWithI(state.pet) + ' · ' + curType().ko +
       (state.on.med ? ' · 진통소염제 ' + state.days + '일 (식후 30분)' : '') +
       (dailyDoseText(false) ? ' · ' + dailyDoseText(false) : '');
     $('#sumPer').textContent = '· ' + dayRangeText();
@@ -881,7 +983,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     $('#gridTitle').firstChild ? ($('#gridTitle').firstChild.nodeValue = titleFor()) : ($('#gridTitle').textContent = titleFor());
     $('#gridSub').textContent = dayRangeText();
     $('#printTitle').textContent = titleFor();
-    $('#printSub').textContent = (state.pet || '이름 미기재') + ' · 처치일 ' + (state.date || '-') +
+    $('#printSub').textContent = (state.pet || '이름 미기재') + ' · ' + curType().ko + ' · 처치일 ' + (state.date || '-') +
       ' (Day 1) · 진통소염제 ' + state.days + '일 (식후 30분)' +
       (dailyDoseText(true) ? ' · ' + dailyDoseText(true) : '');
   }
@@ -937,6 +1039,61 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     renderProgress();
     kit && kit.refresh();
   }
+
+  /* ---------- 수술·처치 종류 바꾸기 ----------
+     종류마다 약 구성을 따로 기억하고, 체크 기록도 종류별로 따로 쌓입니다. */
+  function syncTypeUI() {
+    var t = curType();
+    $$('#typeBar .c30-tb').forEach(function (b) {
+      var on = b.getAttribute('data-type') === t.id;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if ($('#heroChip')) $('#heroChip').textContent = t.chip;
+    if ($('#heroLead')) $('#heroLead').innerHTML = t.lead;
+    if ($('#heroMarks')) $('#heroMarks').innerHTML = typeItems().map(function (it) { return '<span>' + it.ko + '</span>'; }).join('');
+    if ($('#typeNote')) $('#typeNote').innerHTML = t.icon + ' <b>' + t.ko + '</b> 처방으로 맞춰 놓았습니다 · ' +
+      typeItems().map(function (it) { return state.on[it.id] ? it.ko : '<s>' + it.ko + '</s>'; }).join('·');
+    if ($('#itemsSub')) $('#itemsSub').textContent = t.ko + ' 처방에 맞춰 놓았습니다 · 처방에 없는 약은 체크를 끄면 표에서 빠집니다';
+    /* 이 종류에 없는 안내 문구(오랄리스·인터페론 등)는 숨깁니다 */
+    $$('[data-need]').forEach(function (el) {
+      var need = (el.getAttribute('data-need') || '').split(/\s+/).filter(Boolean);
+      if (!need.length) return;
+      el.classList.toggle('is-hid', !need.some(function (id) { return t.items.indexOf(id) >= 0; }));
+    });
+    $$('[data-only-type]').forEach(function (el) {
+      var ids = (el.getAttribute('data-only-type') || '').split(/\s+/);
+      el.classList.toggle('is-hid', ids.indexOf(t.id) < 0);
+    });
+    document.body.setAttribute('data-type', t.id);
+  }
+
+  function writeTypeToUrl() {
+    try {
+      var u = new URL(window.location.href);
+      if (state.type === 'dental') u.searchParams.delete('type');
+      else u.searchParams.set('type', state.type);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+
+  function setType(id, opts) {
+    var next = typeById(id).id;
+    if (next !== state.type) {
+      state.onByType[state.type] = state.on;
+      state.type = next;
+      state.on = mergeOn(next, state.onByType[next]);
+      state.onByType[next] = state.on;
+      saveCfg(true);
+      loadChecks();
+    }
+    syncTypeUI();
+    render();
+    if (!opts || opts.url !== false) writeTypeToUrl();
+  }
+  $$('#typeBar .c30-tb').forEach(function (b) {
+    b.addEventListener('click', function () { setType(b.getAttribute('data-type')); });
+  });
 
   /* ---------- 체크 ---------- */
   $('#weeks').addEventListener('click', function (e) {
@@ -1023,6 +1180,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
 
   function linkFor() {
     var q = [];
+    if (state.type !== 'dental') q.push('type=' + state.type);
     if (state.pet) q.push('pet=' + encodeURIComponent(state.pet));
     if (state.date) q.push('date=' + encodeURIComponent(state.date));
     q.push('days=' + state.days);
@@ -1167,7 +1325,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     var plan = icsPlan();
     if (!plan.ev.length) return null;
     var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Goodmorningpet//CARE30//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-      'X-WR-CALNAME:' + icsEsc((state.pet || '우리 아이') + ' 30일 약 알림'), 'X-WR-TIMEZONE:Asia/Seoul',
+      'X-WR-CALNAME:' + icsEsc((state.pet || '우리 아이') + ' ' + curType().ko + ' 30일 약 알림'), 'X-WR-TIMEZONE:Asia/Seoul',
       'BEGIN:VTIMEZONE', 'TZID:Asia/Seoul', 'BEGIN:STANDARD', 'DTSTART:19700101T000000',
       'TZOFFSETFROM:+0900', 'TZOFFSETTO:+0900', 'TZNAME:KST', 'END:STANDARD', 'END:VTIMEZONE'];
     plan.ev.forEach(function (e) { L = L.concat(e); });
@@ -1218,13 +1376,14 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     if (state.on.oralis) caps.push('오랄리스');
     if (state.on.balance) caps.push('밸런스');
     if (caps.length) p.push('· ' + caps.join('·') + ' — 하루 1캡슐 · Day 1~30');
-    if (state.on.paste) p.push('· 치약(덴탈벡스·파로돈겔) — 하루 1회 · Day 1~30');
+    if (state.on.paste) p.push('· 파로돈겔(덴탈벡스 치약) — 하루 1회 · Day 1~30');
     if (state.on.ifn) p.push('· 인터페론 — Day 1·4·7 총 3회');
     if (state.on.film) p.push('· 덴탈필름 — Day 8·9·10 · 1주 뒤 3일');
+    if (state.on.povigel) p.push('· 포비겔 — 수술 부위에 처방 횟수대로 도포');
     return p;
   }
   function alarmTitle() {
-    return '💊 [' + (state.pet || '우리 아이') + '] 약·홈케어 챙길 시간';
+    return '💊 [' + (state.pet || '우리 아이') + '] ' + curType().ko + ' 약·홈케어 챙길 시간';
   }
   function updateGcal() {
     var pet = state.pet || '우리 아이';
@@ -1282,7 +1441,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   /* ---------- 카톡 안내 ---------- */
   function buildMsg() {
     var pet = state.pet || '우리 아이';
-    var head = '🐾 ' + pet + ' 30일 복약·홈케어';
+    var head = '🐾 ' + pet + ' ' + curType().tag + ' 30일 복약·홈케어';
     var first = '';
     var n = todayDay();
     if (n) first = '처치일 ' + md(dayDate(1)) + ', 오늘은 Day ' + n + '입니다.';
@@ -1294,9 +1453,10 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     if (state.on.oralis) daily.push('오랄리스');
     if (state.on.balance) daily.push('밸런스');
     if (daily.length) lines.push('· ' + daily.join('·') + ' — 하루 1캡슐');
-    if (state.on.paste) lines.push('· 치약(덴탈벡스·파로돈겔) — 하루 1회');
+    if (state.on.paste) lines.push('· 파로돈겔(치약) — 하루 1회');
     if (state.on.ifn) lines.push('· 인터페론 — 총 3회: Day 1·4·7');
     if (state.on.film) lines.push('· 덴탈필름 — 1주 뒤 8·9·10일');
+    if (state.on.povigel) lines.push('· 포비겔 — 수술 부위에 처방 횟수대로');
 
     var body = lines.join('\n');
     var nxLine = state.nx ? '* 다음 예약: ' + state.nx.text : '';
@@ -1317,7 +1477,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
 
   var kit = G.outKit({
     mount: '#msgcard',
-    num: '3',
+    num: '4',
     title: '보호자에게 보낼 카톡 안내',
     sub: '400자 이내 · 그대로 복사해서 보냅니다',
     build: buildMsg,
@@ -1340,6 +1500,18 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     if (ta) ta.addEventListener('input', autosize);
   }
 
+  function matchType(v) {
+    var s = String(v || '').replace(/\s+/g, '').toLowerCase();
+    if (!s) return '';
+    var map = {
+      dental: 'dental', teeth: 'dental', '치과': 'dental', '스케일링': 'dental',
+      neuter: 'neuter', '중성화': 'neuter', '중성화수술': 'neuter',
+      mass: 'mass', lump: 'mass', '혹제거': 'mass', '혹': 'mass',
+      joint: 'joint', stone: 'joint', '관절': 'joint', '결석': 'joint', '관절·결석': 'joint', '관절결석': 'joint'
+    };
+    return map[s] || '';
+  }
+
   /* ---------- 시작 ---------- */
   function boot() {
     loadCfg();
@@ -1355,9 +1527,11 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     $('#next').value = state.next;
     if ($('#tAlarm')) $('#tAlarm').value = timeOr(state.tAlarm, '09:00');
 
-    /* 주소로 들어온 값 (?pet=&date=&days=&next=) — 링크로 받은 값이 먼저입니다 */
+    /* 주소로 들어온 값 (?type=&pet=&date=&days=&next=) — 링크로 받은 값이 먼저입니다 */
+    var qt = '';
     try {
       var sp = new URLSearchParams(window.location.search);
+      qt = sp.get('type') || sp.get('ty') || '';
       var qp = (sp.get('pet') || '').trim();
       var qd = sp.get('date') || '';
       var qn = parseInt(sp.get('days'), 10);
@@ -1367,11 +1541,17 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       if (qn >= 3 && qn <= 14) $('#days').value = String(qn);
       if (qx) $('#next').value = qx;
     } catch (e) {}
+    if (qt) state.type = typeById(matchType(qt) || 'dental').id;
+
+    if (!state.onByType[state.type]) state.onByType[state.type] = presetOn(state.type);
+    state.on = mergeOn(state.type, state.onByType[state.type]);
+    state.onByType[state.type] = state.on;
 
     syncFromInputs();
     saveCfg(true);
     loadChecks();
     applyHashRecord();
+    syncTypeUI();
     render();
   }
 
