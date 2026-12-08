@@ -112,6 +112,8 @@
   /* ── 4. 생성(자동): 결과 칸이 비어 있다가 채워졌을 때 ────────── */
   var OUTS = ['#result', '#reportText', '#msgText', '#wkMsg'];
   var seen = {};
+  var startAt = Date.now();
+  var primed = false;
   function readOut(el) {
     if (!el) return '';
     if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') return String(el.value || '');
@@ -126,8 +128,12 @@
         var len = readOut(el).trim().length;
         var before = seen[OUTS[i]] || 0;
         seen[OUTS[i]] = len;
+        /* 첫 측정값과 페이지를 연 직후에 이미 채워져 있던 문구는 '생성'이 아니다(페이지가 스스로 만든 기본 문구). */
+        if (!primed) continue;
+        if (Date.now() - startAt < 8000) continue;
         if (before < 30 && len > 40) hit('generate', 3000);
       }
+      primed = true;
     } catch (e) {}
   }, 1500);
 
