@@ -17,6 +17,8 @@
   var PAGE = String((me && me.getAttribute('data-page')) || 'unknown').replace(/[^0-9A-Za-z_\-]/g, '').slice(0, 20) || 'unknown';
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwVNtk90J-EPbiPrAKkj-B1SQPJ8IQvm6C7IUkk4TV579iFrcoc4fly6NUKgvGXYm2R/exec';
   var SESSION_KEY = 'gcnt_' + PAGE;
+  /* 점검용: 주소 끝에 ?gcnt=test 를 붙이면 비고 칸에 test 로 남아 요약 숫자에서 빠진다. */
+  var TAG = (/[?&]gcnt=test(&|$|\b)/.test(String(location.search || '')) ? 'test' : '');
   var lastAt = {};             /* 이벤트별 마지막 전송 시각 — 중복 방지 */
 
   function store(key) {
@@ -31,7 +33,7 @@
     var url = ENDPOINT +
       '?p=' + encodeURIComponent(PAGE) +
       '&e=' + encodeURIComponent(ev) +
-      '&t=' + Date.now().toString(36);
+      '&t=' + encodeURIComponent(TAG || Date.now().toString(36));
     try {
       if (navigator.sendBeacon && navigator.sendBeacon(url)) return;
     } catch (e) {}

@@ -90,3 +90,97 @@ function testAppend() {
   var res = handleUsage({ parameter: { p: 'ocheon', e: 'open', t: 'test' } });
   Logger.log(res.getContent());
 }
+
+/* =====================================================================
+ *  setupSheet() — 시트 모양을 한 번만 잡아 주는 함수
+ *  편집기에서 이 함수를 골라 '실행'하면 로그 탭 머리글·서식과 요약 탭이 만들어진다.
+ *  (여러 번 실행해도 같은 모양이 되도록 되어 있다)
+ *  ===================================================================== */
+var PAGES = [
+  ['오천', 'ocheon'],
+  ['블루베어', 'bluebear'],
+  ['보성', 'boseong'],
+  ['바오밥', 'baobab'],
+  ['범용 안내문', 'universal'],
+  ['GAN 매입 정산', 'gan'],
+  ['GLN 재고', 'gln']
+];
+
+function setupSheet() {
+  var ss = SpreadsheetApp.openById(SHEET_ID);
+  ss.setSpreadsheetTimeZone('Asia/Seoul');   // NOW()·TODAY()가 한국시간으로 계산되게
+  var log = ss.getSheetByName(LOG_TAB);
+  if (!log) log = ss.insertSheet(LOG_TAB);
+
+  /* ── 로그 탭: 머리글 4칸 + 시각을 글자로 고정 ─────────────── */
+  if (String(log.getRange(1, 1).getValue()) !== '접수시각') {
+    log.insertRowBefore(1);
+    log.getRange(1, 1, 1, 4).setValues([['접수시각', '페이지코드', '이벤트', '비고']]);
+  }
+  log.getRange(1, 1, 1, 4).setFontWeight('bold').setBackground('#eef3ff');
+  log.setFrozenRows(1);
+
+  /* 접수시각은 글자로 둔다(시트가 날짜로 바꾸면 '2026-12-08*' 검색이 안 된다) */
+  var last = log.getLastRow();
+  log.getRange(2, 1, Math.max(last - 1, 1), 1).setNumberFormat('@');
+  if (last > 1) {
+    var col = log.getRange(2, 1, last - 1, 1).getValues();
+    for (var i = 0; i < col.length; i++) {
+      var v = col[i][0];
+      if (v instanceof Date) {
+        col[i][0] = Utilities.formatDate(v, 'Asia/Seoul', 'yyyy-MM-dd HH:mm:ss');
+      }
+    }
+    log.getRange(2, 1, last - 1, 1).setValues(col);
+  }
+  log.getRange(1, 1, 1, 4).setHorizontalAlignment('left');
+  try { log.autoResizeColumns(1, 4); } catch (e) {}
+
+  var NT = ',로그!$D:$D,\"<>test\"';   // 점검용(test) 줄은 숫자에서 뺀다
+
+  /* ── 요약 탭 ──────────────────────────────────────────── */
+  var sum = ss.getSheetByName('요약') || ss.insertSheet('요약');
+  sum.clear();
+  sum.getRange('A1').setValue('📊 타병원 배포 페이지 사용량 — 페이지별 요약').setFontWeight('bold').setFontSize(14);
+  sum.getRange('A2').setValue('원자료는 아래 로그 탭입니다. 숫자는 시트를 열 때마다 자동으로 다시 계산됩니다.');
+  sum.getRange('A3').setValue('=\"마지막 갱신: \"&TEXT(NOW(),\"yyyy-mm-dd hh:mm\")');
+
+  sum.getRange('A5:I5').setFontWeight('bold').setBackground('#eef3ff');
+  sum.getRange('A5:I5').setValues([['페이지', '코드', '열림(누적)', '생성(누적)', '복사(누적)', '마지막 사용', '열림(오늘)', '생성(오늘)', '복사(오늘)']]);
+
+  for (var r = 0; r < PAGES.length; r++) {
+    var row = 6 + r;
+    sum.getRange(row, 1).setValue(PAGES[r][0]);
+    sum.getRange(row, 2).setValue(PAGES[r][1]);
+    sum.getRange(row, 3).setFormula('=COUNTIFS(로그!$B:$B,$B' + row + ',로그!$C:$C,\"open\"' + NT + ')');
+    sum.getRange(row, 4).setFormula('=COUNTIFS(로그!$B:$B,$B' + row + ',로그!$C:$C,\"generate\"' + NT + ')');
+    sum.getRange(row, 5).setFormula('=COUNTIFS(로그!$B:$B,$B' + row + ',로그!$C:$C,\"copy\"' + NT + ')');
+    sum.getRange(row, 6).setFormula('=IFERROR(LOOKUP(2,1/(로그!$B:$B=$B' + row + '),로그!$A:$A),\"—\")');
+    sum.getRange(row, 7).setFormula('=COUNTIFS(로그!$A:$A,TEXT(TODAY(),\"yyyy-mm-dd\")&\"*\",로그!$B:$B,$B' + row + ',로그!$C:$C,\"open\"' + NT + ')');
+    sum.getRange(row, 8).setFormula('=COUNTIFS(로그!$A:$A,TEXT(TODAY(),\"yyyy-mm-dd\")&\"*\",로그!$B:$B,$B' + row + ',로그!$C:$C,\"generate\"' + NT + ')');
+    sum.getRange(row, 9).setFormula('=COUNTIFS(로그!$A:$A,TEXT(TODAY(),\"yyyy-mm-dd\")&\"*\",로그!$B:$B,$B' + row + ',로그!$C:$C,\"copy\"' + NT + ')');
+  }
+
+  /* 일자별(최근 7일) */
+  sum.getRange('A14').setValue('일자별 (최근 7일)').setFontWeight('bold');
+  sum.getRange('A15:D15').setValues([['날짜', '열림', '생성', '복사']]).setFontWeight('bold').setBackground('#f4f6fa');
+  for (var d = 0; d < 7; d++) {
+    var rr = 16 + d;
+    sum.getRange(rr, 1).setFormula('=TEXT(TODAY()-' + (6 - d) + ',\"yyyy-mm-dd\")');
+    sum.getRange(rr, 2).setFormula('=COUNTIFS(로그!$A:$A,$A' + rr + '&\"*\",로그!$C:$C,\"open\"' + NT + ')');
+    sum.getRange(rr, 3).setFormula('=COUNTIFS(로그!$A:$A,$A' + rr + '&\"*\",로그!$C:$C,\"generate\"' + NT + ')');
+    sum.getRange(rr, 4).setFormula('=COUNTIFS(로그!$A:$A,$A' + rr + '&\"*\",로그!$C:$C,\"copy\"' + NT + ')');
+  }
+
+  sum.getRange('A25').setValue('이 표는 열림·생성·복사 횟수만 셉니다. 환자 이름·보호자 연락처·진료 메모는 이 시트에 한 칸도 들어오지 않습니다.');
+  sum.getRange('A25').setFontColor('#666666').setFontSize(9);
+  sum.setFrozenRows(2);
+  try { sum.autoResizeColumns(1, 9); } catch (e) {}
+
+  /* 탭 순서: 요약 → 로그 */
+  try {
+    ss.setActiveSheet(sum);
+    ss.moveActiveSheet(1);
+  } catch (e) {}
+  return 'done';
+}
