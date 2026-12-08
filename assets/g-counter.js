@@ -90,7 +90,8 @@
   } catch (e) {}
 
   /* ── 3. 생성: 만들기 버튼을 눌렀고 결과가 실제로 나왔을 때 ──── */
-  var GEN_BTNS = '#makeBtn,#reportBtn,#regenBtn,#wkRegenBtn';
+  /*   표를 읽어 문구가 새로 만들어지는 버튼(샘플·붙여넣기 읽기)도 '생성'으로 센다. */
+  var GEN_BTNS = '#makeBtn,#reportBtn,#regenBtn,#wkRegenBtn,#sampleBtn,#pasteBtn,#stmtPasteBtn,#ledgerPasteBtn,#wkSaveBtn';
   document.addEventListener('click', function (e) {
     var el = e.target;
     if (!el || !el.closest) return;

@@ -49,11 +49,11 @@
 각 HTML의 `</body>` 바로 앞 한 줄:
 
 ```html
-<script src="assets/g-counter.js?v=20261208b" data-page="ocheon"></script>
+<script src="assets/g-counter.js?v=20261208c" data-page="ocheon"></script>
 ```
 
 - 새 페이지에 붙일 때: 위 한 줄만 추가하고 코드(`data-page`)를 정한다.
 - 세는 버튼이 다르면 `assets/g-counter.js`의 `GEN_BTNS`·`OUTS` 목록에 셀렉터를 더한다.
 - 서버 코드를 고쳤을 때: Apps Script 편집기에 `docs/usage-counter-server.gs` 내용을 붙이고 **배포 → 배포 관리 → 수정 → 새 버전**으로 다시 배포한다(웹앱 주소는 그대로).
-- 캐시: `?v=20261208b` 숫자를 올려야 각 병원 브라우저가 새 파일을 받는다.
+- 캐시: `?v=20261208c` 숫자를 올려야 각 병원 브라우저가 새 파일을 받는다.
 - 점검: 페이지 주소 뒤에 `?gcnt=test`를 붙여 열면 그 방문은 비고 칸에 `test`로 남고 **요약 숫자에서는 빠진다**(로그 탭에는 증거로 남는다).
