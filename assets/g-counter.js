@@ -5,7 +5,7 @@
  *  전송이 실패해도 페이지 기능에는 아무 영향이 없습니다(전부 try/catch, 화면에 표시 없음).
  *
  *  붙이는 법: 각 HTML 끝(</body> 앞)에
- *    <script src="assets/g-counter.js?v=20261208a" data-page="ocheon"></script>
+ *    <script src="assets/g-counter.js?v=20261208c" data-page="ocheon"></script>
  */
 (function () {
   'use strict';
