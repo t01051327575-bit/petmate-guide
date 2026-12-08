@@ -27,7 +27,7 @@
 |---|---|
 | 구글 시트 | `📊 굿모닝펫 타병원 페이지 사용량` — `https://docs.google.com/spreadsheets/d/1b8o68R5O61BrRyCkkkpdcAXeZEeBX2HwEHeIprrJ908/edit` |
 | 시트 ID | `1b8o68R5O61BrRyCkkkpdcAXeZEeBX2HwEHeIprrJ908` |
-| 탭 | `로그`(원본) · `요약`(페이지별 COUNTIFS) |
+| 탭 | `로그`(원본) · `요약`(타병원 페이지별 COUNTIFS) · `우리병원_요약`(원장님·원무과·진료검사과·G-시리즈 COUNTIFS) |
 | 서버(Apps Script) | `docs/usage-counter-server.gs` — 프로젝트 `타병원 페이지 사용량 카운터` |
 | 웹앱 URL | `https://script.google.com/macros/s/AKfycbwVNtk90J-EPbiPrAKkj-B1SQPJ8IQvm6C7IUkk4TV579iFrcoc4fly6NUKgvGXYm2R/exec` |
 | 클라이언트 | `assets/g-counter.js` (모든 페이지 공통 1개) |
@@ -43,6 +43,38 @@
 | 범용 안내문 | `universal.html` | `universal` |
 | GAN 매입 정산 | `purchase-universal.html` | `gan` |
 | GLN 재고 | `inventory-universal.html` | `gln` |
+
+## 우리 병원 페이지 코드 (2026-12-08 추가)
+
+우리 병원에서 쓰는 `GCN`(진료보드)과 `G-시리즈` 페이지도 같은 서버·같은 시트에 쌓는다.
+시트의 `우리병원_요약` 탭이 이 코드들을 화면별로 센다.
+
+| 화면 | 파일 | 코드 |
+|---|---|---|
+| GCN · 원장님 | `Gcn/site/index.html` | `gcn_director` |
+| GCN · 원무과 | `Gcn/site/gcnD.html` | `gcn_desk` |
+| GCN · 진료검사과 | `Gcn/site/gcnL.html` | `gcn_lab` |
+| GCN · 통합본 | `Gcn/site/gcnU.html` | `gcn_all` |
+| GCN · 혹모음 | `Gcn/site/lumps.html` | `gcn_lumps` |
+| GAN 사입·정산 계산기 | `gan.html` | `gan_calc` |
+| GLN 라벨·재고 | `gln.html` | `gln_label` |
+| GBN 미용 | `gbn.html` | `gbn` |
+| GCN 안내 | `gcn.html` | `gcn` |
+| GDN 검사 해설 | `gdn.html` | `gdn` |
+| GEN·GFN·GHN·GIN·GJN·GKN | 각 파일 | 파일 앞 글자 그대로 (`gen` … `gkn`) |
+| GMN·GNN·GON·GPN·GQN·GRN·GTN·GUN·GVN·GWN·GXN·GYN·GZN | 각 파일 | 파일 앞 글자 그대로 (`gmn` … `gzn`) |
+| 조제 care 30 | `care30.html` | `care30` |
+| 26칸 벌집 포털 | `net.html` | `net` |
+| 미용 전 건강관리표 | `groom.html` | `groom` |
+| 2026 이용가이드 | `welcome.html` | `ggn` |
+| 재구매 안내 | `rebuy.html` | `gsn_rebuy` |
+| 재구매 수첩 | `order.html` | `gsn_order` |
+| 26종 실전 팁 | `tips.html` | `tips` |
+| 진심경영 멘토 | `goodmorningpet-home/mentor.html` | `mentor` |
+
+> `gan`·`gln`은 이미 `purchase-universal.html`·`inventory-universal.html`(앱 본체)이 쓰고 있어서,
+> 안내용 `gan.html`·`gln.html`은 `gan_calc`·`gln_label`로 따로 센다(같은 이름으로 두면 두 화면이 한 줄로 합쳐진다).
+> GCN은 파일명이 `gcnD`(D=데스크=원무과)·`gcnL`(L=랩=진료검사과)이라 페이지 제목 그대로 코드를 맞췄다.
 
 ## 붙이는 법 / 고치는 법
 
