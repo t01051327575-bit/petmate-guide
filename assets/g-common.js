@@ -41,7 +41,10 @@ var G = (function () {
     theme: 'sky',
     tone: 'normal',
     kakao: '',
-    vet: '장봉환'
+    vet: '장봉환',
+    /* 소견서·진단서 하단에 찍히는 병원 정보 (INS 등 서류를 인쇄하는 페이지만 사용) */
+    addr: '경기 성남시 분당구 정자일로 55 (분당두산위브아파트) 108동 110호',
+    vetLic: '제 11566 호'
   };
   /* 문의 창구 — 전화 대신 카톡·톡톡으로 통일 */
   var CONTACT = '카톡 goodpet · 네이버 톡톡';
@@ -104,7 +107,12 @@ var G = (function () {
       var raw = window.localStorage.getItem(KEY);
       if (raw) {
         var o = JSON.parse(raw);
-        for (var p in o) { if (o[p] != null && o[p] !== '') out[p] = o[p]; }
+        for (var p in o) {
+          if (o[p] == null) continue;
+          /* 주소·면허번호는 일부러 비워 둘 수 있다(타 병원) */
+          if (o[p] === '' && p !== 'addr' && p !== 'vetLic') continue;
+          out[p] = o[p];
+        }
       }
     } catch (e) {}
     return out;
@@ -119,6 +127,10 @@ var G = (function () {
       ['hospital', 'slogan', 'theme', 'tone', 'kakao', 'vet'].forEach(function (k) {
         var v = sp.get(k);
         if (v) out[k] = v;
+      });
+      /* 주소·면허번호는 ‘비움’도 뜻이 있으므로 ?addr= 처럼 빈 값도 그대로 받는다 */
+      ['addr', 'vetLic'].forEach(function (k) {
+        if (sp.has(k)) out[k] = sp.get(k) || '';
       });
     } catch (e) {}
     return out;
@@ -162,6 +174,9 @@ var G = (function () {
     if (h.tone) sp.set('tone', h.tone);
     if (h.kakao) sp.set('kakao', h.kakao);
     if (h.vet) sp.set('vet', h.vet);
+    /* 빈 값도 함께 담는다 — 받는 쪽에 굿모닝펫 주소가 남지 않게 */
+    sp.set('addr', h.addr || '');
+    sp.set('vetLic', h.vetLic || '');
     base.search = sp.toString();
     base.hash = '';
     return base.href;
@@ -169,7 +184,7 @@ var G = (function () {
   function syncUrl(h) {
     try {
       var u = new URL(window.location.href);
-      ['hospital', 'slogan', 'theme', 'tone', 'kakao', 'vet'].forEach(function (k) {
+      ['hospital', 'slogan', 'theme', 'tone', 'kakao', 'vet', 'addr', 'vetLic'].forEach(function (k) {
         if (h && h[k]) u.searchParams.set(k, h[k]);
         else u.searchParams.delete(k);
       });
@@ -572,7 +587,10 @@ var G = (function () {
     if (!host) return;
     host.className = 'g-top';
     /* 이 페이지가 포털(net.html)이면 '전체 보기' 단추는 넣지 않습니다. */
-    var onPortal = String(document.body.getAttribute('data-code') || '').toUpperCase() === 'NET';
+    var pageCode = String(document.body.getAttribute('data-code') || '').toUpperCase();
+    var onPortal = pageCode === 'NET';
+    /* 병원 주소·수의사 면허번호는 서류를 인쇄하는 INS(보험청구 소견서)에서만 세팅에 보인다 */
+    var onDoc = pageCode === 'INS';
     host.innerHTML =
       '<div class="bar">' +
         '<div class="g-logo" aria-hidden="true">🐾</div>' +
@@ -593,12 +611,15 @@ var G = (function () {
         '<div class="inner">' +
           '<div class="g-field"><label>병원명</label><input id="g-in-hosp" type="text" placeholder="우리 병원 이름" autocomplete="organization"></div>' +
           '<div class="g-field"><label>담당 수의사 <span class="hint">(소견서·진단서 서명란)</span></label><input id="g-in-vet" type="text" placeholder="예: 장봉환" autocomplete="name"></div>' +
+          (onDoc ?
+          '<div class="g-field"><label>병원 주소 <span class="hint">(소견서 하단 · 비우면 인쇄에서 빠짐)</span></label><input id="g-in-addr" type="text" placeholder="예: 경기 성남시 분당구 정자일로 55" autocomplete="street-address"></div>' +
+          '<div class="g-field"><label>수의사 면허번호 <span class="hint">(소견서 하단 · 비우면 인쇄에서 빠짐)</span></label><input id="g-in-lic" type="text" placeholder="예: 제 11566 호"></div>' : '') +
           '<div class="g-field"><label>슬로건</label><input id="g-in-slogan" type="text" placeholder="since 2003 · 평생 주치의"></div>' +
           '<div class="g-field"><label>카톡 링크 <span class="hint">(선택 · 오픈채팅/채널 주소)</span></label><input id="g-in-kakao" type="text" placeholder="https://open.kakao.com/o/..." inputmode="url"></div>' +
           '<div class="g-field"><label>배경 테마</label><div class="themes" id="g-themes"></div></div>' +
           '<div class="g-field"><label>색 진하기 <span class="hint">(같은 테마에서 글자·배경을 진하게 / 흐리게)</span></label><div class="tones" id="g-tones"></div></div>' +
           '<div class="btnrow"><button class="btn solid" id="g-save" type="button">저장</button><button class="btn ghost" id="g-reset" type="button">기본값</button></div>' +
-          '<p class="g-hint">이 기기 브라우저에 저장되고 주소에도 담깁니다. 주소 끝에 <b>?hospital=병원명&amp;vet=원장님성함&amp;slogan=슬로건&amp;theme=mint</b>를 붙여 보내면 그 값이 우선 적용됩니다.</p>' +
+          '<p class="g-hint">이 기기 브라우저에 저장되고 주소에도 담깁니다. 주소 끝에 <b>?hospital=병원명&amp;vet=원장님성함&amp;slogan=슬로건&amp;theme=mint</b>를 붙여 보내면 그 값이 우선 적용됩니다.' + (onDoc ? ' 병원 주소·면허번호는 <b>&amp;addr=</b>·<b>&amp;vetLic=</b>로 담깁니다.' : '') + '</p>' +
         '</div>' +
       '</div>';
 
@@ -608,8 +629,11 @@ var G = (function () {
     var nameEl = q('#g-hosp');
     if (nameEl) nameEl.textContent = s.hospital;
     var ih = q('#g-in-hosp'), isg = q('#g-in-slogan'), ik = q('#g-in-kakao'), ivt = q('#g-in-vet');
+    var iad = q('#g-in-addr'), ilc = q('#g-in-lic');
     ih.value = s.hospital; isg.value = s.slogan; ik.value = s.kakao || '';
     if (ivt) ivt.value = s.vet || DEFAULTS.vet;
+    if (iad) iad.value = s.addr != null ? s.addr : DEFAULTS.addr;
+    if (ilc) ilc.value = s.vetLic != null ? s.vetLic : DEFAULTS.vetLic;
 
     var th = q('#g-themes');
     THEMES.forEach(function (t) {
@@ -666,7 +690,10 @@ var G = (function () {
       cur.slogan = isg.value.trim();
       cur.kakao = ik.value.trim();
       if (ivt) cur.vet = ivt.value.trim() || DEFAULTS.vet;
-      applySettings({ hospital: cur.hospital, slogan: cur.slogan, kakao: cur.kakao, vet: cur.vet });
+      var nextSet = { hospital: cur.hospital, slogan: cur.slogan, kakao: cur.kakao, vet: cur.vet };
+      if (iad) nextSet.addr = iad.value.trim();
+      if (ilc) nextSet.vetLic = ilc.value.trim();
+      applySettings(nextSet);
       panel.classList.remove('open');
       toast('저장했습니다 — 모든 페이지에 함께 적용됩니다');
       footer();
@@ -675,6 +702,8 @@ var G = (function () {
       resetSettings();
       ih.value = DEFAULTS.hospital; isg.value = DEFAULTS.slogan; ik.value = '';
       if (ivt) ivt.value = DEFAULTS.vet;
+      if (iad) iad.value = DEFAULTS.addr;
+      if (ilc) ilc.value = DEFAULTS.vetLic;
       qa('.sw', th).forEach(function (x, i) { x.setAttribute('aria-pressed', THEMES[i].id === DEFAULTS.theme ? 'true' : 'false'); });
       var tn2 = q('#g-tones');
       if (tn2) qa('.tone', tn2).forEach(function (x, i) { x.setAttribute('aria-pressed', TONES[i].id === DEFAULTS.tone ? 'true' : 'false'); });
