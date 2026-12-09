@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GFN 맞춤 사료 · 급여량 계산 | 굿모닝펫 A~Z 그물망 시리즈</title>
-<meta name="description" content="굿모닝펫 GFN — 체중·중성화·활동량으로 하루 필요 칼로리(RER·DER)와 사료 급여량(g)을 계산하고, 보호자에게 보낼 급여 안내 문구를 만듭니다.">
+<meta name="description" content="굿모닝펫 GFN — 체중·중성화·활동량으로 하루 필요 칼로리(RER·DER)와 사료 급여량(g)을 계산하고, 알러지 검사 결과 파일과 피해야 할 원료를 넣어 보호자 안내·AI 대조 프롬프트를 만듭니다.">
 <meta name="theme-color" content="#eaf6fb">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -25,6 +25,57 @@
 <meta name="twitter:description" content="굿모닝펫 GFN — 체중·중성화·활동량으로 하루 필요 칼로리(RER·DER)와 사료 급여량(g)을 계산하고, 보호자에게 보낼 급여 안내 문구를 만듭니다.">
 <meta name="twitter:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
 <link rel="stylesheet" href="assets/g-common.css?v=20261129d">
+<style>
+/* 알러지 항원 칩 */
+.subt{display:block;font-size:11.5px;font-weight:900;color:var(--brand-d);margin:14px 0 2px;letter-spacing:.02em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chipc{font-size:12px;font-weight:800;color:var(--brand-d);background:#fff;border:1px solid var(--badge-line);border-radius:999px;padding:7px 11px;cursor:pointer;line-height:1.2}
+.chipc[aria-pressed="true"]{background:var(--soft);border-color:var(--brand)}
+.chipc:active{transform:scale(.97)}
+.chipc.x{background:#fff4f2;border-color:#f4d6d2;color:#a4402c}
+.etcrow{display:flex;gap:6px;margin-top:8px}
+.etcrow input{flex:1 1 auto;min-width:0}
+.etcrow .btn{flex:0 0 auto;padding:9px 13px;font-size:12.5px}
+
+/* 파일 첨부 */
+.attach{margin-top:12px;border:1px dashed var(--badge-line);border-radius:14px;padding:11px 12px;background:#fbfdff}
+.attach-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.attach-top .btn{min-height:34px;padding:7px 11px;font-size:12.5px;flex:0 0 auto}
+.attach-t{font-size:12.5px;font-weight:900;color:var(--brand-d);letter-spacing:-.01em}
+.drop{margin-top:8px;border:1px dashed var(--line);border-radius:12px;background:#fff;padding:13px 10px;text-align:center;font-size:12px;font-weight:800;color:var(--muted);cursor:pointer;line-height:1.55}
+.drop:active,.drop.over{background:var(--soft);border-color:var(--brand);color:var(--brand-d)}
+.filegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:7px;margin-top:9px}
+.filegrid:empty{display:none}
+.fitem{position:relative;border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden}
+.fthumb{display:block;width:100%;height:80px;object-fit:cover;background:#eef4f7;cursor:zoom-in}
+.ficon{display:flex;align-items:center;justify-content:center;height:80px;font-size:26px;background:#eef4f7;cursor:pointer}
+.fname{display:block;font-size:10.5px;font-weight:800;color:var(--ink-soft);padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fdel{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(17,32,39,.74);color:#fff;font-size:12px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.mini-note{font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.55;margin-top:6px;word-break:keep-all}
+
+/* 드라이브 연결 */
+.drivebox{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+.drive-row{display:grid;grid-template-columns:1fr auto;gap:6px}
+.drive-row .btn{padding:9px 12px;font-size:12.5px}
+.drive-row .find{grid-column:1 / -1}
+.drive-row input{width:100%;min-width:0}
+
+/* 첨부 확대·드라이브 미리보기 */
+.modal{position:fixed;inset:0;z-index:10050;background:rgba(8,20,26,.9);display:flex;align-items:center;justify-content:center;padding:14px}
+.modal[hidden]{display:none}
+.modal img{max-width:100%;max-height:84vh;border-radius:10px;background:#fff}
+.modal img[hidden],.modal iframe[hidden]{display:none}
+.modal iframe{width:min(94vw,900px);height:min(74vh,700px);border:0;border-radius:10px;background:#fff}
+.modal-x{position:absolute;top:10px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#123;font-size:19px;line-height:1;cursor:pointer}
+.modal-foot{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#eaf6fb;font-size:12px;font-weight:800;padding:0 16px;word-break:break-all}
+.modal-foot a{color:#bfe9ff;text-decoration:underline;margin-left:8px}
+
+/* AI 프롬프트 */
+textarea.prompt{min-height:320px;font-size:12.5px;line-height:1.62;letter-spacing:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (max-width:560px){
+  textarea.prompt{min-height:280px;font-size:12px}
+}
+</style>
 </head>
 <body data-code="GFN">
 <div id="g-top"></div>
@@ -36,8 +87,8 @@
       <span class="eng-chip">F · Feed</span>
     </div>
     <h1>맞춤 사료 · 급여량 계산</h1>
-    <p>체중과 사료 열량만 넣으면 하루 칼로리와 하루 급여량(g), 한 끼 양까지 계산해 보호자 안내 문구로 만들어 드립니다.</p>
-    <div class="marks"><span>RER·DER 계산</span><span>하루 g 환산</span><span>감량 계획</span></div>
+    <p>체중과 사료 열량만 넣으면 하루 칼로리와 하루 급여량(g), 한 끼 양까지 계산해 보호자 안내 문구로 만들어 드립니다. 알러지 검사 결과 파일과 피해야 할 원료를 함께 넣으면 사료 대조까지 이어집니다.</p>
+    <div class="marks"><span>RER·DER 계산</span><span>하루 g 환산</span><span>알러지 파일·대조</span></div>
   </header>
 
   <section class="card">
@@ -47,6 +98,7 @@
       <li>체중으로 <b>RER(안정 시 필요 칼로리)</b>을 계산합니다.</li>
       <li>중성화·활동량·목표(유지/감량/증량)로 <b>DER</b>을 정합니다.</li>
       <li>사료 100g당 칼로리를 넣으면 <b>하루 몇 g, 한 끼 몇 g</b>이 나옵니다.</li>
+      <li>알러지 검사 결과지와 <b>피해야 할 원료</b>를 넣으면 그 원료가 빠진 사료를 고르는 <b>AI 대조 프롬프트</b>까지 만들어 드립니다.</li>
     </ul>
   </section>
 
@@ -76,8 +128,51 @@
     <div class="field"><label>하루 급여 횟수</label><select id="meals"><option value="2">2회</option><option value="3">3회</option><option value="1">1회</option><option value="4">4회 (성장기)</option></select></div>
   </section>
 
+  <!-- ③ 알러지 검사 파일 · 피해야 할 원료 -->
+  <section class="card" id="allergy">
+    <div class="sec-head"><span class="num">3</span><h2>알러지 검사 파일 · 피해야 할 원료<small>파일은 이 브라우저 안에서만 · 대조는 AI 프롬프트로</small></h2></div>
+
+    <div class="attach" id="attAllergy">
+      <div class="attach-top">
+        <span class="attach-t">📎 알러지 검사 결과 파일 <span class="hint">선택 · 여러 개 가능</span></span>
+        <button class="btn ghost" type="button" id="pickAllergy">파일 선택</button>
+      </div>
+      <input type="file" id="fileAllergy" accept="image/*,application/pdf" multiple style="display:none">
+      <div class="drop" id="dropAllergy" role="button" tabindex="0">여기로 검사 결과 PDF·사진을 끌어다 놓거나 눌러서 선택<br><span style="font-weight:700">PDF · JPG · PNG · HEIC · 여러 장 가능</span></div>
+      <div class="filegrid" id="listAllergy"></div>
+      <p class="mini-note" id="noteAllergy">올린 파일은 서버로 보내지 않고 이 브라우저 안에서만 표시·안내에 사용됩니다.</p>
+      <p class="mini-note"><b>다른 아이 파일이 섞이지 않게:</b> 파일마다 맨 위·본문의 <b>보호자명·아이 이름</b>이 지금 환자와 같은지 한 번 더 보세요. 섞이면 대조 프롬프트가 “다른 아이 자료 섞임”을 맨 위에 경고하게 되어 있습니다.</p>
+
+      <div class="drivebox">
+        <div class="drive-row">
+          <button class="btn ghost find" type="button" id="driveFind">🔎 드라이브에서 찾기 (아이 이름으로 검색)</button>
+          <input id="driveLink" type="text" inputmode="url" autocomplete="off" placeholder="드라이브 파일 링크">
+          <button class="btn" type="button" id="driveAdd">연결</button>
+        </div>
+        <p class="mini-note">아이 이름·보호자 이름으로 구글 드라이브를 검색해(<b>예: 240324_알러지검사결과파일_정은혜님 정하늘.pdf</b>) <b>병원 계정으로 로그인된 브라우저</b>에서 바로 엽니다. 이 페이지에는 환자 이름·파일 주소를 <b>저장하지 않습니다</b> — 링크는 지금 화면에서만 쓰이고 서버로 가지 않습니다.</p>
+      </div>
+    </div>
+
+    <span class="subt">피해야 할 원료 <span style="font-weight:700;color:var(--muted)">— 검사지에서 Class 1 이상인 항원을 눌러 주세요</span></span>
+    <div class="chips" id="allergyChips"></div>
+    <div class="chips" id="custChips"></div>
+    <div class="etcrow">
+      <input id="allergyEtc" type="text" placeholder="검사지에 있는 다른 원료 직접 입력 (예: 칠면조)">
+      <button class="btn ghost" type="button" id="etcAdd">추가</button>
+    </div>
+    <p class="mini-note" id="allgSum"></p>
+
+    <div class="grid2" style="margin-top:12px">
+      <div class="field"><label>기저질환·특이사항 <span class="hint">선택</span></label><input id="cond" type="text" placeholder="예: 췌장염 — 저지방 필요"></div>
+      <div class="field"><label>대조할 후보 사료 <span class="hint">선택 · 쉼표로</span></label><input id="cands" type="text" placeholder="예: 나샘 플로니 닭고기, 듀먼 명태"></div>
+    </div>
+    <div class="field"><label>사료 성분표 붙여넣기 <span class="hint">선택 · 원재료·조단백·조지방·수분·칼로리</span></label><textarea id="label" placeholder="예: 닭고기 30%, 현미, 보리 / 조단백 10.0% 이상 / 조지방 8.0% 이상 / 수분 10% 이하 / 350kcal/100g" style="min-height:88px"></textarea></div>
+
+    <div class="btns" style="margin-top:6px"><button class="btn ghost wide" id="clearAll" type="button">입력 비우기 (첨부·원료 선택 포함)</button></div>
+  </section>
+
   <section class="card">
-    <div class="sec-head"><span class="num">3</span><h2>계산 결과<small>참고값 · 최종은 원장님이 조정합니다</small></h2></div>
+    <div class="sec-head"><span class="num">4</span><h2>계산 결과<small>참고값 · 최종은 원장님이 조정합니다</small></h2></div>
     <div class="result">
       <div class="big"><span id="kcal">-</span> <span class="u">kcal / 하루</span></div>
       <div class="kv"><span class="k">RER (안정 시)</span><span class="v"><span id="rer">-</span> kcal</span></div>
@@ -85,20 +180,33 @@
       <div class="kv"><span class="k">하루 사료량</span><span class="v ok"><span id="grams">-</span> g</span></div>
       <div class="kv"><span class="k">한 끼</span><span class="v"><span id="perMeal">-</span> g</span></div>
       <div class="kv"><span class="k">목표 기간</span><span class="v" id="weeks">-</span></div>
+      <div class="kv"><span class="k">제외 원료</span><span class="v warn" id="avoid">-</span></div>
     </div>
     <p class="note">RER = 70 × 체중(kg)<sup>0.75</sup>. DER은 중성화·활동량·목표로 조정한 하루 필요 열량입니다. 사료 열량 표기가 <b>kcal/kg</b>이면 100g 값은 10으로 나눠 주세요.</p>
   </section>
 
   <div id="out"></div>
 
+  <section class="card" id="aiCard">
+    <div class="sec-head"><span class="num">6</span><h2>AI 사료·알러지 대조 프롬프트<small>GPT·클로드에 붙여넣고 검사지·성분표를 함께 올리세요</small></h2></div>
+    <p>위 입력값·첨부 목록이 그대로 들어갑니다. ① 같은 아이인지 검수 → ② 급성(IgE)·지연성(IgG) 항원과 교차반응 → ③ RER·DER·건물(DM) 기준 지방·단백질 → ④ 후보 사료 적합/주의/금기와 1일 급여량 순서로 답하도록 짜 두었습니다.</p>
+    <textarea class="prompt" id="aiPrompt" readonly spellcheck="false" aria-label="AI 사료·알러지 대조 프롬프트"></textarea>
+    <div class="msg-foot"><div class="count"><b id="aiCount">0</b>자</div><span class="mini-note" style="margin:0">입력값을 바꾸면 자동으로 다시 만들어집니다</span></div>
+    <div class="btns">
+      <button class="btn primary" id="aiCopy" type="button">📋 프롬프트 복사</button>
+      <button class="btn ghost wide" id="aiSel" type="button">전체 선택 (직접 복사)</button>
+    </div>
+    <p class="note">검사지 PDF·사진은 프롬프트와 함께 <b>채팅창에 파일로 올려야</b> AI가 수치를 읽습니다. 프롬프트만으로는 검사지 안을 대신 읽지 못합니다. 나온 판정은 참고용이고, 최종 사료·양은 <b>원장님이 정합니다</b>.</p>
+  </section>
+
   <section class="card flat">
-    <div class="sec-head"><span class="num">5</span><h2>급여 상담이 오래가게<small>GFN을 그물망에 잇는 3가지</small></h2></div>
+    <div class="sec-head"><span class="num">7</span><h2>급여 상담이 오래가게<small>GFN을 그물망에 잇는 3가지</small></h2></div>
     <ul class="clean">
       <li>사료를 바꿀 때는 <b>7일 동안 10%씩</b> 섞어 바꾸도록 안내합니다.</li>
       <li>간식은 하루 칼로리의 <b>10% 이내</b>로 제한합니다.</li>
       <li>2주 뒤 체중을 다시 재서 <b>GWN</b>(체중 관리)에 기록하면 감량이 이어집니다.</li>
     </ul>
-    <div class="callout warn"><b>주의:</b> 신장·심장·췌장 질환이 있거나 처방식을 먹는 아이는 이 계산값을 그대로 쓰지 말고 원장님 처방을 우선합니다.</div>
+    <div class="callout warn"><b>주의:</b> 신장·심장·췌장 질환이 있거나 처방식을 먹는 아이는 이 계산값을 그대로 쓰지 말고 원장님 처방을 우선합니다. 알러지 검사 결과도 <b>급성(IgE)은 노출 반응, 지연성(IgG)은 민감도 지표</b>로 읽고, 검사에 없다고 안전한 원료는 아닙니다.</div>
   </section>
 
   <nav class="webnav" aria-label="그물망 이웃 칸">
@@ -116,19 +224,224 @@
   <div id="g-footer"></div>
 </div>
 
+<!-- 첨부 확대 · 드라이브 미리보기 -->
+<div class="modal" id="attModal" hidden>
+  <button class="modal-x" type="button" id="attClose" aria-label="닫기">✕</button>
+  <img id="attImg" alt="첨부한 파일 크게 보기" hidden>
+  <iframe id="attFrame" title="드라이브 미리보기" hidden allow="autoplay"></iframe>
+  <div class="modal-foot" id="attName"></div>
+</div>
+
 <script src="assets/g-common.js?v=20261207a"></script>
 <script>
 
 (function () {
-  var $ = G.q;
-  ['guardian', 'pet', 'species', 'weight', 'neutered', 'activity', 'stage', 'goal', 'target', 'food', 'kcal100', 'meals']
-    .forEach(function (id) {
-      var el = $('#' + id);
-      el.addEventListener('input', refresh);
-      el.addEventListener('change', refresh);
-    });
+  var $ = G.q, qa = G.qa, esc = G.esc;
 
-  function num(id) { return parseFloat(($('#' + id).value || '').replace(',', '.')) || 0; }
+  /* =========================================================
+     피해야 할 원료 — 자주 나오는 항원 칩 + 직접 입력
+     ========================================================= */
+  var PRESET = [
+    ['소고기', '소고기'], ['닭고기', '닭고기'], ['오리고기', '오리고기'], ['양고기', '양고기'],
+    ['돼지고기', '돼지고기'], ['대구·명태', '대구·명태(흰살생선)'], ['연어', '연어'],
+    ['우유·유제품', '우유·유제품'], ['계란', '계란'], ['밀·글루텐', '밀·글루텐'],
+    ['옥수수', '옥수수'], ['버섯', '버섯'], ['코코넛', '코코넛']
+  ];
+  var allg = [];    /* 칩으로 고른 원료(값) */
+  var custom = [];  /* 직접 입력한 원료 */
+
+  function allgList() { return allg.concat(custom); }
+  function allgText() { return allgList().join(' · '); }
+
+  function paintChips() {
+    qa('#allergyChips .chipc').forEach(function (b) {
+      b.setAttribute('aria-pressed', allg.indexOf(b.getAttribute('data-k')) >= 0 ? 'true' : 'false');
+    });
+    var host = $('#custChips');
+    if (host) {
+      host.innerHTML = custom.map(function (t, i) {
+        return '<button class="chipc x" type="button" data-ci="' + i + '" aria-pressed="true" title="눌러서 빼기">' + esc(t) + ' ✕</button>';
+      }).join('');
+    }
+    var sum = $('#allgSum');
+    if (sum) {
+      var list = allgList();
+      sum.innerHTML = list.length
+        ? '<b>제외 원료 ' + list.length + '가지</b> — ' + esc(allgText()) + ' · 계산 결과와 카톡 안내, AI 프롬프트에 함께 들어갑니다.'
+        : '아직 고른 원료가 없습니다. 검사지에서 Class 1 이상인 항원을 눌러 주세요(없으면 비워 두셔도 됩니다).';
+    }
+    var av = $('#avoid');
+    if (av) av.textContent = allgText() || '-';
+  }
+
+  function buildPresetChips() {
+    var host = $('#allergyChips');
+    if (!host) return;
+    host.innerHTML = PRESET.map(function (p) {
+      return '<button class="chipc" type="button" data-k="' + esc(p[0]) + '" aria-pressed="false">' + esc(p[1]) + '</button>';
+    }).join('');
+  }
+
+  function addCustom(text) {
+    var t = String(text || '').trim().replace(/\s+/g, ' ');
+    if (!t) return false;
+    if (allgList().indexOf(t) >= 0) { G.toast('이미 들어 있습니다 — ' + t); return false; }
+    custom.push(t);
+    paintChips();
+    refresh();
+    return true;
+  }
+
+  /* =========================================================
+     알러지 검사 결과 파일 — 서버 전송 없이 이 브라우저에서만
+     ========================================================= */
+  var FILES = [];
+  var fileSeq = 0;
+
+  function fileKind(f) {
+    var t = String(f.type || '').toLowerCase();
+    var n = String(f.name || '').toLowerCase();
+    if (t === 'application/pdf' || /\.pdf$/.test(n)) return 'pdf';
+    if (t.indexOf('image/') === 0) return /heic|heif/.test(t) ? 'heic' : 'image';
+    if (/\.(jpe?g|png|webp|gif|bmp)$/.test(n)) return 'image';
+    if (/\.(heic|heif)$/.test(n)) return 'heic';
+    return 'other';
+  }
+
+  function addFiles(list) {
+    var added = 0;
+    Array.prototype.slice.call(list || []).forEach(function (f) {
+      if (!f) return;
+      if (FILES.length >= 30) return;
+      var k = fileKind(f);
+      var e = { id: 'f' + (++fileSeq), name: f.name || ('검사결과' + (FILES.length + 1)), kind: k, size: f.size || 0, file: f, url: '' };
+      if (k === 'image') { try { e.url = URL.createObjectURL(f); } catch (err) { e.url = ''; } }
+      FILES.push(e);
+      added++;
+    });
+    if (added) G.toast('알러지 검사 파일 ' + added + '건을 붙였습니다 — 서버로 보내지 않습니다');
+    renderFiles();
+    refresh();
+  }
+
+  /* 드라이브 링크 → 파일 ID·미리보기 주소 */
+  function driveInfo(u) {
+    u = String(u || '').trim();
+    var m = u.match(/\/d\/([A-Za-z0-9_-]{10,})/) || u.match(/[?&]id=([A-Za-z0-9_-]{10,})/) ||
+            (/^[A-Za-z0-9_-]{20,}$/.test(u) ? u.match(/^([A-Za-z0-9_-]{20,})$/) : null);
+    if (!m) return null;
+    var id = m[1];
+    var kind = 'file';
+    if (/docs\.google\.com\/document/.test(u)) kind = 'document';
+    else if (/docs\.google\.com\/spreadsheets/.test(u)) kind = 'spreadsheets';
+    else if (/docs\.google\.com\/presentation/.test(u)) kind = 'presentation';
+    var host = kind === 'file' ? 'drive.google.com/file/d/' : 'docs.google.com/' + kind + '/d/';
+    return { id: id, preview: 'https://' + host + id + '/preview', view: 'https://' + host + id + '/view' };
+  }
+
+  function addDrive(url) {
+    var d = driveInfo(url);
+    if (!d) { G.toast('드라이브 링크를 알아보지 못했어요 — 주소를 다시 확인해 주세요'); return false; }
+    for (var i = 0; i < FILES.length; i++) {
+      if (FILES[i].driveId === d.id) { G.toast('이미 연결된 파일입니다'); return false; }
+    }
+    FILES.push({
+      id: 'f' + (++fileSeq), name: '드라이브 파일 ' + (FILES.filter(function (x) { return x.kind === 'drive'; }).length + 1),
+      kind: 'drive', driveId: d.id, preview: d.preview, view: d.view, file: null, url: ''
+    });
+    renderFiles();
+    refresh();
+    G.toast('드라이브 파일을 연결했습니다 — 병원 계정에서만 열립니다');
+    return true;
+  }
+
+  function removeFile(id) {
+    for (var i = 0; i < FILES.length; i++) {
+      if (FILES[i].id === id) {
+        if (FILES[i].url) { try { URL.revokeObjectURL(FILES[i].url); } catch (e) {} }
+        FILES.splice(i, 1);
+        break;
+      }
+    }
+    renderFiles();
+    refresh();
+  }
+
+  function renderFiles() {
+    var host = $('#listAllergy');
+    if (!host) return;
+    host.innerHTML = FILES.map(function (f) {
+      var ico = f.kind === 'pdf' ? '📄' : (f.kind === 'drive' ? '🔗' : (f.kind === 'heic' ? '🖼' : '📎'));
+      var body = (f.kind === 'image' && f.url)
+        ? '<img class="fthumb" src="' + f.url + '" alt="' + esc(f.name) + '" data-file="' + f.id + '">'
+        : '<span class="ficon" data-file="' + f.id + '">' + ico + '</span>';
+      return '<div class="fitem">' + body +
+        '<button class="fdel" type="button" data-del="' + f.id + '" aria-label="' + esc(f.name) + ' 삭제">✕</button>' +
+        '<span class="fname" title="' + esc(f.name) + '">' + esc(f.name) + '</span>' +
+        '</div>';
+    }).join('');
+    qa('#listAllergy img').forEach(function (im) {
+      im.addEventListener('error', function () {
+        var sp = document.createElement('span');
+        sp.className = 'ficon';
+        sp.textContent = '🖼';
+        sp.setAttribute('data-file', im.getAttribute('data-file') || '');
+        if (im.parentNode) im.parentNode.replaceChild(sp, im);
+      });
+    });
+    var n = $('#noteAllergy');
+    if (n) n.innerHTML = FILES.length
+      ? '<b>검사 파일 ' + FILES.length + '건 연결됨</b> — 올린 파일은 서버로 보내지 않고 이 브라우저 안에서만 표시·안내에 사용됩니다(새로고침하면 다시 올려 주세요).'
+      : '올린 파일은 서버로 보내지 않고 이 브라우저 안에서만 표시·안내에 사용됩니다.';
+  }
+
+  function fileById(id) {
+    for (var i = 0; i < FILES.length; i++) { if (FILES[i].id === id) return FILES[i]; }
+    return null;
+  }
+
+  function openModal(o) {
+    var mo = $('#attModal');
+    if (!mo) return;
+    var img = $('#attImg'), frame = $('#attFrame');
+    img.hidden = true; img.removeAttribute('src');
+    frame.hidden = true; frame.removeAttribute('src');
+    if (o.frame) { frame.src = o.frame; frame.hidden = false; }
+    else if (o.img) { img.src = o.img; img.alt = o.name || '첨부 파일'; img.hidden = false; }
+    var nm = $('#attName');
+    nm.innerHTML = esc(o.name || '') + (o.link ? '<a href="' + esc(o.link) + '" target="_blank" rel="noopener">새 탭에서 열기 ↗</a>' : '');
+    mo.hidden = false;
+  }
+  function closeModal() {
+    var mo = $('#attModal');
+    if (!mo) return;
+    mo.hidden = true;
+    var img = $('#attImg'), frame = $('#attFrame');
+    img.removeAttribute('src');
+    frame.removeAttribute('src');
+    frame.hidden = true; img.hidden = true;
+  }
+  function openFile(id) {
+    var f = fileById(id);
+    if (!f) return;
+    if (f.kind === 'drive') { openModal({ frame: f.preview, name: f.name, link: f.view }); return; }
+    if (f.kind === 'image' && f.url) { openModal({ img: f.url, name: f.name }); return; }
+    if (f.file && window.URL && URL.createObjectURL) {
+      var u = URL.createObjectURL(f.file);
+      var w = window.open(u, '_blank');
+      if (!w) { G.toast('새 창이 막혔어요 — 파일명으로 확인해 주세요'); return; }
+      setTimeout(function () { try { URL.revokeObjectURL(u); } catch (e) {} }, 60000);
+      return;
+    }
+    G.toast('미리보기를 지원하지 않는 형식입니다 — ' + f.name);
+  }
+
+  /* =========================================================
+     계산 — RER · DER · 하루 g · 한 끼 g (기존 그대로)
+     ========================================================= */
+  function val(id) { var el = $('#' + id); return el ? String(el.value || '').trim() : ''; }
+  function num(id) { return parseFloat(val(id).replace(',', '.')) || 0; }
+
   function calc() {
     var sp = $('#species').value;
     var w = num('weight');
@@ -166,16 +479,19 @@
     return { rer: rer, factor: factor, kcal: kcal, grams: grams, meals: meals, perMeal: grams / meals, weeks: weeks, ref: ref };
   }
 
+  /* =========================================================
+     ④ 보호자 카톡 안내 — 기존 문구에 ‘피해야 할 원료’ 한 줄 추가
+     ========================================================= */
   var kit = G.outKit({
-    num: 4,
+    num: 5,
     title: '보호자에게 보낼 급여 안내',
     sub: '400자 이내 · 숫자는 반올림해 안내합니다',
     build: function () {
       var d = G.settings();
       var c = calc();
-      var g = ($('#guardian').value || '').trim() || '보호자';
-      var p = ($('#pet').value || '').trim() || '우리 아이';
-      var food = ($('#food').value || '').trim() || '지금 먹는 사료';
+      var g = val('guardian') || '보호자';
+      var p = val('pet') || '우리 아이';
+      var food = val('food') || '지금 먹는 사료';
       if (!(num('weight') > 0)) {
         return '체중을 넣으면 ' + p + '의 하루 급여량을 계산해 드립니다.\n\n- ' + d.hospital;
       }
@@ -184,6 +500,8 @@
         food + '(' + Math.round(num('kcal100') || 350) + 'kcal/100g) 기준으로\n' +
         '· 하루 ' + Math.round(c.grams) + 'g\n' +
         '· ' + c.meals + '회 나눠 한 끼 ' + Math.round(c.perMeal) + 'g\n\n';
+      var av = allgText();
+      if (av) body += '피해야 할 원료: ' + av + '\n이 원료가 든 간식·사료는 피해 주세요.\n\n';
       var tip = '간식은 하루 칼로리의 10% 이내(약 ' + Math.round(c.kcal * 0.1) + 'kcal)로 제한해 주세요.';
       var goalTxt = '';
       if ($('#goal').value === '감량') goalTxt = '\n목표 ' + (num('target') || c.ref) + 'kg까지 ' + c.weeks + '을 예상합니다.';
@@ -196,6 +514,121 @@
     note: '처방식·질환식은 이 계산과 다릅니다. <b>원장님이 정한 양</b>이 항상 우선입니다.'
   });
 
+  /* =========================================================
+     ⑥ AI 사료·알러지 대조 프롬프트
+     ========================================================= */
+  function promptText() {
+    var c = calc();
+    var d = G.settings();
+    var sp = val('species') === '고양이' ? '고양이' : '강아지';
+    var g = val('guardian') || '기재 없음';
+    var p = val('pet') || '기재 없음';
+    var localFiles = FILES.filter(function (f) { return f.kind !== 'drive'; });
+    var driveFiles = FILES.filter(function (f) { return f.kind === 'drive'; });
+    var L = [];
+
+    L.push('[역할]');
+    L.push('너는 반려동물 임상영양을 다루는 수의사 보조다. 아래 환자 정보·알러지 검사 결과·사료 성분표를 대조해 사료 적합성과 하루 급여량을 판정한다. 자료에 없는 값은 추측해 채우지 말고 "자료에 없음"이라고 적는다.');
+    L.push('');
+    L.push('[환자 정보]');
+    L.push('- 보호자: ' + g + ' / 아이: ' + p);
+    L.push('- 종: ' + sp + ' / 체중: ' + (num('weight') > 0 ? num('weight') + 'kg' : '기재 없음') +
+      ' / 중성화: ' + (val('neutered') === '1' ? '했음' : '안 했음') +
+      ' / 나이대: ' + val('stage') + ' / 활동량: ' + val('activity') +
+      ' / 목표: ' + val('goal') + (num('target') > 0 ? ' (' + num('target') + 'kg)' : ''));
+    L.push('- 기저질환·특이사항: ' + (val('cond') || '기재 없음'));
+    if (num('weight') > 0) {
+      L.push('- 계산값(참고): RER ' + Math.round(c.rer) + 'kcal × 계수 ' + c.factor.toFixed(2) + ' = ' + Math.round(c.kcal) +
+        'kcal/일 → ' + Math.round(num('kcal100') || 350) + 'kcal/100g 사료 ' + Math.round(c.grams) + 'g/일 (' +
+        c.meals + '회 · 한 끼 ' + Math.round(c.perMeal) + 'g)');
+    } else {
+      L.push('- 계산값(참고): 체중 미입력 — 급여량은 체중과 사료 열량을 받은 뒤 계산한다.');
+    }
+    L.push('- 사용자가 표시한 피해야 할 원료: ' + (allgText() || '없음'));
+    L.push('');
+    L.push('[첨부 자료]');
+    L.push('- 알러지 검사 결과 파일: ' + (localFiles.length
+      ? localFiles.length + '건 — ' + localFiles.map(function (f) { return f.name; }).join(' / ')
+      : '없음 (검사 수치를 아래에 직접 붙여넣어도 된다)'));
+    if (driveFiles.length) {
+      L.push('- 드라이브 원본: ' + driveFiles.map(function (f) { return f.view; }).join(' / ') + ' (권한 있는 계정에서만 열림)');
+    }
+    L.push('- 사료 후보: ' + (val('cands') || '기재 없음 — 나샘 플로니·듀먼 같은 저지방 후보를 일반 기준으로 비교'));
+    L.push('');
+    L.push('[사료 성분표 — 사용자가 붙여넣은 내용]');
+    L.push(val('label') || '(없음 — 후보 사료의 원재료·조단백·조지방·수분·칼로리를 함께 올려 달라고 먼저 요청할 것)');
+    L.push('');
+    L.push('[0 — 가장 먼저: 같은 아이인지 검수]');
+    L.push('1) 검사지 파일마다 파일명 / 보호자명 / 아이 이름 / 차트번호를 읽어 위 [환자 정보]와 대조해 표로 적는다(파일명 / 보호자 / 아이 / 일치 여부).');
+    L.push('2) 다른 아이 자료가 하나라도 섞였으면 맨 위에 "⚠ 다른 아이 자료 섞임"을 적고, 그 파일의 수치는 계산에서 뺀다.');
+    L.push('3) 이름이 보이지 않으면 "확인 불가"로 적는다. 같은 아이라고 임의로 가정하지 않는다.');
+    L.push('');
+    L.push('[1 — 알러지 항원 정리]');
+    L.push('1) 급성(IgE)과 지연성(IgG)을 나눠 Class 1~3 항원을 표로 적는다: 항원 / 검사 종류 / Class / 수치.');
+    L.push('2) Class 0(반응 없음)은 따로 한 줄로 묶는다. "안전 확정"이 아니라 "이 검사에서 반응 없음"으로 쓴다.');
+    L.push('3) 교차반응 후보를 별도 목록으로 적는다: 같은 과(대구·명태·대서양대구 등 흰살생선), 우유↔치즈·버터·유청, 닭↔계란, 소↔양 같은 묶음.');
+    L.push('4) 검사지에 없는 항원은 "검사 안 됨"으로 적고, 안전하다고 단정하지 않는다.');
+    L.push('5) [환자 정보]의 피해야 할 원료와 검사 결과가 어긋나면 어느 쪽을 따를지 한 줄로 적는다(기본은 둘 다 피하는 쪽).');
+    L.push('');
+    L.push('[2 — 영양 계산]');
+    L.push('1) RER = 70 × 체중(kg)^0.75, 계수(DER)를 무엇으로 잡았는지 한 줄. 위 계산값과 다르면 차이 이유를 적는다.');
+    L.push('2) 후보 사료의 조단백·조지방은 건물(DM) 기준으로 환산한다: DM% = 표기% ÷ (100 − 수분%) × 100. 수분 표기가 없으면 10%로 두고 "가정"이라고 적는다.');
+    L.push('3) 췌장염·소화기 질환이 있으면 지방 DM 10% 이하를 저지방 기준으로 삼고(원장 판단 전제), 단백질은 체중 유지에 필요한 최소선을 적는다.');
+    L.push('4) 칼로리로 1일 g / 한 끼 g / 간식 상한(하루 칼로리의 10%)을 계산한다.');
+    L.push('');
+    L.push('[3 — 후보 사료 판정]');
+    L.push('1) 후보마다 적합 / 주의 / 금기로 판정하고 이유를 적는다: 알러지 항원 포함 여부, 교차반응, 지방 DM%, 단백질 DM%, kcal/100g.');
+    L.push('2) 후보마다 1일 급여량(g), 한 끼(g), 하루 지방 급여량(g)을 제시한다.');
+    L.push('3) 금기·주의면 같은 알러지 조건과 같은 지방 기준을 만족하는 대체 후보 2개를 이유와 함께 제안한다.');
+    L.push('');
+    L.push('[4 — 출력 형식]');
+    L.push('1) 표 2개(검수·알러지 / 후보 사료) 뒤에 결론 3줄: 지금 줄 사료, 급여량, 피할 것.');
+    L.push('2) 보호자에게 그대로 보낼 3문장 요약을 붙인다.');
+    L.push('3) 마지막 줄에 "최종 처방·급여량은 담당 수의사가 조정합니다."를 적는다.');
+    L.push('');
+    L.push('(요청: ' + d.hospital + ' · GFN 맞춤 사료 칸)');
+    return L.join('\n');
+  }
+
+  function paintPrompt() {
+    var ta = $('#aiPrompt');
+    if (!ta) return;
+    if (document.activeElement === ta) return;
+    ta.value = promptText();
+    var n = $('#aiCount');
+    if (n) n.textContent = G.count(ta.value);
+  }
+
+  /* =========================================================
+     입력 비우기 — 첨부·원료 선택까지 함께 초기화
+     ========================================================= */
+  function clearAll() {
+    ['guardian', 'pet', 'weight', 'target', 'food', 'cond', 'cands', 'label', 'allergyEtc'].forEach(function (id) {
+      var el = $('#' + id);
+      if (el) el.value = '';
+    });
+    $('#species').value = '개';
+    $('#neutered').value = '1';
+    $('#activity').value = '보통';
+    $('#stage').value = '성체';
+    $('#goal').value = '유지';
+    $('#kcal100').value = '350';
+    $('#meals').value = '2';
+    allg = [];
+    custom = [];
+    FILES.forEach(function (f) { if (f.url) { try { URL.revokeObjectURL(f.url); } catch (e) {} } });
+    FILES = [];
+    var dl = $('#driveLink');
+    if (dl) dl.value = '';
+    closeModal();
+    paintChips();
+    renderFiles();
+    refresh();
+  }
+
+  /* =========================================================
+     화면 갱신
+     ========================================================= */
   function refresh() {
     var c = calc();
     $('#kcal').textContent = c.kcal ? Math.round(c.kcal) : '-';
@@ -204,8 +637,130 @@
     $('#grams').textContent = c.grams ? Math.round(c.grams) : '-';
     $('#perMeal').textContent = c.perMeal ? Math.round(c.perMeal) : '-';
     $('#weeks').textContent = c.weeks || '-';
+    var av = $('#avoid');
+    if (av) av.textContent = allgText() || '-';
     if (kit) kit.refresh();
+    paintPrompt();
   }
+
+  /* =========================================================
+     이벤트 연결
+     ========================================================= */
+  ['guardian', 'pet', 'species', 'weight', 'neutered', 'activity', 'stage', 'goal', 'target',
+   'food', 'kcal100', 'meals', 'cond', 'cands', 'label'].forEach(function (id) {
+    var el = $('#' + id);
+    if (!el) return;
+    el.addEventListener('input', refresh);
+    el.addEventListener('change', refresh);
+  });
+
+  buildPresetChips();
+  paintChips();
+  renderFiles();
+
+  /* 원료 칩 */
+  $('#allergyChips').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-k]') : null;
+    if (!b) return;
+    var k = b.getAttribute('data-k');
+    var i = allg.indexOf(k);
+    if (i >= 0) allg.splice(i, 1); else allg.push(k);
+    paintChips();
+    refresh();
+  });
+  $('#custChips').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-ci]') : null;
+    if (!b) return;
+    custom.splice(parseInt(b.getAttribute('data-ci'), 10), 1);
+    paintChips();
+    refresh();
+  });
+  $('#etcAdd').addEventListener('click', function () {
+    var el = $('#allergyEtc');
+    if (addCustom(el.value)) { el.value = ''; el.focus(); }
+  });
+  $('#allergyEtc').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    if (addCustom(this.value)) this.value = '';
+  });
+
+  /* 파일 첨부 */
+  function pick() { var f = $('#fileAllergy'); if (f) f.click(); }
+  $('#pickAllergy').addEventListener('click', pick);
+  $('#dropAllergy').addEventListener('click', pick);
+  $('#dropAllergy').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
+  });
+  $('#fileAllergy').addEventListener('change', function () {
+    addFiles(this.files);
+    try { this.value = ''; } catch (e) {}
+  });
+  var dz = $('#dropAllergy');
+  ['dragenter', 'dragover'].forEach(function (t) {
+    dz.addEventListener(t, function (e) { e.preventDefault(); dz.classList.add('over'); });
+  });
+  ['dragleave', 'drop'].forEach(function (t) {
+    dz.addEventListener(t, function (e) { e.preventDefault(); dz.classList.remove('over'); });
+  });
+  dz.addEventListener('drop', function (e) {
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+  });
+  $('#listAllergy').addEventListener('click', function (e) {
+    var del = e.target.closest ? e.target.closest('button[data-del]') : null;
+    if (del) { removeFile(del.getAttribute('data-del')); return; }
+    var t = e.target.closest ? e.target.closest('[data-file]') : null;
+    if (t) openFile(t.getAttribute('data-file'));
+  });
+
+  /* 드라이브 */
+  $('#driveFind').addEventListener('click', function () {
+    var g = val('guardian');
+    var p = val('pet');
+    if (!g && !p) { G.toast('아이 이름이나 보호자 이름을 먼저 넣어 주세요'); var el = $('#pet'); if (el) el.focus(); return; }
+    var q = [p, g].filter(function (x) { return !!x; }).join(' ');
+    var url = 'https://drive.google.com/drive/search?q=' + encodeURIComponent(q);
+    var w = window.open(url, '_blank');
+    if (!w) { G.toast('새 창이 막혔어요 — drive.google.com에서 직접 검색해 주세요'); return; }
+    G.toast('드라이브 검색을 열었습니다 — 병원 계정으로 로그인돼 있어야 보입니다');
+  });
+  $('#driveAdd').addEventListener('click', function () {
+    var el = $('#driveLink');
+    if (addDrive(el.value)) el.value = '';
+  });
+  $('#driveLink').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    if (addDrive(this.value)) this.value = '';
+  });
+
+  /* 확대 창 닫기 */
+  $('#attClose').addEventListener('click', closeModal);
+  $('#attModal').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+  /* AI 프롬프트 */
+  $('#aiCopy').addEventListener('click', function () {
+    var ta = $('#aiPrompt');
+    G.copy(ta.value).then(function (ok) {
+      G.toast(ok ? '프롬프트를 복사했습니다 — GPT·클로드에 붙여넣고 검사지를 함께 올려 주세요' : '복사가 막혔어요. 아래 전체 선택으로 직접 복사해 주세요');
+    });
+  });
+  $('#aiSel').addEventListener('click', function () {
+    var ta = $('#aiPrompt');
+    ta.focus();
+    ta.select();
+    try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+    G.toast('전체가 선택됐습니다 — 길게 눌러 복사해 주세요');
+  });
+
+  /* 입력 비우기 */
+  $('#clearAll').addEventListener('click', function () {
+    if (!window.confirm('입력한 내용과 첨부·원료 선택을 모두 지울까요?')) return;
+    clearAll();
+    G.toast('입력을 비웠습니다 — 첨부·원료 선택도 초기화했습니다');
+  });
+
   refresh();
   try { G.prefill(); } catch (e) {}
 })();
