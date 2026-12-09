@@ -1002,6 +1002,12 @@ input.datebad{border-color:var(--danger)!important;background:#fff8f7}
     d.vet = d.doctor || G.settings().vet || DEFAULT_VET;
     d.addr = String(G.settings().addr || '').trim();
     d.lic = String(G.settings().vetLic || '').trim();
+    /* 다른 병원으로 바뀌었는데 병원 주소·면허번호가 굿모닝펫 기본값 그대로면 인쇄하지 않는다 */
+    var DEF = G.DEFAULTS || {};
+    if (DEF.hospital && d.hospital !== DEF.hospital) {
+      if (d.addr === DEF.addr) d.addr = '';
+      if (d.lic === DEF.vetLic) d.lic = '';
+    }
     d.hasSurgery = /수술|마취|절제|교정술|중성화/.test(d.tx) || types.indexOf('adm') >= 0;
     d.period = periodText(d);
     d.total = d.visits.reduce(function (a, x) { return a + (parseInt(x.amount, 10) || 0); }, 0);
