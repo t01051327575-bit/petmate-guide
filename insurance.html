@@ -1023,6 +1023,7 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
     L.push('');
     L.push('[이전 진단서 · 기존 병력]');
     L.push('- 최초 진단일: ' + (koDate(d.priorDate) || '[확인 필요]'));
+    if (d.priorDocDate) L.push('- 이전 진단서 발급일: ' + koDate(d.priorDocDate));
     L.push('- 기존 진단명: ' + (d.priorDx || '[확인 필요]'));
     L.push('- 과거 치료·검사: ' + (lines(d.priorHistory).join(' ') || '[확인 필요]'));
     L.push('');
