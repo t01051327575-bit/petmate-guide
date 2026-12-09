@@ -1,5 +1,5 @@
 /* =========================================================
-   굿모닝펫 A~Z 그물망 시리즈 · 공통 스크립트
+   굿모닝펫 A부터 Z까지 그물망 시리즈 · 공통 스크립트
    G-common.js — 병원 세팅(localStorage·URL) · 카톡 400자 · is.gd · 그물망 지도
    ========================================================= */
 var G = (function () {
@@ -190,7 +190,7 @@ var G = (function () {
     if (nameEl) nameEl.textContent = h.hospital;
     setTitle(h.hospital);
     var philo = q('.philo .q');
-    if (philo) philo.textContent = h.hospital + ' A~Z 그물망 시리즈 · 평생 주치의 시스템';
+    if (philo) philo.textContent = h.hospital + ' A부터 Z까지 그물망 시리즈 · 평생 주치의 시스템';
   }
   function applySettings(next) {
     var cur = load();
@@ -576,15 +576,15 @@ var G = (function () {
     host.innerHTML =
       '<div class="bar">' +
         '<div class="g-logo" aria-hidden="true">🐾</div>' +
-        '<div class="g-brand"><span class="n" id="g-hosp"></span><span class="s">G-시리즈 A~Z 그물망 · 직원도 편하고 보호자도 편한</span></div>' +
+        '<div class="g-brand"><span class="n" id="g-hosp"></span><span class="s">G-시리즈 A부터 Z까지 그물망 · 직원도 편하고 보호자도 편한</span></div>' +
         (onPortal ? '' :
-          '<a class="g-icon-btn g-portal" href="net.html" aria-label="A~Z 전체 보기 — 26칸 벌집 포털로 돌아가기" title="A~Z 전체 보기 — 26칸 벌집 포털로 돌아가기">🐝 <span class="tx">A~Z 전체 보기</span></a>') +
-        '<button class="g-icon-btn g-map-btn" id="g-map-btn" type="button" aria-expanded="false" aria-label="A~Z 그물망 지도 열기">▦ <span class="tx">A~Z</span></button>' +
+          '<a class="g-icon-btn g-portal" href="net.html" aria-label="A부터 Z까지 전체 보기 — 26칸 벌집 포털로 돌아가기" title="A부터 Z까지 전체 보기 — 26칸 벌집 포털로 돌아가기">🐝 <span class="tx">전체 보기</span></a>') +
+        '<button class="g-icon-btn g-map-btn" id="g-map-btn" type="button" aria-expanded="false" aria-label="A부터 Z까지 그물망 지도 열기">▦ <span class="tx">전체</span></button>' +
         '<button class="g-icon-btn g-set-btn" id="g-set-btn" type="button" aria-expanded="false" aria-label="병원 세팅 열기">⚙ <span class="tx">세팅</span></button>' +
       '</div>' +
       '<div class="g-panel" id="g-map">' +
         '<div class="inner">' +
-          '<div class="g-field"><label>G-시리즈 A~Z 그물망 26칸</label></div>' +
+          '<div class="g-field"><label>G-시리즈 A부터 Z까지 그물망 26칸</label></div>' +
           '<div class="hexmap" id="g-hexmap"></div>' +
           '<p class="g-hint">칸을 누르면 그 자리의 전용 페이지가 열립니다. 지금 보시는 칸은 테두리로 표시됩니다.</p>' +
         '</div>' +
@@ -713,11 +713,11 @@ var G = (function () {
     var s = settings();
     var onPortal = String(document.body.getAttribute('data-code') || '').toUpperCase() === 'NET';
     host.innerHTML =
-      '<div class="b">' + esc(s.hospital) + ' · G-시리즈 A~Z 그물망</div>' +
+      '<div class="b">' + esc(s.hospital) + ' · G-시리즈 A부터 Z까지 그물망</div>' +
       '<div class="mentor">유희진 진심경영멘토</div>' +
       '직원도 편하고 · 보호자도 편하고 · 병원에도 좋은 평생 주치의 시스템<br>' +
-      (onPortal ? '' : '<div class="portal-row"><a class="g-portal-foot" href="net.html">🐝 A~Z 전체 보기 · 26칸 벌집 포털</a></div>') +
-      '<span class="small">G = Goodmorningpet · A~Z = 26개 연결 · N = Net(그물망)</span>';
+      (onPortal ? '' : '<div class="portal-row"><a class="g-portal-foot" href="net.html">🐝 A부터 Z까지 전체 보기 · 26칸 벌집 포털</a></div>') +
+      '<span class="small">G = Goodmorningpet · A부터 Z까지 = 26개 연결 · N = Net(그물망)</span>';
   }
 
   /* ---------- 결과 카드(카톡 문구) 공통 마운트 ---------- */
