@@ -40,7 +40,8 @@ var G = (function () {
     slogan: 'since 2003 · 평생 주치의',
     theme: 'sky',
     tone: 'normal',
-    kakao: ''
+    kakao: '',
+    vet: '장봉환'
   };
   /* 문의 창구 — 전화 대신 카톡·톡톡으로 통일 */
   var CONTACT = '카톡 goodpet · 네이버 톡톡';
@@ -115,7 +116,7 @@ var G = (function () {
     var out = {};
     try {
       var sp = new URLSearchParams(window.location.search);
-      ['hospital', 'slogan', 'theme', 'tone', 'kakao'].forEach(function (k) {
+      ['hospital', 'slogan', 'theme', 'tone', 'kakao', 'vet'].forEach(function (k) {
         var v = sp.get(k);
         if (v) out[k] = v;
       });
@@ -160,6 +161,7 @@ var G = (function () {
     if (h.theme) sp.set('theme', h.theme);
     if (h.tone) sp.set('tone', h.tone);
     if (h.kakao) sp.set('kakao', h.kakao);
+    if (h.vet) sp.set('vet', h.vet);
     base.search = sp.toString();
     base.hash = '';
     return base.href;
@@ -167,7 +169,7 @@ var G = (function () {
   function syncUrl(h) {
     try {
       var u = new URL(window.location.href);
-      ['hospital', 'slogan', 'theme', 'tone', 'kakao'].forEach(function (k) {
+      ['hospital', 'slogan', 'theme', 'tone', 'kakao', 'vet'].forEach(function (k) {
         if (h && h[k]) u.searchParams.set(k, h[k]);
         else u.searchParams.delete(k);
       });
@@ -312,10 +314,15 @@ var G = (function () {
   /* ---------- 복사 · 공유 ---------- */
   function copy(text) {
     var t = String(text == null ? '' : text);
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return legacyCopy(t); });
-    }
-    return Promise.resolve(legacyCopy(t));
+    /* 1) 먼저 예전 방식(execCommand) — 사용자 클릭 안에서 가장 확실하고, 권한 거부 오류도 없습니다 */
+    try { if (legacyCopy(t)) return Promise.resolve(true); } catch (e) {}
+    /* 2) 안 되면 최신 클립보드 API */
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return false; });
+      }
+    } catch (e) {}
+    return Promise.resolve(false);
   }
   function legacyCopy(t) {
     try {
@@ -554,7 +561,7 @@ var G = (function () {
     }
     if (typeof GTIPS !== 'undefined') { paint(); return; }
     var s = document.createElement('script');
-    s.src = 'assets/g-tips.js?v=20261129d';
+    s.src = 'assets/g-tips.js?v=20261209a';
     s.onload = paint;
     s.onerror = function () {};
     document.head.appendChild(s);
@@ -585,12 +592,13 @@ var G = (function () {
       '<div class="g-panel" id="g-panel">' +
         '<div class="inner">' +
           '<div class="g-field"><label>병원명</label><input id="g-in-hosp" type="text" placeholder="우리 병원 이름" autocomplete="organization"></div>' +
+          '<div class="g-field"><label>담당 수의사 <span class="hint">(소견서·진단서 서명란)</span></label><input id="g-in-vet" type="text" placeholder="예: 장봉환" autocomplete="name"></div>' +
           '<div class="g-field"><label>슬로건</label><input id="g-in-slogan" type="text" placeholder="since 2003 · 평생 주치의"></div>' +
           '<div class="g-field"><label>카톡 링크 <span class="hint">(선택 · 오픈채팅/채널 주소)</span></label><input id="g-in-kakao" type="text" placeholder="https://open.kakao.com/o/..." inputmode="url"></div>' +
           '<div class="g-field"><label>배경 테마</label><div class="themes" id="g-themes"></div></div>' +
           '<div class="g-field"><label>색 진하기 <span class="hint">(같은 테마에서 글자·배경을 진하게 / 흐리게)</span></label><div class="tones" id="g-tones"></div></div>' +
           '<div class="btnrow"><button class="btn solid" id="g-save" type="button">저장</button><button class="btn ghost" id="g-reset" type="button">기본값</button></div>' +
-          '<p class="g-hint">이 기기 브라우저에 저장되고 주소에도 담깁니다. 주소 끝에 <b>?hospital=병원명&amp;slogan=슬로건&amp;theme=mint</b>를 붙여 보내면 그 값이 우선 적용됩니다.</p>' +
+          '<p class="g-hint">이 기기 브라우저에 저장되고 주소에도 담깁니다. 주소 끝에 <b>?hospital=병원명&amp;vet=원장님성함&amp;slogan=슬로건&amp;theme=mint</b>를 붙여 보내면 그 값이 우선 적용됩니다.</p>' +
         '</div>' +
       '</div>';
 
@@ -599,8 +607,9 @@ var G = (function () {
     applyTone(s.tone);
     var nameEl = q('#g-hosp');
     if (nameEl) nameEl.textContent = s.hospital;
-    var ih = q('#g-in-hosp'), isg = q('#g-in-slogan'), ik = q('#g-in-kakao');
+    var ih = q('#g-in-hosp'), isg = q('#g-in-slogan'), ik = q('#g-in-kakao'), ivt = q('#g-in-vet');
     ih.value = s.hospital; isg.value = s.slogan; ik.value = s.kakao || '';
+    if (ivt) ivt.value = s.vet || DEFAULTS.vet;
 
     var th = q('#g-themes');
     THEMES.forEach(function (t) {
@@ -656,7 +665,8 @@ var G = (function () {
       cur.hospital = ih.value.trim() || DEFAULTS.hospital;
       cur.slogan = isg.value.trim();
       cur.kakao = ik.value.trim();
-      applySettings({ hospital: cur.hospital, slogan: cur.slogan, kakao: cur.kakao });
+      if (ivt) cur.vet = ivt.value.trim() || DEFAULTS.vet;
+      applySettings({ hospital: cur.hospital, slogan: cur.slogan, kakao: cur.kakao, vet: cur.vet });
       panel.classList.remove('open');
       toast('저장했습니다 — 모든 페이지에 함께 적용됩니다');
       footer();
@@ -664,6 +674,7 @@ var G = (function () {
     q('#g-reset').addEventListener('click', function () {
       resetSettings();
       ih.value = DEFAULTS.hospital; isg.value = DEFAULTS.slogan; ik.value = '';
+      if (ivt) ivt.value = DEFAULTS.vet;
       qa('.sw', th).forEach(function (x, i) { x.setAttribute('aria-pressed', THEMES[i].id === DEFAULTS.theme ? 'true' : 'false'); });
       var tn2 = q('#g-tones');
       if (tn2) qa('.tone', tn2).forEach(function (x, i) { x.setAttribute('aria-pressed', TONES[i].id === DEFAULTS.tone ? 'true' : 'false'); });
