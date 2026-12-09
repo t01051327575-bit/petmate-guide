@@ -210,8 +210,8 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
   <section class="card">
     <div class="sec-head"><span class="num">⚡</span><h2>빠른 시작<small>예시를 눌러 구조를 먼저 보세요 · 입력은 이 기기에만 저장됩니다</small></h2></div>
     <div class="quickgrid">
-      <button class="btn primary" id="ex-petit" type="button">🐶 쁘띠 · 간 손상·IBD</button>
-      <button class="btn primary" id="ex-pong" type="button">🐕 퐁 · 이첨판·IBD</button>
+      <button class="btn primary" id="ex-petit" type="button">🐶 누아(유희진) · 간 손상·IBD</button>
+      <button class="btn primary" id="ex-pong" type="button">🐕 누아(예시2) · 이첨판·IBD</button>
     </div>
     <div class="quickgrid" style="margin-top:7px">
       <button class="btn ghost" id="ex-clear" type="button">입력 비우기</button>
@@ -224,8 +224,8 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
   <section class="card" id="basic">
     <div class="sec-head"><span class="num">①</span><h2>청구 기본 정보<small>소견서 첫 표에 그대로 들어갑니다</small></h2></div>
     <div class="grid2">
-      <div class="field"><label>보호자명</label><input id="guardian" type="text" placeholder="예: 박범수" autocomplete="name"></div>
-      <div class="field"><label>환자명</label><input id="pet" type="text" placeholder="예: 쁘띠"></div>
+      <div class="field"><label>보호자명</label><input id="guardian" type="text" placeholder="예: 유희진" autocomplete="name"></div>
+      <div class="field"><label>환자명</label><input id="pet" type="text" placeholder="예: 누아"></div>
       <div class="field"><label>품종</label><input id="species" type="text" placeholder="예: 치와와"></div>
       <div class="field"><label>생년월일</label><input id="birth" type="date"></div>
       <div class="field"><label>진료기간 시작</label><input id="vfrom" type="date"></div>
@@ -500,7 +500,7 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
      ========================================================= */
   var EXAMPLES = {
     petit: {
-      guardian: '박범수', pet: '쁘띠', species: '치와와', birth: '2016-03-14',
+      guardian: '유희진', pet: '누아', species: '치와와', birth: '2016-03-14',
       vfrom: '2026-07-06', vto: '2026-10-27', doctor: DEFAULT_VET,
       insurer: '', product: '', joinDate: '', waiting: '', admDays: '',
       types: ['out', 'exam'],
@@ -521,7 +521,7 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
       ]
     },
     pong: {
-      guardian: '박범수', pet: '퐁', species: '포메라니안', birth: '2014-05-12',
+      guardian: '유희진', pet: '누아', species: '포메라니안', birth: '2014-05-12',
       vfrom: '2026-07-06', vto: '2026-10-27', doctor: DEFAULT_VET,
       insurer: '', product: '', joinDate: '', waiting: '', admDays: '',
       types: ['out', 'exam'],
@@ -717,7 +717,7 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
     var empty = !d.pet && !d.guardian && !d.visits.length && !d.priorDx && !d.priorHistory;
     if (empty) {
       $('#wSum').innerHTML = '<span class="pill2">아직 입력 전</span>';
-      $('#wList').innerHTML = '<div class="witem ok"><span class="ic">👋</span><span><b>기록을 넣으면 여기에 경고가 바로 뜹니다</b><p>위 ⚡ 빠른 시작에서 예시(쁘디·퐁)를 눌러 보시면 구조가 한 번에 보입니다. 실제 환자는 ① 입력부터 채워 주세요.</p></span></div>';
+      $('#wList').innerHTML = '<div class="witem ok"><span class="ic">👋</span><span><b>기록을 넣으면 여기에 경고가 바로 뜹니다</b><p>위 ⚡ 빠른 시작에서 예시(누아)를 눌러 보시면 구조가 한 번에 보입니다. 실제 환자는 ① 입력부터 채워 주세요.</p></span></div>';
       return;
     }
     $('#wSum').innerHTML =
