@@ -71,6 +71,19 @@
 .modal-foot{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#eaf6fb;font-size:12px;font-weight:800;padding:0 16px;word-break:break-all}
 .modal-foot a{color:#bfe9ff;text-decoration:underline;margin-left:8px}
 
+/* 사료 추천 2대 원칙 */
+.rule{border:2px solid var(--brand);background:linear-gradient(180deg,#fff,var(--soft));box-shadow:var(--shadow)}
+.rule .rule-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rule .rule-badge{font-size:11px;font-weight:900;color:#fff;background:var(--brand);border-radius:999px;padding:4px 10px;letter-spacing:.02em;line-height:1.3}
+.rule h2{font-size:17.5px;font-weight:900;color:var(--brand-d);letter-spacing:-.02em;margin:0}
+.rule .rule-sub{margin-top:7px;font-size:13px;line-height:1.6;color:var(--ink-soft);font-weight:700;word-break:keep-all}
+.rule-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}
+.rule-list li{background:#fff;border:1px solid var(--badge-line);border-radius:14px;padding:11px 13px}
+.rule-list b{display:block;font-size:13.5px;font-weight:900;color:var(--brand-d);margin-bottom:3px;letter-spacing:-.01em}
+.rule-list span{display:block;font-size:12.5px;line-height:1.65;color:var(--ink-soft);word-break:keep-all}
+.rule-list span b{display:inline;font-size:inherit;color:var(--ink);margin:0}
+.rule .callout{margin-top:11px;font-size:12.5px}
+
 /* AI 프롬프트 */
 textarea.prompt{min-height:320px;font-size:12.5px;line-height:1.62;letter-spacing:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 @media (max-width:560px){
@@ -95,6 +108,21 @@ textarea.prompt{min-height:320px;font-size:12.5px;line-height:1.62;letter-spacin
     <p>체중과 사료 열량만 넣으면 하루 칼로리와 하루 급여량(g), 한 끼 양까지 계산해 보호자 안내 문구로 만들어 드립니다. 알러지 검사 결과 파일과 피해야 할 원료를 함께 넣으면 사료 대조까지 이어집니다.</p>
     <div class="marks"><span>RER·DER 계산</span><span>하루 g 환산</span><span>알러지 파일·대조</span></div>
   </header>
+
+  <!-- 사료·영양 추천 2대 원칙 -->
+  <section class="card rule" id="rule">
+    <div class="rule-head">
+      <span class="rule-badge">먼저 확인</span>
+      <h2>사료·영양 추천 2대 원칙</h2>
+    </div>
+    <p class="rule-sub">사료를 고르기 전에 이 세 줄을 먼저 세웁니다. 한두 품목만 보고 고르면 더 맞는 라인업을 놓칩니다.</p>
+    <ol class="rule-list">
+      <li><b>① 원장님 코멘트 — 핵심 관리 포인트 확인</b><span>이 아이가 <b>무엇을 맞춰야 하는지</b>를 먼저 정합니다. 췌장염·고지혈증은 <b>저지방</b>, 신장은 <b>저단백·저인</b>, 비만은 <b>저칼로리</b>, 요로결석은 <b>수분·미네랄</b>처럼요. 포인트가 정해지기 전에는 사료를 고르지 않습니다.</span></li>
+      <li><b>② 알러지 검사 결과 확인</b><span>급성(IgE)·지연성(IgG) 양성 원료와 같은 과 교차반응(예: 대구↔명태)을 먼저 제외 목록으로 만듭니다. 검사지가 없으면 “검사 결과 없음”을 밝히고 잠정으로만 봅니다.</span></li>
+      <li><b>③ 같은 브랜드 전 라인업 비교</b><span>그 포인트에 맞는 수치(지방 DM% 등)를 <b>빠짐없이 나란히</b> 놓고 가장 유리한 것부터 추천합니다. 일부 품목만 보고 추천하지 않습니다.</span></li>
+    </ol>
+    <div class="callout warn"><b>왜 ③까지 보나요?</b> 같은 브랜드 안에서도 더 맞는 라인이 따로 있습니다 — 예: 듀먼 케어플러스는 명태·채소보다 <b>연어·채소</b>가 지방이 더 낮습니다. 한 품목만 보면 이걸 놓칩니다.</div>
+  </section>
 
   <section class="card">
     <div class="sec-head"><span class="num">1</span><h2>이 칸이 하는 일<small>F · Feed — “얼마나 주면 되나요?”에 숫자로 답하는 칸</small></h2></div>
@@ -171,6 +199,7 @@ textarea.prompt{min-height:320px;font-size:12.5px;line-height:1.62;letter-spacin
       <div class="field"><label>기저질환·특이사항 <span class="hint">선택</span></label><input id="cond" type="text" placeholder="예: 췌장염 — 저지방 필요"></div>
       <div class="field"><label>대조할 후보 사료 <span class="hint">선택 · 쉼표로</span></label><input id="cands" type="text" placeholder="예: 나샘 플로니 닭고기, 듀먼 명태"></div>
     </div>
+    <p class="mini-note" style="margin:9px 0 10px"><b>추천 전 2대 원칙:</b> ① 원장님 코멘트로 관리 포인트 확인 → ② 알러지 검사 결과 확인 → ③ 같은 브랜드 전 라인업 비교. <a href="#rule" style="color:var(--brand-d);font-weight:900">원칙 보기 ↑</a></p>
     <div class="field"><label>사료 성분표 붙여넣기 <span class="hint">선택 · 원재료·조단백·조지방·수분·칼로리</span></label><textarea id="label" placeholder="예: 닭고기 30%, 현미, 보리 / 조단백 10.0% 이상 / 조지방 8.0% 이상 / 수분 10% 이하 / 350kcal/100g" style="min-height:88px"></textarea></div>
 
     <div class="btns" style="margin-top:6px"><button class="btn ghost wide" id="clearAll" type="button">입력 비우기 (첨부·원료 선택 포함)</button></div>
@@ -194,7 +223,7 @@ textarea.prompt{min-height:320px;font-size:12.5px;line-height:1.62;letter-spacin
 
   <section class="card" id="aiCard">
     <div class="sec-head"><span class="num">6</span><h2>AI 사료·알러지 대조 프롬프트<small>GPT·클로드에 붙여넣고 검사지·성분표를 함께 올리세요</small></h2></div>
-    <p>위 입력값·첨부 목록이 그대로 들어갑니다. ① 같은 아이인지 검수 → ② 급성(IgE)·지연성(IgG) 항원과 교차반응 → ③ RER·DER·건물(DM) 기준 지방·단백질 → ④ 후보 사료 적합/주의/금기와 1일 급여량 순서로 답하도록 짜 두었습니다.</p>
+    <p>위 입력값·첨부 목록이 그대로 들어갑니다. 프롬프트 <b>맨 위에 2대 원칙</b>(① 원장님 코멘트로 관리 포인트 → ② 알러지 검사 결과 → ③ 같은 브랜드 전 라인업 비교)을 먼저 세우고, ① 같은 아이인지 검수 → ② 급성(IgE)·지연성(IgG) 항원과 교차반응 → ③ RER·DER·건물(DM) 기준 지방·단백질 → ④ 후보 사료 적합/주의/금기와 1일 급여량 순서로 답하도록 짜 두었습니다.</p>
     <textarea class="prompt" id="aiPrompt" readonly spellcheck="false" aria-label="AI 사료·알러지 대조 프롬프트"></textarea>
     <div class="msg-foot"><div class="count"><b id="aiCount">0</b>자</div><span class="mini-note" style="margin:0">입력값을 바꾸면 자동으로 다시 만들어집니다</span></div>
     <div class="btns">
@@ -532,6 +561,13 @@ textarea.prompt{min-height:320px;font-size:12.5px;line-height:1.62;letter-spacin
     var driveFiles = FILES.filter(function (f) { return f.kind === 'drive'; });
     var L = [];
 
+    L.push('[반드시 지킬 원칙 — G-F-N 사료·영양 추천 2대 원칙]');
+    L.push('0. (가장 중요) 사료·화식·간식을 비교·추천하기 전에 아래 두 가지를 먼저 확인한다. 둘 중 하나라도 확인하지 못했으면 추천을 단정하지 말고, "무엇이 확인되지 않았는지"를 맨 앞에 적는다.');
+    L.push('   ① 원장님 코멘트 — 이 아이의 핵심 관리 포인트를 확정한다. 무엇을 맞춰야 하는가(예: 췌장염·고지혈증→저지방, 신장→저단백·저인, 비만→저칼로리, 요로결석→수분·미네랄, 성장기→칼슘·인 비율). 포인트가 정해지기 전에는 사료를 고르지 않는다.');
+    L.push('   ② 알러지 검사 결과 — 급성(IgE)·지연성(IgG) 양성 항원과 같은 과 교차반응(예: 대구↔명태)을 먼저 제외 목록으로 만든다. 검사지가 첨부되지 않았으면 "알러지 검사 결과 없음 — 원료 확인 전 추천은 잠정"이라고 밝힌다.');
+    L.push('   ③ 위 두 기준을 세운 뒤, 같은 브랜드 안에서 그 포인트에 맞는 전 라인업을 빠짐없이 표로 나란히 비교하고 가장 유리한 것부터 추천한다(일부 품목만 보고 추천 금지). 예: 지방 관리라면 같은 브랜드 전 제품의 지방 DM%를 모두 적고 가장 낮은 것부터 제시한다.');
+    L.push('   ④ 원장님 코멘트의 관리 포인트와 알러지 결과가 충돌하면 둘 다 만족하는 쪽을 먼저 찾고, 불가능하면 원장님 코멘트를 우선한다.');
+    L.push('');
     L.push('[역할]');
     L.push('너는 반려동물 임상영양을 다루는 수의사 보조다. 아래 환자 정보·알러지 검사 결과·사료 성분표를 대조해 사료 적합성과 하루 급여량을 판정한다. 자료에 없는 값은 추측해 채우지 말고 "자료에 없음"이라고 적는다.');
     L.push('');
@@ -585,6 +621,7 @@ textarea.prompt{min-height:320px;font-size:12.5px;line-height:1.62;letter-spacin
     L.push('1) 후보마다 적합 / 주의 / 금기로 판정하고 이유를 적는다: 알러지 항원 포함 여부, 교차반응, 지방 DM%, 단백질 DM%, kcal/100g.');
     L.push('2) 후보마다 1일 급여량(g), 한 끼(g), 하루 지방 급여량(g)을 제시한다.');
     L.push('3) 금기·주의면 같은 알러지 조건과 같은 지방 기준을 만족하는 대체 후보 2개를 이유와 함께 제안한다.');
+    L.push('4) 마지막에 같은 브랜드의 다른 라인업을 빠뜨리지 않았는지 한 번 더 확인한다. 후보가 1~2개뿐이면 그 브랜드 전 제품을 나열해 빠진 품목(더 낮은 지방·더 맞는 영양)이 없는지 점검한 뒤 결론을 낸다.');
     L.push('');
     L.push('[4 — 출력 형식]');
     L.push('1) 표 2개(검수·알러지 / 후보 사료) 뒤에 결론 3줄: 지금 줄 사료, 급여량, 피할 것.');
