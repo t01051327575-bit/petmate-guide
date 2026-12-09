@@ -144,8 +144,47 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
 .doc-note{margin-top:14px;font-size:10px;color:#555;line-height:1.65;border-top:1px dashed #b9c0c4;padding-top:8px}
 .doc .ph{color:#b3492f;font-weight:700}
 
+/* 보험사 기준 안내 */
+.ins-guide{margin:8px 0 4px;border:1px solid var(--badge-line);background:var(--soft);border-radius:14px;padding:11px 12px}
+.ins-guide>b{display:block;font-size:13px;color:var(--brand-d);letter-spacing:-.01em}
+.ins-guide p{margin:5px 0 0;font-size:12px;line-height:1.6;color:var(--ink-soft);font-weight:700;word-break:keep-all}
+.ins-guide .ins-ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.ins-guide .ins-ul li{font-size:12px;line-height:1.55;color:var(--ink-soft);font-weight:700;word-break:keep-all}
+.ins-guide .ins-ul span{display:inline-block;min-width:66px;font-size:10.5px;font-weight:900;color:var(--accent-d);margin-right:4px}
+.ins-guide .mini-note{margin-top:7px}
+
+/* 진단명(소견서 기재) 강조 칸 */
+.dxhero{margin:2px 0 12px;border:1px solid var(--badge-line);background:var(--soft);border-radius:14px;padding:11px 12px}
+.dxhero .field{margin:0}
+.dxhero label{color:var(--brand-d)}
+.dxhero input{background:#fff}
+
+/* 파일 첨부 */
+.attach{margin-top:12px;border:1px dashed var(--badge-line);border-radius:14px;padding:11px 12px;background:#fbfdff}
+.attach-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.attach-top .btn{min-height:34px;padding:7px 11px;font-size:12.5px;flex:0 0 auto}
+.attach-t{font-size:12.5px;font-weight:900;color:var(--brand-d);letter-spacing:-.01em}
+.drop{margin-top:8px;border:1px dashed var(--line);border-radius:12px;background:#fff;padding:13px 10px;text-align:center;font-size:12px;font-weight:800;color:var(--muted);cursor:pointer;line-height:1.55}
+.drop:active,.drop.over{background:var(--soft);border-color:var(--brand);color:var(--brand-d)}
+.filegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:7px;margin-top:9px}
+.filegrid:empty{display:none}
+.fitem{position:relative;border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden}
+.fthumb{display:block;width:100%;height:80px;object-fit:cover;background:#eef4f7;cursor:zoom-in}
+.ficon{display:flex;align-items:center;justify-content:center;height:80px;font-size:26px;background:#eef4f7;cursor:pointer}
+.fname{display:block;font-size:10.5px;font-weight:800;color:var(--ink-soft);padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fdel{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(17,32,39,.74);color:#fff;font-size:12px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.dh{display:inline-block;margin-left:5px;font-size:10.5px;font-weight:900;color:var(--ok);font-style:normal;white-space:nowrap}
+
+/* 첨부 확대 */
+.modal{position:fixed;inset:0;z-index:10050;background:rgba(8,20,26,.88);display:flex;align-items:center;justify-content:center;padding:14px}
+.modal[hidden]{display:none}
+.modal img{max-width:100%;max-height:88vh;border-radius:10px;background:#fff}
+.modal-x{position:absolute;top:10px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#123;font-size:19px;line-height:1;cursor:pointer}
+.modal-name{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#eaf6fb;font-size:12px;font-weight:800;padding:0 16px;word-break:break-all}
+
 #printArea{display:none}
 @media print{
+  .attach,.drop,.filegrid,.modal{display:none!important}
   @page{size:A4;margin:13mm 14mm}
   body{background:#fff!important}
   body>*:not(#printArea){display:none!important}
@@ -191,7 +230,7 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
   <section class="card" id="howto">
     <div class="sec-head"><span class="num">⏱</span><h2>처음 보셔도 1분<small>사용 방법 3단계 — 타 병원 원장님·원무팀도 그대로 따라 하면 됩니다</small></h2></div>
     <ol class="howto">
-      <li><span class="n">1</span><span><b>입력 — 이전 진단서 · 이번 영수증</b><span>기존 진단명·최초 진단일, 이번 진료의 검사·처방·수술을 넣습니다. 빠른 예시를 누르면 구조가 한 번에 보입니다.</span></span></li>
+      <li><span class="n">1</span><span><b>입력 — 이전 진단서 · 이번 영수증</b><span>기존 진단명·최초 진단일, 이번 진료의 검사·처방·수술을 넣습니다. 진단서·영수증은 사진·PDF로 첨부해 두고, 빠른 예시를 누르면 구조가 한 번에 보입니다.</span></span></li>
       <li><span class="n">2</span><span><b>함정 체크 → 자동 생성</b><span>기왕증·예방·서류 누락 같은 빨간 항목만 고치면 소견서·청구 사유·카톡 문구가 자동으로 만들어집니다.</span></span></li>
       <li><span class="n">3</span><span><b>소견서 인쇄 · 문안 복사</b><span>원장님 확인용 소견서를 인쇄(또는 PDF 저장)하고, 보험사에 낼 청구 사유와 보호자 카톡을 복사합니다.</span></span></li>
     </ol>
@@ -223,6 +262,14 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
   <!-- ① 기본 정보 -->
   <section class="card" id="basic">
     <div class="sec-head"><span class="num">①</span><h2>청구 기본 정보<small>소견서 첫 표에 그대로 들어갑니다</small></h2></div>
+    <div class="dxhero">
+      <div class="field">
+        <label>진단명 <span class="hint">소견서 · GPT 프롬프트의 ‘진단명’ 칸에 그대로 들어갑니다</span></label>
+        <input id="dxMain" type="text" placeholder="예: 간 손상(Liver Injury), 설사 및 염증성 장질환(IBD)">
+      </div>
+      <div class="chips" id="dxMainChips"></div>
+      <p class="mini-note" style="margin-top:6px">질환 칩을 누르면 이 칸에 붙습니다. 진단서에 적힌 그대로 넣으면 보험사 심사와 맞추기 쉽습니다.</p>
+    </div>
     <div class="grid2">
       <div class="field"><label>보호자명</label><input id="guardian" type="text" placeholder="예: 유희진" autocomplete="name"></div>
       <div class="field"><label>환자명</label><input id="pet" type="text" placeholder="예: 누아"></div>
@@ -284,12 +331,32 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
       <label>과거 치료·검사 내용 <span class="hint">이전 진단서 문구를 그대로 붙여넣어도 됩니다</span></label>
       <textarea id="priorHistory" placeholder="예: 2026년 2월 9일 농피증 및 간 손상을 진단하였습니다. 피부약 투여 이후 간 수치 상승이 확인되어 간 회복을 위한 약물을 추가로 투여하였습니다." style="min-height:110px"></textarea>
     </div>
+    <div class="attach" id="att-prior">
+      <div class="attach-top">
+        <span class="attach-t">📎 이전 진단서 사진 · PDF <span class="hint">선택</span></span>
+        <button class="btn ghost" type="button" id="pickPrior">파일 선택</button>
+      </div>
+      <input type="file" id="filePrior" accept="image/*,application/pdf" multiple style="display:none">
+      <div class="drop" id="dropPrior" role="button" tabindex="0">여기로 사진·PDF를 끌어다 놓거나 눌러서 선택<br><span style="font-weight:700">JPG · PNG · WEBP · HEIC · PDF · 여러 장 가능</span></div>
+      <div class="filegrid" id="listPrior"></div>
+      <p class="mini-note" id="notePrior">사진·PDF는 서버로 보내지 않고 이 브라우저에서만 미리 봅니다. 새로고침하면 다시 올려 주세요.</p>
+    </div>
     <p class="mini-note">이전 진단서가 없으면 <b>초진기록</b>이라도 함께 내세요. 보험사는 “언제부터 있던 병인지”를 이 기록으로 봅니다.</p>
   </section>
 
   <!-- ① 이번 진료 -->
   <section class="card" id="this">
     <div class="sec-head"><span class="num">①</span><h2>이번 영수증 · 처방 · 검사 · 수술<small>칩만 눌러도 문장이 조립됩니다</small></h2></div>
+    <div class="attach" id="att-receipt">
+      <div class="attach-top">
+        <span class="attach-t">🧾 영수증 · 진료비 세부내역서 사진 · PDF <span class="hint">선택</span></span>
+        <button class="btn ghost" type="button" id="pickReceipt">파일 선택</button>
+      </div>
+      <input type="file" id="fileReceipt" accept="image/*,application/pdf" multiple style="display:none">
+      <div class="drop" id="dropReceipt" role="button" tabindex="0">여기로 영수증 사진·PDF를 끌어다 놓거나 눌러서 선택<br><span style="font-weight:700">사진을 보면서 아래에 금액을 입력할 수 있습니다</span></div>
+      <div class="filegrid" id="listReceipt"></div>
+      <p class="mini-note" id="noteReceipt">영수증 파일은 서버로 보내지 않고 이 브라우저에서만 미리 봅니다. 새로고침하면 다시 올려 주세요.</p>
+    </div>
     <div id="visits"></div>
     <div class="btns" style="margin-top:6px"><button class="btn ghost wide" id="addVisit" type="button">＋ 진료·영수증 줄 추가</button></div>
 
@@ -330,6 +397,7 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
     <label class="opt"><input type="checkbox" id="d-chart" checked><span><b>차트 근거 단서</b>“각 검사의 개별 시행 사유와 질환 관련성은 해당 일자의 진료기록 및 검사 결과에 근거합니다.”</span></label>
 
     <span class="subt">추가로 챙길 서류 <span style="font-weight:700;color:var(--muted)">— 해당되는 것만 보입니다</span></span>
+    <div class="ins-guide" id="insurerGuide" hidden></div>
     <div id="docs"></div>
     <p class="mini-note" id="docState"></p>
     <div class="sticky-note"><b>절대 하지 마세요</b> — 영수증 날짜를 나누거나 바꿔 여러 번 청구하기. 실제 진료일과 다르면 부정청구가 되고, 병원도 함께 문제가 됩니다.</div>
@@ -443,6 +511,11 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
   <div id="g-footer"></div>
 </div>
 
+<div class="modal" id="attModal" hidden>
+  <button class="modal-x" type="button" id="attModalX" aria-label="닫기">✕</button>
+  <img id="attModalImg" alt="첨부한 파일 크게 보기">
+  <div class="modal-name" id="attModalName"></div>
+</div>
 <div id="printArea"></div>
 
 <script src="assets/g-common.js?v=20261209b"></script>
@@ -487,13 +560,56 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
     { k: 'detail',  label: '진료비 세부내역서' },
     { k: 'receipt', label: '진료비 영수증' },
     { k: 'opinion', label: '진료 소견서 (병원 발급)' },
+    { k: 'medCert', label: '진료확인서 · 진단서 (진단명·초진일 기재)' },
     { k: 'result',  label: '검사 결과지' },
     { k: 'surgery', label: '수술기록지 · 마취기록' },
+    { k: 'surgCert',label: '수술확인서' },
     { k: 'patho',   label: '병리 결과지' },
     { k: 'adm',     label: '입·퇴원 확인서' },
+    { k: 'reg',     label: '동물등록증' },
+    { k: 'petPhoto',label: '반려동물 사진' },
     { k: 'prior',   label: '이전 진단서 · 초진기록' },
     { k: 'policy',  label: '보험증권 · 가입 확인서' }
   ];
+
+  /* 보험사별 대표 요청 서류 (상품·가입 시기별 차이 있음 — 화면에서 한 번 더 확인 안내) */
+  var INSURER_GUIDE = {
+    '메리츠화재 (펫퍼민트)': {
+      label: '메리츠화재 펫퍼민트',
+      need: ['medCert'],
+      short: '진료확인서(진단명·초진일 기재)',
+      extra: '진단명·초진일이 기재된 진료확인서/소견서와 세부내역서가 기본입니다.'
+    },
+    'DB손해보험 (펫블리)': {
+      label: 'DB손해보험 펫블리',
+      need: ['medCert'],
+      short: '진료확인서(진단명·초진일 기재)',
+      extra: '진료확인서에 진단명·초진일이 있어야 하며, 세부내역서·영수증을 함께 냅니다.'
+    },
+    '현대해상': {
+      label: '현대해상 굿앤굿우리펫',
+      need: ['medCert', 'reg', 'petPhoto'],
+      short: '동물등록증 · 반려동물 사진(최초 청구)',
+      extra: '최초 청구 시 동물등록증과 반려동물 사진으로 동일 개체 여부를 확인합니다.'
+    },
+    'KB손해보험': {
+      label: 'KB손해보험 금쪽같은 펫보험',
+      need: ['medCert', 'reg', 'petPhoto'],
+      short: '동물등록증 · 반려동물 사진(최초 청구)',
+      extra: '최초 청구 시 동물등록증·반려동물 사진을 확인하는 경우가 많습니다.'
+    },
+    '삼성화재': {
+      label: '삼성화재 위풍댕댕',
+      need: ['medCert'],
+      short: '진료확인서(진단명·초진일 기재)',
+      extra: '진단명·초진일이 기재된 진료확인서와 진료비 세부내역서가 기본입니다.'
+    }
+  };
+  var INSURER_GENERIC = {
+    need: ['medCert'],
+    short: '진료확인서(진단명·초진일 기재)',
+    extra: '보험사마다 요구 서류가 다릅니다. 청구 화면의 안내를 그대로 따라 주세요.'
+  };
 
   /* =========================================================
      2. 예시 (실제 상담 구조 · 금액은 예시)
@@ -506,6 +622,7 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
       types: ['out', 'exam'],
       priorDate: '2026-02-09', priorDocDate: '2026-06-16',
       priorDx: '간 손상(Liver Injury), 설사 및 염증성 장질환(IBD), 농피증',
+      dxMain: '간 손상(Liver Injury), 설사 및 염증성 장질환(IBD), 농피증',
       priorHistory: '2026년 2월 9일 농피증 및 간 손상을 진단하였습니다. 피부약 투여 이후 간 수치 상승이 확인되어 간 회복을 위한 약물을 추가로 투여하였습니다.\n2026년 5월 13일 설사 및 염증성 장질환(IBD)을 진단하였고, 5월 13일·5월 18일·6월 16일에 관련 진료와 면역치료제 투여를 시행하였습니다.',
       rx: '간약·소화기약 각 30일분',
       tx: '',
@@ -527,6 +644,7 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
       types: ['out', 'exam'],
       priorDate: '2025-12-15', priorDocDate: '2026-05-13',
       priorDx: '이첨판 폐쇄부전(MMVD), 위장염 및 염증성 장질환(IBD)',
+      dxMain: '이첨판 폐쇄부전(MMVD), 위장염 및 염증성 장질환(IBD)',
       priorHistory: '2025년 12월 15일 이첨판 폐쇄부전을 진단받아 심장질환에 대한 약물치료를 지속하였습니다.\n2026년 5월 13일 위장염 및 염증성 장질환(IBD)을 진단받아 관련 치료를 받았습니다.',
       rx: '심장약·소화기약 각 30일분',
       tx: '',
@@ -551,6 +669,8 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
   var kakaoEdited = false, claimEdited = false;
   var lastVet = '';
   var saveTimer = null;
+  var FILES = { prior: [], receipt: [] };
+  var fileSeq = 0;
 
   function koDate(s) {
     if (!s) return '';
@@ -609,6 +729,123 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
     host.innerHTML = arr.map(visitRow).join('');
   }
 
+  /* =========================================================
+     첨부 파일 — 서버 전송 없이 이 브라우저에서만 미리 보기
+     ========================================================= */
+  function fileKind(f) {
+    var t = String(f.type || '').toLowerCase();
+    var n = String(f.name || '').toLowerCase();
+    if (t === 'application/pdf' || /\.pdf$/.test(n)) return 'pdf';
+    if (t.indexOf('image/') === 0) return /heic|heif/.test(t) ? 'heic' : 'image';
+    if (/\.(jpe?g|png|webp|gif|bmp)$/.test(n)) return 'image';
+    if (/\.(heic|heif)$/.test(n)) return 'heic';
+    return 'other';
+  }
+  function fileLabel(kind) { return kind === 'prior' ? '이전 진단서' : '영수증'; }
+  function fileListId(kind) { return kind === 'prior' ? 'listPrior' : 'listReceipt'; }
+  function fileNoteId(kind) { return kind === 'prior' ? 'notePrior' : 'noteReceipt'; }
+
+  function addFiles(kind, list) {
+    var arr = FILES[kind];
+    var added = 0;
+    Array.prototype.slice.call(list || []).forEach(function (f) {
+      if (!f) return;
+      if (arr.length >= 40) return;
+      var k = fileKind(f);
+      var e = { id: 'f' + (++fileSeq), name: f.name || ('첨부' + (arr.length + 1)), kind: k, size: f.size || 0, file: f, url: '' };
+      if (k === 'image') { try { e.url = URL.createObjectURL(f); } catch (err) { e.url = ''; } }
+      arr.push(e);
+      added++;
+    });
+    if (added) G.toast(fileLabel(kind) + ' ' + added + '건을 첨부했습니다 — 서버로 보내지 않습니다');
+    renderFiles(kind);
+    refresh();
+  }
+  function removeFile(kind, id) {
+    var arr = FILES[kind];
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i].id === id) {
+        if (arr[i].url) { try { URL.revokeObjectURL(arr[i].url); } catch (e) {} }
+        arr.splice(i, 1);
+        break;
+      }
+    }
+    renderFiles(kind);
+    refresh();
+  }
+  function openFile(kind, id) {
+    var arr = FILES[kind];
+    var f = null;
+    for (var i = 0; i < arr.length; i++) { if (arr[i].id === id) { f = arr[i]; break; } }
+    if (!f) return;
+    if (f.kind === 'image' && f.url) { openModal(f.url, f.name); return; }
+    if (f.file && window.URL && URL.createObjectURL) {
+      var u = URL.createObjectURL(f.file);
+      var w = window.open(u, '_blank');
+      if (!w) { G.toast('새 창이 막혔어요 — 파일명으로 확인해 주세요'); return; }
+      setTimeout(function () { try { URL.revokeObjectURL(u); } catch (e) {} }, 60000);
+      return;
+    }
+    G.toast('미리보기를 지원하지 않는 형식입니다 — ' + f.name);
+  }
+  function openModal(url, name) {
+    var mo = document.getElementById('attModal');
+    if (!mo) return;
+    document.getElementById('attModalImg').src = url;
+    document.getElementById('attModalImg').alt = name || '첨부 파일';
+    document.getElementById('attModalName').textContent = name || '';
+    mo.hidden = false;
+  }
+  function closeModal() {
+    var mo = document.getElementById('attModal');
+    if (!mo) return;
+    mo.hidden = true;
+    document.getElementById('attModalImg').src = '';
+  }
+  function renderFiles(kind) {
+    var host = document.getElementById(fileListId(kind));
+    if (!host) return;
+    var arr = FILES[kind];
+    host.innerHTML = arr.map(function (f) {
+      var ico = f.kind === 'pdf' ? '📄' : (f.kind === 'heic' ? '🖼' : '📎');
+      var body = (f.kind === 'image' && f.url)
+        ? '<img class="fthumb" src="' + f.url + '" alt="' + esc(f.name) + '" data-file="' + f.id + '" data-kind="' + kind + '">'
+        : '<span class="ficon" data-file="' + f.id + '" data-kind="' + kind + '">' + ico + '</span>';
+      return '<div class="fitem">' + body +
+        '<button class="fdel" type="button" data-del="' + f.id + '" data-kind="' + kind + '" aria-label="' + esc(f.name) + ' 삭제">✕</button>' +
+        '<span class="fname" title="' + esc(f.name) + '">' + esc(f.name) + '</span>' +
+        '</div>';
+    }).join('');
+    qa('#' + fileListId(kind) + ' img').forEach(function (im) {
+      im.addEventListener('error', function () {
+        var sp = document.createElement('span');
+        sp.className = 'ficon';
+        sp.textContent = '🖼';
+        sp.setAttribute('data-file', im.getAttribute('data-file') || '');
+        sp.setAttribute('data-kind', kind);
+        if (im.parentNode) im.parentNode.replaceChild(sp, im);
+      });
+    });
+    updateAttachNotes();
+  }
+  function updateAttachNotes() {
+    var np = document.getElementById('notePrior');
+    if (np) np.innerHTML = FILES.prior.length
+      ? '<b>이전 진단서 파일 ' + FILES.prior.length + '건 첨부됨</b> — 서버로 전송하지 않고 이 브라우저에서만 미리 봅니다(새로고침하면 다시 올려 주세요).'
+      : '사진·PDF는 서버로 보내지 않고 이 브라우저에서만 미리 봅니다. 새로고침하면 다시 올려 주세요.';
+    var nr = document.getElementById('noteReceipt');
+    if (nr) nr.innerHTML = FILES.receipt.length
+      ? '<b>영수증 파일 ' + FILES.receipt.length + '건 첨부됨</b> — 서버로 전송하지 않고 이 브라우저에서만 미리 봅니다(새로고침하면 다시 올려 주세요).'
+      : '영수증 파일은 서버로 보내지 않고 이 브라우저에서만 미리 봅니다. 새로고침하면 다시 올려 주세요.';
+  }
+  function clearFiles() {
+    ['prior', 'receipt'].forEach(function (kind) {
+      FILES[kind].forEach(function (f) { if (f.url) { try { URL.revokeObjectURL(f.url); } catch (e) {} } });
+      FILES[kind] = [];
+      renderFiles(kind);
+    });
+  }
+
   function read() {
     function v(id) { var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
     var d = {
@@ -617,6 +854,7 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
       insurer: v('insurer'), insurerEtc: v('insurerEtc'), product: v('product'),
       joinDate: v('joinDate'), waiting: v('waiting'), admDays: v('admDays'),
       priorDate: v('priorDate'), priorDocDate: v('priorDocDate'), priorDx: v('priorDx'),
+      dxMain: v('dxMain'),
       priorHistory: v('priorHistory'), rx: v('rx'), tx: v('tx'), memo: v('memo'),
       docBody: v('docBody'),
       types: types.slice(), exams: exams.slice(),
@@ -634,7 +872,7 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
     d.hasSurgery = /수술|마취|절제|교정술|중성화/.test(d.tx) || types.indexOf('adm') >= 0;
     d.period = periodText(d);
     d.total = d.visits.reduce(function (a, x) { return a + (parseInt(x.amount, 10) || 0); }, 0);
-    d.dxList = d.priorDx ? d.priorDx.split(/[,，·]/).map(function (s) { return s.trim(); }).filter(Boolean) : [];
+    d.dxList = (d.priorDx || d.dxMain) ? (d.priorDx || d.dxMain).split(/[,，·]/).map(function (s) { return s.trim(); }).filter(Boolean) : [];
     return d;
   }
   function periodText(d) {
@@ -652,7 +890,7 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
     var hay = [d.memo, d.rx, d.tx].concat(d.visits.map(function (v) { return v.item; })).join(' ');
 
     if (!d.pet) out.push({ lv: 'bad', t: '환자 이름이 비어 있어요', p: '소견서·청구서 모두 환자 이름이 기준입니다. 먼저 넣어 주세요.' });
-    if (!d.priorDate && !d.priorDx) {
+    if (!d.priorDate && !d.priorDx && !d.dxMain) {
       out.push({ lv: 'bad', t: '이전 진단(병력)이 비어 있어요', p: '보험사는 “언제부터 있던 병인지”를 먼저 봅니다. 처음 진단일과 진단명이 없으면 신규 질환으로 보여 기왕증 심사에서 흔들립니다.' });
     } else if (!d.priorDate) {
       out.push({ lv: 'warn', t: '처음 진단받은 날짜가 비어 있어요', p: '진단명만 있으면 “이번에 새로 생긴 병”으로 보일 수 있습니다. 이전 진단서의 진단일을 넣어 주세요.' });
@@ -661,9 +899,15 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
       out.push({ lv: 'bad', t: '진료기간이 뒤집혀 있어요', p: '시작일이 끝일보다 늦습니다. 영수증의 실제 진료일로 다시 넣어 주세요.' });
     }
     if (!d.visits.length) {
-      out.push({ lv: 'bad', t: '이번 영수증 내역이 비어 있어요', p: '진료일·내용·금액을 한 줄이라도 넣어야 소견서와 청구 사유가 만들어집니다.' });
+      if (FILES.receipt.length) {
+        out.push({ lv: 'warn', t: '영수증 파일 ' + FILES.receipt.length + '건이 첨부되어 있어요', p: '파일만으로도 청구는 가능하지만, 진료일·내용·금액을 한 줄이라도 넣으면 청구 합계와 소견서 문장이 자동으로 맞춰집니다.' });
+      } else {
+        out.push({ lv: 'bad', t: '이번 영수증 내역이 비어 있어요', p: '진료일·내용·금액을 한 줄이라도 넣어야 소견서와 청구 사유가 만들어집니다.' });
+      }
     } else if (!d.total) {
-      out.push({ lv: 'warn', t: '금액이 0원이에요', p: '영수증 금액을 넣으면 청구 합계와 문안이 더 정확해집니다.' });
+      out.push({ lv: 'warn', t: '금액이 0원이에요', p: FILES.receipt.length
+        ? '영수증 사진 ' + FILES.receipt.length + '건이 첨부되어 있습니다. 금액을 넣으면 청구 합계와 문안이 더 정확해집니다.'
+        : '영수증 금액을 넣으면 청구 합계와 문안이 더 정확해집니다.' });
     }
 
     /* 기왕증 */
@@ -709,12 +953,14 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
     if (d.joinDate && d.priorDate && d.priorDate >= d.joinDate) ok.push('가입일 이후 첫 진단 — 기왕증 아님');
     if (d.priorDate) ok.push('처음 진단일 기록됨');
     if (d.exams.length) ok.push('검사 ' + d.exams.length + '종 선택됨');
+    if (FILES.prior.length) ok.push('이전 진단서 파일 ' + FILES.prior.length + '건 첨부');
+    if (FILES.receipt.length) ok.push('영수증 파일 ' + FILES.receipt.length + '건 첨부');
     return { bad: out.filter(function (x) { return x.lv === 'bad'; }), warn: out.filter(function (x) { return x.lv === 'warn'; }), ok: ok };
   }
 
   function paintWarnings(d) {
     var w = warnings(d);
-    var empty = !d.pet && !d.guardian && !d.visits.length && !d.priorDx && !d.priorHistory;
+    var empty = !d.pet && !d.guardian && !d.visits.length && !d.priorDx && !d.dxMain && !d.priorHistory && !FILES.prior.length && !FILES.receipt.length;
     if (empty) {
       $('#wSum').innerHTML = '<span class="pill2">아직 입력 전</span>';
       $('#wList').innerHTML = '<div class="witem ok"><span class="ic">👋</span><span><b>기록을 넣으면 여기에 경고가 바로 뜹니다</b><p>위 ⚡ 빠른 시작에서 예시(누아)를 눌러 보시면 구조가 한 번에 보입니다. 실제 환자는 ① 입력부터 채워 주세요.</p></span></div>';
@@ -738,15 +984,66 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
   }
 
   /* 서류 체크리스트 — 이번 청구에 해당되는 서류만 계산 */
+  function insurerGuide(d) {
+    var g = INSURER_GUIDE[d.insurer] || null;
+    if (g) return g;
+    if (d.insurer === '기타 직접입력') return INSURER_GENERIC;
+    return null;
+  }
+  function insurerExtraDocs(d) {
+    var g = insurerGuide(d);
+    var out = [];
+    if (!g) return out;
+    g.need.forEach(function (k) {
+      DOCS.forEach(function (y) { if (y.k === k && out.indexOf(y.label) < 0) out.push(y.label); });
+    });
+    return out;
+  }
   function docNeed(d) {
-    return {
+    var need = {
       detail: true, receipt: true, opinion: true, policy: true,
       result: d.exams.length > 0,
       surgery: d.hasSurgery,
+      surgCert: d.hasSurgery || d.types.indexOf('adm') >= 0,
       patho: d.exams.indexOf('histo') >= 0,
       adm: d.types.indexOf('adm') >= 0,
-      prior: !!(d.priorDate || d.priorDx)
+      prior: !!(d.priorDate || d.priorDx || d.dxMain || FILES.prior.length),
+      medCert: false, reg: false, petPhoto: false
     };
+    var g = insurerGuide(d);
+    if (g) g.need.forEach(function (k) { need[k] = true; });
+    /* 고액 청구는 보험사가 진단서를 함께 요구하는 경우가 많음 */
+    if (d.total >= 1000000) need.medCert = true;
+    return need;
+  }
+  function paintInsurerGuide(d) {
+    var box = document.getElementById('insurerGuide');
+    if (!box) return;
+    var g = insurerGuide(d);
+    var need = docNeed(d);
+    var html = '';
+    if (!g) {
+      html = '<b>보험사를 고르면 그 보험사 기준 서류를 보여 드립니다</b>' +
+        '<p>위 청구 기본 정보의 <b>보험사</b>를 고르면, 그 보험사가 주로 요청하는 서류를 아래 체크리스트에 자동으로 채웁니다.</p>';
+    } else {
+      var base = [], extra = [], surg = [];
+      DOCS.forEach(function (x) {
+        if (!need[x.k]) return;
+        if (x.k === 'reg' || x.k === 'petPhoto' || x.k === 'medCert') extra.push(x.label);
+        else if (x.k === 'surgCert' || x.k === 'adm') surg.push(x.label);
+        else base.push(x.label);
+      });
+      html = '<b>선택 보험사(' + esc(g.label || d.insurerName || '기타') + ') 기준 안내</b>' +
+        '<ul class="ins-ul">' +
+        '<li><span>기본</span>' + esc(base.join(' · ')) + '</li>' +
+        (extra.length ? '<li><span>보험사 추가</span>' + esc(extra.join(' · ')) + '</li>' : '') +
+        (surg.length ? '<li><span>수술·입원 시</span>' + esc(surg.join(' · ')) + '</li>' : '') +
+        '</ul>' +
+        '<p>' + esc(g.extra || '') + '</p>';
+    }
+    html += '<p class="mini-note">보험사 대표 기준입니다. 상품·가입 시기에 따라 다를 수 있으니 <b>최종 제출 전 해당 보험사 앱 청구 화면을 한 번 더 확인</b>하세요.</p>';
+    box.innerHTML = html;
+    box.hidden = false;
   }
   function neededDocs(d) {
     var need = docNeed(d);
@@ -754,11 +1051,20 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
   }
   function paintDocs(d) {
     var need = docNeed(d);
+    paintInsurerGuide(d);
     qa('#docs .check').forEach(function (el) {
       var k = el.getAttribute('data-doc');
       var on = !!need[k];
       el.style.display = on ? '' : 'none';
       el.setAttribute('data-need', on ? '1' : '0');
+    });
+    /* 첨부 파일 수 참고 표시 */
+    qa('#docs .check').forEach(function (el) {
+      var k = el.getAttribute('data-doc');
+      var n = (k === 'prior') ? FILES.prior.length : ((k === 'receipt' || k === 'detail') ? FILES.receipt.length : 0);
+      var h = el.querySelector('.dh');
+      if (!h) { h = document.createElement('em'); h.className = 'dh'; el.appendChild(h); }
+      h.textContent = n ? ('파일 ' + n + '건 첨부') : '';
     });
     var total = 0, done = 0;
     qa('#docs .check').forEach(function (el) {
@@ -871,7 +1177,7 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
     }
 
     return {
-      d: d, info: info, paras: paras, dx: d.priorDx || '[진단명 확인 필요]',
+      d: d, info: info, paras: paras, dx: d.dxMain || d.priorDx || '[진단명 확인 필요]',
       confirm: '위와 같이 진료하였음을 확인합니다.',
       note: '본 소견서는 보험금 청구를 위한 참고 자료이며, 보험금 지급 여부와 범위는 가입하신 상품의 약관과 보험사 심사에 따라 결정됩니다.'
     };
@@ -948,10 +1254,15 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
   function kakaoText() {
     var d = read();
     var checks = neededDocs(d);
+    var ig = insurerGuide(d);
+    var extraDocs = insurerExtraDocs(d);
     var head = '[보험 청구 서류 안내]\n\n';
     head += (d.guardian ? d.guardian + ' 보호자님, ' : '') + (d.pet || '아이') + ' 보험 청구 준비물입니다.\n\n';
 
     var body = '';
+    if (extraDocs.length) {
+      body += '[' + (ig.label || d.insurerName || '보험사') + ' 기준 추가 확인] ' + extraDocs.join(' · ') + '\n\n';
+    }
     body += '① 진료 소견서 — 병원에서 발급 (진단명·검사 사유·처방 목적 포함)\n';
     body += '② 진료비 세부내역서\n③ 진료비 영수증\n';
     if (d.exams.length) {
@@ -1012,6 +1323,10 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
     var L = [];
     L.push('너는 한국 동물병원의 보험청구용 「진료 소견서」를 작성하는 수의사 보조다. 아래 자료만 근거로, 보험사 심사자가 읽어도 사실관계가 분명한 소견서를 작성해라.');
     L.push('');
+    if (FILES.prior.length || FILES.receipt.length) {
+      L.push('[첨부 참고: 이전 진단서 ' + FILES.prior.length + '건, 영수증/세부내역서 ' + FILES.receipt.length + '건 — 채팅창에 이 파일들을 함께 올려서 판독해 주세요]');
+      L.push('');
+    }
     L.push('[기본 정보]');
     L.push('- 병원: ' + d.hospital);
     L.push('- 담당 수의사: ' + d.vet);
@@ -1020,6 +1335,9 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
     if (d.insurerName) L.push('- 보험사·상품: ' + d.insurerName + (d.product ? ' (' + d.product + ')' : ''));
     if (d.joinDate) L.push('- 가입일: ' + koDate(d.joinDate) + (d.waiting ? ' / 대기(면책)기간 ' + d.waiting + '일' : ''));
     L.push('- 청구 유형: ' + typeLabels(d.types).join(' · '));
+    L.push('- 진단명(소견서 기재): ' + (d.dxMain || d.priorDx || '[확인 필요]'));
+    var igP = insurerGuide(d);
+    if (igP) L.push('- 보험사 기준 추가 확인 서류: ' + igP.short);
     L.push('');
     L.push('[이전 진단서 · 기존 병력]');
     L.push('- 최초 진단일: ' + (koDate(d.priorDate) || '[확인 필요]'));
@@ -1066,7 +1384,8 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
   function refresh(kakaoForce) {
     var d = read();
     $('#hospitalView').value = d.hospital;
-    $('#sumLine').textContent = '이번 청구 합계: ' + G.money(d.total) + '원 · 영수증 ' + d.visits.length + '건';
+    $('#sumLine').textContent = '이번 청구 합계: ' + G.money(d.total) + '원 · 영수증 ' + d.visits.length + '건' +
+      (FILES.receipt.length ? ' · 파일 ' + FILES.receipt.length + '건 첨부' : '');
 
     /* 칩 상태 */
     qa('#examChips .chipc').forEach(function (b) {
@@ -1124,7 +1443,7 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
 
   function fillForm(d) {
     ['guardian', 'pet', 'species', 'birth', 'vfrom', 'vto', 'doctor', 'insurer', 'insurerEtc',
-     'product', 'joinDate', 'waiting', 'admDays', 'priorDate', 'priorDocDate', 'priorDx',
+     'product', 'joinDate', 'waiting', 'admDays', 'priorDate', 'priorDocDate', 'priorDx', 'dxMain',
      'priorHistory', 'rx', 'tx', 'memo', 'docBody'].forEach(function (k) {
       var el = document.getElementById(k);
       if (el) el.value = d[k] != null ? d[k] : '';
@@ -1161,6 +1480,7 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
       defense: { prevent: true, link: true, plan: true, chart: true }
     });
     qa('#docs .check input').forEach(function (x) { x.checked = false; });
+    clearFiles();
     kakaoEdited = false; claimEdited = false;
     refresh(true);
   }
@@ -1201,6 +1521,10 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
     }).join('');
     $('#dxChips').innerHTML = DX_PRESETS.map(function (t) {
       return '<button class="chipc" type="button" data-dx="' + esc(t) + '">' + esc(t) + '</button>';
+    }).join('');
+    var dmc = $('#dxMainChips');
+    if (dmc) dmc.innerHTML = DX_PRESETS.map(function (t) {
+      return '<button class="chipc" type="button" data-dx2="' + esc(t) + '">' + esc(t) + '</button>';
     }).join('');
     $('#docs').innerHTML = DOCS.map(function (x) {
       return '<label class="check" data-doc="' + x.k + '"><input type="checkbox"><span>' + esc(x.label) + '</span></label>';
@@ -1263,7 +1587,17 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
     $('#dxChips').addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('button[data-dx]') : null;
       if (!b) return;
-      appendTo($('#priorDx'), b.getAttribute('data-dx'));
+      var v = b.getAttribute('data-dx');
+      appendTo($('#priorDx'), v);
+      /* 소견서 진단명 칸이 비어 있으면 같이 채워 둠 */
+      if ($('#dxMain') && !$('#dxMain').value.trim()) $('#dxMain').value = v;
+      refresh();
+    });
+    var dmHost = $('#dxMainChips');
+    if (dmHost) dmHost.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-dx2]') : null;
+      if (!b) return;
+      appendTo($('#dxMain'), b.getAttribute('data-dx2'));
       refresh();
     });
 
@@ -1286,12 +1620,58 @@ textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-
     $('#visits').addEventListener('input', function () { refresh(); });
     $('#visits').addEventListener('change', function () { refresh(); });
 
+    /* 파일 첨부 (드래그·선택) */
+    function bindAttach(kind, zoneId, dropId, inputId, pickId, listId) {
+      var zone = document.getElementById(zoneId);
+      var drop = document.getElementById(dropId);
+      var input = document.getElementById(inputId);
+      var pick = document.getElementById(pickId);
+      var list = document.getElementById(listId);
+      if (!zone || !drop || !input) return;
+      function openPicker() { input.click(); }
+      drop.addEventListener('click', openPicker);
+      drop.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); openPicker(); }
+      });
+      if (pick) pick.addEventListener('click', openPicker);
+      input.addEventListener('change', function () {
+        addFiles(kind, input.files);
+        input.value = '';
+      });
+      drop.addEventListener('dragenter', function (e) { e.preventDefault(); drop.classList.add('over'); });
+      drop.addEventListener('dragover', function (e) { e.preventDefault(); drop.classList.add('over'); });
+      drop.addEventListener('dragleave', function () { drop.classList.remove('over'); });
+      zone.addEventListener('dragover', function (e) { e.preventDefault(); });
+      zone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        drop.classList.remove('over');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) addFiles(kind, e.dataTransfer.files);
+      });
+      if (list) list.addEventListener('click', function (e) {
+        var del = e.target.closest ? e.target.closest('[data-del]') : null;
+        if (del) { e.stopPropagation(); removeFile(kind, del.getAttribute('data-del')); return; }
+        var t = e.target.closest ? e.target.closest('[data-file]') : null;
+        if (t) openFile(kind, t.getAttribute('data-file'));
+      });
+    }
+    bindAttach('prior', 'att-prior', 'dropPrior', 'filePrior', 'pickPrior', 'listPrior');
+    bindAttach('receipt', 'att-receipt', 'dropReceipt', 'fileReceipt', 'pickReceipt', 'listReceipt');
+
+    /* 첨부 확대 모달 닫기 */
+    var mo = document.getElementById('attModal');
+    if (mo) {
+      mo.addEventListener('click', function (e) {
+        if (e.target === mo || e.target.id === 'attModalX') closeModal();
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mo.hidden) closeModal(); });
+    }
+
     /* 보험사 기타 */
     $('#insurer').addEventListener('change', function () { toggleInsurerEtc(); refresh(); });
 
     /* 입력 → 갱신 */
     var ids = ['guardian', 'pet', 'species', 'birth', 'vfrom', 'vto', 'doctor', 'product', 'joinDate',
-      'waiting', 'admDays', 'priorDate', 'priorDocDate', 'priorDx', 'priorHistory', 'rx', 'tx', 'memo', 'insurerEtc'];
+      'waiting', 'admDays', 'priorDate', 'priorDocDate', 'priorDx', 'dxMain', 'priorHistory', 'rx', 'tx', 'memo', 'insurerEtc'];
     ids.forEach(function (id) {
       var el = document.getElementById(id);
       if (!el) return;
