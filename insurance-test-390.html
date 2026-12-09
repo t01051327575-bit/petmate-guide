@@ -7,7 +7,8 @@
 </head><body>
 <script>
   var q = new URLSearchParams(location.search);
-  var src = 'insurance.html?hospital=%EC%9E%A5%EC%9E%AC%EC%98%81%EC%99%B8%EA%B3%BC%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90&vet=%EC%9E%A5%EC%9E%AC%EC%98%81';
+  var v = q.get('v') ? '&v=' + encodeURIComponent(q.get('v')) : '';
+  var src = 'insurance.html?hospital=%EC%9E%A5%EC%9E%AC%EC%98%81%EC%99%B8%EA%B3%BC%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90&vet=%EC%9E%A5%EC%9E%AC%EC%98%81' + v;
   document.write('<iframe class="frame" src="' + src + '"></iframe>');
 </script>
 </body></html>
