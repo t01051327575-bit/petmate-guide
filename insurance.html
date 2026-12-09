@@ -786,6 +786,11 @@ input.datebad{border-color:var(--danger)!important;background:#fff8f7}
     el.setAttribute('autocomplete', 'off');
     el.setAttribute('maxlength', '10');
     el.setAttribute('placeholder', 'YYYY-MM-DD');
+    /* 저장해 둔 값이 2026.10.27·20261027 같은 모양이면 한 번 다듬어 둔다 */
+    if (el.value && !isIsoDate(el.value)) {
+      var norm = formatTyped(el.value);
+      if (isIsoDate(norm)) el.value = norm;
+    }
 
     var wrap = document.createElement('div');
     wrap.className = 'datewrap';
