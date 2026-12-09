@@ -55,10 +55,11 @@
 
 /* 드라이브 연결 */
 .drivebox{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
-.drive-row{display:grid;grid-template-columns:1fr auto;gap:6px}
+.drive-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px}
 .drive-row .btn{padding:9px 12px;font-size:12.5px}
-.drive-row .find{grid-column:1 / -1}
-.drive-row input{width:100%;min-width:0}
+.drive-row .find{grid-column:1;grid-row:1}
+.drive-row input{grid-column:2;grid-row:1;width:100%;min-width:0}
+.drive-row .addbtn{grid-column:3;grid-row:1}
 
 /* 첨부 확대·드라이브 미리보기 */
 .modal{position:fixed;inset:0;z-index:10050;background:rgba(8,20,26,.9);display:flex;align-items:center;justify-content:center;padding:14px}
@@ -74,6 +75,10 @@
 textarea.prompt{min-height:320px;font-size:12.5px;line-height:1.62;letter-spacing:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 @media (max-width:560px){
   textarea.prompt{min-height:280px;font-size:12px}
+  .drive-row{grid-template-columns:1fr auto}
+  .drive-row .find{grid-column:1 / -1;grid-row:1}
+  .drive-row input{grid-column:1;grid-row:2}
+  .drive-row .addbtn{grid-column:2;grid-row:2}
 }
 </style>
 </head>
@@ -147,7 +152,7 @@ textarea.prompt{min-height:320px;font-size:12.5px;line-height:1.62;letter-spacin
         <div class="drive-row">
           <button class="btn ghost find" type="button" id="driveFind">🔎 드라이브에서 찾기 (아이 이름으로 검색)</button>
           <input id="driveLink" type="text" inputmode="url" autocomplete="off" placeholder="드라이브 파일 링크">
-          <button class="btn" type="button" id="driveAdd">연결</button>
+          <button class="btn addbtn" type="button" id="driveAdd">연결</button>
         </div>
         <p class="mini-note">아이 이름·보호자 이름으로 구글 드라이브를 검색해(<b>예: 240324_알러지검사결과파일_정은혜님 정하늘.pdf</b>) <b>병원 계정으로 로그인된 브라우저</b>에서 바로 엽니다. 이 페이지에는 환자 이름·파일 주소를 <b>저장하지 않습니다</b> — 링크는 지금 화면에서만 쓰이고 서버로 가지 않습니다.</p>
       </div>
