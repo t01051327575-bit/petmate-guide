@@ -38,6 +38,8 @@ var G = (function () {
   var DEFAULTS = {
     hospital: '굿모닝펫동물병원',
     slogan: 'since 2003 · 평생 주치의',
+    /* 슬로건을 직접 넣은 병원 이름 — 굿모닝펫 기본 슬로건은 그 병원에만 남긴다 */
+    sloganOwn: '',
     theme: 'sky',
     tone: 'normal',
     kakao: '',
@@ -135,6 +137,18 @@ var G = (function () {
     } catch (e) {}
     return out;
   }
+  function isGoodMorning(name) {
+    var n = String(name == null ? '' : name).replace(/\s+/g, '');
+    return !n || n === DEFAULTS.hospital;
+  }
+  /* 슬로건은 굿모닝펫의 기본값이다 — 병원명이 굿모닝펫이 아니면 세팅 칸을 비워 두고
+     예시(placeholder)만 보여준다. 그 병원이 직접 넣어 저장했거나(sloganOwn)
+     주소(?slogan=)로 받은 값은 그대로 둔다. */
+  function stripDefaultSlogan(s) {
+    if (!s) return s;
+    if (!isGoodMorning(s.hospital) && s.slogan === DEFAULTS.slogan && s.sloganOwn !== s.hospital) s.slogan = '';
+    return s;
+  }
   function settings() {
     var s = load();
     var p = readParams();
@@ -144,14 +158,13 @@ var G = (function () {
       s[k] = p[k];
       hasParam = true;
     }
+    /* 주소로 받은 슬로건은 그 병원이 정한 값으로 본다 */
+    if (p.slogan) s.sloganOwn = s.hospital;
+    stripDefaultSlogan(s);
     /* 주소로 들어온 값은 이 기기에도 저장한다.
        그래야 ?hospital=로 들어온 다른 병원이 하위 페이지(prev/next·벌집)로
        이동해도 그대로 이어지고, 새로고침해도 유지된다. */
-    if (hasParam) {
-      var merged = load();
-      for (var q2 in p) { if (Object.prototype.hasOwnProperty.call(p, q2)) merged[q2] = p[q2]; }
-      save(merged);
-    }
+    if (hasParam) save(s);
     if (!/^(sky|mint|pink|navy|cream)$/.test(s.theme)) s.theme = 'sky';
     if (!/^(soft|normal|strong)$/.test(s.tone)) s.tone = 'normal';
     return s;
@@ -213,6 +226,14 @@ var G = (function () {
       if (!Object.prototype.hasOwnProperty.call(next, k)) continue;
       if (next[k] == null) continue;
       cur[k] = next[k];
+    }
+    /* 슬로건을 직접 넣었으면 그 병원 것으로 표시한다(비우면 표시도 지운다).
+       병원명을 굿모닝펫이 아닌 이름으로 바꿔 저장할 때는 굿모닝펫 기본 슬로건을 물려주지 않는다. */
+    if (Object.prototype.hasOwnProperty.call(next, 'slogan')) {
+      var sg = String(next.slogan == null ? '' : next.slogan).trim();
+      if (!isGoodMorning(cur.hospital) && sg === DEFAULTS.slogan && cur.sloganOwn !== cur.hospital) sg = '';
+      cur.slogan = sg;
+      cur.sloganOwn = sg ? cur.hospital : '';
     }
     save(cur);
     syncUrl(cur);
