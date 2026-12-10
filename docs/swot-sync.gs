@@ -73,7 +73,7 @@ function join_(arr) {
   if (!arr) return '';
   if (typeof arr === 'string') return s_(arr);
   if (Array.isArray(arr)) {
-    return arr.map(function (x) { return s_(x, 200); }).filter(String).join(' / ');
+    return arr.map(function (x) { return s_(x, 200); }).filter(String).join(' | ');
   }
   return s_(arr);
 }

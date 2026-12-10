@@ -129,6 +129,22 @@
   .morebtn { width: 100%; margin-top: 8px; font-size: 13px; font-weight: 800; color: var(--brand-d);
     background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
   .empty { font-size: 13px; color: var(--muted); line-height: 1.6; padding: 4px 2px; }
+  /* 이전 검사결과 PDF */
+  .pdflist { margin-top: 11px; display: flex; flex-direction: column; gap: 7px; }
+  .pdfrow { display: flex; align-items: center; gap: 8px; padding: 11px 12px; border: 1px solid var(--line);
+    border-radius: 13px; background: #fff; text-decoration: none; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+  .pdfrow:active { background: var(--soft); border-color: var(--brand); }
+  .pdfrow .pd { flex: 0 0 76px; font-size: 12.5px; font-weight: 900; color: var(--brand-d); letter-spacing: -.01em;
+    font-variant-numeric: tabular-nums; line-height: 1.25; }
+  .pdfrow .pd .rg { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .pdfrow .px { flex: 1 1 auto; font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; overflow: hidden;
+    text-overflow: ellipsis; white-space: nowrap; }
+  .pdfrow .sz { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .pdfrow .go { flex: 0 0 auto; font-size: 12.5px; font-weight: 900; color: var(--brand-d); background: var(--soft);
+    border: 1px solid var(--badge-line); border-radius: 9px; padding: 6px 10px; }
+  .pdfmore { width: 100%; margin-top: 8px; font-size: 13px; font-weight: 800; color: var(--brand-d);
+    background: var(--bg); border: 1px dashed var(--badge-line); border-radius: 12px; padding: 10px; }
+  .pdfnote { margin-top: 9px; font-size: 12px; color: var(--muted); line-height: 1.55; word-break: keep-all; }
   .sendbar { position: sticky; bottom: 0; z-index: 5; margin: 14px -16px -20px; padding: 11px 16px calc(11px + env(safe-area-inset-bottom));
     background: linear-gradient(180deg, rgba(246,251,253,0), #f6fbfd 38%); }
   .sendbar .btn { min-height: 54px; font-size: 16px; }
@@ -316,7 +332,7 @@
   try { G.prefill(); } catch (e) {}
 })();
 </script>
-<script src="assets/ghn-pet.js?v=20261210p"></script>
+<script src="assets/ghn-pet.js?v=20261210q"></script>
 <script src="assets/g-practice.js?v=20261128c"></script>
 <script src="assets/pwa.js?v=20261128a"></script>
 <script src="assets/g-counter.js?v=20261208c" data-page="ghn"></script>

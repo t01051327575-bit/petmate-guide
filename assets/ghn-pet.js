@@ -29,6 +29,10 @@
     s = String(s || '');
     return s.length >= 10 ? s.slice(0, 4) + '. ' + s.slice(5, 7) + '. ' + s.slice(8, 10) : s;
   }
+  function yd(s) {                        /* 2026-11-03 → 26.11.03 */
+    s = String(s || '');
+    return s.length >= 10 ? s.slice(2, 4) + '.' + s.slice(5, 7) + '.' + s.slice(8, 10) : s;
+  }
   function wd(s) {
     try {
       var d = new Date(String(s) + 'T00:00:00');
@@ -493,6 +497,41 @@
     if (due.length) inner += '<div class="duerow">' + due.join('') + '</div>';
     d4.innerHTML = h4 + inner;
     body.appendChild(d4);
+
+    /* ---------- 이전 검사결과 PDF (파일명에서 아이·보호자 일치한 것만) ---------- */
+    if (rec.pdf && rec.pdf.length) {
+      var dP = el('div', 'qcard anchor');
+      dP.id = 'pdf';
+      dP.innerHTML = '<div class="qh"><span class="qn">📄</span><h2>이전 검사결과 PDF</h2></div>' +
+        '<div class="qsub">병원에서 보내드린 결과지 그대로입니다 · 최신순 ' + rec.pdf.length + '건</div>';
+      var plist = el('div', 'pdflist');
+      rec.pdf.forEach(function (x, i) {
+        var a = el('a', 'pdfrow' + (i >= 5 ? ' hid' : ''));
+        a.href = 'https://drive.google.com/file/d/' + encodeURIComponent(x.i) + '/view';
+        a.target = '_blank'; a.rel = 'noopener noreferrer';
+        if (i >= 5) a.hidden = true;
+        var range = (x.d0 && x.d0 !== x.d) ? '<span class="rg">' + yd(x.d0) + '~</span>' : '';
+        var sz = '';
+        if (x.sz) sz = x.sz >= 1 ? x.sz + 'MB' : Math.round(x.sz * 1024) + 'KB';
+        a.innerHTML = '<span class="pd">' + yd(x.d) + range + '</span>' +
+          '<span class="px">' + esc(x.x || x.t || '검사') + '</span>' +
+          (sz ? '<span class="sz">' + sz + '</span>' : '') +
+          '<span class="go">열기</span>';
+        plist.appendChild(a);
+      });
+      dP.appendChild(plist);
+      if (rec.pdf.length > 5) {
+        var pm = el('button', 'pdfmore', '결과지 더 보기 (' + rec.pdf.length + '건)');
+        pm.type = 'button';
+        pm.addEventListener('click', function () {
+          [].forEach.call(dP.querySelectorAll('.pdfrow.hid'), function (r) { r.hidden = false; });
+          pm.remove();
+        });
+        dP.appendChild(pm);
+      }
+      dP.appendChild(el('div', 'pdfnote', '결과지가 열리지 않으면 카톡 goodpet으로 알려주세요 — 바로 보내드리겠습니다.'));
+      body.appendChild(dP);
+    }
 
     /* ---------- 구매내역 ---------- */
     var d5 = el('div', 'qcard anchor');
