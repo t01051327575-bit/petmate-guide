@@ -133,6 +133,7 @@
   .pdflist { margin-top: 11px; display: flex; flex-direction: column; gap: 7px; }
   .pdfrow { display: flex; align-items: center; gap: 8px; padding: 11px 12px; border: 1px solid var(--line);
     border-radius: 13px; background: #fff; text-decoration: none; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+  .pdfrow[hidden] { display: none; }
   .pdfrow:active { background: var(--soft); border-color: var(--brand); }
   .pdfrow .pd { flex: 0 0 76px; font-size: 12.5px; font-weight: 900; color: var(--brand-d); letter-spacing: -.01em;
     font-variant-numeric: tabular-nums; line-height: 1.25; }
@@ -332,7 +333,7 @@
   try { G.prefill(); } catch (e) {}
 })();
 </script>
-<script src="assets/ghn-pet.js?v=20261210q"></script>
+<script src="assets/ghn-pet.js?v=20261210r"></script>
 <script src="assets/g-practice.js?v=20261128c"></script>
 <script src="assets/pwa.js?v=20261128a"></script>
 <script src="assets/g-counter.js?v=20261208c" data-page="ghn"></script>
