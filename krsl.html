@@ -111,60 +111,64 @@ ul.ck .star{color:#c0392b;font-weight:900}
 /* ---------- 인쇄 : A4 세로 1장 ---------- */
 @page{size:A4 portrait;margin:8mm 9mm}
 @media print{
-  #g-top,#g-footer,.webnav,.philo,.toolbar,.progressbar,.noprint,.shots figcaption,.shot1 figcaption{display:none!important}
+  #g-top,#g-footer,.webnav,.philo,.toolbar,.progressbar,.noprint,.shots figcaption,.shot1 figcaption,.page-hero .marks{display:none!important}
   html,body{background:#fff!important}
-  body{font-size:8.1pt;line-height:1.4;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .wrap{max-width:none;padding:0;margin:0}
-  .page-hero{border:0!important;background:#fff!important;padding:0 0 1.5mm!important;text-align:left;border-radius:0}
-  .page-hero .code-chip,.page-hero .eng-chip{font-size:7.4pt;padding:1px 5px}
-  .page-hero h1{font-size:14pt;margin:.8mm 0}
-  .page-hero p{font-size:8pt;max-width:none;text-align:left;margin:0}
-  .page-hero .marks{display:none}
-  .login-card{margin:1.5mm 0 0;padding:1.6mm 2.4mm;border-radius:5px;break-inside:avoid}
-  .login-card .url{font-size:11pt;margin:.5mm 0 0}
-  .login-card dl{grid-template-columns:auto 1fr auto 1fr;font-size:7.6pt;margin-top:1mm;gap:0 4mm}
-  .kpis{grid-template-columns:repeat(4,1fr);gap:1.5mm;margin-top:1.6mm}
-  .kpi{padding:1.2mm 1.8mm;border-radius:4px;border-left-width:2.4px}
-  .kpi b{font-size:8pt}
-  .kpi span{font-size:6.9pt}
-  .card{padding:1.4mm 2mm;margin:0!important;border:0!important;box-shadow:none!important;border-radius:0;border-top:1px solid #ccd6e0!important;break-inside:avoid}
+  body{font-size:7.6pt;line-height:1.33;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:none;width:auto;padding:0;margin:0}
+  .page-hero{margin:0!important;padding:0 0 1.2mm!important;border-radius:0!important;background:#fff!important;text-align:left;overflow:visible}
+  .page-hero::after,.page-hero::before{display:none}
+  .hero-top{justify-content:flex-start;gap:1.6mm}
+  .code-chip,.eng-chip{font-size:7pt;padding:1px 4px;border-radius:2px}
+  .page-hero h1{font-size:13.4pt;margin:.5mm 0 .3mm;line-height:1.18}
+  .page-hero p{font-size:7.6pt;max-width:none;margin:0;text-align:left}
+  .login-card{margin:1mm 0 0;padding:1.1mm 2mm;border-radius:3px;break-inside:avoid}
+  .login-card .lc-top b{font-size:7.8pt}
+  .login-card .lc-top .pill{font-size:6.4pt;padding:0 4px}
+  .login-card .url{font-size:10pt;margin:.3mm 0 0}
+  .login-card dl{grid-template-columns:auto 1fr auto 1fr;font-size:7.2pt;margin-top:.6mm;gap:0 3mm}
+  .login-card .note{font-size:6.8pt;margin-top:.6mm}
+  .kpis{grid-template-columns:repeat(4,1fr);gap:1.2mm;margin-top:1.2mm}
+  .kpi{padding:.9mm 1.4mm;border-radius:3px;border-left-width:2px}
+  .kpi b{font-size:7.6pt}
+  .kpi span{font-size:6.4pt;margin-top:0}
+  .card{padding:.9mm 1.6mm;margin:0!important;border:0!important;box-shadow:none!important;border-radius:0;border-top:.4pt solid #ccd6e0!important;break-inside:avoid}
   .card:first-of-type{border-top:0!important}
-  .sec-head{margin-bottom:.6mm;gap:4px}
-  .sec-head .num{width:auto;min-width:0;height:auto;background:none;color:#17325e;font-size:10pt;font-weight:900;padding:0}
-  .sec-head h2{font-size:10.5pt;line-height:1.25}
-  .sec-head small{font-size:7pt;display:inline;margin-left:2mm}
-  .card p,.card li{font-size:8pt}
-  ul.ck{margin:.4mm 0 0;column-count:2;column-gap:4mm}
+  .sec-head{margin-bottom:.3mm;gap:2.5px}
+  .sec-head .num{width:auto;min-width:0;height:auto;background:none;color:#17325e;font-size:9pt;font-weight:900;padding:0}
+  .sec-head h2{font-size:9.6pt;line-height:1.2}
+  .sec-head small{font-size:6.5pt;display:inline;margin-left:1.6mm;font-weight:700}
+  .card p,.card li{font-size:7.5pt}
+  ul.ck{margin:.2mm 0 0;column-count:2;column-gap:3.5mm}
   ul.ck li{margin:0;break-inside:avoid}
-  ul.ck label{padding:.35mm 0;font-size:7.9pt;line-height:1.34;gap:1.4mm}
-  ul.ck input{width:3mm;height:3mm;border-width:1px;border-radius:1px}
-  ul.ck input::after{width:2mm;height:1mm;border-width:0 0 1.4px 1.4px}
+  ul.ck label{padding:.15mm 0;font-size:7.4pt;line-height:1.3;gap:1.2mm;border-radius:0}
+  ul.ck input{width:2.6mm;height:2.6mm;border-width:.8px;border-radius:1px}
+  ul.ck input::after{width:1.6mm;height:.9mm;border-width:0 0 1.2px 1.2px}
   ul.ck input:checked + span{text-decoration:none;color:#333}
-  ul.ck .sub{font-size:7.2pt}
   .rowhead{display:none}
-  .shots{grid-template-columns:1fr 1fr 1.5fr;gap:1.5mm;margin-top:1mm}
-  .shots figure{border-radius:3px}
-  .shots img{height:19mm;width:100%;object-fit:cover;object-position:top left}
-  .shot1{margin-top:1mm;border-radius:3px}
-  .shot1 img{height:14mm;width:100%;object-fit:cover;object-position:top}
-  .readybox,.photobox,.addrbox,.rulebox,.band{margin-top:1.4mm;padding:1.4mm 2mm;border-radius:4px;break-inside:avoid}
-  .readybox .rt,.photobox .pt,.rulebox .rt{font-size:8.2pt}
-  .readybox ul{font-size:7.8pt;line-height:1.42;margin-top:.4mm}
-  .photobox .pd{font-size:7.6pt;line-height:1.4;margin-top:.4mm}
-  .photobox .p4{margin-top:.8mm}
-  .photobox .p4 span{font-size:6.8pt;padding:1px 4px;border-radius:2px}
-  .addrbox .at{font-size:7pt}
-  .addrbox p{font-size:8pt;line-height:1.4}
-  .addrbox .am{font-size:7pt}
-  .rulebox h3{font-size:10pt;margin:.6mm 0 .4mm}
-  .rulebox p{font-size:7.8pt;line-height:1.4}
-  .rulebox .keep{font-size:7.9pt;margin-top:.8mm}
-  .band{font-size:7.7pt;line-height:1.4}
-  .callout{font-size:7.8pt;padding:1.4mm 2mm;margin-top:1mm;border-radius:4px}
-  .foot{font-size:6.9pt;margin-top:1.6mm;padding-top:1mm;border-top:1px solid #ccd6e0}
-  .foot .sig{font-size:7.4pt}
+  .pr2{display:grid;grid-template-columns:.82fr 1.18fr;gap:1.4mm;align-items:start;margin-top:.9mm}
+  .pr2.pr4{grid-template-columns:1.2fr .8fr}
+  .readybox,.photobox,.addrbox,.rulebox,.band,.callout{margin-top:0;padding:1mm 1.6mm;border-radius:3px;break-inside:avoid}
+  .readybox .rt,.photobox .pt{font-size:7.2pt}
+  .readybox ul{font-size:7.1pt;line-height:1.32;margin-top:.2mm}
+  .photobox .pd{font-size:7pt;line-height:1.3;margin-top:.3mm}
+  .photobox .p4{margin-top:.5mm;gap:.8mm}
+  .photobox .p4 span{font-size:6.2pt;padding:0 3px;border-radius:2px}
+  .addrbox .at{font-size:6.5pt}
+  .addrbox p{font-size:7.4pt;line-height:1.32}
+  .addrbox .am{font-size:6.5pt;margin-top:.3mm}
+  .rulebox h3{font-size:9pt;margin:.3mm 0 .2mm}
+  .rulebox p{font-size:7.2pt;line-height:1.3}
+  .rulebox .keep{font-size:7.2pt;margin-top:.4mm}
+  .band{font-size:7.1pt;line-height:1.3;margin-top:1mm}
+  .callout{font-size:7.2pt;margin-top:.7mm}
+  .shots{grid-template-columns:1fr 1fr;gap:1.2mm;margin-top:.8mm}
+  .shots figure{border-radius:2px}
+  .shots img{height:15mm;width:100%;object-fit:cover;object-position:top left}
+  .shot1{margin-top:0;border-radius:2px}
+  .shot1 img{height:13mm;width:100%;object-fit:contain;object-position:left top}
+  .foot{font-size:6.4pt;margin-top:1mm;padding-top:.6mm;border-top:.4pt solid #ccd6e0}
+  .foot .sig{font-size:7pt}
   a{color:inherit!important;text-decoration:none!important}
-  .page-break{break-before:page}
 }
 </style>
 </head>
@@ -239,6 +243,7 @@ ul.ck .star{color:#c0392b;font-weight:900}
       <li><label><input type="checkbox" data-k="e8"><span>동물정보 불러오기로 저장된 아이를 먼저 조회</span></label></li>
     </ul>
 
+    <div class="pr2">
     <div class="readybox">
       <div class="rt">📋 보호자에게 미리 받아 둘 것</div>
       <ul>
@@ -257,6 +262,7 @@ ul.ck .star{color:#c0392b;font-weight:900}
       </div>
       <div class="p4"><span>① 정면 얼굴</span><span>② 옆모습</span><span>③ 마이크로칩 부위</span><span>④ 보호자와 함께</span></div>
     </div>
+    </div>
 
     <div class="shots">
       <figure><img src="assets/krsl/krsl-animal.png" alt="KRSL 동물 정보 입력 화면 — 품종·성별·모색·마이크로칩·채혈날짜" loading="lazy" decoding="async"><figcaption>동물 정보 (Animal’s Details)</figcaption></figure>
@@ -272,7 +278,8 @@ ul.ck .star{color:#c0392b;font-weight:900}
       <li><label><input type="checkbox" data-k="p2"><span><b>05 리스트 선택 → 결제수단 선택</b> (카드 또는 가상계좌)</span></label></li>
       <li><label><input type="checkbox" data-k="p3"><span><b>06 완료</b> → 마이페이지 &gt; 결제 &gt; <b>결제완료 리스트</b>에서 확인</span></label></li>
     </ul>
-    <div class="callout bad" style="margin-top:10px"><b>결제가 끝나야 의뢰서 출력이 열립니다.</b> 결제대기로 보내면 검사가 진행되지 않습니다.</div>
+    <div class="pr2">
+    <div class="callout bad" style="margin-top:0"><b>결제가 끝나야 의뢰서 출력이 열립니다.</b> 결제대기로 보내면 검사가 진행되지 않습니다.</div>
     <div class="readybox" style="background:#fff;border-color:#d8e2ee">
       <div class="rt">가상계좌로 결제했다면</div>
       <ul>
@@ -280,6 +287,7 @@ ul.ck .star{color:#c0392b;font-weight:900}
         <li>② <b>익일 23:59까지 입금</b> (늦으면 자동 취소)</li>
         <li>③ 현금영수증 발급 꼭 체크</li>
       </ul>
+    </div>
     </div>
   </section>
 
@@ -293,6 +301,7 @@ ul.ck .star{color:#c0392b;font-weight:900}
       <li><label><input type="checkbox" data-k="s4"><span>진행은 마이페이지 &gt; 검사내역 진행사항에서 확인 (화·금 검사 → 3일 뒤 결과 → 우편 목·월)</span></label></li>
     </ul>
 
+    <div class="pr2 pr4">
     <div class="addrbox">
       <div class="at">받는 곳 — 박스 겉면에 의뢰서 주소 라벨 부착</div>
       <p>15094 경기도 시흥시 경제로 17(정왕동) ㈜코미팜 중앙연구소 광견병 중화항체 담당자 앞</p>
@@ -303,6 +312,7 @@ ul.ck .star{color:#c0392b;font-weight:900}
       <img src="assets/krsl/krsl-form.png" alt="KRSL 의뢰서 출력 화면 — 접수번호·마이크로칩·동물이름은 가림" loading="lazy" decoding="async">
       <figcaption>KRSL 의뢰서 출력 화면 (개인정보 가림)</figcaption>
     </figure>
+    </div>
   </section>
 
   <!-- ⑤ 원내 규칙 -->
