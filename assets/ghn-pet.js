@@ -166,7 +166,10 @@
     });
     if (cur && cur.now) nowList = cur.now.concat(nowList);
     if (cur) {
-      return { crit: cur.crit, diet: cur.diet || [], sup: cur.sup || [], now: nowList };
+      var d0 = (cur.diet || []).slice(), s0 = (cur.sup || []).slice();
+      d0.forEach(function (d, i) { d.rank = i + 1; });
+      s0.forEach(function (x, i) { x.rank = i + 1; });
+      return { crit: cur.crit, diet: d0, sup: s0, now: nowList };
     }
     var tags = (window.G_PRODUCTS && G_PRODUCTS.detect) ? G_PRODUCTS.detect(rec.tagsrc || '', 3) : [];
     var diet = [], sup = [];
@@ -328,6 +331,7 @@
         var rank = kind === 'again' ? '<span class="rank again">지난 구매</span>'
           : (kind === 'sup' ? '<span class="rank">추천 ' + (it.rank || 1) + '</span>'
                             : '<span class="rank">' + (it.rank || 1) + '순위</span>');
+        var disp = String(it.n).replace(new RegExp('^' + form + '\\s*·\\s*'), '');
         var whyNum = numLine(it.n, plan.now);
         var whyBits = [];
         if (whyNum) whyBits.push(whyNum);
@@ -335,7 +339,7 @@
         var meta = '';
         if (kind === 'again') meta = md(it.d) + ' 구매' + (it.c && it.c > 1 ? ' · ' + it.c + '회' : '') + (it.q && it.q <= 30 ? ' · ' + it.q + '개' : '');
         btn.innerHTML = '<span class="bx">✓</span><span class="tx">' +
-          '<span class="nm">' + rank + '<span class="form">' + esc(form) + '</span>' + esc(it.n) + '</span>' +
+          '<span class="nm">' + rank + '<span class="form">' + esc(form) + '</span>' + esc(disp) + '</span>' +
           (whyBits.length ? '<span class="why">: ' + whyBits.join(' · ') + '</span>' : '') +
           (meta ? '<span class="meta">' + meta + '</span>' : '') + '</span>';
         btn.addEventListener('click', function () {
