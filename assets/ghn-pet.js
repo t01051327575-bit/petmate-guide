@@ -136,7 +136,7 @@
       var diff = Math.round((cur.f - r.f) * 10) / 10;
       var ratio = Math.round((cur.f / r.f) * 10) / 10;
       cmp = ' — 지금 급여 중인 ' + esc(cur.id) + '(' + cur.f + '%)보다 ' +
-        (ratio >= 2 ? '1/' + ratio + ' 수준' : diff + '%p 낮음');
+        (ratio >= 2 ? (ratio === 2 ? '절반' : '1/' + ratio + ' 수준') : diff + '%p 낮음');
     }
     return bits.join(' · ') + cmp;
   }
@@ -318,7 +318,7 @@
         var nn = numOf(x.n);
         return esc(String(x.n).slice(0, 30)) + (nn && nn.f != null ? ' <span class="nv">지방 ' + nn.f + '%</span>' : '');
       });
-      nf.innerHTML = '<b>지금 먹고 있는 것</b><br>' + nl.join(' · ');
+      nf.innerHTML = '<b style="display:block;margin-bottom:3px">지금 먹고 있는 것</b>' + nl.join(' · ');
       o2.appendChild(nf);
     }
 
