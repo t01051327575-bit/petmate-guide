@@ -427,6 +427,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   var $ = G.q, $$ = G.qa, esc = G.esc;
   var DAY = ['일', '월', '화', '수', '목', '금', '토'];
   var IMG = 'assets/meds/';
+  var IMGV = '?v=20261210e';   /* 제품 사진 교체 시 올려서 폰 캐시를 비웁니다 */
 
   /* ---------- 제품 사전 ---------- */
   var ITEMS = {
@@ -584,7 +585,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   function imgSrc(id) {
     if (S.photo === 'upload') return up[petKey()] || '';
     var it = ITEMS[id]; if (!it || !it.img) return '';
-    return IMG + it.img + '.webp';
+    return IMG + it.img + '.webp' + IMGV;
   }
 
   /* ---------- 그리기 ---------- */
