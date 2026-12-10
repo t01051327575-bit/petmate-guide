@@ -433,6 +433,7 @@ function show(n){
   const prev = document.getElementById("btn-prev");
   const next = document.getElementById("btn-next");
   const bar  = document.getElementById("bottom-bar");
+  document.getElementById("progress").style.display = (n<=4) ? "" : "none";
 
   if(n===1){ prev.classList.add("hidden"); next.textContent="다음"; next.className="btn btn-next"; bar.classList.remove("hidden"); }
   else if(n===2){ prev.classList.remove("hidden"); next.textContent="다음"; next.className="btn btn-next"; }
