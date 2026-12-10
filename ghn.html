@@ -94,7 +94,14 @@
   .opt .meta { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 4px; }
   .opt .nm .tag { display: inline-block; font-size: 11px; font-weight: 900; color: #8a6c2f; background: #fdf3dc;
     border: 1px solid #f0e0bd; border-radius: 6px; padding: 1px 6px; margin-right: 5px; vertical-align: 2px; }
-  /* 1·2·3순위 묶음 제목 (밥 → 장 관리 → 간식) */
+  /* 카테고리별 순위 제목 (밥 1·2·3 / 보조제 1·2 / 간식 1) */
+  .cat-lbl { display: flex; align-items: center; gap: 7px; margin: 17px 0 8px; padding: 7px 10px;
+    border-radius: 11px; background: var(--soft); border: 1px solid var(--badge-line);
+    font-size: 14px; font-weight: 900; color: var(--brand-d); letter-spacing: -.01em; line-height: 1.35; }
+  .cat-lbl .cico { flex: 0 0 auto; font-size: 15px; line-height: 1; }
+  .cat-lbl .ctx { word-break: keep-all; }
+  .cat-lbl + .opt { margin-top: 0; }
+  /* 1·2·3순위 묶음 제목 (옛 형식) */
   .step-lbl { display: flex; align-items: center; gap: 8px; margin: 15px 0 6px; font-size: 13.5px;
     font-weight: 900; color: var(--ink); letter-spacing: -.01em; line-height: 1.4; }
   .step-lbl .snum { flex: 0 0 auto; font-size: 11.5px; font-weight: 900; color: #fff; background: var(--brand);
@@ -255,7 +262,7 @@
 <script src="assets/g-common.js?v=20261210f"></script>
 <script src="assets/g-products.js?v=20261128b"></script>
 <script src="assets/ghn-nutri.js?v=20261210c"></script>
-<script src="assets/ghn-cur.js?v=20261210c"></script>
+<script src="assets/ghn-cur.js?v=20261210d"></script>
 <script>
 /* ============================ 직원 화면 ============================ */
 (function () {
@@ -309,7 +316,7 @@
   try { G.prefill(); } catch (e) {}
 })();
 </script>
-<script src="assets/ghn-pet.js?v=20261210o"></script>
+<script src="assets/ghn-pet.js?v=20261210p"></script>
 <script src="assets/g-practice.js?v=20261128c"></script>
 <script src="assets/pwa.js?v=20261128a"></script>
 <script src="assets/g-counter.js?v=20261208c" data-page="ghn"></script>

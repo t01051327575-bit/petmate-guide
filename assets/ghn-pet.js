@@ -177,7 +177,21 @@
     if (cur && cur.now) nowList = cur.now.concat(nowList);
     if (cur) {
       var nowNote = cur.nowNote || '';
-      /* 1·2·3순위 묶음(밥 → 장 관리 → 간식)이 적혀 있으면 그 순서 그대로 그립니다 */
+      /* 카테고리별 순위표(밥 1·2·3 / 보조제 1·2 / 간식 1)가 적혀 있으면 그대로 그립니다 */
+      if (cur.cats && cur.cats.length) {
+        var cats = [], cflat = [];
+        cur.cats.forEach(function (ct) {
+          var items = [];
+          (ct.items || []).forEach(function (x, i) {
+            var one = { n: x.n, why: x.why || '', form: x.form || '', tag: x.tag || '',
+              note: x.note || '', rank: x.rank || (i + 1) };
+            items.push(one); cflat.push(one);
+          });
+          cats.push({ icon: ct.icon || '', title: ct.title || '', items: items });
+        });
+        return { crit: cur.crit, diet: cflat, sup: [], now: nowList, cats: cats, nowNote: nowNote };
+      }
+      /* (옛 형식) 1·2·3순위 묶음이 적혀 있으면 그 순서 그대로 그립니다 */
       if (cur.steps && cur.steps.length) {
         var steps = [], flat = [];
         cur.steps.forEach(function (st) {
@@ -369,6 +383,7 @@
       btn.innerHTML = '<span class="bx">✓</span><span class="tx">' +
         '<span class="nm">' + rank + tag + '<span class="form">' + esc(form) + '</span>' + esc(disp) + '</span>' +
         (whyBits.length ? '<span class="why">: ' + whyBits.join(' · ') + '</span>' : '') +
+        (it.note ? '<span class="meta">' + esc(it.note) + '</span>' : '') +
         (meta ? '<span class="meta">' + meta + '</span>' : '') + '</span>';
       btn.addEventListener('click', function () {
         var on = btn.getAttribute('aria-pressed') === 'true';
@@ -389,7 +404,16 @@
       var cr = el('div', 'crit'); cr.innerHTML = '■ 식단 기준 · ' + plan.crit;
       o2.appendChild(cr);
     }
-    if (plan.steps && plan.steps.length) {
+    if (plan.cats && plan.cats.length) {
+      o2.appendChild(el('div', 'sec-lbl', '■ 이번 추천 순위 — 밥·보조제·간식 따로'));
+      plan.cats.forEach(function (ct) {
+        var cl = el('div', 'cat-lbl');
+        cl.innerHTML = (ct.icon ? '<span class="cico">' + esc(ct.icon) + '</span>' : '') +
+          '<span class="ctx">' + esc(ct.title) + '</span>';
+        o2.appendChild(cl);
+        ct.items.forEach(function (it) { o2.appendChild(makeOpt(it, 'rec')); });
+      });
+    } else if (plan.steps && plan.steps.length) {
       o2.appendChild(el('div', 'sec-lbl', '■ 이번 추천 1·2·3순위'));
       plan.steps.forEach(function (st) {
         var sl = el('div', 'step-lbl');
