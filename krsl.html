@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KRSL 광견병 항체검사 접수 | 굿모닝펫 A~Z 그물망 시리즈</title>
+<meta name="description" content="코미팜 KRSL 홈페이지에서 광견병 중화항체 검사를 접수하는 직원용 순서 — 로그인 → 접수 입력 01~03 → 결제 04~06 → 의뢰서 출력·포장·발송 → 원내 규칙. 1건 110,000원, 검사 화·금, 혈청 1mL 이상, 강아지는 채혈 시 개체 사진 4장.">
+<meta name="theme-color" content="#eaf6fb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="굿모닝펫">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="굿모닝펫동물병원">
+<meta property="og:title" content="KRSL · 광견병 항체검사 접수 | 굿모닝펫 A~Z 그물망 시리즈">
+<meta property="og:description" content="코미팜 KRSL 접수 5단계 — 로그인 · 접수 입력 · 결제 · 의뢰서 출력·발송 · 원내 규칙. 강아지는 채혈 시 개체 사진 4장.">
+<meta property="og:url" content="https://t01051327575-bit.github.io/petmate-guide/krsl.html">
+<meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KRSL · 광견병 항체검사 접수">
+<meta name="twitter:description" content="코미팜 KRSL 접수 5단계 — 로그인 · 접수 입력 · 결제 · 의뢰서 출력·발송 · 원내 규칙.">
+<meta name="twitter:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
+<link rel="stylesheet" href="assets/g-common.css?v=20261209d">
+<style>
+/* ---------- KRSL 전용 ---------- */
+.kr-navy{--kr-navy:#17325e;--kr-navy2:#254e8c;--kr-bluebg:#ecf3fd;--kr-line:#d8dfe9}
+.login-card{border:1px solid var(--badge-line);border-radius:18px;background:linear-gradient(160deg,#f7fbff,#eef6fd);padding:14px 15px;margin-top:14px}
+.login-card .lc-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.login-card .lc-top b{font-size:13.5px;color:#17325e;letter-spacing:-.01em}
+.login-card .url{display:block;font-size:17px;font-weight:900;color:#17325e;letter-spacing:-.01em;margin:6px 0 2px;word-break:break-all}
+.login-card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0 0;font-size:12.5px}
+.login-card dt{font-weight:800;color:var(--muted)}
+.login-card dd{margin:0;font-weight:800;color:#1d2a33}
+.login-card dd small{font-weight:700;color:var(--muted)}
+
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.kpi{border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;background:#fff;padding:9px 11px}
+.kpi b{display:block;font-size:13.5px;color:var(--ink);letter-spacing:-.02em;line-height:1.3}
+.kpi span{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-top:2px}
+@media(min-width:640px){.kpis{grid-template-columns:repeat(4,1fr)}}
+
+.progressbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:10px 13px;border-radius:14px;background:var(--soft);border:1px solid var(--badge-line)}
+.progressbar .pb-t{font-size:12.5px;font-weight:800;color:var(--brand-d)}
+.progressbar .pb-n{font-size:13px;font-weight:900;color:var(--ink)}
+.progressbar .pb-track{flex:1 1 120px;height:8px;border-radius:999px;background:#fff;border:1px solid var(--badge-line);overflow:hidden}
+.progressbar .pb-fill{display:block;height:100%;width:0;background:var(--brand);transition:width .25s ease}
+.progressbar button{appearance:none;border:1px solid var(--badge-line);background:#fff;color:var(--brand-d);font:inherit;font-size:11.5px;font-weight:800;border-radius:999px;padding:6px 11px;cursor:pointer}
+
+/* 체크 항목 */
+ul.ck{list-style:none;margin:8px 0 0;padding:0}
+ul.ck li{position:relative;margin:0 0 2px}
+ul.ck label{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.55;color:var(--ink-soft);padding:7px 2px;cursor:pointer;border-radius:10px}
+ul.ck label:active{background:#f4fafd}
+ul.ck input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;border:2px solid #b9d4e4;border-radius:6px;background:#fff;display:grid;place-content:center;cursor:pointer}
+ul.ck input::after{content:"";width:11px;height:6px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-2px);opacity:0}
+ul.ck input:checked{background:var(--brand);border-color:var(--brand)}
+ul.ck input:checked::after{opacity:1}
+ul.ck input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:#b9d4e4}
+ul.ck b{color:var(--ink);font-weight:800}
+ul.ck .star{color:#c0392b;font-weight:900}
+
+.rowhead{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;margin:12px 0 0;font-size:12.5px;font-weight:800;color:var(--brand-d)}
+.rowhead i{font-style:normal;color:var(--muted);font-weight:700;font-size:11.5px}
+
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.shots figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fbfdfe}
+.shots img{display:block;width:100%;height:auto}
+.shots figcaption{font-size:10.5px;color:var(--muted);font-weight:700;padding:5px 7px;border-top:1px solid var(--line)}
+.shot1{margin-top:10px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.shot1 img{display:block;width:100%;height:auto}
+.shot1 figcaption{font-size:10.5px;color:var(--muted);font-weight:700;padding:5px 7px;border-top:1px solid var(--line)}
+
+.readybox{margin-top:12px;border:1px solid #cfe1f3;border-radius:14px;background:#f6faff;padding:12px 13px}
+.readybox .rt{font-size:13px;font-weight:900;color:#17325e;letter-spacing:-.01em}
+.readybox ul{margin:6px 0 0;padding-left:0;list-style:none;font-size:12.8px;line-height:1.62;color:#28405f;font-weight:700}
+.readybox li::before{content:"□ ";color:#17325e}
+.photobox{margin-top:12px;border:2px solid #e9b949;border-radius:14px;background:#fffdf5;padding:12px 13px}
+.photobox .pt{font-size:13.5px;font-weight:900;color:#8a5a0a;letter-spacing:-.01em}
+.photobox .pd{font-size:12.8px;line-height:1.62;color:#6c5220;margin-top:5px;font-weight:600}
+.photobox .pd b{color:#5d4409}
+.photobox .p4{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.photobox .p4 span{font-size:11.5px;font-weight:900;color:#8a5a0a;background:#fff;border:1px solid #edd49a;border-radius:8px;padding:4px 8px}
+
+.addrbox{margin-top:10px;border:1px solid #cfdcec;border-radius:12px;background:#f2f6fb;padding:11px 12px}
+.addrbox .at{font-size:12px;font-weight:900;color:#254e8c}
+.addrbox p{margin:5px 0 0;font-size:13px;line-height:1.55;color:#1d2a33;font-weight:800}
+.addrbox .am{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:5px}
+
+.rulebox{margin-top:14px;border:2px solid #e4aca6;border-left-width:8px;border-radius:14px;background:#fdf3f2;padding:13px 14px}
+.rulebox .rt{font-size:13px;font-weight:900;color:#8f1f1f}
+.rulebox h3{margin:6px 0 4px;font-size:16px;line-height:1.35;color:#761818;letter-spacing:-.02em}
+.rulebox p{margin:0;font-size:12.8px;line-height:1.6;color:#703a3a;font-weight:600}
+.rulebox .keep{margin-top:9px;font-size:12.5px;font-weight:900;color:#8f1f1f;line-height:1.6}
+.rulebox .keep b{display:block;font-size:11.5px;color:#a45555;margin-bottom:2px;letter-spacing:.02em}
+
+.band{margin-top:12px;border:1px solid #e8cb96;border-left:8px solid #c89414;border-radius:12px;background:#fffdf6;padding:11px 13px;font-size:12.6px;line-height:1.6;color:#785a0a;font-weight:700}
+.band b{color:#5f460a}
+
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.toolbar .btn{flex:1 1 46%}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.65}
+.foot b{color:#17325e;font-weight:900}
+.foot .sig{font-weight:900;color:#17325e}
+
+/* ---------- 인쇄 : A4 세로 1장 ---------- */
+@page{size:A4 portrait;margin:8mm 9mm}
+@media print{
+  #g-top,#g-footer,.webnav,.philo,.toolbar,.progressbar,.noprint,.shots figcaption,.shot1 figcaption{display:none!important}
+  html,body{background:#fff!important}
+  body{font-size:8.1pt;line-height:1.4;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:none;padding:0;margin:0}
+  .page-hero{border:0!important;background:#fff!important;padding:0 0 1.5mm!important;text-align:left;border-radius:0}
+  .page-hero .code-chip,.page-hero .eng-chip{font-size:7.4pt;padding:1px 5px}
+  .page-hero h1{font-size:14pt;margin:.8mm 0}
+  .page-hero p{font-size:8pt;max-width:none;text-align:left;margin:0}
+  .page-hero .marks{display:none}
+  .login-card{margin:1.5mm 0 0;padding:1.6mm 2.4mm;border-radius:5px;break-inside:avoid}
+  .login-card .url{font-size:11pt;margin:.5mm 0 0}
+  .login-card dl{grid-template-columns:auto 1fr auto 1fr;font-size:7.6pt;margin-top:1mm;gap:0 4mm}
+  .kpis{grid-template-columns:repeat(4,1fr);gap:1.5mm;margin-top:1.6mm}
+  .kpi{padding:1.2mm 1.8mm;border-radius:4px;border-left-width:2.4px}
+  .kpi b{font-size:8pt}
+  .kpi span{font-size:6.9pt}
+  .card{padding:1.4mm 2mm;margin:0!important;border:0!important;box-shadow:none!important;border-radius:0;border-top:1px solid #ccd6e0!important;break-inside:avoid}
+  .card:first-of-type{border-top:0!important}
+  .sec-head{margin-bottom:.6mm;gap:4px}
+  .sec-head .num{width:auto;min-width:0;height:auto;background:none;color:#17325e;font-size:10pt;font-weight:900;padding:0}
+  .sec-head h2{font-size:10.5pt;line-height:1.25}
+  .sec-head small{font-size:7pt;display:inline;margin-left:2mm}
+  .card p,.card li{font-size:8pt}
+  ul.ck{margin:.4mm 0 0;column-count:2;column-gap:4mm}
+  ul.ck li{margin:0;break-inside:avoid}
+  ul.ck label{padding:.35mm 0;font-size:7.9pt;line-height:1.34;gap:1.4mm}
+  ul.ck input{width:3mm;height:3mm;border-width:1px;border-radius:1px}
+  ul.ck input::after{width:2mm;height:1mm;border-width:0 0 1.4px 1.4px}
+  ul.ck input:checked + span{text-decoration:none;color:#333}
+  ul.ck .sub{font-size:7.2pt}
+  .rowhead{display:none}
+  .shots{grid-template-columns:1fr 1fr 1.5fr;gap:1.5mm;margin-top:1mm}
+  .shots figure{border-radius:3px}
+  .shots img{height:19mm;width:100%;object-fit:cover;object-position:top left}
+  .shot1{margin-top:1mm;border-radius:3px}
+  .shot1 img{height:14mm;width:100%;object-fit:cover;object-position:top}
+  .readybox,.photobox,.addrbox,.rulebox,.band{margin-top:1.4mm;padding:1.4mm 2mm;border-radius:4px;break-inside:avoid}
+  .readybox .rt,.photobox .pt,.rulebox .rt{font-size:8.2pt}
+  .readybox ul{font-size:7.8pt;line-height:1.42;margin-top:.4mm}
+  .photobox .pd{font-size:7.6pt;line-height:1.4;margin-top:.4mm}
+  .photobox .p4{margin-top:.8mm}
+  .photobox .p4 span{font-size:6.8pt;padding:1px 4px;border-radius:2px}
+  .addrbox .at{font-size:7pt}
+  .addrbox p{font-size:8pt;line-height:1.4}
+  .addrbox .am{font-size:7pt}
+  .rulebox h3{font-size:10pt;margin:.6mm 0 .4mm}
+  .rulebox p{font-size:7.8pt;line-height:1.4}
+  .rulebox .keep{font-size:7.9pt;margin-top:.8mm}
+  .band{font-size:7.7pt;line-height:1.4}
+  .callout{font-size:7.8pt;padding:1.4mm 2mm;margin-top:1mm;border-radius:4px}
+  .foot{font-size:6.9pt;margin-top:1.6mm;padding-top:1mm;border-top:1px solid #ccd6e0}
+  .foot .sig{font-size:7.4pt}
+  a{color:inherit!important;text-decoration:none!important}
+  .page-break{break-before:page}
+}
+</style>
+</head>
+<body data-code="KRSL">
+<div id="g-top"></div>
+
+<div class="wrap">
+  <header class="page-hero">
+    <div class="hero-top">
+      <span class="code-chip">KRSL</span>
+      <span class="eng-chip">검역 · Rabies Antibody</span>
+    </div>
+    <h1>광견병 항체검사(KRSL) 접수</h1>
+    <p>코미팜 KRSL 홈페이지 → 접수 → 결제 → 의뢰서 출력 → 발송. 직원이 이 순서 하나만 따라 하면 접수 누락이 없습니다.</p>
+    <div class="marks"><span>5단계 접수</span><span>1건 110,000원</span><span>검사 화·금</span><span>A4 1장 인쇄</span></div>
+  </header>
+
+  <!-- 접속 정보 -->
+  <section class="login-card">
+    <div class="lc-top"><b>🔑 접속</b><span class="pill">ID 저장 체크</span></div>
+    <span class="url">krsl.komipharm.co.kr</span>
+    <dl>
+      <dt>아이디</dt><dd>goodpet</dd>
+      <dt>비밀번호</dt><dd><small>원내 데스크 PC에 저장된 값 확인</small></dd>
+    </dl>
+    <p class="note" style="margin-top:7px">비밀번호는 이 페이지에 적지 않습니다. 접속이 안 되면 원내 저장 값을 확인하고, 비어 있으면 원장님께 여쭙습니다.</p>
+  </section>
+
+  <!-- KPI 4칸 -->
+  <div class="kpis">
+    <div class="kpi"><b>1건 110,000원</b><span>카드 결제 기준 (2026.12)</span></div>
+    <div class="kpi"><b>검사는 화·금</b><span>접수 3일 뒤 결과</span></div>
+    <div class="kpi"><b>결과서는 우편</b><span>목·월 발송</span></div>
+    <div class="kpi"><b>혈청 1mL 이상</b><span>항응고제 없는 튜브</span></div>
+  </div>
+
+  <!-- 진행 체크 -->
+  <div class="progressbar noprint">
+    <span class="pb-t">오늘 접수 체크</span>
+    <span class="pb-n" id="ckCount">0 / 0</span>
+    <span class="pb-track"><span class="pb-fill" id="ckFill"></span></span>
+    <button type="button" id="ckReset">체크 지우기</button>
+  </div>
+
+  <!-- ① 로그인 -->
+  <section class="card">
+    <div class="sec-head"><span class="num">1</span><h2>로그인<small>krsl.komipharm.co.kr · ID goodpet</small></h2></div>
+    <ul class="ck">
+      <li><label><input type="checkbox" data-k="l1"><span>주소창에 <b>krsl.komipharm.co.kr</b> → 오른쪽 위 <b>[LOGIN]</b></span></label></li>
+      <li><label><input type="checkbox" data-k="l2"><span>아이디 <b>goodpet</b>, 비밀번호 입력 후 <b>[LOGIN]</b> (아이디저장 체크)</span></label></li>
+      <li><label><input type="checkbox" data-k="l3"><span>상단 메뉴 <b>[광견병항체가검사접수]</b> 클릭</span></label></li>
+    </ul>
+    <div class="callout"><b>수의사 정보는 자동 입력됩니다.</b> 장봉환 · JANGBONGHWAN · 굿모닝펫동물병원이 마이페이지에 저장돼 있어 접수 화면에 그대로 들어갑니다. 비어 있으면 <b>[내정보]</b>부터 채워 주세요.</div>
+  </section>
+
+  <!-- ② 접수 입력 -->
+  <section class="card">
+    <div class="sec-head"><span class="num">2</span><h2>접수 입력<small>6단계 중 01 ~ 03 · 결과서 타입 → 동의 → 동물·소유주</small></h2></div>
+
+    <div class="rowhead"><span>01 결과서 타입</span><i>해외 출국이면 [검역용] · 국내 확인용이면 [기타확인]</i></div>
+    <div class="rowhead"><span>02 정보제공 동의</span><i>개인정보·진행상황 안내 두 칸 모두 체크 · 안내 받을 곳은 [수의사]</i></div>
+    <div class="rowhead"><span>03 동물·소유주 정보</span><i>아래 화면 그대로 입력</i></div>
+
+    <ul class="ck" style="margin-top:8px">
+      <li><label><input type="checkbox" data-k="e1"><span>품종·성별·모색은 <b>영문으로 선택</b> (목록에 없으면 직접입력)</span></label></li>
+      <li><label><input type="checkbox" data-k="e2"><span>마이크로칩 번호 <b>15자리</b>, 채혈날짜는 실제 채혈한 날</span></label></li>
+      <li><label><input type="checkbox" data-k="e3"><span><span class="star">★</span>소유주 영문이름은 <b>여권 표기 그대로</b> — 다르면 검역에서 반려</span></label></li>
+      <li><label><input type="checkbox" data-k="e4"><span>휴대폰은 <b>+82-10-0000-0000</b> (하이픈 포함)</span></label></li>
+      <li><label><input type="checkbox" data-k="e5"><span>주소는 <b>[우편번호조회]</b> → 영문 자동 입력, 한글주소도 꼭</span></label></li>
+      <li><label><input type="checkbox" data-k="e6"><span>백신은 제조사·제품·lot번호·접종일·면역기간(1Y/2Y/3Y)</span></label></li>
+      <li><label><input type="checkbox" data-k="e7"><span>보호자 개인정보 동의서 <b>1부는 병원에서 보관</b></span></label></li>
+      <li><label><input type="checkbox" data-k="e8"><span>동물정보 불러오기로 저장된 아이를 먼저 조회</span></label></li>
+    </ul>
+
+    <div class="readybox">
+      <div class="rt">📋 보호자에게 미리 받아 둘 것</div>
+      <ul>
+        <li>여권에 적힌 영문 이름 그대로</li>
+        <li>마이크로칩 번호 15자리</li>
+        <li>어느 나라로 가는지 (EU·일본이면 KRSL 불가)</li>
+      </ul>
+    </div>
+
+    <div class="photobox">
+      <div class="pt">🐶 강아지는 채혈할 때 개체 사진 4장을 찍습니다</div>
+      <div class="pd">
+        농림축산검역본부 규정상 <b>개(강아지)는 채혈 시 마이크로칩 번호 확인과 함께 개체 사진 4장 촬영이 필수</b>입니다. 고양이는 해당 없습니다.
+        코미팜 KRSL 사이트에는 사진 올리는 칸이 없으므로, <b>찍은 4장은 보호자에게 교부</b>합니다(수출검역 신청 때 건강증명서 등과 함께 제출).
+        <b>검역본부 시스템</b>(eminwon.qia.go.kr/eminwon/rabies)으로 의뢰하는 EU·일본 등은 시스템에 직접 등록합니다.
+      </div>
+      <div class="p4"><span>① 정면 얼굴</span><span>② 옆모습</span><span>③ 마이크로칩 부위</span><span>④ 보호자와 함께</span></div>
+    </div>
+
+    <div class="shots">
+      <figure><img src="assets/krsl/krsl-animal.png" alt="KRSL 동물 정보 입력 화면 — 품종·성별·모색·마이크로칩·채혈날짜" loading="lazy" decoding="async"><figcaption>동물 정보 (Animal’s Details)</figcaption></figure>
+      <figure><img src="assets/krsl/krsl-owner.png" alt="KRSL 소유주 정보 입력 화면 — 영문 이름·휴대폰·주소" loading="lazy" decoding="async"><figcaption>소유주 정보 (Owner’s Information)</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ③ 결제 -->
+  <section class="card">
+    <div class="sec-head"><span class="num">3</span><h2>결제<small>04 수령 방법 → 05 결제 → 06 완료</small></h2></div>
+    <ul class="ck">
+      <li><label><input type="checkbox" data-k="p1"><span><b>04 수령&접수 방법</b> — 시료 [택배]·결과서 [우편]이 기본, 퀵은 의뢰자 부담</span></label></li>
+      <li><label><input type="checkbox" data-k="p2"><span><b>05 리스트 선택 → 결제수단 선택</b> (카드 또는 가상계좌)</span></label></li>
+      <li><label><input type="checkbox" data-k="p3"><span><b>06 완료</b> → 마이페이지 &gt; 결제 &gt; <b>결제완료 리스트</b>에서 확인</span></label></li>
+    </ul>
+    <div class="callout bad" style="margin-top:10px"><b>결제가 끝나야 의뢰서 출력이 열립니다.</b> 결제대기로 보내면 검사가 진행되지 않습니다.</div>
+    <div class="readybox" style="background:#fff;border-color:#d8e2ee">
+      <div class="rt">가상계좌로 결제했다면</div>
+      <ul>
+        <li>① 계좌는 가입 이메일과 마이페이지 &gt; 결제 &gt; 결제대기에서 확인</li>
+        <li>② <b>익일 23:59까지 입금</b> (늦으면 자동 취소)</li>
+        <li>③ 현금영수증 발급 꼭 체크</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ④ 의뢰서 출력·포장·발송 -->
+  <section class="card">
+    <div class="sec-head"><span class="num">4</span><h2>의뢰서 출력 · 포장 · 발송<small>결제 완료 후에만 출력이 열립니다</small></h2></div>
+    <ul class="ck">
+      <li><label><input type="checkbox" data-k="s1"><span>결제 후 마이페이지 &gt; <b>검사내역</b> → 접수번호 클릭 → <b>[의뢰서 출력]</b></span></label></li>
+      <li><label><input type="checkbox" data-k="s2"><span>혈청은 <b>항응고제 없는 튜브</b>(SST·Plain)에 원심분리해 <b>1mL 이상</b>, 튜브에 이름(또는 칩번호) 표기</span></label></li>
+      <li><label><input type="checkbox" data-k="s3"><span>의뢰서와 혈청튜브는 <b>비닐팩</b>에 담아 아이스박스에 동봉, 아이스팩 1개, 냉장, <b>택배 선불</b></span></label></li>
+      <li><label><input type="checkbox" data-k="s4"><span>진행은 마이페이지 &gt; 검사내역 진행사항에서 확인 (화·금 검사 → 3일 뒤 결과 → 우편 목·월)</span></label></li>
+    </ul>
+
+    <div class="addrbox">
+      <div class="at">받는 곳 — 박스 겉면에 의뢰서 주소 라벨 부착</div>
+      <p>15094 경기도 시흥시 경제로 17(정왕동) ㈜코미팜 중앙연구소 광견병 중화항체 담당자 앞</p>
+      <div class="am">담당자 070-7166-8736 · 퀵은 경비실 좌측 택배보관실 테이블 위</div>
+    </div>
+
+    <figure class="shot1">
+      <img src="assets/krsl/krsl-form.png" alt="KRSL 의뢰서 출력 화면 — 접수번호·마이크로칩·동물이름은 가림" loading="lazy" decoding="async">
+      <figcaption>KRSL 의뢰서 출력 화면 (개인정보 가림)</figcaption>
+    </figure>
+  </section>
+
+  <!-- ⑤ 원내 규칙 -->
+  <section class="card">
+    <div class="sec-head"><span class="num">5</span><h2>원내 규칙<small>변경·외부 신청을 마쳤으면</small></h2></div>
+    <div class="rulebox">
+      <div class="rt">⑤ 원내 규칙 — 변경·외부 신청을 마쳤으면</div>
+      <h3>결제표만 보내지 말고, 신청서와 출력 화면 스샷까지 함께 남긴다</h3>
+      <p>결제표에는 접수번호·마이크로칩·보호자 영문명이 없어 그때 오류를 못 잡습니다. 결과서는 발급 뒤 수정이 안 되고 재발급 비용이 생깁니다.</p>
+      <div class="keep"><b>남길 3장</b>① 접수 완료(접수번호) 화면 &nbsp;·&nbsp; ② 결제완료 리스트 &nbsp;·&nbsp; ③ 의뢰서 출력 화면</div>
+    </div>
+    <ul class="ck" style="margin-top:10px">
+      <li><label><input type="checkbox" data-k="r1"><span>접수 완료 화면(접수번호) 캡처해 원내 공유방에 남김</span></label></li>
+      <li><label><input type="checkbox" data-k="r2"><span>결제완료 리스트 캡처</span></label></li>
+      <li><label><input type="checkbox" data-k="r3"><span>의뢰서 출력 화면 캡처</span></label></li>
+      <li><label><input type="checkbox" data-k="r4"><span>강아지면 <b>개체 사진 4장</b>을 찍어 보호자에게 교부했는지 확인</span></label></li>
+    </ul>
+  </section>
+
+  <div class="band">
+    <b>EU·일본으로 가는 검사는 KRSL 접수가 안 됩니다.</b> 2026.4.22부터 농림축산검역본부 서울지역본부(02-2650-0657)로 의뢰합니다. 미국·캐나다·중국·태국·베트남 등은 KRSL.
+  </div>
+
+  <div class="toolbar noprint">
+    <button class="btn solid" id="printBtn" type="button">🖨 A4 1장 인쇄</button>
+    <a class="btn ghost" href="assets/krsl/krsl-guide-1p.pdf" target="_blank" rel="noopener">📄 1장 가이드 PDF</a>
+  </div>
+
+  <div class="foot">
+    <span>KRSL 상담 070-7166-8738 · 070-7166-8877 (09:00~17:00, 점심 12:00~13:30) &nbsp;|&nbsp; 팩스 031-498-6649 &nbsp;|&nbsp; 시흥시 경제로 17(정왕동)</span>
+    <span class="sig">굿모닝펫동물병원 유희진 진심경영멘토</span>
+  </div>
+
+  <nav class="webnav" aria-label="함께 쓰는 칸">
+    <a class="prev" href="gnims.html"><span class="k">◀ 함께 쓰는 칸</span><span class="v">마약류 기록·보고</span></a>
+    <a class="next" href="gdn.html"><span class="k">검사 결과 해설 ▶</span><span class="v">GDN 검사해설</span></a>
+  </nav>
+
+  <div class="philo">
+    <div class="q">굿모닝펫 G-시리즈 · 평생 주치의 시스템</div>
+    <div class="d" style="font-weight:800;color:#2f6f7e;margin-top:-2px">굿모닝펫동물병원 유희진 진심경영멘토</div>
+    <div class="d">해외로 나가는 아이의 마지막 관문이 이 검사입니다. 접수번호·영문명·칩번호 세 가지가 맞아야 결과서가 나오고, 한 번 반려되면 출국 일정이 흔들립니다.</div>
+    <div class="three"><span>직원도 편하고</span><span>보호자도 편하고</span><span>병원에도 좋은</span></div>
+  </div>
+
+  <div id="g-footer"></div>
+</div>
+
+<script src="assets/g-common.js?v=20261209b"></script>
+<script>
+(function () {
+  var KEY = 'krsl.chk.v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('ul.ck input[type=checkbox]'));
+  var countEl = document.getElementById('ckCount');
+  var fillEl = document.getElementById('ckFill');
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+  function paint() {
+    var on = boxes.filter(function (b) { return b.checked; }).length;
+    countEl.textContent = on + ' / ' + boxes.length;
+    fillEl.style.width = boxes.length ? Math.round(on * 100 / boxes.length) + '%' : '0%';
+  }
+
+  var st = load();
+  boxes.forEach(function (b) {
+    var k = b.getAttribute('data-k');
+    if (st[k]) b.checked = true;
+    b.addEventListener('change', function () {
+      var o = load(); o[k] = b.checked; save(o); paint();
+    });
+  });
+  paint();
+
+  document.getElementById('ckReset').addEventListener('click', function () {
+    boxes.forEach(function (b) { b.checked = false; });
+    save({}); paint();
+    if (window.G && G.toast) G.toast('체크를 지웠어요 — 다음 접수 때 다시 쓰세요');
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+})();
+</script>
+<script src="assets/g-practice.js?v=20261128c"></script>
+<script src="assets/pwa.js?v=20261128a"></script>
+<script src="assets/g-counter.js?v=20261208c" data-page="krsl"></script>
+</body>
+</html>
