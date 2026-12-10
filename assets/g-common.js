@@ -305,6 +305,24 @@ var G = (function () {
   function hasSaved() {
     try { return !!window.localStorage.getItem(KEY); } catch (e) { return false; }
   }
+  /* 예전에 이 기기에 저장된 다른 병원 세팅을 지금 정리합니다.
+     다른 병원 이름이 저장돼 있으면 그 세트(테마 포함)를 통째로 지우고,
+     이름만 섞여 있으면 보기 설정만 남깁니다. — 화면에는 이미 반영되지 않지만,
+     폰 안에 남은 이름을 그대로 두지 않습니다. */
+  function cleanStorage() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw) || {};
+      if (o.hospital && !isGoodMorning(o.hospital)) {
+        window.localStorage.removeItem(KEY);
+        return;
+      }
+      for (var i = 0; i < BRAND_KEYS.length; i++) {
+        if (Object.prototype.hasOwnProperty.call(o, BRAND_KEYS[i])) { save(o); return; }
+      }
+    } catch (e) {}
+  }
   function applyTheme(id) {
     document.documentElement.setAttribute('data-theme', id || 'sky');
     var meta = q('meta[name="theme-color"]');
@@ -881,6 +899,7 @@ var G = (function () {
   }
 
   function init() {
+    cleanStorage();
     header();
     footer();
     paintChrome();
