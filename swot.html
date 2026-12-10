@@ -47,8 +47,8 @@
     .form-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #334155; }
     .form-input { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 14px; background: #fff; transition: border 0.2s; }
     .form-input:focus { border-color: var(--primary); outline: none; }
-    .role-options { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-    .role-btn { padding: 10px; border: 1.5px solid var(--border); border-radius: 10px; background: white; font-size: 13px; font-weight: 600; cursor: pointer; text-align: center; transition: all 0.2s; }
+    .role-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .role-btn { padding: 10px 8px; border: 1.5px solid var(--border); border-radius: 10px; background: white; font-size: 13px; font-weight: 600; cursor: pointer; text-align: center; transition: all 0.2s; }
     .role-btn.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
     
     /* Selection pills / cards */
@@ -170,9 +170,10 @@
         <div class="form-group">
           <label class="form-label">현재 구분</label>
           <div class="role-options">
-            <div class="role-btn selected" onclick="setRole('원장(개원의)')">원장 (개원의)</div>
-            <div class="role-btn" onclick="setRole('봉직 수의사')">봉직 수의사</div>
-            <div class="role-btn" onclick="setRole('수의대생/준비')">수의대생 / 준비</div>
+            <div class="role-btn selected" onclick="setRole(this, '원장(개원의)')">원장 (개원의)</div>
+            <div class="role-btn" onclick="setRole(this, '봉직 수의사')">봉직 수의사</div>
+            <div class="role-btn" onclick="setRole(this, '동물보건사(테크니션)')">동물보건사 (테크니션)</div>
+            <div class="role-btn" onclick="setRole(this, '수의대·보건학과 학생')">수의대·보건학과 학생</div>
           </div>
         </div>
 
@@ -290,6 +291,13 @@
         <div class="solution-points" id="recommended-visit-points"></div>
       </div>
 
+      <!-- Selectable Report Text Box (for easy copy in app) -->
+      <div class="card" id="copy-box-card" style="display:none;">
+        <div class="card-title">📋 진단서 카톡 전송용 요약</div>
+        <div class="card-subtitle" id="copy-status-msg">아래 내용을 길게 눌러 전체 선택·복사해서 부원장님께 보내주세요.</div>
+        <textarea id="report-plain-text" readonly rows="10" style="width:100%; padding:12px; border-radius:10px; border:1px solid var(--border); font-size:12.5px; line-height:1.5; background:#f8fafc; color:#1e293b; user-select:text; -webkit-user-select:text;"></textarea>
+      </div>
+
     </div>
 
   </div>
@@ -362,10 +370,10 @@
       pt: new Set(["pt1"])
     };
 
-    function setRole(role) {
+    function setRole(el, role) {
       selectedRole = role;
       document.querySelectorAll(".role-btn").forEach(btn => {
-        btn.classList.toggle("selected", btn.innerText.includes(role.split(" ")[0]));
+        btn.classList.toggle("selected", btn === el);
       });
     }
 
@@ -441,12 +449,14 @@
 
     function nextStep() {
       if (currentStep === 1) {
-        const name = document.getElementById("applicant-name").value.trim();
-        if (!name) {
-          alert("성함을 입력해 주세요!");
-          document.getElementById("applicant-name").focus();
+        const nameInput = document.getElementById("applicant-name");
+        if (!nameInput.value.trim()) {
+          nameInput.style.borderColor = "#e11d48";
+          nameInput.placeholder = "성함을 먼저 입력해 주세요!";
+          nameInput.focus();
           return;
         }
+        nameInput.style.borderColor = "";
       }
       if (currentStep < 4) {
         currentStep++;
@@ -582,11 +592,23 @@
 
 부원장님, 위 진단 결과 확인 부탁드립니다! 😊`;
 
-      navigator.clipboard.writeText(reportText).then(() => {
-        alert("✅ 진단서 내용이 복사되었습니다!\n유희진 부원장님 카톡 대화창에 그대로 붙여넣어 보내주세요.");
-      }).catch(() => {
-        alert("복사 권한이 없어 화면의 내용을 캡처하거나 공유해 주세요.");
-      });
+      const boxCard = document.getElementById("copy-box-card");
+      const textArea = document.getElementById("report-plain-text");
+      const statusMsg = document.getElementById("copy-status-msg");
+      boxCard.style.display = "block";
+      textArea.value = reportText;
+      textArea.focus();
+      textArea.select();
+      try {
+        if (document.execCommand && document.execCommand("copy")) {
+          statusMsg.innerText = "✅ 진단서가 복사되었습니다! 아래 내용이 안 붙으면 길게 눌러 복사해 주세요.";
+        } else {
+          statusMsg.innerText = "👇 아래 상자를 길게 눌러 복사한 뒤 부원장님 카톡에 붙여넣어 주세요.";
+        }
+      } catch (e) {
+        statusMsg.innerText = "👇 아래 상자를 길게 눌러 복사한 뒤 부원장님 카톡에 붙여넣어 주세요.";
+      }
+      boxCard.scrollIntoView({ behavior: "smooth" });
     }
 
     window.onload = initLists;
