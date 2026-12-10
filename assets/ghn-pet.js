@@ -108,7 +108,9 @@
     if (/캔|파우치/.test(n)) return '습식';
     if (/화식/.test(n)) return '화식';
     if (/반습식/.test(n)) return '반습식';
-    if (/캡슐|정\b|포\b|시럽|액상|파우더|분말/.test(n)) return '보조제';
+    if (/사상충|넥스가드|심패리카|레볼루션|하트가드|넵트라|브라벡토|접종|백신/.test(n)) return '예방';
+    if (/샴푸|물티슈|방향제|패드|칫솔|배변|세정/.test(n)) return '용품';
+    if (/캡슐|정\b|포\b|시럽|액상|파우더|분말|캡|타블릿/.test(n)) return '보조제';
     if (/사료|처방식|키블/.test(n)) return '건식';
     if (/간식|껌|트릿|츄/.test(n)) return '간식';
     return '제품';
@@ -186,16 +188,27 @@
     return { crit: tagCrit(tags), diet: diet, sup: sup, now: nowList, tags: tags };
   }
 
+  var STOP = { '처방제': 1, '처방': 1, '단품': 1, '냉장': 1, '낱개': 1, '캡슐': 1, '1달': 1, '1kg': 1, '1.5kg': 1, '100g': 1, '제품': 1 };
+  function tokens(s) {
+    return String(s || '').toLowerCase().split(/[^0-9a-z가-힣]+/).filter(function (t) {
+      return t.length >= 3 && !STOP[t] && !/^[0-9]+$/.test(t);
+    });
+  }
   function againList(rec, plan) {
     var used = {};
-    plan.diet.concat(plan.sup).forEach(function (x) { used[norm(x.n).slice(0, 8)] = 1; });
-    var out = [];
+    plan.diet.concat(plan.sup).forEach(function (x) {
+      tokens(x.n).forEach(function (t) { used[t] = 1; });
+      used[norm(x.n).slice(0, 6)] = 1;
+    });
+    var out = [], seenLabel = {};
     (rec.pu || []).forEach(function (x) {
       if (out.length >= 4) return;
       if (['밥', '간식', '보조제', '예방약', '용품'].indexOf(x.k) < 0) return;
-      var k = norm(x.n).slice(0, 8);
-      if (used[k]) return;
-      used[k] = 1;
+      var tk = tokens(x.n);
+      if (tk.some(function (t) { return used[t]; })) return;
+      var label = (String(x.n).split(' · ')[0] || '').slice(0, 12);
+      if (label && seenLabel[label]) return;     /* 같은 묶음(약용샴푸 1회용 4종)은 한 번만 */
+      if (label) seenLabel[label] = 1;
       out.push(x);
     });
     return out;
@@ -312,7 +325,9 @@
         btn.setAttribute('aria-pressed', ANS.q2sel.indexOf(it.n) >= 0 ? 'true' : 'false');
         var nm = numOf(it.n);
         var form = formOf(it.n, nm);
-        var rank = kind === 'again' ? '<span class="rank again">지난 구매</span>' : '<span class="rank">' + (it.rank || 1) + '순위</span>';
+        var rank = kind === 'again' ? '<span class="rank again">지난 구매</span>'
+          : (kind === 'sup' ? '<span class="rank">추천 ' + (it.rank || 1) + '</span>'
+                            : '<span class="rank">' + (it.rank || 1) + '순위</span>');
         var whyNum = numLine(it.n, plan.now);
         var whyBits = [];
         if (whyNum) whyBits.push(whyNum);
@@ -338,7 +353,7 @@
       o2.appendChild(cr);
     }
     cardWrap('■ 식단 추천 순위', plan.diet, 'rec');
-    cardWrap('■ 함께 드리면 좋은 것', plan.sup, 'rec');
+    cardWrap('■ 함께 드리면 좋은 것', plan.sup, 'sup');
     cardWrap('■ 지난번에 사가신 것 (다시 필요하면 체크)', againList(rec, plan), 'again');
     if (!plan.diet.length && !plan.sup.length && !againList(rec, plan).length) {
       o2.appendChild(el('div', 'empty', '이번에 챙길 제품 기록이 없습니다. 필요하시면 아래에 적어 주세요.'));
