@@ -1145,31 +1145,50 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     clearInterval(SY.timer);
     if (!syncReady()) { paintSync(); return; }
     syncPull(true);
-    SY.timer = setInterval(function () { if (!document.hidden) syncPull(true); }, 15000);
+    SY.timer = setInterval(function () {
+      if (document.hidden) return;
+      syncPull(true);
+      rangePoll();
+    }, 15000);
   }
   /* 30일 표는 하루씩 30번 받지 않고 한 번에 받습니다 (서버가 g30n_range를 지원할 때) */
-  var RS = { tag: '' };
+  var RS = { tag: '', ok: false };
+  function rangeUrl() {
+    var days = monthDays();
+    return S.sv + (S.sv.indexOf('?') >= 0 ? '&' : '?') + 'action=g30n_range&fk=' + encodeURIComponent(S.fk) +
+      '&from=' + wDate(isoOf(days[0])) + '&to=' + wDate(isoOf(days[MN - 1]));
+  }
+  function applyRange(days) {
+    var changed = false;
+    for (var iso in days) {
+      if (!Object.prototype.hasOwnProperty.call(days, iso)) continue;
+      var dayIso = rDate(iso), cur = readDay(dayIso), got = days[iso] || {}, mod = false;
+      for (var k in got) {
+        var r = takeTheirs(got[k]); if (!r) continue;
+        if (!cur[k] || r.t < cur[k].t) { cur[k] = r; mod = true; }
+      }
+      if (mod) { writeDay(dayIso, cur); changed = true; }
+    }
+    return changed;
+  }
   function syncRange() {
     if (!syncReady()) return;
-    var days = monthDays(), from = wDate(isoOf(days[0])), to = wDate(isoOf(days[MN - 1]));
-    var tag = S.fk + '|' + from + '|' + to;
+    var days = monthDays(), tag = S.fk + '|' + wDate(isoOf(days[0]));
     if (RS.tag === tag) return;
     RS.tag = tag;
-    var u = S.sv + (S.sv.indexOf('?') >= 0 ? '&' : '?') + 'action=g30n_range&fk=' + encodeURIComponent(S.fk) + '&from=' + from + '&to=' + to;
-    jsonp(u, function (err, res) {
+    jsonp(rangeUrl(), function (err, res) {
       if (err || !res || res.ok !== true) return;
       if (!res.days) { rangeFallback(); return; }   /* 예전 서버면 하루씩 받아 채웁니다 */
-      var changed = false;
-      for (var iso in res.days) {
-        if (!Object.prototype.hasOwnProperty.call(res.days, iso)) continue;
-        var dayIso = rDate(iso), cur = readDay(dayIso), got = res.days[iso] || {}, mod = false;
-        for (var k in got) {
-          var r = takeTheirs(got[k]); if (!r) continue;
-          if (!cur[k] || r.t < cur[k].t) { cur[k] = r; mod = true; }
-        }
-        if (mod) { writeDay(dayIso, cur); changed = true; }
-      }
-      if (changed) { loadLog(); render(); }
+      RS.ok = true;
+      if (applyRange(res.days)) { loadLog(); render(); }
+    });
+  }
+  /* 새 서버(g30n_range 지원)라면 15초마다 30일 표도 함께 맞춥니다 */
+  function rangePoll() {
+    if (!syncReady() || !RS.ok) return;
+    jsonp(rangeUrl(), function (err, res) {
+      if (err || !res || res.ok !== true || !res.days) return;
+      if (applyRange(res.days)) { loadLog(); render(); }
     });
   }
 
