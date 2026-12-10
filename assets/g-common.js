@@ -610,11 +610,11 @@ var G = (function () {
       '<div class="g-panel" id="g-panel">' +
         '<div class="inner">' +
           '<div class="g-field"><label>병원명</label><input id="g-in-hosp" type="text" placeholder="우리 병원 이름" autocomplete="organization"></div>' +
-          '<div class="g-field"><label>담당 수의사 <span class="hint">(소견서·진단서 서명란)</span></label><input id="g-in-vet" type="text" placeholder="예: 장봉환" autocomplete="name"></div>' +
+          '<div class="g-field"><label>담당 수의사 <span class="hint">(소견서·진단서 서명란)</span></label><input id="g-in-vet" type="text" placeholder="예: 홍길동" autocomplete="name"></div>' +
           (onDoc ?
-          '<div class="g-field"><label>병원 주소 <span class="hint">(소견서 하단 · 비우면 인쇄에서 빠짐)</span></label><input id="g-in-addr" type="text" placeholder="예: 경기 성남시 분당구 정자일로 55" autocomplete="street-address"></div>' +
-          '<div class="g-field"><label>수의사 면허번호 <span class="hint">(소견서 하단 · 비우면 인쇄에서 빠짐)</span></label><input id="g-in-lic" type="text" placeholder="예: 제 11566 호"></div>' : '') +
-          '<div class="g-field"><label>슬로건</label><input id="g-in-slogan" type="text" placeholder="since 2003 · 평생 주치의"></div>' +
+          '<div class="g-field"><label>병원 주소 <span class="hint">(소견서 하단 · 비우면 인쇄에서 빠짐)</span></label><input id="g-in-addr" type="text" placeholder="예: ○○시 ○○구 ○○로 123" autocomplete="street-address"></div>' +
+          '<div class="g-field"><label>수의사 면허번호 <span class="hint">(소견서 하단 · 비우면 인쇄에서 빠짐)</span></label><input id="g-in-lic" type="text" placeholder="예: 제 12345 호"></div>' : '') +
+          '<div class="g-field"><label>슬로건</label><input id="g-in-slogan" type="text" placeholder="예: ○○년부터 · 평생 주치의"></div>' +
           '<div class="g-field"><label>카톡 링크 <span class="hint">(선택 · 오픈채팅/채널 주소)</span></label><input id="g-in-kakao" type="text" placeholder="https://open.kakao.com/o/..." inputmode="url"></div>' +
           '<div class="g-field"><label>배경 테마</label><div class="themes" id="g-themes"></div></div>' +
           '<div class="g-field"><label>색 진하기 <span class="hint">(같은 테마에서 글자·배경을 진하게 / 흐리게)</span></label><div class="tones" id="g-tones"></div></div>' +
