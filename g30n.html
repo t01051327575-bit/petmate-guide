@@ -158,6 +158,7 @@ table.g3-mt tbody tr.is-future th,table.g3-mt tbody tr.is-future td{opacity:.62}
 .g3-dc.on{border-style:solid;border-color:#1f8a63;background:#1f8a63;color:#fff}
 .g3-mnote{margin:10px 0 0;font-size:11px;font-weight:700;color:var(--ink-soft);line-height:1.55}
 .g3-mnote b{color:var(--brand-d)}
+.g3-pwrap,.g3-ppart{display:none}
 .g3-mprint,.g3-mfoot{display:none}
 
 /* 접는 칸 */
@@ -278,8 +279,10 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   table.g3-mt .g3-mday b{font-size:7.4pt}
   table.g3-mt .g3-mday span{font-size:6.4pt;color:#456!important}
   table.g3-mt .g3-mday i{font-size:6.4pt;color:#146a4d!important}
-  table.g3-mt .g3-pbox{width:7mm;height:7mm;border-width:1pt;border-color:#5a6a75;border-radius:.8mm;margin:0 auto}
+  table.g3-mt .g3-pbox{width:7mm;height:7mm;border-width:1pt;border-color:#5a6a75;border-radius:.8mm;margin:0}
   table.g3-mt .g3-pbox.on::after{font-size:11pt;line-height:6.2mm;color:#146a4d}
+  table.g3-mt .g3-pwrap{display:flex!important;align-items:center;justify-content:center;gap:1.4mm}
+  table.g3-mt .g3-ppart{display:inline!important;font-style:normal;font-size:5.8pt;font-weight:900;color:#a9762a;letter-spacing:-.02em}
 }
 </style>
 </head>
@@ -873,7 +876,8 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   }
   function pboxHtml(n, tot) {
     if (!tot) return '';
-    return '<span class="g3-pbox' + (n === tot ? ' on' : '') + '" aria-hidden="true"></span>';
+    var part = (n > 0 && n < tot) ? '<em class="g3-ppart">' + n + '/' + tot + '</em>' : '';
+    return '<span class="g3-pwrap"><span class="g3-pbox' + (n === tot ? ' on' : '') + '" aria-hidden="true"></span>' + part + '</span>';
   }
   function renderMonth() {
     var st = monthStats(), tIso = todayISO(), body = $('#mBody');
