@@ -77,13 +77,13 @@
   /* ================= 자료 찾기 ================= */
   function findRecord() {
     return keyOf(GUARD, PET).then(function (key) {
-      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261210d')
+      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261210h')
         .then(function (m) { return m[key] || null; })
         .catch(function () { return null; })
         .then(function (slug) {
           if (!slug && GUARD) {          /* 보호자 없이 아이 이름만 보낸 경우 */
             return keyOf('*', PET).then(function (k2) {
-              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261210d')
+              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261210h')
                 .then(function (m) { return m[k2] || null; }).catch(function () { return null; });
             });
           }
@@ -92,7 +92,7 @@
         .then(function (slug) {
           if (!slug) return null;
           SLUG = slug;
-          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261210d');
+          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261210h');
         });
     });
   }
@@ -187,6 +187,7 @@
       /* 숫자가 확인된 제품을 앞으로 */
       diet.sort(function (a, b) { return (numOf(b.n) ? 1 : 0) - (numOf(a.n) ? 1 : 0); });
       diet.forEach(function (d, i) { d.rank = i + 1; });
+      sup.forEach(function (x, i) { x.rank = i + 1; });
     }
     return { crit: tagCrit(tags), diet: diet, sup: sup, now: nowList, tags: tags };
   }
@@ -419,8 +420,9 @@
     }
     var due = [];
     var dueLabel = { '재검': '재검', '초음파': '초음파', '뚜아': '뚜아검사', '항체': '항체검사' };
+    var today = G.today ? G.today() : '';
     Object.keys(rec.due || {}).forEach(function (k) {
-      if (!rec.due[k]) return;
+      if (!rec.due[k] || String(rec.due[k]) < today) return;      /* 지난 날짜는 보여주지 않음 */
       due.push('<span>' + esc(dueLabel[k] || k) + ' <b>' + mdy(rec.due[k]) + '</b></span>');
     });
     if (due.length) inner += '<div class="duerow">' + due.join('') + '</div>';
