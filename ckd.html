@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CKD 신부전 관리포인트 | 굿모닝펫 G-시리즈</title>
+<meta name="description" content="Creatinine·SDMA를 넣으면 IRIS 만성신장질환(CKD) 1~4단계와 서브스테이지가 바로 나오고, 장봉환 원장님 실제 코멘트로 만든 관리포인트(■ 항목 << 권장 조치)와 보호자 카톡 400자 안내까지 한 화면에서 만듭니다.">
+<meta name="theme-color" content="#eaf6fb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CKD 신부전">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="굿모닝펫동물병원">
+<meta property="og:title" content="CKD · 신부전 관리포인트 | 굿모닝펫 G-시리즈">
+<meta property="og:description" content="IRIS 1~4단계 판정 + 원장님 코멘트 기반 관리포인트 + 보호자 카톡 400자 문구.">
+<meta property="og:url" content="https://t01051327575-bit.github.io/petmate-guide/ckd.html">
+<meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CKD · 신부전 관리포인트">
+<meta name="twitter:description" content="Creatinine·SDMA만 넣으면 단계가 나오고, 그 단계에 맞는 원장님 관리포인트와 보호자 안내까지.">
+<meta name="twitter:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
+<link rel="stylesheet" href="assets/g-common.css?v=20261210e">
+<style>
+  /* ---------- 이 페이지 전용 ---------- */
+  .ckd .seg{margin-bottom:12px}
+  .stg{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .stg .no{
+    flex:0 0 auto;width:64px;height:64px;border-radius:20px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;background:#fff;border:1px solid var(--badge-line);
+    box-shadow:0 6px 16px rgba(47,134,181,.10);
+  }
+  .stg .no b{font-size:26px;font-weight:900;line-height:1;color:var(--brand-d)}
+  .stg .no span{font-size:9.5px;font-weight:900;letter-spacing:.08em;color:var(--muted);margin-top:2px}
+  .stg .tx{flex:1 1 190px;min-width:0}
+  .stg .tx .t1{font-size:17px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+  .stg .tx .t2{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:3px;line-height:1.5}
+  .why{margin-top:10px;border-top:1px dashed var(--badge-line);padding-top:9px}
+  .why .ln{font-size:12.5px;color:var(--ink-soft);padding:4px 0;line-height:1.55}
+  .why .ln em{font-style:normal;font-weight:900;color:var(--brand-d)}
+  .why .ln .off{color:var(--muted);font-weight:700}
+  .now{margin-top:10px;background:#fff;border:1px solid var(--badge-line);border-radius:14px;padding:11px 12px}
+  .now .h{font-size:12px;font-weight:900;color:var(--brand-d);letter-spacing:.02em;margin-bottom:6px}
+  .now ol{margin:0;padding-left:18px}
+  .now li{font-size:13.5px;line-height:1.6;color:var(--ink-soft);padding:2px 0}
+  .now li b{color:var(--ink)}
+
+  /* 관리포인트 */
+  .ckp{border:1px solid var(--line);border-radius:16px;padding:12px 13px;margin:9px 0;background:var(--bg)}
+  .ckp.on{border-color:var(--brand);background:linear-gradient(180deg,var(--soft),#fff);box-shadow:0 6px 18px rgba(47,134,181,.10)}
+  .ckp-h{display:flex;align-items:flex-start;gap:9px}
+  .ckp-ic{flex:0 0 auto;width:30px;height:30px;border-radius:10px;background:#fff;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:15px}
+  .ckp-h .nm{flex:1 1 auto;min-width:0}
+  .ckp-h .nm b{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.02em;color:var(--ink);line-height:1.35}
+  .ckp-h .nm b::before{content:"■ ";color:var(--brand-d)}
+  .ckp-h .nm .act{display:block;font-size:12.5px;font-weight:800;color:var(--brand-d);margin-top:3px;line-height:1.5}
+  .ckp-h .nm .act::before{content:"<< ";font-weight:900;color:var(--muted)}
+  .ckp-q{margin:9px 0 0;padding:8px 10px;background:#fff;border-left:3px solid var(--badge-line);border-radius:0 10px 10px 0;
+    font-size:12.5px;line-height:1.6;color:var(--ink-soft)}
+  .ckp-q b{color:var(--brand-d);font-size:11px;display:block;margin-bottom:2px;letter-spacing:.02em}
+  .ckp-d{margin:8px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+  .ckp-t{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+  .ckp-t .pill{font-size:11px;padding:3px 8px}
+  .ckp-t .pill.now2{background:#fff;border-color:var(--brand);color:var(--brand-d)}
+  .ckp.hide{display:none}
+
+  .tiny{font-size:11.5px;color:var(--muted);line-height:1.5}
+  #msg{min-height:270px}
+  @media (max-width:380px){
+    .stg .no{width:56px;height:56px;border-radius:17px}
+    .stg .no b{font-size:23px}
+  }
+  @media print{
+    #g-top,.webnav,.btns,.philo,#g-footer,#g-toast,.seg,.no-print{display:none !important}
+  }
+</style>
+</head>
+<body data-code="CKD">
+<div id="g-top"></div>
+
+<div class="wrap ckd">
+
+  <header class="page-hero">
+    <div class="hero-top">
+      <span class="code-chip">G-CKD</span>
+      <span class="eng-chip">Kidney · IRIS 1~4</span>
+    </div>
+    <h1>신부전 <span class="em">관리포인트</span></h1>
+    <p>Creatinine·SDMA만 넣으면 단계가 나오고, 그 단계에 맞는 <b>원장님 관리포인트</b>와 <b>보호자 안내 문구</b>까지 한 번에 정리됩니다.</p>
+    <div class="marks"><span>IRIS 단계 판정</span><span>■ 항목 &lt;&lt; 권장 조치</span><span>카톡 400자</span></div>
+  </header>
+
+  <!-- ============ 1. IRIS 단계 판정 ============ -->
+  <section class="card" id="stage">
+    <div class="sec-head"><span class="num">1</span><h2>IRIS CKD 단계 판정<small>검사지 수치를 그대로 옮겨 적으세요 · 개/고양이 기준이 다릅니다</small></h2></div>
+
+    <div class="field"><label>환자 구분</label>
+      <div class="seg" id="spseg">
+        <button type="button" data-sp="개" aria-pressed="true">🐕 개</button>
+        <button type="button" data-sp="고양이" aria-pressed="false">🐈 고양이</button>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="field"><label>Creatinine <span class="hint">mg/dL</span></label>
+        <input id="crea" type="text" inputmode="decimal" placeholder="예: 2.1" autocomplete="off"></div>
+      <div class="field"><label>SDMA <span class="hint">µg/dL</span></label>
+        <input id="sdma" type="text" inputmode="decimal" placeholder="예: 24" autocomplete="off"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>UPC <span class="hint">선택 · 단백뇨</span></label>
+        <input id="upc" type="text" inputmode="decimal" placeholder="예: 0.6" autocomplete="off"></div>
+      <div class="field"><label>수축기 혈압 <span class="hint">선택 · mmHg</span></label>
+        <input id="bp" type="text" inputmode="numeric" placeholder="예: 165" autocomplete="off"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>BUN <span class="hint">선택 · mg/dL</span></label>
+        <input id="bun" type="text" inputmode="decimal" placeholder="예: 48" autocomplete="off"></div>
+      <div class="field"><label>인(P) <span class="hint">선택 · mg/dL</span></label>
+        <input id="ip" type="text" inputmode="decimal" placeholder="예: 5.2" autocomplete="off"></div>
+    </div>
+
+    <div class="btns">
+      <button class="btn solid wide" id="calc" type="button">단계 판정하기</button>
+      <button class="btn ghost wide" id="reset" type="button">수치 비우기</button>
+    </div>
+
+    <div id="stOut"></div>
+
+    <details style="margin-top:14px">
+      <summary style="cursor:pointer;font-weight:800;font-size:13.5px">IRIS 기준표 · 서브스테이지 기준 보기</summary>
+      <div class="tbl-wrap" style="margin-top:9px">
+        <table class="tbl">
+          <thead><tr><th>단계</th><th>질소혈증</th><th>Creatinine<br>개 / 고양이</th><th>SDMA<br>개 / 고양이</th></tr></thead>
+          <tbody>
+            <tr><th>1단계</th><td>없음</td><td>&lt; 1.4 / &lt; 1.6</td><td>&lt; 18 / &lt; 18</td></tr>
+            <tr><th>2단계</th><td>경증</td><td>1.4–2.8 / 1.6–2.8</td><td>18–35 / 18–25</td></tr>
+            <tr><th>3단계</th><td>중등도</td><td>2.9–5.0 / 2.9–5.0</td><td>36–54 / 26–38</td></tr>
+            <tr><th>4단계</th><td>중증</td><td>&gt; 5.0 / &gt; 5.0</td><td>&gt; 54 / &gt; 38</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tbl-wrap" style="margin-top:8px">
+        <table class="tbl">
+          <thead><tr><th>서브스테이지</th><th>기준</th><th>표시</th></tr></thead>
+          <tbody>
+            <tr><th>UPC (개)</th><td class="l">&lt; 0.2 비단백뇨 · 0.2–0.5 경계 · &gt; 0.5 단백뇨</td><td>단백뇨면 신장식+약물</td></tr>
+            <tr><th>UPC (고양이)</th><td class="l">&lt; 0.2 비단백뇨 · 0.2–0.4 경계 · &gt; 0.4 단백뇨</td><td>단백뇨면 신장식+약물</td></tr>
+            <tr><th>혈압</th><td class="l">&lt; 140 정상 · 140–159 전단계 · 160–179 고혈압 · ≥ 180 중증</td><td>160 이상이면 항고혈압제</td></tr>
+            <tr><th>인(P) 목표</th><td class="l">1·2단계 &lt; 4.6 · 3단계 &lt; 5.0 · 4단계 &lt; 6.0 mg/dL</td><td>넘으면 인 흡착제</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tiny" style="margin-top:8px">출처 · 병원 기준표(진료실 `신부전등급.jpg` / `신부전관리.jpg`)와 IRIS(www.iris-kidney.com). IRIS 최신 지침은 <b>수축기 150 미만</b>을 정상혈압, 150–159를 경계로 봅니다. 혈압·UPC는 한 번 값이 아니라 <b>반복 측정</b>으로 확정하고, 크레아티닌과 SDMA가 다른 단계를 가리키면 <b>높은 쪽 단계로 보고 치료</b>합니다(IRIS 권고).</p>
+    </details>
+  </section>
+
+  <!-- ============ 2. 원장님 관리포인트 ============ -->
+  <section class="card" id="points">
+    <div class="sec-head"><span class="num">2</span><h2>원장님 코멘트로 만든 핵심 관리포인트<small>■ 항목 &lt;&lt; 권장 조치 · 판정한 단계에 맞는 항목이 먼저 보입니다</small></h2></div>
+    <p>공지방·조제방·진료실 카톡에 쌓인 원장님 코멘트에서 <b>신장 관련 관리 지시</b>만 뽑아 14가지로 묶었습니다. 인용문은 실제 코멘트 문장이고, 아이·보호자 이름은 모두 뺐습니다.</p>
+    <div class="seg" id="pseg">
+      <button type="button" data-f="on" aria-pressed="true">지금 단계만</button>
+      <button type="button" data-f="all" aria-pressed="false">전체 14개</button>
+    </div>
+    <div id="plist"></div>
+    <div class="btns"><button class="btn ghost wide" id="pcopy" type="button">📋 ■ 관리포인트 전체 복사 (직원 교육·시트용)</button></div>
+    <div class="callout"><b>쓰는 법:</b> 판정한 단계에서 <b>‘지금 단계만’</b>을 보면 오늘 보호자에게 말할 것만 남습니다. 체크한 순서대로 3번 카톡 문구가 자동으로 만들어집니다.</div>
+  </section>
+
+  <!-- ============ 3. 보호자 정보 ============ -->
+  <section class="card" id="msgcard">
+    <div class="sec-head"><span class="num">3</span><h2>보호자 안내 정보<small>이름만 넣으면 아래 카톡 문구가 바로 완성됩니다</small></h2></div>
+    <div class="grid2">
+      <div class="field"><label>보호자</label><input id="guardian" type="text" placeholder="예: 김민지" autocomplete="off"></div>
+      <div class="field"><label>아이</label><input id="pet" type="text" placeholder="예: 콩이" autocomplete="off"></div>
+    </div>
+    <div class="field"><label>다시 볼 날 <span class="hint">선택 · 비우면 단계에 맞춰 자동</span></label>
+      <input id="recheck" type="text" placeholder="예: 2월 10일" autocomplete="off"></div>
+    <p class="note">수치는 그대로 나열하지 않고 <b>“지금 몇 단계이고, 오늘 무엇을 하면 되는지”</b>만 남깁니다. 문구를 고친 뒤 복사해도 됩니다.</p>
+  </section>
+
+  <div id="out"></div>
+
+  <!-- ============ 5. 단계별 치료 권고 ============ -->
+  <section class="card">
+    <div class="sec-head"><span class="num">5</span><h2>단계별로 더해지는 치료<small>IRIS Step 3 · Treat CKD 요약</small></h2></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>단계</th><th>여기에 더합니다</th></tr></thead>
+        <tbody>
+          <tr><th>1단계</th><td class="l">신독성 약물 주의 · 전·후신성 원인 교정 · <b>음수 확보</b> · Creatinine·SDMA 추적 · 기저 질환 치료 · 혈압 ≥160이면 항고혈압제 · 단백뇨면 신장식+약물(개 UPC&gt;0.5 / 고양이 &gt;0.4) · <b>인 &lt; 4.6</b></td></tr>
+          <tr><th>2단계</th><td class="l">1단계 + <b>신장 치료식</b> · 고양이 저칼륨혈증 치료 · 식욕부진·구역 치료</td></tr>
+          <tr><th>3단계</th><td class="l">2단계 + <b>인 &lt; 5.0</b> · 대사성 산증 교정 · 빈혈 치료 고려 · 구토·식욕부진 치료 · 수액 필요 시 적극 고려</td></tr>
+          <tr><th>4단계</th><td class="l">3단계 + <b>인 &lt; 6.0</b> · 영양·수분 공급을 위한 feeding tube 고려</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn"><b>주의:</b> 이 표는 원장님이 진료실에서 쓰는 기준표 그대로입니다. 실제 처방·용량·중단은 <b>원장님 판단</b>이 우선이고, 보호자에게는 표를 그대로 보여주지 않습니다.</div>
+  </section>
+
+  <!-- ============ 6. 연결 ============ -->
+  <section class="card flat">
+    <div class="sec-head"><span class="num">6</span><h2>이어서 쓰는 칸<small>신부전은 한 번 보고 끝나지 않습니다</small></h2></div>
+    <div class="btns">
+      <a class="btn ghost" href="gcn.html">진료보드 (GCN)</a>
+      <a class="btn ghost" href="gdn.html">검사 해설 (GDN)</a>
+      <a class="btn ghost" href="ghn.html">건강관리표 (GHN)</a>
+      <a class="btn ghost" href="gtn.html">카톡 안내 (GTN)</a>
+      <a class="btn ghost" href="gwn.html">체중·만성질환 (GWN)</a>
+      <a class="btn ghost" href="rebuy.html">재구매 (GSN)</a>
+      <a class="btn ghost wide" href="net.html">🐝 A부터 Z까지 전체 보기 (포털)</a>
+    </div>
+    <div class="callout"><b>그물망 연결:</b> 검사 결과는 <b>GDN</b>에서 보호자 말로 바꾸고, 오늘 할 일은 이 칸에서 <b>카톡 400자</b>로 보내고, 다음 재검은 <b>GHN</b>으로 날짜를 잡습니다. 이 세 칸이 이어져야 “2달 뒤 재검”이 실제로 지켜집니다.</div>
+  </section>
+
+  <nav class="webnav" aria-label="그물망 이웃 칸">
+    <a class="prev" href="gcn.html"><span class="k">◀ 진료로 돌아가기 · GCN</span><span class="v">진료보드</span></a>
+    <a class="next" href="ghn.html"><span class="k">다음 · GHN ▶</span><span class="v">건강관리표</span></a>
+  </nav>
+
+  <div class="philo">
+    <div class="q">굿모닝펫 G-시리즈 · 신부전 관리포인트</div>
+    <div class="d" style="font-weight:800;color:#2f6f7e;margin-top:-2px">굿모닝펫동물병원 유희진 진심경영멘토</div>
+    <div class="d">신부전은 한 번의 처방으로 끝나지 않습니다. 매번 같은 말을 다시 하지 않아도 되도록, 단계와 할 일을 한 장에 모았습니다.</div>
+    <div class="three"><span>보호자가 덜 헷갈리고</span><span>원장님 설명이 짧아지고</span><span>근무자는 그대로 안내</span></div>
+  </div>
+
+  <div id="g-footer"></div>
+</div>
+
+<script src="assets/g-common.js?v=20261210d"></script>
+<script>
+(function () {
+  var $ = G.q, $$ = G.qa;
+
+  /* ================= 1. IRIS 단계 판정 ================= */
+  /* 병원 기준표(신부전등급.jpg) + IRIS 2026 : 개/고양이 구분
+     creatinine  개 <1.4 / 1.4–2.8 / 2.9–5.0 / >5.0
+                 고양이 <1.6 / 1.6–2.8 / 2.9–5.0 / >5.0
+     sdma        개 <18 / 18–35 / 36–54 / >54
+                 고양이 <18 / 18–25 / 26–38 / >38   */
+  function num(el) {
+    var v = String((el && el.value) || '').replace(/[^0-9.\-]/g, '');
+    if (!v || v === '-' || v === '.') return null;
+    var n = parseFloat(v);
+    return isFinite(n) ? n : null;
+  }
+  function creaStage(sp, v) {
+    if (sp === '고양이') {
+      if (v < 1.6) return 1;
+      if (v < 2.9) return 2;
+      if (v <= 5.0) return 3;
+      return 4;
+    }
+    if (v < 1.4) return 1;
+    if (v < 2.9) return 2;
+    if (v <= 5.0) return 3;
+    return 4;
+  }
+  function sdmaStage(sp, v) {
+    if (sp === '고양이') {
+      if (v < 18) return 1;
+      if (v < 26) return 2;
+      if (v <= 38) return 3;
+      return 4;
+    }
+    if (v < 18) return 1;
+    if (v < 36) return 2;
+    if (v <= 54) return 3;
+    return 4;
+  }
+  function upcSub(sp, v) {
+    if (sp === '고양이') {
+      if (v < 0.2) return { t: '비단백뇨', c: 'ok' };
+      if (v <= 0.4) return { t: '경계', c: 'warn' };
+      return { t: '단백뇨', c: 'bad' };
+    }
+    if (v < 0.2) return { t: '비단백뇨', c: 'ok' };
+    if (v <= 0.5) return { t: '경계', c: 'warn' };
+    return { t: '단백뇨', c: 'bad' };
+  }
+  function bpSub(v) {
+    if (v < 140) return { t: '정상', c: 'ok' };
+    if (v < 160) return { t: '전단계', c: 'warn' };
+    if (v < 180) return { t: '고혈압', c: 'bad' };
+    return { t: '중증', c: 'bad' };
+  }
+  var STAGE_NAME = {
+    1: '1단계 · 질소혈증 없음',
+    2: '2단계 · 경증 질소혈증',
+    3: '3단계 · 중등도 질소혈증',
+    4: '4단계 · 중증 질소혈증'
+  };
+  var P_TARGET = { 1: 4.6, 2: 4.6, 3: 5.0, 4: 6.0 };
+  var RECHECK = { 1: '2달', 2: '2달', 3: '1~2달', 4: '2~4주' };
+
+  var state = { sp: '개', stage: 0, crea: null, sdma: null, upc: null, bp: null, bun: null, ip: null };
+
+  $$('#spseg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.sp = b.getAttribute('data-sp');
+      $$('#spseg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      calc();
+    });
+  });
+
+  function calc() {
+    var sp = state.sp;
+    var crea = num($('#crea')), sdma = num($('#sdma'));
+    var upc = num($('#upc')), bp = num($('#bp')), bun = num($('#bun')), ip = num($('#ip'));
+    state.crea = crea; state.sdma = sdma; state.upc = upc; state.bp = bp;
+    state.bun = bun; state.ip = ip;
+
+    var host = $('#stOut');
+    if (crea == null && sdma == null) {
+      state.stage = 0;
+      host.innerHTML = '<div class="callout warn"><b>Creatinine 또는 SDMA 중 하나는 꼭 넣어 주세요.</b> 둘 다 있으면 서로 다른 단계를 가리킬 때 높은 쪽을 채택합니다(IRIS 권고).</div>';
+      paintPoints(); refreshMsg();
+      return;
+    }
+
+    var sc = crea != null ? creaStage(sp, crea) : null;
+    var ss = sdma != null ? sdmaStage(sp, sdma) : null;
+    var stage = Math.max(sc || 0, ss || 0);
+    state.stage = stage;
+
+    var html = '';
+    html += '<div class="result">';
+    html += '<div class="stg"><div class="no"><b>' + stage + '</b><span>STAGE</span></div><div class="tx">' +
+      '<div class="t1">' + STAGE_NAME[stage] + '</div>' +
+      '<div class="t2">' + sp + ' 기준 · 인 목표 &lt; ' + P_TARGET[stage].toFixed(1) + ' mg/dL · 재검 ' + RECHECK[stage] + ' 뒤</div></div></div>';
+
+    /* 근거 */
+    html += '<div class="why">';
+    if (crea != null) {
+      html += '<div class="ln">Creatinine <em>' + crea + '</em> mg/dL → <em>' + sc + '단계</em></div>';
+    } else {
+      html += '<div class="ln"><span class="off">Creatinine 미입력 — SDMA로만 판정했습니다.</span></div>';
+    }
+    if (sdma != null) {
+      html += '<div class="ln">SDMA <em>' + sdma + '</em> µg/dL → <em>' + ss + '단계</em>' +
+        (sdma > 14 && sdma < 18 ? ' <span class="off">참고 상한 14 초과 — 조기 신장 손상 범위</span>' : '') + '</div>';
+    } else {
+      html += '<div class="ln"><span class="off">SDMA 미입력</span></div>';
+    }
+    if (crea != null && sdma != null && sc !== ss) {
+      html += '<div class="ln">두 지표가 <em>' + sc + '단계 / ' + ss + '단계</em>로 다릅니다 → IRIS 권고대로 <em>높은 ' + stage + '단계</em>로 보고 치료합니다.</div>';
+    }
+    if (bun != null) html += '<div class="ln">BUN <em>' + bun + '</em> mg/dL <span class="off">— 단독 상승이면 위장관·탈수를 먼저 감별</span></div>';
+    if (ip != null) {
+      var over = ip > P_TARGET[stage];
+      html += '<div class="ln">인(P) <em>' + ip + '</em> mg/dL → 목표 &lt; ' + P_TARGET[stage].toFixed(1) +
+        (over ? ' <em>넘음 · 인 흡착제 검토</em>' : ' <span class="off">범위 안</span>') + '</div>';
+    }
+    html += '</div>';
+
+    /* 서브스테이지 */
+    html += '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:10px">';
+    if (upc != null) {
+      var u = upcSub(sp, upc);
+      html += '<span class="pill ' + (u.c === 'ok' ? 'ok' : u.c === 'bad' ? 'bad' : '') + '">UPC ' + upc + ' · ' + u.t + '</span>';
+    }
+    if (bp != null) {
+      var b = bpSub(bp);
+      html += '<span class="pill ' + (b.c === 'ok' ? 'ok' : b.c === 'bad' ? 'bad' : '') + '">혈압 ' + bp + ' · ' + b.t + '</span>';
+    }
+    if (upc == null && bp == null) html += '<span class="pill">UPC·혈압 미입력 — 서브스테이지 미판정</span>';
+    html += '</div>';
+
+    /* 지금 할 일 3 */
+    var todo = [];
+    if (stage >= 3) todo.push('<b>수액</b> — 피하수액 하루 100 mL부터, 먹는 물이 줄면 시작');
+    else todo.push('<b>음수</b> — 물그릇 하루 두 번, 하루 250~300 mL 이상');
+    if (stage >= 2) todo.push('<b>식단</b> — 신장 처방식 위주, 고기·짠 간식 중단');
+    else todo.push('<b>식단</b> — 시니어 사료로, 짜고 기름진 간식 줄이기');
+    if (stage >= 2) todo.push('<b>약</b> — 신장 유산균(레날어드밴스·아조딜), 인 높으면 레나크린');
+    else todo.push('<b>약</b> — 신장 유산균 꾸준히, 2달 뒤 재검');
+    if (stage >= 3) todo.push('<b>확인</b> — 빈혈(HCT)·구토·식욕·체중 함께 기록');
+    html += '<div class="now"><div class="h">지금 이 아이에게 할 일</div><ol>' +
+      todo.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol></div>';
+
+    html += '</div>';
+    host.innerHTML = html;
+
+    paintPoints();
+    refreshMsg();
+  }
+
+  ['crea', 'sdma', 'upc', 'bp', 'bun', 'ip'].forEach(function (id) {
+    var el = $('#' + id);
+    el.addEventListener('input', function () { clearTimeout(el._t); el._t = setTimeout(calc, 260); });
+    el.addEventListener('blur', calc);
+  });
+  $('#calc').addEventListener('click', calc);
+  $('#reset').addEventListener('click', function () {
+    ['crea', 'sdma', 'upc', 'bp', 'bun', 'ip'].forEach(function (id) { $('#' + id).value = ''; });
+    state.stage = 0; calc(); toast0('수치를 비웠습니다');
+  });
+  function toast0(t) { try { G.toast(t); } catch (e) {} }
+
+  /* ================= 2. 관리포인트 ================= */
+  var POINTS = [
+    {
+      ic: '💧', nm: '음수·탈수 관리', act: '음수량 늘리기 · 필요 시 피하수액',
+      stages: [1, 2, 3, 4],
+      q: '음수량을 늘려 주시고, 가능하면 피하수액을 하루 100 ML 씩 지속하는게 좋습니다.',
+      qd: '2023-06-06 · 피하수액이 힘들면 경구로 하루 100 mL 추가(2026-01-22)',
+      d: '물그릇 하루 두 번 갈기 · 처방식 캔에 물 섞기 · 하루 250~300 mL를 기준으로 먹는 양과 소변량을 같이 봅니다.'
+    },
+    {
+      ic: '⚖️', nm: '인(P)·단백질 관리', act: '신장 처방식 위주 · 고단백·짠 간식 줄이기 · 인 흡착제',
+      stages: [1, 2, 3, 4],
+      q: '인수치가 높으면 식욕이 많이 떨어지게 됩니다.',
+      qd: '2024-03-06 · 인이 정체되면 인 흡착 성분 추가 처방(2026-02-04)',
+      d: '단계별 인 목표는 1·2단계 4.6, 3단계 5.0, 4단계 6.0 mg/dL. 넘으면 흡착제를 더합니다.'
+    },
+    {
+      ic: '🍚', nm: '신장 처방식', act: '신장 처방식 위주 식단 · 고기 간식은 주지 않기',
+      stages: [2, 3, 4],
+      q: '신장 처방식 위주의 식단이 필요하며, 고기 간식 등의 급여는 피해야 합니다.',
+      qd: '2025-01-14 · 처방식을 안 먹으면 시니어용으로라도(2023-10-30)',
+      d: '1단계는 처방식까지 필요 없는 경우가 많아 시니어 사료·간식으로 칼슘과 신장 부담을 줄입니다(2026-04-07).'
+    },
+    {
+      ic: '💊', nm: '신장 보조제·독소 흡착제', act: '레날어드밴스·아조딜(유산균) + 레나크린(흡착제)',
+      stages: [1, 2, 3, 4],
+      q: '하루 충분한 수분의 급여와 위장관 독소 흡수를 위해 흡착제 성분의 약물 ( 활성탄 관련 레나크린 등 ) 급여가 필요 합니다. 신장 유산균도 꼭 급여해야 합니다. ( 아조딜 , 레날어드밴스 등 )',
+      qd: '2026-05-12 · 레나크린은 식사·다른 약 1시간 뒤(2026-01-28)',
+      d: '수치가 오르면 흡착제를 증량(2026-02-09), 유산균 베이스 보조제는 1단계부터 꾸준히.'
+    },
+    {
+      ic: '🩺', nm: '혈압', act: '3~6개월마다 수축기 혈압 · 160 이상이면 항고혈압제',
+      stages: [1, 2, 3, 4],
+      q: '장기적인 신장 수치 상승은 혈압 상승을 유발하여 , 심장 근육과 관련되어 과부하를 일으킬 수 있습니다',
+      qd: '2024-04-09 · 수축기 147은 정상으로 본 사례(2025-06-16)',
+      d: '고혈압이 있으면 신장 손상이 빨라지고, 반대로 신장이 나빠지면 혈압이 오릅니다. 두 개를 같이 봅니다.'
+    },
+    {
+      ic: '🧪', nm: '단백뇨(UPC)', act: '개 0.5 / 고양이 0.4 넘으면 신장식+약물, 재측정',
+      stages: [1, 2, 3, 4],
+      q: '신장 기능이 낮아지고 있어서 뇨농축기능이 떨어져 있습니다. 이로 인해 upc 상승이 동반 되었습니다. 짠음식은 주의 하시고 신장 보조제 같이 급여 하시는게 좋습니다.',
+      qd: '2023-05-31 · UPC 정상이면 신장에 의한 단백뇨 아님(2023-11-20)',
+      d: '뇨비중·염증·채뇨 과정을 함께 보고 판단합니다. 알부민이 떨어질 정도면 바로 치료로 넘어갑니다.'
+    },
+    {
+      ic: '🤢', nm: '소화·식욕', act: '구토·메스꺼움 관리 · 처방식 캔·액상 강제 급여 · 반복되면 수액',
+      stages: [2, 3, 4],
+      q: '신부전에 의한 식욕 부진이며 , 다행히 아직 위장관 증상 구토 설사는 확인되지 않아서 신부전 처방식 캔이나 액상을 강제 급여 가능할 것으로 보입니다.',
+      qd: '2026-01-22 · 신장이 나빠져 구토가 반복(2024-11-28)',
+      d: '인과 BUN이 오르면 식욕이 먼저 떨어집니다. 먹는 양이 줄면 그 자체가 악화 신호입니다.'
+    },
+    {
+      ic: '🩸', nm: '빈혈', act: 'HCT 추적 · 진행하면 조혈 호르몬 주사 고려',
+      stages: [3, 4],
+      q: '신장에서 분비되는 적혈구 생성에 필요한 물질이 분비가 안되면서 빈혈이 나타나는 것으로 보입니다.',
+      qd: '2024-12-12 · 개선 안 되면 조혈 호르몬 주사(2025-11-10)',
+      d: '3단계부터 HCT를 같이 봅니다. 기력저하의 원인이 빈혈인 경우가 많습니다.'
+    },
+    {
+      ic: '⚡', nm: '칼륨·전해질', act: '저칼륨이면 보충·균형 식단 (고양이 특히)',
+      stages: [2, 3, 4],
+      q: '칼륨이 3.3 으로 정상보다 0.2 낮은 상태입니다. 3점 이상이면 기능상 문제는 없는 수치입니다. 치료가 필요하지는 않지만 영양 균형 잡힌 식단 급여가 중요합니다.',
+      qd: '2024-02-12 · 더 진행되면 근무력증(2023-07-26)',
+      d: '고양이 신장 처방식은 저칼륨을 만들 수 있어 처방식으로 바꾼 뒤 칼륨을 다시 확인합니다.'
+    },
+    {
+      ic: '🧬', nm: '장내 미생물(FMT)', act: 'FMT 요법·유산균으로 신장·면역 관리',
+      stages: [2, 3, 4],
+      q: '최근에는 유산균 외에 건강한 대장균을 이식하는 FMT 요법을 진행하는것도 신장이나 위장관 면역 관리에 도움이 됩니다.',
+      qd: '2026-08-17 · 췌장·신장·면역에 도움(2026-05-13)',
+      d: '요독으로 장내 세균 총이 무너지면 구토·설사가 반복됩니다. 그 고리를 끊는 쪽이 FMT입니다.'
+    },
+    {
+      ic: '🐾', nm: '체중·근육량', act: '체중 5~10% 줄면 즉시 보고 · 3단계부터 특히',
+      stages: [3, 4],
+      q: '이전에 비해 체중의 10% 정도 체중이 줄어든 상태이므로 먹는것과 음수량을 신경 써서 관리해야 합니다.',
+      qd: '2026-10-05 · 최소 체중 유지선을 정해 둔 사례(2026-02-25)',
+      d: '체중은 집에서 잴 수 있는 가장 싼 지표입니다. 매달 같은 날 재서 표에 남깁니다.'
+    },
+    {
+      ic: '🚫', nm: '신독성 약물·마취', act: '신독성 약물 주의 · 마취 전 수액 교정',
+      stages: [1, 2, 3, 4],
+      q: '마취해서 발치 및 스케일링은 진행하는 것은 신부전 진행 우려가 있으므로 , 내과적 처치로 구강의 염증발생 등을 관리 하는게 좋습니다.',
+      qd: '2025-12-22 · 수액 교정 후 마취 가능(2023-03-21)',
+      d: '진통소염제·아미노글리코사이드 계열은 피합니다. 마취 전 크레아티닌을 다시 확인합니다.'
+    },
+    {
+      ic: '🍽️', nm: '영양·수분 공급', act: '처방식 캔·액상 강제 급여 · 그래도 안 되면 feeding tube 고려',
+      stages: [4],
+      q: '신부전 처방식 캔이나 액상을 강제 급여 가능할 것으로 보입니다.',
+      qd: '2026-01-22 · 먹는 양이 계속 줄면 공급 경로를 바꿉니다(IRIS 4단계)',
+      d: '4단계는 인 < 6.0을 지키면서 먹이는 것이 목표입니다. 캔을 물에 섞어 조금씩 자주, 그래도 안 되면 비위관·식도관을 검토합니다.'
+    },
+    {
+      ic: '📅', nm: '재검 주기', act: '2달 뒤 신장 수치 재검 · 단계가 오르면 흡착제 추가',
+      stages: [1, 2, 3, 4],
+      q: '차후 신장 재검사는 2달뒤에 이루어져야 하며 , 이때도 상승하게 되면 흡착제 성분의 신부전 약 급여가 진행되어야 합니다.',
+      qd: '2024-11-19 · 증상 없으면 2개월 뒤 재검(2024-12-11)',
+      d: '재검은 크레아티닌+SDMA+인+UPC 세트로. 날짜는 GHN에 바로 잡습니다.'
+    }
+  ];
+
+  var filter = 'on';
+  $$('#pseg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      filter = b.getAttribute('data-f');
+      $$('#pseg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      paintPoints();
+    });
+  });
+
+  function isOn(p) { return state.stage > 0 && p.stages.indexOf(state.stage) >= 0; }
+  function rangeText(p) {
+    var a = p.stages;
+    return a.length > 1 ? (a[0] + '~' + a[a.length - 1] + '단계') : (a[0] + '단계');
+  }
+
+  function paintPoints() {
+    var host = $('#plist');
+    var list = POINTS.slice();
+    if (filter === 'on' && state.stage > 0) list = list.filter(isOn);
+    if (filter === 'on' && state.stage === 0) {
+      host.innerHTML = '<div class="callout warn">위에서 <b>수치를 먼저 넣으면</b> 지금 단계에 필요한 항목만 남습니다. 지금은 전체를 보여드립니다.</div>' +
+        render(POINTS);
+      return;
+    }
+    host.innerHTML = render(list);
+  }
+  function render(list) {
+    return list.map(function (p) {
+      var on = isOn(p);
+      return '<article class="ckp' + (on ? ' on' : '') + '">' +
+        '<div class="ckp-h"><span class="ckp-ic" aria-hidden="true">' + p.ic + '</span>' +
+        '<div class="nm"><b>' + p.nm + '</b><span class="act">' + p.act + '</span></div></div>' +
+        '<div class="ckp-q"><b>원장님 코멘트</b>' + p.q + '</div>' +
+        '<p class="ckp-d">' + p.d + '</p>' +
+        '<div class="ckp-t"><span class="pill">' + rangeText(p) + '</span>' +
+        (on ? '<span class="pill now2">지금 단계</span>' : '') +
+        '<span class="tiny" style="align-self:center">' + p.qd + '</span></div>' +
+        '</article>';
+    }).join('');
+  }
+
+  $('#pcopy').addEventListener('click', function () {
+    var st = state.stage;
+    var lines = POINTS.filter(function (p) { return !st || p.stages.indexOf(st) >= 0; })
+      .map(function (p) { return '■ ' + p.nm + ' << ' + p.act; });
+    var head = (st ? ('[신부전 ' + st + '단계 관리포인트]') : '[신부전 관리포인트 전체]') + '\n';
+    G.copy(head + lines.join('\n')).then(function (ok) {
+      toast0(ok ? '관리포인트를 복사했습니다' : '복사가 막혔어요. 길게 눌러 직접 복사해 주세요');
+    });
+  });
+
+  /* ================= 3. 카톡 문구 ================= */
+  var WATER = {
+    1: '하루 250~300 mL, 물그릇은 하루 두 번 갈아 주세요',
+    2: '하루 300 mL 이상, 물그릇은 하루 두 번 갈아 주세요',
+    3: '하루 300 mL 이상, 어려우면 피하수액 100 mL를 매일',
+    4: '먹는 물에 더해 피하수액 100 mL를 매일'
+  };
+  var DIET = {
+    1: '시니어 사료로, 짜고 기름진 간식은 줄여 주세요',
+    2: '신장 처방식 위주로, 고기 간식은 주지 마세요',
+    3: '신장 처방식 위주, 인이 높으면 인 흡착제를 함께',
+    4: '신장 처방식 캔·액상을 물에 섞어 조금씩 자주'
+  };
+  var MED = {
+    1: '신장 유산균(레날어드밴스·아조딜) 꾸준히',
+    2: '신장 유산균 꾸준히, 흡착제(레나크린)는 식사 1시간 뒤',
+    3: '레나크린 + 신장 유산균, 구토·식욕 변화는 바로 알려 주세요',
+    4: '레나크린 증량 + 신장 유산균, 하루 물·소변량을 기록해 주세요'
+  };
+  var SLINE = {
+    1: '지금 관리가 2단계로 넘어가는 속도를 늦춥니다.',
+    2: '지금부터 식단과 물 관리가 가장 중요합니다.',
+    3: '인·빈혈·구토까지 같이 봐야 하는 단계입니다.',
+    4: '먹는 것과 물이 가장 큰 치료입니다.'
+  };
+
+  function refreshMsg() {
+    if (kit) kit.refresh();
+  }
+  function fmtDateKor(s) {
+    if (!s) return '';
+    var d = new Date(s);
+    if (isNaN(d.getTime())) return s;
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  }
+
+  var kit = G.outKit({
+    num: 4,
+    title: '보호자에게 보낼 카톡 문구',
+    sub: '400자 이내 · 앞뒤 따옴표 없이 · 문단마다 빈 줄',
+    mount: '#out',
+    noShort: false,
+    build: function (st) {
+      var s = G.settings();
+      var g = ($('#guardian').value || '').trim() || '보호자';
+      var p = ($('#pet').value || '').trim() || '우리 아이';
+      var n = state.stage;
+      if (!n) {
+        return '🐾 ' + g + '님, ' + p + ' 신장 검사 결과 안내입니다.\n\n' +
+          '위에서 수치를 넣으면 단계와 관리 안내가 여기에 맞춰 만들어집니다.\n\n' +
+          '궁금한 점은 카톡으로 편하게 물어보세요.\n- ' + s.hospital;
+      }
+      var ev = [];
+      if (state.crea != null) ev.push('Creatinine ' + state.crea);
+      if (state.sdma != null) ev.push('SDMA ' + state.sdma);
+      if (state.ip != null) ev.push('인 ' + state.ip);
+
+      var rc = ($('#recheck').value || '').trim() || RECHECK[n];
+      var head = '🐾 ' + g + '님, ' + p + ' 신장 ' + n + '단계 관리 안내입니다.';
+      var stageP = '지금 수치는 IRIS ' + n + '단계' + (ev.length ? ' (' + ev.join(' · ') + ')' : '') +
+        '로 확인됩니다. ' + SLINE[n];
+      var listP = '오늘부터 챙겨 주세요.\n' +
+        '· 물 — ' + WATER[n] + '\n' +
+        '· 밥 — ' + DIET[n] + '\n' +
+        '· 약 — ' + MED[n];
+      var reP = rc + ' 뒤 재검으로 수치 변화를 확인하겠습니다.';
+      var closeP = '궁금한 점은 카톡으로 편하게 물어보세요. 늘 굿모닝을 위해 함께하겠습니다.\n- ' + s.hospital;
+      var paras = [head, stageP, listP, reP, closeP];
+      var text = paras.join('\n\n');
+      if (G.count(text) > 400) { paras.splice(1, 1); text = paras.join('\n\n'); }
+      if (G.count(text) > 400) {
+        paras[1] = '오늘부터 챙겨 주세요.\n· 물 — ' + WATER[n].split(',')[0] + '\n· 밥 — 신장 처방식 위주\n· 약 — 신장 유산균·흡착제';
+        text = paras.join('\n\n');
+      }
+      if (G.count(text) > 400) text = G.cut(text, 400);
+      return text;
+    },
+    link: function () {
+      return 'https://t01051327575-bit.github.io/petmate-guide/ckd.html';
+    },
+    note: '앞뒤 따옴표 없이 그대로 붙여넣으면 됩니다. 병원 이름·카톡 주소는 위 <b>⚙ 세팅</b> 값을 따릅니다.'
+  });
+
+  ['guardian', 'pet', 'recheck'].forEach(function (id) {
+    $('#' + id).addEventListener('input', refreshMsg);
+  });
+
+  /* ================= 시작 ================= */
+  /* 주소로 들어온 값 (?species=고양이, ?guardian=, ?pet=) 받기 — GCN 핸드오프와 연결 */
+  try {
+    var sp0 = new URLSearchParams(window.location.search).get('species');
+    if (sp0 && /고양이|cat|feline/i.test(sp0)) {
+      state.sp = '고양이';
+      $$('#spseg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-sp') === '고양이')); });
+    }
+  } catch (e) {}
+  try { G.prefill(); } catch (e) {}
+  paintPoints();
+  refreshMsg();
+  calc();
+})();
+</script>
+<script src="assets/pwa.js?v=20261128a"></script>
+<script src="assets/g-counter.js?v=20261208c" data-page="ckd"></script>
+</body>
+</html>
