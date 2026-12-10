@@ -115,7 +115,7 @@ body.hasbar{padding-bottom:78px}
   background:#fff8f7;border:1px solid #f6ddd8;border-radius:12px;padding:8px 11px}
 .soslist li b{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:#e0574a;color:#fff;font-size:11.5px;font-weight:900;
   display:flex;align-items:center;justify-content:center;margin-top:1px}
-#sosMsg{min-height:124px;font-size:13px;background:#fffdfd;border:1px solid #f6ddd8;margin-top:10px}
+#sosMsg{min-height:212px;font-size:13px;background:#fffdfd;border:1px solid #f6ddd8;margin-top:10px}
 #gsos .callout{background:#fff8f7;border-color:#f6ddd8;color:#7d3b33}
 #gsos .callout b{color:#a8443a}
 .sosflow{margin-top:9px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 11px}
@@ -184,8 +184,11 @@ body.hasbar{padding-bottom:78px}
     <textarea class="msg" id="sosMsg" spellcheck="false" aria-label="G-SOS 보호자 전달 문구"></textarea>
     <div class="msg-foot"><div class="count" id="wrapSos"><b id="cntSos">0</b> / 400자</div><span class="note" id="noteSos"></span></div>
     <div class="btns">
-      <button class="btn primary bigcopy" id="copySos" type="button">📋 G-SOS 문진 복사</button>
-      <button class="btn ghost" id="resetSos" type="button">↺ 다시 만들기</button>
+      <button class="btn primary bigcopy wide" id="copySos" type="button">📋 G-SOS 문진 복사</button>
+    </div>
+    <div class="recfoot" style="margin-top:6px">
+      <span>보호자·아이 이름을 바꾸면 문구가 다시 만들어집니다.</span>
+      <button class="mini" id="resetSos" type="button">↺ 다시 만들기</button>
     </div>
     <div class="callout"><b>원내·AI 처리 흐름:</b> ① 보호자 4종 수신 → ② 코멘트·검사결과 대조 → ③ G-F-N 사료·간식 권장 → ④ G-C-N 기록</div>
     <details class="sosflow">

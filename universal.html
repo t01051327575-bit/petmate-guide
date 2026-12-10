@@ -4685,7 +4685,7 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
     var t = sosText();
     el.textContent = t;
     var c = document.getElementById('sosCnt');
-    if (c) c.textContent = String(t.length);
+    if (c) c.textContent = String(Array.from(t).length);
   }
   function initSos(){
     var btn = document.getElementById('sosCopy');
