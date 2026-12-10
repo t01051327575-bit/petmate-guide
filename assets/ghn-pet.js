@@ -176,10 +176,24 @@
     });
     if (cur && cur.now) nowList = cur.now.concat(nowList);
     if (cur) {
+      var nowNote = cur.nowNote || '';
+      /* 1·2·3순위 묶음(밥 → 장 관리 → 간식)이 적혀 있으면 그 순서 그대로 그립니다 */
+      if (cur.steps && cur.steps.length) {
+        var steps = [], flat = [];
+        cur.steps.forEach(function (st) {
+          var items = [];
+          (st.items || []).forEach(function (x) {
+            var one = { n: x.n, why: x.why || '', form: x.form || '', tag: x.tag || '' };
+            items.push(one); flat.push(one);
+          });
+          steps.push({ n: st.n, title: st.title || '', items: items });
+        });
+        return { crit: cur.crit, diet: flat, sup: [], now: nowList, steps: steps, nowNote: nowNote };
+      }
       var d0 = (cur.diet || []).slice(), s0 = (cur.sup || []).slice();
       d0.forEach(function (d, i) { d.rank = i + 1; });
       s0.forEach(function (x, i) { x.rank = i + 1; });
-      return { crit: cur.crit, diet: d0, sup: s0, now: nowList };
+      return { crit: cur.crit, diet: d0, sup: s0, now: nowList, nowNote: nowNote };
     }
     var tags = (window.G_PRODUCTS && G_PRODUCTS.detect) ? G_PRODUCTS.detect(rec.tagsrc || '', 3) : [];
     var diet = [], sup = [];
@@ -200,7 +214,7 @@
       diet.forEach(function (d, i) { d.rank = i + 1; });
       sup.forEach(function (x, i) { x.rank = i + 1; });
     }
-    return { crit: tagCrit(tags), diet: diet, sup: sup, now: nowList, tags: tags };
+    return { crit: tagCrit(tags), diet: diet, sup: sup, now: nowList, nowNote: '', tags: tags };
   }
 
   var STOP = { '처방제': 1, '처방': 1, '단품': 1, '냉장': 1, '낱개': 1, '캡슐': 1, '1달': 1, '1kg': 1, '1.5kg': 1, '100g': 1, '제품': 1 };
@@ -326,52 +340,68 @@
 
     if (plan.now.length) {
       var nf = el('div', 'nowfood');
-      var nl = plan.now.slice(0, 3).map(function (x) {
+      var nl = plan.now.slice(0, 4).map(function (x) {
         var nn = numOf(x.n);
         return esc(String(x.n).slice(0, 30)) + (nn && nn.f != null ? ' <span class="nv">지방 ' + nn.f + '%</span>' : '');
       });
-      nf.innerHTML = '<b style="display:block;margin-bottom:3px">지금 먹고 있는 것</b>' + nl.join(' · ');
+      nf.innerHTML = '<b style="display:block;margin-bottom:3px">지금 먹고 있는 것</b>' + nl.join(' · ') +
+        (plan.nowNote ? '<div class="nn">' + esc(plan.nowNote) + '</div>' : '');
       o2.appendChild(nf);
+    }
+
+    function makeOpt(it, kind) {
+      var btn = el('button', 'opt'); btn.type = 'button';
+      btn.dataset.n = it.n;
+      btn.setAttribute('aria-pressed', ANS.q2sel.indexOf(it.n) >= 0 ? 'true' : 'false');
+      var nm = numOf(it.n);
+      var form = formOf(it.n, nm);
+      var rank = kind === 'again' ? '<span class="rank again">지난 구매</span>'
+        : (kind === 'sup' ? '<span class="rank">추천 ' + (it.rank || 1) + '</span>'
+          : (kind === 'step' ? '' : '<span class="rank">' + (it.rank || 1) + '순위</span>'));
+      var tag = it.tag ? '<span class="tag">' + esc(it.tag) + '</span>' : '';
+      var disp = String(it.n).replace(new RegExp('^' + form + '\\s*·\\s*'), '');
+      var whyNum = numLine(it.n, plan.now);
+      var whyBits = [];
+      if (whyNum) whyBits.push(whyNum);
+      if (it.why) whyBits.push(esc(it.why));
+      var meta = '';
+      if (kind === 'again') meta = md(it.d) + ' 구매' + (it.c && it.c > 1 ? ' · ' + it.c + '회' : '') + (it.q && it.q <= 30 ? ' · ' + it.q + '개' : '');
+      btn.innerHTML = '<span class="bx">✓</span><span class="tx">' +
+        '<span class="nm">' + rank + tag + '<span class="form">' + esc(form) + '</span>' + esc(disp) + '</span>' +
+        (whyBits.length ? '<span class="why">: ' + whyBits.join(' · ') + '</span>' : '') +
+        (meta ? '<span class="meta">' + meta + '</span>' : '') + '</span>';
+      btn.addEventListener('click', function () {
+        var on = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+        var i = ANS.q2sel.indexOf(it.n);
+        if (i >= 0) ANS.q2sel.splice(i, 1); else ANS.q2sel.push(it.n);
+        save();
+      });
+      return btn;
     }
 
     function cardWrap(title, items, kind) {
       if (!items.length) return;
       var lbl = el('div', 'sec-lbl', title); o2.appendChild(lbl);
-      items.forEach(function (it) {
-        var btn = el('button', 'opt'); btn.type = 'button';
-        btn.setAttribute('aria-pressed', ANS.q2sel.indexOf(it.n) >= 0 ? 'true' : 'false');
-        var nm = numOf(it.n);
-        var form = formOf(it.n, nm);
-        var rank = kind === 'again' ? '<span class="rank again">지난 구매</span>'
-          : (kind === 'sup' ? '<span class="rank">추천 ' + (it.rank || 1) + '</span>'
-                            : '<span class="rank">' + (it.rank || 1) + '순위</span>');
-        var disp = String(it.n).replace(new RegExp('^' + form + '\\s*·\\s*'), '');
-        var whyNum = numLine(it.n, plan.now);
-        var whyBits = [];
-        if (whyNum) whyBits.push(whyNum);
-        if (it.why) whyBits.push(esc(it.why));
-        var meta = '';
-        if (kind === 'again') meta = md(it.d) + ' 구매' + (it.c && it.c > 1 ? ' · ' + it.c + '회' : '') + (it.q && it.q <= 30 ? ' · ' + it.q + '개' : '');
-        btn.innerHTML = '<span class="bx">✓</span><span class="tx">' +
-          '<span class="nm">' + rank + '<span class="form">' + esc(form) + '</span>' + esc(disp) + '</span>' +
-          (whyBits.length ? '<span class="why">: ' + whyBits.join(' · ') + '</span>' : '') +
-          (meta ? '<span class="meta">' + meta + '</span>' : '') + '</span>';
-        btn.addEventListener('click', function () {
-          var on = btn.getAttribute('aria-pressed') === 'true';
-          btn.setAttribute('aria-pressed', on ? 'false' : 'true');
-          var i = ANS.q2sel.indexOf(it.n);
-          if (i >= 0) ANS.q2sel.splice(i, 1); else ANS.q2sel.push(it.n);
-          save();
-        });
-        o2.appendChild(btn);
-      });
+      items.forEach(function (it) { o2.appendChild(makeOpt(it, kind)); });
     }
     if (plan.crit) {
       var cr = el('div', 'crit'); cr.innerHTML = '■ 식단 기준 · ' + plan.crit;
       o2.appendChild(cr);
     }
-    cardWrap('■ 식단 추천 순위', plan.diet, 'rec');
-    cardWrap('■ 함께 드리면 좋은 것', plan.sup, 'sup');
+    if (plan.steps && plan.steps.length) {
+      o2.appendChild(el('div', 'sec-lbl', '■ 이번 추천 1·2·3순위'));
+      plan.steps.forEach(function (st) {
+        var sl = el('div', 'step-lbl');
+        sl.innerHTML = '<span class="snum">' + esc(String(st.n || '')) + '순위</span>' +
+          '<span class="stx">' + esc(st.title) + '</span>';
+        o2.appendChild(sl);
+        st.items.forEach(function (it) { o2.appendChild(makeOpt(it, 'step')); });
+      });
+    } else {
+      cardWrap('■ 식단 추천 순위', plan.diet, 'rec');
+      cardWrap('■ 함께 드리면 좋은 것', plan.sup, 'sup');
+    }
     cardWrap('■ 지난번에 사가신 것 (다시 필요하면 체크)', againList(rec, plan), 'again');
     if (!plan.diet.length && !plan.sup.length && !againList(rec, plan).length) {
       o2.appendChild(el('div', 'empty', '이번에 챙길 제품 기록이 없습니다. 필요하시면 아래에 적어 주세요.'));
@@ -473,8 +503,14 @@
     bar.appendChild(cb);
     body.appendChild(bar);
 
-    /* 복원 */
+    /* 복원 — 화면에 없는(추천에서 빠진) 옛 체크는 지웁니다 */
     restore();
+    var avail = {};
+    plan.diet.concat(plan.sup, againList(rec, plan)).forEach(function (x) { if (x && x.n) avail[x.n] = 1; });
+    ANS.q2sel = (ANS.q2sel || []).filter(function (n) { return avail[n]; });
+    [].forEach.call(o2.querySelectorAll('.opt'), function (b) {
+      b.setAttribute('aria-pressed', ANS.q2sel.indexOf(b.dataset.n) >= 0 ? 'true' : 'false');
+    });
     if (ANS.q1) [].forEach.call(g1.querySelectorAll('button'), function (b) {
       b.setAttribute('aria-pressed', b.dataset.v === ANS.q1 ? 'true' : 'false');
     });

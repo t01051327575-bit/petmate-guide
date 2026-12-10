@@ -92,6 +92,16 @@
   .opt .why b { color: var(--brand-d); font-weight: 900; }
   .opt .why .fig { color: #a3560f; font-weight: 900; }
   .opt .meta { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 4px; }
+  .opt .nm .tag { display: inline-block; font-size: 11px; font-weight: 900; color: #8a6c2f; background: #fdf3dc;
+    border: 1px solid #f0e0bd; border-radius: 6px; padding: 1px 6px; margin-right: 5px; vertical-align: 2px; }
+  /* 1·2·3순위 묶음 제목 (밥 → 장 관리 → 간식) */
+  .step-lbl { display: flex; align-items: center; gap: 8px; margin: 15px 0 6px; font-size: 13.5px;
+    font-weight: 900; color: var(--ink); letter-spacing: -.01em; line-height: 1.4; }
+  .step-lbl .snum { flex: 0 0 auto; font-size: 11.5px; font-weight: 900; color: #fff; background: var(--brand);
+    border-radius: 7px; padding: 3px 8px; }
+  .step-lbl .stx { color: var(--brand-d); word-break: keep-all; }
+  .step-lbl + .opt { margin-top: 0; }
+  .nowfood .nn { display: block; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #e8d5ae; font-weight: 800; }
 
   /* 지난 기록 · 코멘트 · 구매내역 */
   .lumpbox { border-radius: 14px; border: 1px solid #f3cfdb; background: #fdeaee; color: #7a1626;
@@ -242,10 +252,10 @@
   <div id="g-footer"></div>
 </div>
 
-<script src="assets/g-common.js?v=20261210d"></script>
+<script src="assets/g-common.js?v=20261210f"></script>
 <script src="assets/g-products.js?v=20261128b"></script>
 <script src="assets/ghn-nutri.js?v=20261210b"></script>
-<script src="assets/ghn-cur.js?v=20261210b"></script>
+<script src="assets/ghn-cur.js?v=20261210c"></script>
 <script>
 /* ============================ 직원 화면 ============================ */
 (function () {
@@ -299,7 +309,7 @@
   try { G.prefill(); } catch (e) {}
 })();
 </script>
-<script src="assets/ghn-pet.js?v=20261210n"></script>
+<script src="assets/ghn-pet.js?v=20261210o"></script>
 <script src="assets/g-practice.js?v=20261128c"></script>
 <script src="assets/pwa.js?v=20261128a"></script>
 <script src="assets/g-counter.js?v=20261208c" data-page="ghn"></script>
