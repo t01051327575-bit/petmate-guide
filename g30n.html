@@ -593,7 +593,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     var c = log[r.key], done = !!c;
     var cls = 'g3-row' + (r.kind === 'heart' ? ' is-heart' : '') + (done ? ' is-done' : '');
     return '<article class="' + cls + '" data-k="' + r.key + '">' +
-      '<div class="g3-l"><b>' + hhmm(r.min) + '</b><span class="g3-am">' + (r.min < 720 ? '오전' : '오후') + '</span>' +
+      '<div class="g3-l"><b>' + hhmm(r.min) + '</b>' +
         (done ? '<span class="g3-st">' + esc(c.t) + '<br>' + esc(c.who) + '</span>' : '') + '</div>' +
       '<div class="g3-c">' +
         '<div class="g3-hd"><h3>' + esc(r.title) + '</h3>' +
