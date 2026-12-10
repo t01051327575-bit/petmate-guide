@@ -9,7 +9,7 @@
   var q = new URLSearchParams(location.search);
   var g = q.get('guardian') || '박윤아';
   var p = q.get('pet') || '타리';
-  var src = 'ghn.html#guardian=' + encodeURIComponent(g) + '&pet=' + encodeURIComponent(p);
+  var src = 'ghn.html?t=' + Date.now() + '#guardian=' + encodeURIComponent(g) + '&pet=' + encodeURIComponent(p);
   document.write('<iframe class="frame" src="' + src + '"></iframe>');
 </script>
 </body></html>
