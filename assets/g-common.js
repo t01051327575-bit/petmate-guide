@@ -651,10 +651,6 @@ var G = (function () {
     if (nameEl) nameEl.textContent = s.hospital;
     var ih = q('#g-in-hosp'), isg = q('#g-in-slogan'), ik = q('#g-in-kakao'), ivt = q('#g-in-vet');
     var iad = q('#g-in-addr'), ilc = q('#g-in-lic');
-    ih.value = s.hospital; isg.value = s.slogan; ik.value = s.kakao || '';
-    if (ivt) ivt.value = s.vet || DEFAULTS.vet;
-    if (iad) iad.value = s.addr != null ? s.addr : DEFAULTS.addr;
-    if (ilc) ilc.value = s.vetLic != null ? s.vetLic : DEFAULTS.vetLic;
 
     var th = q('#g-themes');
     THEMES.forEach(function (t) {
@@ -692,7 +688,20 @@ var G = (function () {
     }
 
     var panel = q('#g-panel'), map = q('#g-map');
+    /* 세팅 창을 열 때마다 지금 저장된 값으로 채운다 — 병원명을 바꿔 저장한 뒤
+       다시 열었을 때 예전 슬로건·병원명이 남아 있지 않게 */
+    function fillFields() {
+      var fs = settings();
+      ih.value = fs.hospital; isg.value = fs.slogan; ik.value = fs.kakao || '';
+      if (ivt) ivt.value = fs.vet || DEFAULTS.vet;
+      if (iad) iad.value = fs.addr != null ? fs.addr : DEFAULTS.addr;
+      if (ilc) ilc.value = fs.vetLic != null ? fs.vetLic : DEFAULTS.vetLic;
+      qa('.sw', th).forEach(function (x, i) { x.setAttribute('aria-pressed', THEMES[i].id === fs.theme ? 'true' : 'false'); });
+      if (tn) qa('.tone', tn).forEach(function (x, i) { x.setAttribute('aria-pressed', TONES[i].id === fs.tone ? 'true' : 'false'); });
+      return fs;
+    }
     function toggle(el, btn) {
+      if (el === panel && !el.classList.contains('open')) fillFields();
       var open = el.classList.toggle('open');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       var other = el === panel ? map : panel;
@@ -721,13 +730,7 @@ var G = (function () {
     });
     q('#g-reset').addEventListener('click', function () {
       resetSettings();
-      ih.value = DEFAULTS.hospital; isg.value = DEFAULTS.slogan; ik.value = '';
-      if (ivt) ivt.value = DEFAULTS.vet;
-      if (iad) iad.value = DEFAULTS.addr;
-      if (ilc) ilc.value = DEFAULTS.vetLic;
-      qa('.sw', th).forEach(function (x, i) { x.setAttribute('aria-pressed', THEMES[i].id === DEFAULTS.theme ? 'true' : 'false'); });
-      var tn2 = q('#g-tones');
-      if (tn2) qa('.tone', tn2).forEach(function (x, i) { x.setAttribute('aria-pressed', TONES[i].id === DEFAULTS.tone ? 'true' : 'false'); });
+      fillFields();
       toast('기본값으로 되돌렸습니다');
       footer();
     });
