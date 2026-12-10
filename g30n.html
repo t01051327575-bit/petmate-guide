@@ -26,6 +26,9 @@
 <link rel="stylesheet" href="assets/g-common.css?v=20261210e">
 <style>
 /* ===== G-30N · 하루 투약·보조제 시간표 ===== */
+.page-hero{padding:19px 15px 17px}
+.page-hero h1{font-size:24px;margin:10px 0 6px;line-height:1.28}
+.page-hero p{font-size:13px}
 .g3-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .g3-nm{min-width:0}
 .g3-nm b{display:block;font-size:20px;font-weight:900;letter-spacing:-.035em;color:var(--ink);line-height:1.2}
@@ -44,7 +47,7 @@
 .g3-ib:first-of-type{margin-left:auto}
 .g3-ib:active{transform:scale(.97)}
 
-.g3-sync{margin:7px 0 0;font-size:10.5px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:5px}
+.g3-sync{margin:8px 0 0;font-size:10.5px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:5px}
 .g3-sync .dot{width:6px;height:6px;border-radius:50%;background:#c3d2db;flex:0 0 auto}
 .g3-sync.ok .dot{background:#1f8a63}
 .g3-sync.err .dot{background:#d08a2a}
@@ -222,7 +225,6 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     </div>
 
     <div class="g3-bar g3-noprint">
-      <span class="lb">지금 주는 사람</span>
       <div class="g3-seg" id="whoSeg" role="group" aria-label="지금 주는 사람">
         <button type="button" class="is-on" data-who="엄마" aria-pressed="true">엄마</button>
         <button type="button" data-who="아빠" aria-pressed="false">아빠</button>
