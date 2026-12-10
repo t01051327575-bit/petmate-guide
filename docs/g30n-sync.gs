@@ -10,6 +10,8 @@
  *  5) 같은 '가족 코드'가 담긴 링크를 가족에게 보내면, 한 사람이 체크할 때
  *     다른 폰에서도 몇 초 안에 같은 체크(누가·몇 시)가 보입니다.
  *
+ *  v2026-12-11: 30일 한 달 체크표용 g30n_range 액션 추가 (기간 내 체크를 한 번에)
+ *
  *  저장 위치: 처음 호출될 때 'G-30N 가족 공유' 스프레드시트를 만들어 그 안에 기록합니다.
  *  (시트를 직접 만들었다면 아래 SHEET_ID 를 그 시트 ID 로 바꿔도 됩니다)
  */
@@ -43,7 +45,20 @@ function doGet(e) {
     }
     return out_({ ok: true, checks: data }, p.callback);
   }
-  return out_({ ok: true, service: 'g30n', version: '2026-12-10' }, p.callback);
+  if (p.action === 'g30n_range') {
+    /* 30일 표: 가족 코드의 기간 내 체크를 한 번에 돌려줍니다 */
+    var sh2 = sh_(), days = {}, rows2 = sh2.getDataRange().getValues();
+    for (var j = 1; j < rows2.length; j++) {
+      if (String(rows2[j][0]) !== String(p.fk)) continue;
+      var dd = String(rows2[j][1]);
+      if (p.from && dd < p.from) continue;
+      if (p.to && dd > p.to) continue;
+      if (!days[dd]) days[dd] = {};
+      days[dd][String(rows2[j][2])] = { t: String(rows2[j][3] || ''), who: String(rows2[j][4] || '') };
+    }
+    return out_({ ok: true, days: days }, p.callback);
+  }
+  return out_({ ok: true, service: 'g30n', version: '2026-12-11' }, p.callback);
 }
 
 function doPost(e) {

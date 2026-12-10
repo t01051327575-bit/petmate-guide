@@ -112,6 +112,54 @@
 .g3-cap{margin:9px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5}
 .g3-cap b{color:var(--ink-soft)}
 
+/* 30일 한 달 체크표 */
+.g3-bar2{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px}
+.g3-small{display:inline-flex;align-items:baseline;gap:1px;font-size:10.5px;font-weight:900;color:var(--muted);background:var(--soft);border:1px solid var(--badge-line);border-radius:999px;padding:4px 9px;white-space:nowrap;letter-spacing:-.01em}
+.g3-small b{font-size:13px;color:var(--brand-d);letter-spacing:-.03em}
+.g3-vnote{margin:9px 0 0;padding:8px 10px;border-radius:11px;background:#fffbf3;border:1px solid #f3e3c6;font-size:11.5px;font-weight:800;color:#8a5a12;line-height:1.5;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.g3-vnote[hidden]{display:none!important}
+.g3-vnote span{flex:1 1 auto;min-width:0}
+.g3-vnote button{flex:0 0 auto;font-family:inherit;font-size:11.5px;font-weight:900;color:#8a5a12;background:#fff;border:1px solid #e8d4b0;border-radius:999px;padding:0 11px;min-height:32px;cursor:pointer}
+
+.g3-mhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
+.g3-mrate{display:flex;align-items:baseline;gap:3px;font-size:11.5px;font-weight:900;color:var(--muted);background:var(--soft);border:1px solid var(--badge-line);border-radius:999px;padding:5px 12px;letter-spacing:-.01em}
+.g3-mrate b{font-size:18px;font-weight:900;color:var(--brand-d);letter-spacing:-.04em;line-height:1}
+.g3-mstart{margin-left:auto;display:flex;align-items:center;gap:5px;flex:0 1 auto;min-width:0}
+.g3-mstart label{white-space:nowrap;font-size:10.5px;font-weight:900;color:var(--muted);letter-spacing:-.01em}
+.g3-mstart input{font-family:inherit;font-size:12px;font-weight:800;color:var(--ink-soft);background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 4px 6px 7px;min-height:34px;letter-spacing:-.02em;width:124px;flex:0 0 auto}
+.g3-mstart button{font-family:inherit;font-size:11px;font-weight:900;color:var(--brand-d);background:#fff;border:1px solid var(--line);border-radius:9px;padding:0 9px;min-height:34px;cursor:pointer;white-space:nowrap}
+.g3-mtrack{height:7px;border-radius:99px;background:var(--soft);border:1px solid var(--badge-line);overflow:hidden;margin:10px 0 0}
+.g3-mtrack i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#37b98f,#1f8a63);transition:width .25s}
+.g3-mrange{margin:6px 0 0;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:-.01em}
+
+.g3-mwrap{margin:9px 0 0}
+table.g3-mt{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+table.g3-mt col.c-d{width:42%}
+table.g3-mt col.c-h{width:29%}
+table.g3-mt thead th{position:sticky;top:52px;z-index:3;background:#fff;color:var(--brand-d);font-size:10px;font-weight:900;padding:7px 2px;border-bottom:1px solid var(--badge-line);letter-spacing:-.02em}
+table.g3-mt thead th.c-d{text-align:left;padding-left:11px}
+table.g3-mt tbody th{padding:0;border-bottom:1px solid var(--line);background:#fbfdfe;font-weight:800;text-align:left}
+table.g3-mt tbody td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+table.g3-mt tbody tr:last-child th,table.g3-mt tbody tr:last-child td{border-bottom:0}
+table.g3-mt tbody tr.wk th,table.g3-mt tbody tr.wk td{border-top:1.5px solid var(--badge-line)}
+table.g3-mt tbody tr.now th{background:var(--soft)}
+table.g3-mt tbody tr.now th b{color:var(--brand-d)}
+table.g3-mt tbody tr.is-view th{box-shadow:inset 3px 0 0 var(--brand)}
+table.g3-mt tbody tr.is-done td{background:#f4fbf7}
+table.g3-mt tbody tr.is-future th,table.g3-mt tbody tr.is-future td{opacity:.62}
+.g3-mday{display:flex;align-items:baseline;gap:6px;width:100%;border:0;background:transparent;font-family:inherit;padding:9px 8px 9px 11px;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.g3-mday b{font-size:12.5px;font-weight:900;color:var(--brand-d);letter-spacing:-.03em}
+.g3-mday span{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:-.02em}
+.g3-mday i{margin-left:auto;font-style:normal;font-size:10px;font-weight:900;color:#17795c}
+.g3-dc{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:46px;min-height:30px;padding:0 6px;border:1.5px dashed #cfdde7;border-radius:9px;background:#fff;color:#9db4c1;font-size:13px;font-weight:900;line-height:1}
+.g3-dc i{font-style:normal;font-size:13px}
+.g3-dc em{font-style:normal;font-size:9.5px;font-weight:900;color:#a9762a;letter-spacing:-.01em}
+.g3-dc.part{border-style:solid;border-color:#ebd4ab;background:#fffbf3}
+.g3-dc.on{border-style:solid;border-color:#1f8a63;background:#1f8a63;color:#fff}
+.g3-mnote{margin:10px 0 0;font-size:11px;font-weight:700;color:var(--ink-soft);line-height:1.55}
+.g3-mnote b{color:var(--brand-d)}
+.g3-mprint,.g3-mfoot{display:none}
+
 /* 접는 칸 */
 details.g3-fold{margin:12px 0 0;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
 details.g3-fold>summary{list-style:none;cursor:pointer;padding:14px 15px;font-size:13px;font-weight:900;color:var(--brand-d);display:flex;align-items:center;gap:8px;letter-spacing:-.02em;-webkit-tap-highlight-color:transparent}
@@ -157,6 +205,12 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   .g3-hd h3{font-size:15px}
   .g3-it,.g3-it img,.g3-it .noimg{width:47px}
   .g3-gal img{height:84px}
+  .g3-seg button{padding:7px 9px;font-size:11.5px}
+  .g3-mstart input{width:116px;font-size:11.5px;padding:6px 2px 6px 6px}
+  .g3-mrate{padding:5px 9px;font-size:11px}
+  .g3-mrate b{font-size:16px}
+  .g3-mday{padding:8px 6px 8px 9px;gap:5px}
+  .g3-dc{min-width:40px;padding:0 4px}
 }
 @media print{
   @page{size:A4 portrait;margin:9mm}
@@ -197,6 +251,35 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   .g3-gal img{height:24mm}
   .g3-gal span{font-size:6.2pt;padding:.5mm 0 0}
   .g3-cap{font-size:6.2pt;margin-top:.8mm}
+
+  /* 30일 한 달 체크표 — A4 두 번째 장 */
+  #monthCard{break-before:page;page-break-before:always;margin-top:0!important;padding-top:0!important}
+  .g3-mprint{display:block;border-bottom:1.2pt solid #1f6f96;padding-bottom:1.2mm;margin-bottom:2.4mm;position:relative;padding-right:34mm}
+  .g3-mprint b{display:block;font-size:13pt;font-weight:900;color:#123;letter-spacing:-.02em}
+  .g3-mprint span{display:block;font-size:7.4pt;color:#444;line-height:1.32;margin-top:.5mm}
+  .g3-mprint em{position:absolute;right:0;top:1mm;font-style:normal;font-size:8pt;font-weight:900;color:#146a4d}
+  .g3-mfoot{display:block;margin-top:2mm;border-top:.5pt solid #c9dbe6;padding-top:1mm;font-size:6.6pt;font-weight:800;color:#456;text-align:right}
+  .g3-mhead,.g3-mtrack,.g3-mrange,.g3-mnote,.g3-dc{display:none!important}
+  .g3-mwrap{margin:0}
+  table.g3-mt{font-size:7.6pt;border:.6pt solid #9db8c8;border-radius:0}
+  table.g3-mt col.c-d{width:44%}
+  table.g3-mt col.c-h{width:28%}
+  table.g3-mt thead th{position:static;padding:.8mm .5mm;font-size:7pt;background:#eaf4fa!important;border:.5pt solid #9db8c8;border-top:0;color:#0f4f70!important}
+  table.g3-mt thead th.c-d{padding-left:1.6mm}
+  table.g3-mt tbody th{background:#f6fafc!important;border:.4pt solid #d8e5ee;height:8mm}
+  table.g3-mt tbody td{height:8mm;padding:0 .5mm;border:.4pt solid #e2edf4}
+  table.g3-mt tbody tr{break-inside:avoid}
+  table.g3-mt tbody tr.wk th,table.g3-mt tbody tr.wk td{border-top:.8pt solid #8fadbf}
+  table.g3-mt tbody tr.now th{background:#eef7fc!important}
+  table.g3-mt tbody tr.is-view th{box-shadow:none}
+  table.g3-mt tbody tr.is-done td{background:#fff!important}
+  table.g3-mt tbody tr.is-future th,table.g3-mt tbody tr.is-future td{opacity:1}
+  table.g3-mt .g3-mday{padding:.4mm 1.6mm;gap:1.2mm}
+  table.g3-mt .g3-mday b{font-size:7.4pt}
+  table.g3-mt .g3-mday span{font-size:6.4pt;color:#456!important}
+  table.g3-mt .g3-mday i{font-size:6.4pt;color:#146a4d!important}
+  table.g3-mt .g3-pbox{width:7mm;height:7mm;border-width:1pt;border-color:#5a6a75;border-radius:.8mm;margin:0 auto}
+  table.g3-mt .g3-pbox.on::after{font-size:11pt;line-height:6.2mm;color:#146a4d}
 }
 </style>
 </head>
@@ -230,14 +313,23 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     </div>
 
     <div class="g3-bar g3-noprint">
+      <div class="g3-seg" id="tabSeg" role="group" aria-label="보기 전환">
+        <button type="button" class="is-on" data-tab="today" aria-pressed="true">오늘</button>
+        <button type="button" data-tab="month" aria-pressed="false">30일 한 달</button>
+      </div>
+      <span class="g3-small" id="miniRate" title="이번 30일 중 하루도 빠지지 않고 다 먹인 날"><b>0</b>/30일</span>
+      <button type="button" class="g3-ib" id="printBtn" title="A4 두 장으로 인쇄" aria-label="A4 두 장으로 인쇄">🖨</button>
+      <button type="button" class="g3-ib" id="resetDay" title="이 날 체크 초기화" aria-label="이 날 체크 초기화">↺</button>
+    </div>
+    <div class="g3-bar2 g3-noprint">
+      <span class="lb" style="font-size:11px;font-weight:800;color:var(--muted)">지금 주는 사람</span>
       <div class="g3-seg" id="whoSeg" role="group" aria-label="지금 주는 사람">
         <button type="button" class="is-on" data-who="엄마" aria-pressed="true">엄마</button>
         <button type="button" data-who="아빠" aria-pressed="false">아빠</button>
         <button type="button" data-who="보호자" aria-pressed="false">보호자</button>
       </div>
-      <button type="button" class="g3-ib" id="printBtn" title="A4 한 장으로 인쇄" aria-label="A4 한 장으로 인쇄">🖨</button>
-      <button type="button" class="g3-ib" id="resetDay" title="오늘 체크 초기화" aria-label="오늘 체크 초기화">↺</button>
     </div>
+    <p class="g3-vnote g3-noprint" id="viewNote" hidden><span id="vnTx"></span><button type="button" id="vnBack">오늘로</button></p>
     <p class="g3-sync g3-noprint" id="syncLine"><span class="dot"></span><span id="syncTx">이 폰에만 저장됩니다</span></p>
 
     <p class="g3-alert" id="alertLine" hidden></p>
@@ -252,6 +344,37 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     <div class="sec-head"><span class="num">📷</span><h2>먹이시는 것들<small>눌러서 크게 보세요</small></h2></div>
     <div class="g3-gal" id="gal"></div>
     <p class="g3-cap" id="galCap"></p>
+  </section>
+
+  <section class="card" id="monthCard">
+    <div class="g3-mprint" id="mPrintHead">
+      <b id="mphTitle">우리 아이 30일 약·영양제 체크표</b>
+      <span id="mphSub">보호자 · 기간</span>
+      <span id="mphNote">그날 약·영양제를 다 먹였으면 오전·오후 □에 ✓ — 못 먹였으면 빈칸으로 두고 병원에 알려 주세요.</span>
+      <em id="mphRate">달성 0 / 30일</em>
+    </div>
+    <div class="sec-head"><span class="num">📅</span><h2>30일 한 달 체크표<small>날짜를 누르면 그날 기록을 봅니다</small></h2></div>
+
+    <div class="g3-mhead g3-noprint">
+      <div class="g3-mrate"><b id="mDone">0</b><span>/ 30일 달성</span></div>
+      <div class="g3-mstart">
+        <label for="startOn">Day 1</label>
+        <input id="startOn" type="date">
+        <button type="button" id="startToday">오늘부터</button>
+      </div>
+    </div>
+    <div class="g3-mtrack g3-noprint" aria-hidden="true"><i id="mBar"></i></div>
+    <p class="g3-mrange g3-noprint" id="mRange">—</p>
+
+    <div class="g3-mwrap">
+      <table class="g3-mt" id="mTable" aria-label="30일 약·영양제 체크표">
+        <colgroup><col class="c-d"><col class="c-h"><col class="c-h"></colgroup>
+        <thead><tr><th class="c-d">Day · 날짜</th><th>🌞 오전</th><th>🌙 오후</th></tr></thead>
+        <tbody id="mBody"></tbody>
+      </table>
+    </div>
+    <p class="g3-mnote g3-noprint">한 칸은 그 시간대 약·영양제를 <b>하나도 빠짐없이 먹인 날</b>만 ✓로 바뀝니다. 못 먹인 것은 그날 시간표에서 하나씩 풀거나 다시 체크해 주세요.</p>
+    <p class="g3-mfoot">굿모닝펫동물병원 유희진 진심경영멘토 · 걱정되면 카톡 goodpet</p>
   </section>
 
   <details class="g3-fold" id="foldEdit">
@@ -328,7 +451,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
       <input id="upFile" type="file" accept="image/*" hidden>
       <p class="note">사진을 넣으면 시간표의 제품 사진이 모두 그 사진으로 바뀝니다(이 폰에만 저장).</p>
 
-      <p class="g3-gh">가족 실시간 공유 <span style="font-weight:800">(선택)</span></p>
+      <p class="g3-gh">가족 실시간 공유 <span style="font-weight:800">(기본 연결됨 · 바꿀 때만)</span></p>
       <div class="field">
         <label for="sv">공유 서버 주소 <span class="hint">Google Apps Script 웹앱</span></label>
         <input id="sv" type="text" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
@@ -340,7 +463,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
           <button class="btn ghost" id="fkNew" type="button" style="flex:0 0 auto">새로 만들기</button>
         </div>
       </div>
-      <p class="note">주소를 넣으면 체크가 가족 폰에 함께 보입니다. 주소를 비우면 이 폰에만 저장됩니다. 붙일 서버 코드는 <b>아래 ❓ 이렇게 쓰세요</b>에 있습니다.</p>
+      <p class="note">병원 공유 서버가 <b>이미 연결돼 있습니다</b>. 같은 링크(같은 가족 코드)를 열면 체크가 가족 폰에 함께 보입니다. 주소를 비우면 이 폰에만 저장됩니다.</p>
     </div>
   </details>
 
@@ -368,13 +491,15 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
         <li><b>정장제는 식후</b> — 밥을 먹은 직후에 주세요.</li>
         <li><b>먹였으면 큰 버튼</b> — 누가 몇 시에 먹였는지 남아, 다른 가족이 또 먹이는 일을 막습니다.</li>
         <li><b>이미 체크된 걸 다시 누르면</b> 중복 급여 경고가 뜹니다. 잘못 눌렀을 때만 ‘체크 취소’를 눌러 주세요.</li>
-        <li><b>체크는 매일 자정에 새로 시작</b>합니다. 오늘 기록은 ↺로 직접 지울 수도 있습니다.</li>
+        <li><b>체크는 매일 자정에 새로 시작</b>합니다. 그날 기록은 ↺로 직접 지울 수도 있습니다.</li>
+        <li><b>30일 한 달 체크표</b> — 바로 아래 표에서 날짜를 누르면 그날 시간표로 갑니다. 지난 날짜도 거기서 고칠 수 있고, 🖨 인쇄하면 <b>오늘 시간표(1장) + 30일 수기 체크판(2장)</b>이 나옵니다.</li>
       </ul>
       <div class="callout warn">
         <b>두 배로 먹이지 마세요.</b> 시간을 놓쳤으면 다음 시간을 그대로 지키고, 걱정되면 카톡 <b>goodpet</b>으로 먼저 물어 주세요. 사람용 약은 절대 먹이지 않습니다.
       </div>
 
-      <p class="g3-gh" style="margin-top:14px">가족 실시간 공유를 켜는 방법 <span style="font-weight:800">(병원에서 한 번만)</span></p>
+      <p class="g3-gh" style="margin-top:14px">가족 실시간 공유 <span style="font-weight:800">(이미 연결됨)</span></p>
+      <p class="note" style="margin-top:0">링크를 받은 가족은 <b>아무것도 설치하지 않아도</b> 됩니다. 같은 링크를 열면 한 사람이 체크할 때 다른 폰에 몇 초 안에 보입니다. 다른 병원이 자기 서버를 쓰려면 아래 순서로 한 번만 배포하면 됩니다.</p>
       <ol style="margin:0;padding-left:18px;font-size:12.5px;line-height:1.7;color:var(--ink-soft)">
         <li>Google 드라이브 → <b>새로 만들기 → 더보기 → Apps Script</b></li>
         <li>아래 코드를 통째로 붙여 넣고 저장</li>
@@ -385,7 +510,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
       </ol>
       <textarea id="gasCode" class="msg" spellcheck="false" readonly style="font-size:10.5px;height:150px;margin-top:8px;font-family:ui-monospace,Menlo,Consolas,monospace"></textarea>
       <div class="btns"><button class="btn ghost wide" id="gasCopy" type="button">📋 서버 코드 복사</button></div>
-      <p class="note">공유 서버를 넣지 않으면 체크는 그 폰에만 저장됩니다. 같은 폰을 쓰는 가족끼리는 그대로 함께 보입니다.</p>
+      <p class="note">공유 서버 주소를 비우면 체크는 그 폰에만 저장됩니다. 같은 폰을 쓰는 가족끼리는 그대로 함께 보입니다.</p>
     </div>
   </details>
 
@@ -464,12 +589,16 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   var CFG_KEY = 'g30n.cfg.v1';
   var LOG_KEY = 'g30n.log.v1|';
   var PHOTO_KEY = 'g30n.photos.v1';
+  /* 병원 기본 공유 서버 — 가족 코드만 같으면 폰끼리 체크가 함께 보입니다 */
+  var DEF_SV = 'https://script.google.com/macros/s/AKfycbwQSI4t2a40pXla0QNm4E38tJ8UsaA6kyTFSGRp94y3TY0-Ywo-0bdppiSdK6oR8u0i/exec';
 
   var S = {
     id: 'default', pet: '', owner: '', m1: '08:00', m2: '19:00', s1: '15:00', s2: '15:30',
-    liver: 'both', on: {}, tip: '', photo: 'none', who: '엄마', sv: '', fk: ''
+    liver: 'both', on: {}, tip: '', photo: 'none', who: '엄마', sv: '', fk: '', start: ''
   };
   var up = {}, log = {}, dayKey = '';
+  var VIEW = todayISO();      /* 지금 보고 있는 날짜 (지난 날짜도 열 수 있습니다) */
+  var lastToday = VIEW;
 
   /* ---------- 시간 ---------- */
   function norm(m) { return ((m % 1440) + 1440) % 1440; }
@@ -484,11 +613,36 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     return h ? h + '시간' + (mi ? ' ' + mi + '분' : '') : mi + '분';
   }
   function nowHHMM() { var d = new Date(); return hhmm(d.getHours() * 60 + d.getMinutes()); }
-  function todayISO() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function todayISO() { var d = new Date(); return isoOf(d); }
   function todayText() { var d = new Date(); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DAY[d.getDay()] + ')'; }
+  function isoOf(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function parseISO(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if (!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function mdOf(d) { return (d.getMonth() + 1) + '.' + d.getDate(); }
+  function viewText() {
+    var d = parseISO(VIEW) || new Date();
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DAY[d.getDay()] + ')';
+  }
 
   /* ---------- 저장 ---------- */
   function petKey() { return S.id || 'default'; }
+  /* 아이별로 같은 가족 코드가 저절로 생김 — 같은 링크를 열면 폰끼리 같은 코드 */
+  function autoFk() {
+    var base = (S.id && S.id !== 'default') ? S.id : (S.pet || '');
+    base = String(base).replace(/[^0-9a-zA-Z가-힣]/g, '').slice(0, 24);
+    return base ? 'g30n-' + base : '';
+  }
+  function ensureShare() {
+    var ch = false;
+    if (!S.sv) { S.sv = DEF_SV; ch = true; }
+    if (!S.fk) { var f = autoFk(); if (f) { S.fk = f; ch = true; } }
+    if (ch) saveCfg();
+    return ch;
+  }
   function saveCfg() { try { localStorage.setItem(CFG_KEY, JSON.stringify(S)); } catch (e) {} }
   function loadCfg() {
     try {
@@ -502,10 +656,16 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   function loadPhotos() { try { up = JSON.parse(localStorage.getItem(PHOTO_KEY) || '{}') || {}; } catch (e) { up = {}; } }
   function savePhotos() { try { localStorage.setItem(PHOTO_KEY, JSON.stringify(up)); } catch (e) { G.toast('사진이 커서 저장하지 못했습니다 — 더 작은 사진으로 해주세요'); } }
   function loadLog() {
-    dayKey = todayISO();
-    try { log = JSON.parse(localStorage.getItem(LOG_KEY + petKey() + '|' + dayKey) || '{}') || {}; } catch (e) { log = {}; }
+    dayKey = VIEW; log = readDay(VIEW);
   }
-  function saveLog() { try { localStorage.setItem(LOG_KEY + petKey() + '|' + dayKey, JSON.stringify(log)); } catch (e) {} }
+  function readDay(iso) {
+    try { return JSON.parse(localStorage.getItem(LOG_KEY + petKey() + '|' + iso) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function writeDay(iso, o) {
+    try { localStorage.setItem(LOG_KEY + petKey() + '|' + iso, JSON.stringify(o)); } catch (e) {}
+  }
+  function saveLog() { writeDay(VIEW, log); }
+  function viewIsToday() { return VIEW === todayISO(); }
 
   /* ---------- 시간표 ---------- */
   function heartTimes() {
@@ -625,6 +785,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   }
 
   function render() {
+    var shareChanged = ensureShare();
     var rows = buildRows();
     var am = rows.filter(function (r) { return r.min < 900; });
     var pm = rows.filter(function (r) { return r.min >= 900; });
@@ -632,12 +793,18 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
 
     var pet = S.pet || '우리 아이';
     $('#planName').textContent = pet;
-    $('#planDate').textContent = todayText() + (S.owner ? ' · ' + S.owner + ' 보호자님' : '');
+    $('#planDate').textContent = viewText() + (S.owner ? ' · ' + S.owner + ' 보호자님' : '');
     $('#doneN').textContent = rows.filter(function (r) { return !!log[r.key]; }).length;
     $('#allN').textContent = rows.length;
 
+    var vn = $('#viewNote');
+    if (!viewIsToday()) {
+      $('#vnTx').innerHTML = '📅 <b>' + esc(viewText()) + '</b> 기록을 보고 있습니다 — 체크하면 그날 예정 시각으로 남습니다.';
+      vn.hidden = false;
+    } else { vn.hidden = true; }
+
     $('#phTitle').textContent = pet + ' 하루 약·영양제 시간표';
-    $('#phSub').textContent = (S.owner ? S.owner + ' 보호자님 · ' : '') + todayText() + ' · 음영 칸은 먹인 시간·사람';
+    $('#phSub').textContent = (S.owner ? S.owner + ' 보호자님 · ' : '') + viewText() + ' · 음영 칸은 먹인 시간·사람';
 
     var L = issues(), al = $('#alertLine');
     if (L.length) { al.className = 'g3-alert warn'; al.innerHTML = '⚠ ' + L.map(esc).join('<br>⚠ '); al.hidden = false; }
@@ -652,7 +819,8 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     var tp = $('#tipLine');
     if (S.tip) { tp.innerHTML = '💬 ' + esc(S.tip); tp.hidden = false; } else tp.hidden = true;
 
-    renderGal(); fillInputs(); updateMsg(); paintSync(); autoShort();
+    renderGal(); renderMonth(); fillInputs(); updateMsg(); paintSync(); autoShort();
+    if (shareChanged) startPoll();
   }
 
   function renderGal() {
@@ -677,11 +845,85 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     cap.innerHTML = '';
   }
 
+  /* ---------- 30일 한 달 체크표 ---------- */
+  var MN = 30;
+  function startDate() { return parseISO(S.start) || parseISO(todayISO()); }
+  function monthDays() {
+    var s = startDate(), out = [];
+    for (var i = 0; i < MN; i++) out.push(new Date(s.getFullYear(), s.getMonth(), s.getDate() + i));
+    return out;
+  }
+  function monthStats() {
+    var rows = buildRows(), na = 0, np = 0, full = 0, list;
+    rows.forEach(function (r) { if (r.min < 900) na++; else np++; });
+    list = monthDays().map(function (d) {
+      var iso = isoOf(d), lg = readDay(iso), da = 0, dp = 0;
+      rows.forEach(function (r) { if (lg[r.key]) { if (r.min < 900) da++; else dp++; } });
+      var all = rows.length > 0 && da + dp === rows.length;
+      if (all) full++;
+      return { iso: iso, d: d, am: da, pm: dp, na: na, np: np, all: all };
+    });
+    return { list: list, full: full, na: na, np: np, need: rows.length };
+  }
+  function dcHtml(n, tot) {
+    if (!tot) return '<span class="g3-dc">–</span>';
+    var cls = 'g3-dc' + (n === tot ? ' on' : (n ? ' part' : ''));
+    return '<span class="' + cls + '"><i>' + (n === tot ? '✓' : '') + '</i>' +
+      (n && n < tot ? '<em>' + n + '/' + tot + '</em>' : '') + '</span>';
+  }
+  function pboxHtml(n, tot) {
+    if (!tot) return '';
+    return '<span class="g3-pbox' + (n === tot ? ' on' : '') + '" aria-hidden="true"></span>';
+  }
+  function renderMonth() {
+    var st = monthStats(), tIso = todayISO(), body = $('#mBody');
+    if (!body) return;
+    var d1 = st.list[0].d, d2 = st.list[MN - 1].d;
+    var rangeTx = mdOf(d1) + '(' + DAY[d1.getDay()] + ') ~ ' + mdOf(d2) + '(' + DAY[d2.getDay()] + ')';
+    var inRange = st.list.some(function (x) { return x.iso === tIso; });
+
+    $('#mDone').textContent = st.full;
+    $('#miniRate').innerHTML = '<b>' + st.full + '</b>/30일';
+    $('#mBar').style.width = Math.round(st.full / MN * 100) + '%';
+    $('#mRange').textContent = rangeTx + ' · 30일' + (inRange ? '' : ' · 오늘은 이 기간 밖입니다');
+    $('#mphTitle').textContent = (S.pet || '우리 아이') + ' 30일 약·영양제 체크표';
+    $('#mphSub').textContent = (S.owner ? S.owner + ' 보호자님 · ' : '') + rangeTx + ' · 30일';
+    $('#mphRate').textContent = '달성 ' + st.full + ' / 30일';
+
+    body.innerHTML = st.list.map(function (x, i) {
+      var day = i + 1, cls = ['g3-mrow'];
+      if (day > 1 && (day - 1) % 7 === 0) cls.push('wk');
+      if (x.iso === tIso) cls.push('now');
+      if (x.iso === VIEW) cls.push('is-view');
+      if (x.all) cls.push('is-done');
+      if (x.iso > tIso) cls.push('is-future');
+      return '<tr class="' + cls.join(' ') + '" data-iso="' + x.iso + '">' +
+        '<th class="c-d"><button type="button" class="g3-mday" data-iso="' + x.iso + '" aria-label="Day ' + day + ' ' + mdOf(x.d) + ' (' + DAY[x.d.getDay()] + ') 시간표 보기">' +
+          '<b>Day ' + day + '</b><span>' + mdOf(x.d) + ' ' + DAY[x.d.getDay()] + '</span>' +
+          (x.all ? '<i>✓ 완료</i>' : '') + '</button></th>' +
+        '<td>' + dcHtml(x.am, x.na) + pboxHtml(x.am, x.na) + '</td>' +
+        '<td>' + dcHtml(x.pm, x.np) + pboxHtml(x.pm, x.np) + '</td>' +
+        '</tr>';
+    }).join('');
+    syncRange();
+  }
+
+  function goDay(iso) {
+    if (!parseISO(iso)) return;
+    VIEW = iso; loadLog(); render(); syncPull();
+    var el = $('#plan');
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || window.scrollY || 0) - 56;
+    try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }
+    catch (e) { window.scrollTo(0, Math.max(0, y)); }
+  }
+
   function fillInputs() {
     $('#pet').value = S.pet; $('#owner').value = S.owner;
     $('#m1').value = S.m1; $('#m2').value = S.m2; $('#s1').value = S.s1; $('#s2').value = S.s2;
     $('#liver').value = S.liver; $('#tip').value = S.tip;
     $('#sv').value = S.sv; $('#fk').value = S.fk;
+    $('#startOn').value = S.start || todayISO();
     $$('.g3-ci').forEach(function (el) {
       var inp = el.querySelector('input'), id = el.getAttribute('data-id');
       inp.checked = !!S.on[id];
@@ -722,8 +964,8 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     q.push('it=' + ORDER.filter(function (id) { return on(id); }).join(','));
     if (S.tip) q.push('tip=' + encodeURIComponent(S.tip));
     if (S.photo === 'builtin') q.push('ph=builtin');
-    if (S.sv) q.push('sv=' + encodeURIComponent(S.sv));
-    if (S.fk) q.push('fk=' + encodeURIComponent(S.fk));
+    if (S.sv && S.sv !== DEF_SV) q.push('sv=' + encodeURIComponent(S.sv));
+    if (S.fk && S.fk !== autoFk()) q.push('fk=' + encodeURIComponent(S.fk));
     return G.baseUrl() + '?' + q.join('&');
   }
   function writeUrl() {
@@ -795,6 +1037,25 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   /* ---------- 가족 실시간 공유 ---------- */
   var SY = { on: false, last: 0, err: '', timer: 0, busy: false };
   function syncReady() { return !!(S.sv && S.fk && /^https?:\/\//.test(S.sv)); }
+  /* 서버(구글 시트)가 날짜·시각을 자동 변환하지 않도록 글자로만 보냅니다
+     date: 20261210 · t: T16:21 → 읽을 때 되돌립니다 */
+  function wDate(iso) { return String(iso || '').replace(/-/g, ''); }
+  function rDate(s) {
+    s = String(s || '');
+    if (/^\d{8}$/.test(s)) return s.slice(0, 4) + '-' + s.slice(4, 6) + '-' + s.slice(6, 8);
+    return s;
+  }
+  function wT(t) { return t ? 'T' + String(t) : ''; }
+  function rT(t) {
+    t = String(t || '');
+    return t.charAt(0) === 'T' && /^T\d{1,2}:\d{2}$/.test(t) ? t.slice(1) : t;
+  }
+  function takeTheirs(r) {
+    if (!r) return null;
+    var t = rT(r.t);
+    if (!t) return null;
+    return { t: t, who: r.who || '' };
+  }
   function paintSync() {
     var el = $('#syncLine'), tx = $('#syncTx');
     if (!el) return;
@@ -812,10 +1073,9 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     var changed = false;
     for (var k in checks) {
       if (!Object.prototype.hasOwnProperty.call(checks, k)) continue;
-      var r = checks[k]; if (!r || !r.t) continue;
+      var r = takeTheirs(checks[k]); if (!r) continue;
       var cur = log[k];
-      if (!cur) { log[k] = { t: r.t, who: r.who || '' }; changed = true; }
-      else if (r.t < cur.t) { log[k] = { t: r.t, who: r.who || '' }; changed = true; }
+      if (!cur || r.t < cur.t) { log[k] = r; changed = true; }
     }
     return changed;
   }
@@ -841,7 +1101,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   }
   function syncPull() {
     if (!syncReady()) return;
-    var u = S.sv + (S.sv.indexOf('?') >= 0 ? '&' : '?') + 'action=g30n_get&fk=' + encodeURIComponent(S.fk) + '&date=' + dayKey;
+    var u = S.sv + (S.sv.indexOf('?') >= 0 ? '&' : '?') + 'action=g30n_get&fk=' + encodeURIComponent(S.fk) + '&date=' + wDate(dayKey);
     jsonp(u, function (err, res) {
       if (err || !res || res.ok !== true) { SY.err = '공유 서버에 연결하지 못했습니다'; paintSync(); return; }
       SY.err = ''; SY.last = Date.now();
@@ -851,22 +1111,31 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   }
   function syncPost(body, next) {
     if (!syncReady()) return;
+    var opts = { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) };
+    function fallback() {
+      try {
+        fetch(S.sv, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+          .then(function () { setTimeout(next, 1400); })
+          .catch(function () { SY.err = '공유 서버에 보내지 못했습니다'; paintSync(); });
+      } catch (e) { SY.err = '공유 서버에 보내지 못했습니다'; paintSync(); }
+    }
     try {
-      fetch(S.sv, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
-        .then(function () { setTimeout(next, 1400); })
-        .catch(function () { SY.err = '공유 서버에 보내지 못했습니다'; paintSync(); });
-    } catch (e) { SY.err = '공유 서버에 보내지 못했습니다'; paintSync(); }
+      fetch(S.sv, opts)
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function () { setTimeout(next, 260); })
+        .catch(fallback);
+    } catch (e) { fallback(); }
   }
   function syncPush(key) {
     if (!syncReady()) return;
     syncPost({
-      action: 'g30n_set', fk: S.fk, date: dayKey, key: key,
-      t: (log[key] || {}).t || '', who: (log[key] || {}).who || ''
+      action: 'g30n_set', fk: S.fk, date: wDate(dayKey), key: key,
+      t: wT((log[key] || {}).t || ''), who: (log[key] || {}).who || ''
     }, syncPull);
   }
   function syncClear() {
     if (!syncReady()) return;
-    syncPost({ action: 'g30n_clear', fk: S.fk, date: dayKey }, syncPull);
+    syncPost({ action: 'g30n_clear', fk: S.fk, date: wDate(dayKey) }, syncPull);
   }
   function startPoll() {
     clearInterval(SY.timer);
@@ -874,11 +1143,74 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     syncPull(true);
     SY.timer = setInterval(function () { if (!document.hidden) syncPull(true); }, 15000);
   }
+  /* 30일 표는 하루씩 30번 받지 않고 한 번에 받습니다 (서버가 g30n_range를 지원할 때) */
+  var RS = { tag: '' };
+  function syncRange() {
+    if (!syncReady()) return;
+    var days = monthDays(), from = wDate(isoOf(days[0])), to = wDate(isoOf(days[MN - 1]));
+    var tag = S.fk + '|' + from + '|' + to;
+    if (RS.tag === tag) return;
+    RS.tag = tag;
+    var u = S.sv + (S.sv.indexOf('?') >= 0 ? '&' : '?') + 'action=g30n_range&fk=' + encodeURIComponent(S.fk) + '&from=' + from + '&to=' + to;
+    jsonp(u, function (err, res) {
+      if (err || !res || res.ok !== true) return;
+      if (!res.days) { rangeFallback(); return; }   /* 예전 서버면 하루씩 받아 채웁니다 */
+      var changed = false;
+      for (var iso in res.days) {
+        if (!Object.prototype.hasOwnProperty.call(res.days, iso)) continue;
+        var dayIso = rDate(iso), cur = readDay(dayIso), got = res.days[iso] || {}, mod = false;
+        for (var k in got) {
+          var r = takeTheirs(got[k]); if (!r) continue;
+          if (!cur[k] || r.t < cur[k].t) { cur[k] = r; mod = true; }
+        }
+        if (mod) { writeDay(dayIso, cur); changed = true; }
+      }
+      if (changed) { loadLog(); render(); }
+    });
+  }
+
+  /* 서버가 g30n_range를 모를 때(예전 배포본) — 하루씩 받아 표를 채웁니다 */
+  var RF = { busy: false, got: false, seen: {} };
+  function rfKey() { return 'g30n.rf.v1|' + S.fk + '|' + wDate(isoOf(monthDays()[0])); }
+  function rangeFallback() {
+    if (RF.busy) return;
+    try { if (Date.now() - (+localStorage.getItem(rfKey()) || 0) < 600000) return; } catch (e) {}
+    var days = monthDays().map(isoOf);
+    if (!days.length) return;
+    RF.busy = true; RF.got = false;
+    var i = 0;
+    function step() {
+      if (i >= days.length) {
+        RF.busy = false;
+        try { localStorage.setItem(rfKey(), String(Date.now())); } catch (e) {}
+        if (RF.got) { loadLog(); render(); }
+        return;
+      }
+      var iso = days[i++];
+      if (RF.seen[iso]) { setTimeout(step, 30); return; }
+      var u = S.sv + (S.sv.indexOf('?') >= 0 ? '&' : '?') + 'action=g30n_get&fk=' + encodeURIComponent(S.fk) + '&date=' + wDate(iso);
+      jsonp(u, function (err, res) {
+        RF.seen[iso] = 1;
+        if (!err && res && res.ok === true && res.checks) {
+          var cur = readDay(iso), mod = false;
+          for (var k in res.checks) {
+            var r = takeTheirs(res.checks[k]); if (!r) continue;
+            if (!cur[k] || r.t < cur[k].t) { cur[k] = r; mod = true; }
+          }
+          if (mod) { writeDay(iso, cur); RF.got = true; if (i % 5 === 0) { loadLog(); render(); } }
+        }
+        setTimeout(step, 90);
+      });
+    }
+    step();
+  }
 
   /* ---------- 체크 ---------- */
   function applyPreset(p) {
+    VIEW = todayISO(); lastToday = VIEW;
     S.id = p.id; S.pet = p.pet; S.owner = p.owner;
     S.m1 = p.m1; S.m2 = p.m2; S.s1 = p.s1; S.s2 = p.s2; S.liver = p.liver;
+    S.start = todayISO(); S.fk = ''; S.sv = S.sv || DEF_SV;
     S.on = {}; for (var k in p.on) S.on[k] = 1;
     S.tip = p.tip || ''; S.photo = p.photo || 'none';
     loadLog(); saveCfg(); writeUrl(); render(); startPoll();
@@ -891,7 +1223,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     if (cur) {
       modal({
         title: '이미 급여 완료로 체크돼 있어요',
-        text: '오늘 ' + cur.t + '에 ' + (cur.who || '가족') + '가 ' + r.title + G.josa(r.title, '을', '를') + ' 먹였습니다.\n중복 급여에 주의하세요!',
+        text: (viewIsToday() ? '오늘 ' : viewText() + ' ') + cur.t + '에 ' + (cur.who || '가족') + '가 ' + r.title + G.josa(r.title, '을', '를') + ' 먹였습니다.\n중복 급여에 주의하세요!',
         no: '그대로 두기', yes: '체크 취소',
         onYes: function () {
           delete log[key]; saveLog(); syncPush(key); render(); G.toast('체크를 취소했습니다');
@@ -899,9 +1231,9 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
       });
       return;
     }
-    log[key] = { t: nowHHMM(), who: S.who };
+    log[key] = { t: viewIsToday() ? nowHHMM() : hhmm(r.min), who: S.who };
     saveLog(); syncPush(key); render();
-    G.toast(log[key].t + ' ' + S.who + ' — ' + r.short + ' 기록했습니다');
+    G.toast((viewIsToday() ? '' : viewText() + ' ') + log[key].t + ' ' + S.who + ' — ' + r.short + ' 기록했습니다');
   }
   function kkText(key) {
     var r = findRow(key), c = log[key];
@@ -941,13 +1273,52 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     b.addEventListener('click', function () { S.who = b.getAttribute('data-who'); saveCfg(); fillInputs(); });
   });
 
+  /* 보기 전환 · 30일 표 */
+  function markTab(t) {
+    $$('#tabSeg button').forEach(function (b) {
+      var on2 = b.getAttribute('data-tab') === t;
+      b.classList.toggle('is-on', on2); b.setAttribute('aria-pressed', on2 ? 'true' : 'false');
+    });
+  }
+  function jumpTo(el) {
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || window.scrollY || 0) - 56;
+    try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }
+    catch (e) { window.scrollTo(0, Math.max(0, y)); }
+  }
+  $$('#tabSeg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-tab');
+      markTab(t);
+      jumpTo(t === 'month' ? $('#monthCard') : $('#plan'));
+    });
+  });
+  $('#mBody').addEventListener('click', function (e) {
+    var tr = e.target.closest ? e.target.closest('tr[data-iso]') : null;
+    if (!tr) return;
+    markTab('today');
+    goDay(tr.getAttribute('data-iso'));
+  });
+  $('#startOn').addEventListener('change', function () {
+    var v = this.value;
+    if (!parseISO(v)) { fillInputs(); return; }
+    S.start = v; saveCfg(); render();
+    G.toast(mdOf(parseISO(v)) + '부터 30일로 맞췄습니다');
+  });
+  $('#startToday').addEventListener('click', function () {
+    S.start = todayISO(); saveCfg(); render();
+    G.toast('오늘부터 30일로 맞췄습니다');
+  });
+  $('#vnBack').addEventListener('click', function () { markTab('today'); goDay(todayISO()); });
+
   $('#resetDay').addEventListener('click', function () {
-    if (!Object.keys(log).length) { G.toast('오늘 체크한 기록이 없습니다'); return; }
+    var when = viewIsToday() ? '오늘' : viewText();
+    if (!Object.keys(log).length) { G.toast(when + ' 체크한 기록이 없습니다'); return; }
     modal({
-      title: '오늘 체크를 지울까요?',
-      text: '오늘 체크한 기록(' + Object.keys(log).length + '건)이 모두 지워집니다. 되돌릴 수 없습니다.',
+      title: when + ' 체크를 지울까요?',
+      text: when + ' 체크한 기록(' + Object.keys(log).length + '건)이 모두 지워집니다. 되돌릴 수 없습니다.',
       no: '취소', yes: '지우기',
-      onYes: function () { log = {}; saveLog(); syncClear(); render(); G.toast('오늘 체크를 지웠습니다'); }
+      onYes: function () { log = {}; saveLog(); syncClear(); render(); G.toast(when + ' 체크를 지웠습니다'); }
     });
   });
   $('#mdNo').addEventListener('click', closeModal);
@@ -1013,7 +1384,12 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     G.copy($('#gasCode').value).then(function (ok) { G.toast(ok ? '서버 코드를 복사했습니다' : '복사하지 못했습니다'); });
   });
 
-  function checkDay() { if (todayISO() !== dayKey) { loadLog(); render(); } }
+  function checkDay() {
+    var t = todayISO();
+    if (t === lastToday) return;
+    if (VIEW === lastToday) VIEW = t;   /* 오늘을 보고 있었다면 새 오늘로 */
+    lastToday = t; loadLog(); render();
+  }
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) { checkDay(); syncPull(true); }
   });
@@ -1066,7 +1442,20 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     '    }',
     '    return out_({ ok: true, checks: data }, p.callback);',
     '  }',
-    '  return out_({ ok: true, service: \'g30n\', version: \'2026-12-10\' }, p.callback);',
+    '  if (p.action === \'g30n_range\') {',
+    '    /* 30일 표: 기간 안의 체크를 한 번에 돌려줍니다 */',
+    '    var sh2 = sh_(), days = {}, rows2 = sh2.getDataRange().getValues();',
+    '    for (var j = 1; j < rows2.length; j++) {',
+    '      if (String(rows2[j][0]) !== String(p.fk)) continue;',
+    '      var dd = String(rows2[j][1]);',
+    '      if (p.from && dd < p.from) continue;',
+    '      if (p.to && dd > p.to) continue;',
+    '      if (!days[dd]) days[dd] = {};',
+    '      days[dd][String(rows2[j][2])] = { t: String(rows2[j][3] || \'\'), who: String(rows2[j][4] || \'\') };',
+    '    }',
+    '    return out_({ ok: true, days: days }, p.callback);',
+    '  }',
+    '  return out_({ ok: true, service: \'g30n\', version: \'2026-12-11\' }, p.callback);',
     '}',
     '',
     'function doPost(e) {',
@@ -1132,6 +1521,8 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   }
   if (!fromUrl) loadCfg();
   loadPhotos(); loadLog();
+  if (!parseISO(S.start)) S.start = todayISO();
+  ensureShare();
   if (S.photo === 'upload' && !up[petKey()]) S.photo = 'none';
   if (S.photo === 'none' && S.pet === PRESET.pet && S.owner === PRESET.owner && !up[petKey()]) S.photo = 'builtin';
   if (fromUrl) saveCfg();
