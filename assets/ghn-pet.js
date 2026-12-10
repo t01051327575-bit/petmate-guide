@@ -108,7 +108,9 @@
     if (/캔|파우치/.test(n)) return '습식';
     if (/화식/.test(n)) return '화식';
     if (/반습식/.test(n)) return '반습식';
+    if (/G\/D|지디|화식/.test(n)) return '화식';
     if (/사상충|넥스가드|심패리카|레볼루션|하트가드|넵트라|브라벡토|접종|백신/.test(n)) return '예방';
+    if (/\d(\.\d+)?kg/i.test(n) && /USF|S\/O|처방|사료|GI|LF|K\/F|J\/F|O\/F|A3/.test(n)) return '건식';
     if (/샴푸|물티슈|방향제|패드|칫솔|배변|세정/.test(n)) return '용품';
     if (/캡슐|정\b|포\b|시럽|액상|파우더|분말|캡|타블릿/.test(n)) return '보조제';
     if (/사료|처방식|키블/.test(n)) return '건식';
