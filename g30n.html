@@ -645,7 +645,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     var tp = $('#tipLine');
     if (S.tip) { tp.innerHTML = '💬 ' + esc(S.tip); tp.hidden = false; } else tp.hidden = true;
 
-    renderGal(); fillInputs(); updateMsg(); paintSync();
+    renderGal(); fillInputs(); updateMsg(); paintSync(); autoShort();
   }
 
   function renderGal() {
@@ -742,7 +742,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     return (r.items.indexOf('liver') >= 0 ? '간약 + ' : '') + names.join('·');
   }
 
-  function msgBuild(compact) {
+  function msgLines(compact, withTip, url) {
     var pet = S.pet || '우리 아이';
     var who = S.owner ? S.owner + ' 보호자님' : '보호자님';
     var rows = buildRows();
@@ -752,25 +752,38 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     if (on('heart') && on('liver')) L.push('꼭 지킬 건 심장약 두 번의 공복뿐이에요. 간약은 식사와 상관없이 편한 시간에 드셔도 됩니다.');
     else if (on('heart')) L.push('심장약 두 번은 꼭 식사 1시간 전, 공복에 주세요.');
     else if (on('liver')) L.push('간약은 식사와 상관없이 편한 시간에 드셔도 됩니다.');
-    if (!compact && S.tip) L.push(S.tip);
-    var url = shortCache[longLink()] || longLink();
+    if (withTip && S.tip) L.push(S.tip);
     if (url) L.push(url);
     L.push('');
     L.push('굿모닝펫동물병원 유희진 진심경영멘토');
     return L.join('\n');
   }
   function buildMsg() {
-    var full = msgBuild(false);
-    if (G.count(full) <= 400) return full;
-    var mid = msgBuild(true);
-    if (G.count(mid) <= 400) return mid;
-    var lines = mid.split('\n');
-    while (lines.length > 5 && G.count(lines.join('\n')) > 400) lines.splice(1, 1);
-    return lines.join('\n');
+    var url = shortCache[longLink()] || longLink();
+    var tries = [msgLines(false, true, url), msgLines(false, false, url), msgLines(true, true, url), msgLines(true, false, url)];
+    for (var i = 0; i < tries.length; i++) { if (G.count(tries[i]) <= 400) return tries[i]; }
+    return tries[tries.length - 1];
   }
 
   var kit;
   function updateMsg() { if (kit) kit.refresh(true); }
+
+  /* 링크가 길어 400자를 넘기므로, 링크가 생기면 자동으로 짧게 줄입니다 */
+  var shortTimer = 0;
+  function autoShort() {
+    if (!syncReady() && !S.pet) return;   /* 아이 이름이 없으면 아직 이르다 */
+    var long = longLink();
+    if (shortCache[long]) { updateMsg(); return; }
+    clearTimeout(shortTimer);
+    shortTimer = setTimeout(function () {
+      G.shorten(long, function (err, url) {
+        if (err || !url) return;
+        shortCache[long] = url;
+        $('#shortNote').textContent = '짧은 링크: ' + url;
+        updateMsg();
+      });
+    }, 900);
+  }
 
   /* ---------- 가족 실시간 공유 ---------- */
   var SY = { on: false, last: 0, err: '', timer: 0, busy: false };
