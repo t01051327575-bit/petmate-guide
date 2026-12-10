@@ -254,7 +254,8 @@
     body.innerHTML = '';
 
     /* ---------- 1. 자세히 보고 싶은 곳 ---------- */
-    var d1 = el('div');
+    var d1 = el('div', 'anchor');
+    d1.id = 'q1';
     d1.innerHTML = qBlock(1, '자세히 보고 싶은 곳 있나요?', '피부병변·혹·불편한 곳을 알려주세요');
     var b1 = $('.qbody', d1);
     var g1 = el('div', 'big2');
@@ -302,7 +303,8 @@
     body.appendChild(d1);
 
     /* ---------- 2. 미리 준비 ---------- */
-    var d2 = el('div');
+    var d2 = el('div', 'anchor');
+    d2.id = 'q2';
     d2.innerHTML = qBlock(2, '미리 준비해드릴 것이 있나요?', '지난 구매내역과 이번 추천을 보고 골라주세요');
     var b2 = $('.qbody', d2);
     var g2 = el('div', 'big2');
@@ -376,7 +378,8 @@
     body.appendChild(d2);
 
     /* ---------- 3. 차량 ---------- */
-    var d3 = el('div');
+    var d3 = el('div', 'anchor');
+    d3.id = 'q3';
     d3.innerHTML = qBlock(3, '차량이 바뀌었나요?', '주차 자리를 미리 잡아 두겠습니다');
     var b3 = $('.qbody', d3);
     var g3 = el('div', 'big2');
@@ -401,7 +404,8 @@
     body.appendChild(d3);
 
     /* ---------- 이전 검사결과 · 원장님 코멘트 ---------- */
-    var d4 = el('div', 'qcard');
+    var d4 = el('div', 'qcard anchor');
+    d4.id = 'cmt';
     var h4 = '<div class="qh"><span class="qn">＋</span><h2>이전 검사결과 · 원장님 코멘트</h2></div>' +
       '<div class="qsub">지난 진료 기록 그대로입니다. 이번에 이어서 볼 수 있게 모았습니다.</div>';
     var inner = '';
@@ -424,7 +428,8 @@
     body.appendChild(d4);
 
     /* ---------- 구매내역 ---------- */
-    var d5 = el('div', 'qcard');
+    var d5 = el('div', 'qcard anchor');
+    d5.id = 'buy';
     d5.innerHTML = '<div class="qh"><span class="qn">🧾</span><h2>구매내역</h2></div>' +
       '<div class="qsub">' + (rec.pu && rec.pu.length ? '올해 병원에서 사가신 것 · 최근 순' : '올해 구매 기록이 없습니다') + '</div>';
     if (rec.pu && rec.pu.length) {
@@ -474,6 +479,11 @@
     });
     o3.hidden = ANS.q3 !== 'yes';
     ci.value = ANS.q3t || '';
+    var sec = (qs.get('s') || hs.get('s') || '').trim();
+    if (sec) {
+      var target = document.getElementById(sec);
+      if (target) setTimeout(function () { target.scrollIntoView({ block: 'start' }); }, 60);
+    }
   }
 
   function copyText(rec, plan, btn) {
