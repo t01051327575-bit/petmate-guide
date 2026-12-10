@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G-30N 390 미리보기</title>
+<style>body{margin:0;background:#2b3238;font-family:sans-serif;display:flex;justify-content:center;padding:12px}
+.frame{width:390px;height:844px;border:0;background:#fff;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.4)}</style>
+</head><body>
+<script>
+  var q = new URLSearchParams(location.search);
+  var h = parseInt(q.get('h') || '844', 10) || 844;
+  var src = 'g30n.html?pet=%ED%90%81%EC%9D%B4&owner=%EC%A7%84%EC%9C%A0%EC%A0%95'
+    + '&m1=12%3A00&m2=19%3A30&s1=16%3A00&s2=16%3A30&la=both'
+    + '&it=heart%2Cliver%2Cgut%2Crenal%2Clivsup%2Ccardibex%2Ceye%2Clacto%2Cjoint%2Cbalance%2Comega'
+    + '&ph=builtin&v=390';
+  if (q.get('it')) src = src.replace(/&it=[^&]*/, '&it=' + q.get('it'));
+  document.write('<iframe class="frame" style="height:' + h + 'px" src="' + src + '"></iframe>');
+</script>
+</body></html>
