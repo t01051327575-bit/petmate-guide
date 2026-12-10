@@ -11,7 +11,7 @@
   var src = 'g30n.html?pet=%ED%90%81%EC%9D%B4&owner=%EC%A7%84%EC%9C%A0%EC%A0%95'
     + '&m1=12%3A00&m2=19%3A30&s1=16%3A00&s2=16%3A30&la=both'
     + '&it=heart%2Cliver%2Cgut%2Crenal%2Clivsup%2Ccardibex%2Ceye%2Clacto%2Cjoint%2Cbalance%2Comega'
-    + '&ph=builtin&v=390';
+    + '&ph=builtin&v=' + Date.now();
   if (q.get('it')) src = src.replace(/&it=[^&]*/, '&it=' + q.get('it'));
   document.write('<iframe class="frame" style="height:' + h + 'px" src="' + src + '"></iframe>');
 </script>
