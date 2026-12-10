@@ -40,7 +40,8 @@
 .g3-seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
 .g3-seg button{border:0;background:transparent;font-family:inherit;font-size:12px;font-weight:900;color:var(--muted);padding:7px 12px;cursor:pointer;min-height:34px;-webkit-tap-highlight-color:transparent}
 .g3-seg button.is-on{background:var(--brand);color:#fff}
-.g3-ib{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:999px;font-family:inherit;font-size:11.5px;font-weight:900;color:var(--muted);padding:6px 10px;cursor:pointer;min-height:34px;white-space:nowrap}
+.g3-ib{margin-left:0;border:1px solid var(--line);background:#fff;border-radius:999px;font-family:inherit;font-size:14px;line-height:1;color:var(--muted);width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto}
+.g3-ib:first-of-type{margin-left:auto}
 .g3-ib:active{transform:scale(.97)}
 
 .g3-sync{margin:7px 0 0;font-size:10.5px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:5px}
@@ -227,8 +228,8 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
         <button type="button" data-who="아빠" aria-pressed="false">아빠</button>
         <button type="button" data-who="보호자" aria-pressed="false">보호자</button>
       </div>
-      <button type="button" class="g3-ib" id="printBtn" title="A4 한 장으로 인쇄">🖨 인쇄</button>
-      <button type="button" class="g3-ib" id="resetDay" title="오늘 체크 초기화">↺ 초기화</button>
+      <button type="button" class="g3-ib" id="printBtn" title="A4 한 장으로 인쇄" aria-label="A4 한 장으로 인쇄">🖨</button>
+      <button type="button" class="g3-ib" id="resetDay" title="오늘 체크 초기화" aria-label="오늘 체크 초기화">↺</button>
     </div>
     <p class="g3-sync g3-noprint" id="syncLine"><span class="dot"></span><span id="syncTx">이 폰에만 저장됩니다</span></p>
 
@@ -777,7 +778,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     if (!el) return;
     el.className = 'g3-sync g3-noprint';
     if (!syncReady()) {
-      tx.textContent = '이 폰에만 저장됩니다 — 가족과 함께 보려면 공유 서버 주소를 넣어 주세요';
+      tx.textContent = '이 폰에만 저장됩니다';
       return;
     }
     if (SY.err) { el.classList.add('err'); tx.textContent = SY.err + ' — 이 폰에는 저장됐습니다'; return; }
