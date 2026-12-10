@@ -119,10 +119,10 @@
     var r = numOf(name);
     if (!r) return '';
     var bits = [];
-    if (r.f != null) bits.push('지방 <span class="num">' + r.f + '%</span>');
-    if (r.p != null) bits.push('단백 <span class="num">' + r.p + '%</span>');
-    if (r.fib != null) bits.push('조섬유 <span class="num">' + r.fib + '%</span>');
-    if (r.moist != null) bits.push('수분 <span class="num">' + r.moist + '%</span>');
+    if (r.f != null) bits.push('지방 <span class="fig">' + r.f + '%</span>');
+    if (r.p != null) bits.push('단백 <span class="fig">' + r.p + '%</span>');
+    if (r.fib != null) bits.push('조섬유 <span class="fig">' + r.fib + '%</span>');
+    if (r.moist != null) bits.push('수분 <span class="fig">' + r.moist + '%</span>');
     if (!bits.length) return '';
     /* 지금 먹는 것과 나란히 — 같은 제품은 비교하지 않습니다 */
     var cur = null;
