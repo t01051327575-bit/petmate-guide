@@ -65,6 +65,12 @@ var G = (function () {
   ];
   var KEY = 'gnet_settings_v1';
   var SHORT_KEY = 'gnet_short_v1';
+  /* 병원 브랜딩 — 주소(?hospital=·?slogan=·?kakao=·?vet=·?addr=·?vetLic=)로만 정해집니다.
+     주소에 없으면 굿모닝펫 기본값이고, 이 기기 저장값은 보지 않습니다. */
+  var BRAND_KEYS = ['hospital', 'slogan', 'sloganOwn', 'kakao', 'vet', 'addr', 'vetLic'];
+  /* 이 페이지가 처음 열릴 때의 검색어 — G-30N처럼 페이지 스크립트가 주소를 자기
+     파라미터만 남기고 다시 쓰는 경우가 있어, 병원 브랜딩은 처음 주소를 기준으로 삼습니다. */
+  var SEARCH0 = (function () { try { return String(window.location.search || ''); } catch (e) { return ''; } })();
   var TITLE0 = (typeof document !== 'undefined' && document.title) || '';
 
   /* ---------- 작은 도구들 ---------- */
@@ -111,6 +117,9 @@ var G = (function () {
         var o = JSON.parse(raw);
         for (var p in o) {
           if (o[p] == null) continue;
+          /* 병원 이름·슬로건·카톡·원장님·주소·면허는 링크로만 옵니다 —
+             이 기기에 예전에 남은 다른 병원 값은 읽지 않습니다. */
+          if (BRAND_KEYS.indexOf(p) >= 0) continue;
           /* 주소·면허번호는 일부러 비워 둘 수 있다(타 병원) */
           if (o[p] === '' && p !== 'addr' && p !== 'vetLic') continue;
           out[p] = o[p];
@@ -120,7 +129,17 @@ var G = (function () {
     return out;
   }
   function save(o) {
-    try { window.localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+    try {
+      /* 이 기기에는 보기 설정(테마·색 진하기)만 남깁니다 —
+         병원 브랜딩은 주소에 담겨 다니므로 여기에 쌓아 두지 않습니다. */
+      var keep = {};
+      for (var k in o) {
+        if (!Object.prototype.hasOwnProperty.call(o, k)) continue;
+        if (BRAND_KEYS.indexOf(k) >= 0) continue;
+        keep[k] = o[k];
+      }
+      window.localStorage.setItem(KEY, JSON.stringify(keep));
+    } catch (e) {}
   }
   function readParams() {
     var out = {};
@@ -141,6 +160,21 @@ var G = (function () {
     var n = String(name == null ? '' : name).replace(/\s+/g, '');
     return !n || n === DEFAULTS.hospital;
   }
+  /* 처음 열린 주소에 실려 온 병원 브랜딩만 골라냅니다 */
+  function brandParams() {
+    var out = {};
+    try {
+      var sp = new URLSearchParams(SEARCH0);
+      ['hospital', 'slogan', 'kakao', 'vet', 'addr', 'vetLic'].forEach(function (k) {
+        if (!sp.has(k)) return;
+        var v = sp.get(k) || '';
+        /* 병원 이름·슬로건·카톡·원장님은 빈 값을 뜻으로 보지 않는다 */
+        if (!v && k !== 'addr' && k !== 'vetLic') return;
+        out[k] = v;
+      });
+    } catch (e) {}
+    return out;
+  }
   /* 슬로건은 굿모닝펫의 기본값이다 — 병원명이 굿모닝펫이 아니면 세팅 칸을 비워 두고
      예시(placeholder)만 보여준다. 그 병원이 직접 넣어 저장했거나(sloganOwn)
      주소(?slogan=)로 받은 값은 그대로 둔다. */
@@ -150,8 +184,22 @@ var G = (function () {
     return s;
   }
   function settings() {
-    var s = load();
+    var saved = load();
     var p = readParams();
+    var bp = brandParams();
+    var s = { theme: saved.theme, tone: saved.tone };
+    /* 병원 브랜딩은 처음 열린 주소로 온 값만 — 없으면 굿모닝펫 기본값.
+       타 병원 모드 테스트 등으로 이 기기에 남은 이름이 일반 링크에 묻어 나오지 않게 합니다. */
+    for (var i = 0; i < BRAND_KEYS.length; i++) {
+      var bk = BRAND_KEYS[i];
+      s[bk] = Object.prototype.hasOwnProperty.call(bp, bk) ? bp[bk] : DEFAULTS[bk];
+    }
+    /* 다른 병원에는 굿모닝펫 주소·면허번호·슬로건을 물려주지 않습니다 */
+    if (!isGoodMorning(s.hospital)) {
+      if (!Object.prototype.hasOwnProperty.call(bp, 'addr')) s.addr = '';
+      if (!Object.prototype.hasOwnProperty.call(bp, 'vetLic')) s.vetLic = '';
+      if (!Object.prototype.hasOwnProperty.call(bp, 'slogan')) s.slogan = '';
+    }
     var hasParam = false;
     for (var k in p) {
       if (!Object.prototype.hasOwnProperty.call(p, k)) continue;
@@ -159,11 +207,11 @@ var G = (function () {
       hasParam = true;
     }
     /* 주소로 받은 슬로건은 그 병원이 정한 값으로 본다 */
-    if (p.slogan) s.sloganOwn = s.hospital;
+    if (bp.slogan || p.slogan) s.sloganOwn = s.hospital;
+    else if (!isGoodMorning(s.hospital)) s.sloganOwn = '';
     stripDefaultSlogan(s);
-    /* 주소로 들어온 값은 이 기기에도 저장한다.
-       그래야 ?hospital=로 들어온 다른 병원이 하위 페이지(prev/next·벌집)로
-       이동해도 그대로 이어지고, 새로고침해도 유지된다. */
+    /* 주소로 들어온 보기 설정은 이 기기에도 남긴다 — 주소에 병원 이름이 실려 있으므로
+       다음 방문에서 다른 병원 이름을 불러오는 일은 없습니다. */
     if (hasParam) save(s);
     if (!/^(sky|mint|pink|navy|cream)$/.test(s.theme)) s.theme = 'sky';
     if (!/^(soft|normal|strong)$/.test(s.tone)) s.tone = 'normal';
@@ -203,6 +251,8 @@ var G = (function () {
       });
       var next = u.pathname + (u.search ? u.search : '') + (u.hash || '');
       if (window.history && window.history.replaceState) window.history.replaceState({}, '', next);
+      /* 우리가 주소를 바꿔 썼으면 기준 주소도 함께 갱신 — 다음 settings()가 새 값을 봅니다 */
+      SEARCH0 = String(window.location.search || '');
     } catch (e) {}
   }
   function setTitle(hospital) {
@@ -221,7 +271,7 @@ var G = (function () {
     if (philo) philo.textContent = h.hospital + ' A부터 Z까지 그물망 시리즈 · 평생 주치의 시스템';
   }
   function applySettings(next) {
-    var cur = load();
+    var cur = settings();
     for (var k in next) {
       if (!Object.prototype.hasOwnProperty.call(next, k)) continue;
       if (next[k] == null) continue;

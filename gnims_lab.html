@@ -1099,6 +1099,8 @@ var G = (function () {
   ];
   var KEY = 'gnet_settings_v1';
   var SHORT_KEY = 'gnet_short_v1';
+  /* 병원 브랜딩은 주소(?hospital= 등)로만 — 이 기기 저장값은 보지 않습니다 */
+  var BRAND_KEYS = ['hospital', 'slogan', 'kakao', 'phone'];
   var TITLE0 = (typeof document !== 'undefined' && document.title) || '';
 
   /* ---------- 작은 도구들 ---------- */
@@ -1143,13 +1145,17 @@ var G = (function () {
       var raw = window.localStorage.getItem(KEY);
       if (raw) {
         var o = JSON.parse(raw);
-        for (var p in o) { if (o[p] != null && o[p] !== '') out[p] = o[p]; }
+        for (var p in o) { if (o[p] != null && o[p] !== '' && BRAND_KEYS.indexOf(p) < 0) out[p] = o[p]; }
       }
     } catch (e) {}
     return out;
   }
   function save(o) {
-    try { window.localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+    try {
+      var keep = {};
+      for (var k in o) { if (BRAND_KEYS.indexOf(k) < 0) keep[k] = o[k]; }
+      window.localStorage.setItem(KEY, JSON.stringify(keep));
+    } catch (e) {}
   }
   function readParams() {
     var out = {};
@@ -1163,21 +1169,17 @@ var G = (function () {
     return out;
   }
   function settings() {
-    var s = load();
+    var saved = load();
     var p = readParams();
-    var hasParam = false;
+    var s = { theme: saved.theme, tone: saved.tone };
+    /* 병원 브랜딩은 주소로 온 값만, 주소에 없으면 굿모닝펫 기본값 */
+    for (var i = 0; i < BRAND_KEYS.length; i++) {
+      var bk = BRAND_KEYS[i];
+      s[bk] = Object.prototype.hasOwnProperty.call(p, bk) ? p[bk] : DEFAULTS[bk];
+    }
     for (var k in p) {
       if (!Object.prototype.hasOwnProperty.call(p, k)) continue;
       s[k] = p[k];
-      hasParam = true;
-    }
-    /* 주소로 들어온 값은 이 기기에도 저장한다.
-       그래야 ?hospital=로 들어온 다른 병원이 하위 페이지(prev/next·벌집)로
-       이동해도 그대로 이어지고, 새로고침해도 유지된다. */
-    if (hasParam) {
-      var merged = load();
-      for (var q2 in p) { if (Object.prototype.hasOwnProperty.call(p, q2)) merged[q2] = p[q2]; }
-      save(merged);
     }
     if (!/^(sky|mint|pink|navy|cream)$/.test(s.theme)) s.theme = 'sky';
     if (!/^(soft|normal|strong)$/.test(s.tone)) s.tone = 'normal';

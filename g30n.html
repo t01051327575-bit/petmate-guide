@@ -303,7 +303,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     <div class="g3-printhead" id="printHead">
       <b id="phTitle">퐁이 하루 약·영양제 시간표</b>
       <span id="phSub">보호자 · 날짜</span>
-      <span id="phNote">심장약 식전 1시간 · 간약 식사 무관 · 먹인 뒤 □에 체크</span>
+      <span id="phNote">심장약 식전 1시간 · 간약 식사 무관 · 12:00 영양제는 밥·약과 섞어 OK · 먹인 뒤 □에 체크</span>
       <em>굿모닝펫동물병원 유희진 진심경영멘토</em>
     </div>
 
@@ -492,6 +492,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
         <li><b>심장약만 식전 1시간(공복)</b> — 아침 식사 1시간 전, 밤은 12시간 뒤. 이 두 번만 시간을 지켜 주세요.</li>
         <li><b>간약은 식사와 상관없이</b> — 약봉투에 ‘식후’로 찍혀 있어도 편한 시간에 드셔도 됩니다. 밥과 같이 주면 횟수가 줄어듭니다.</li>
         <li><b>정장제는 식후</b> — 밥을 먹은 직후에 주세요.</li>
+        <li><b>12:00 영양제 4종은 식사 때 함께</b> — 밸런스·코텍스·유산균·관절영양제는 밥이나 약과 섞어 먹여도 됩니다. 16:00에는 Renal·간영양제·카디백스·눈치유만 남습니다.</li>
         <li><b>먹였으면 큰 버튼</b> — 누가 몇 시에 먹였는지 남아, 다른 가족이 또 먹이는 일을 막습니다.</li>
         <li><b>이미 체크된 걸 다시 누르면</b> 중복 급여 경고가 뜹니다. 잘못 눌렀을 때만 ‘체크 취소’를 눌러 주세요.</li>
         <li><b>체크는 매일 자정에 새로 시작</b>합니다. 그날 기록은 ↺로 직접 지울 수도 있습니다.</li>
@@ -548,7 +549,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   </div>
 </div>
 
-<script src="assets/g-common.js?v=20261210d"></script>
+<script src="assets/g-common.js?v=20261210f"></script>
 <script>
 (function () {
   'use strict';
@@ -566,10 +567,10 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     livsup:   { ko: '간영양제',     img: 'g30n-liversup', grp: 'sup' },
     cardibex: { ko: '카디백스',     img: 'g30n-cardibex', grp: 'sup' },
     eye:      { ko: '눈치유',      img: 'g30n-eye',      grp: 'sup' },
-    lacto:    { ko: 'Lacto',       img: 'g30n-lacto',    grp: 'sup' },
+    lacto:    { ko: '유산균(Lacto)', img: 'g30n-lacto',    grp: 'sup' },
     joint:    { ko: '관절영양제',   img: 'g30n-joint',    grp: 'sup' },
     balance:  { ko: '밸런스',       img: 'g30n-balance',  grp: 'sup' },
-    omega:    { ko: '오메가',       img: '',             grp: 'sup' },
+    omega:    { ko: '코텍스',       img: 'g30n-coatex',  grp: 'sup' },   /* id는 예전 링크·저장값 호환을 위해 omega 유지 (제품: 베트플러스 코텍스) */
     complivit:{ ko: '콤플리비트',   img: '',             grp: 'rest' },
     rice:     { ko: '밥',          img: '',             grp: 'sys', em: '🍚' }
   };
@@ -689,19 +690,31 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
       rows.push({ key: 'heart-am', min: H.am, kind: 'heart', short: '심장약', title: '심장약', tag: '공복', tone: 'hot',
         sub: '아침 식사 ' + hhmm(t1) + ' 1시간 전', items: ['heart'] });
     }
-    var m1 = ['rice']; if (on('gut')) m1.push('gut'); if (on('liver') && S.liver === 'am') m1.push('liver'); if (on('liver') && S.liver === 'both') m1.push('liver');
-    rows.push({ key: 'meal-am', min: t1, kind: 'meal', short: '아침 식사', title: '아침 식사', tag: on('gut') ? '식후' : '',
-      sub: on('gut') ? '밥 먹고 바로 정장제' : '', items: m1 });
+    /* 12:00 아침 식사 — 밥·약과 섞어 급여해도 되는 4종은 식사 때 함께 */
+    var AM_SUP = ['balance', 'omega', 'lacto', 'joint'];
+    /* 16:00 보조영양제 — 식사 사이에 따로 챙기는 4종 */
+    var PM_SUP = ['renal', 'livsup', 'cardibex', 'eye'];
+    var amSup = AM_SUP.filter(on);
+    var m1 = ['rice']; if (on('gut')) m1.push('gut');
+    if (on('liver') && (S.liver === 'am' || S.liver === 'both')) m1.push('liver');
+    amSup.forEach(function (id) { m1.push(id); });
+    var amSub = [];
+    if (on('gut')) amSub.push('밥 먹고 바로 정장제');
+    if (amSup.length) amSub.push('밥이나 약과 섞어 먹여도 됩니다');
+    rows.push({ key: 'meal-am', min: t1, kind: 'meal', short: '아침 식사', title: '아침 식사',
+      tag: (on('gut') || amSup.length) ? '식후' : '', sub: amSub.join(' · '), items: m1 });
 
+    var liverHere = (on('liver') && S.liver === 'supp');
     var si = [];
-    if (on('liver') && S.liver === 'supp') si.push('liver');
-    ['renal', 'livsup', 'cardibex', 'eye', 'lacto', 'joint', 'balance', 'omega'].forEach(function (id) { if (on(id)) si.push(id); });
+    if (liverHere) si.push('liver');
+    PM_SUP.forEach(function (id) { if (on(id)) si.push(id); });
     if (si.length) {
       rows.push({ key: 'supp', min: ts, kind: 'sup',
-        short: (on('liver') && S.liver === 'supp') ? '간약·영양제' : '보조영양제',
-        title: (on('liver') && S.liver === 'supp') ? '간약 + 보조영양제' : '보조영양제',
-        tag: (on('liver') && S.liver === 'supp') ? '시간 자유' : '', tone: (on('liver') && S.liver === 'supp') ? 'free' : '',
-        sub: (on('liver') && S.liver === 'supp') ? '간약은 식사와 상관없이 — 한 번에 드세요' : '식사 사이 편한 시간',
+        short: liverHere ? '간약·영양제' : '보조영양제',
+        title: liverHere ? '간약 + 보조영양제' : '보조영양제',
+        tag: liverHere ? '시간 자유' : '', tone: liverHere ? 'free' : '',
+        sub: liverHere ? '간약은 식사와 상관없이 · 밥이나 약과 섞어 먹여도 됩니다'
+                       : '식사 사이 편한 시간 · 밥이나 약과 섞어 먹여도 됩니다',
         items: si });
     }
 
@@ -983,8 +996,14 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     if (r.kind === 'heart') return '심장약 (공복)';
     if (r.kind === 'meal') {
       var t = (r.key === 'meal-am' ? '아침 식사' : '저녁 식사');
-      var ex = r.items.filter(function (x) { return x !== 'rice'; }).map(function (x) { return ITEMS[x].ko; });
-      return t + (ex.length ? ' + ' + ex.join('·') : '');
+      var core = [], ms = [];
+      r.items.forEach(function (x) {
+        if (x === 'rice') return;
+        if (x === 'gut' || x === 'liver') core.push(ITEMS[x].ko); else ms.push(ITEMS[x].ko);
+      });
+      if (compact) return t + (core.length ? ' + ' + core.join('·') : '') + (ms.length ? ' + 영양제 ' + ms.length + '가지' : '');
+      var all = core.concat(ms);
+      return t + (all.length ? ' + ' + all.join('·') : '');
     }
     var sup = r.items.filter(function (x) { return x !== 'liver'; });
     var names = sup.map(function (x) { return ITEMS[x].ko; });
@@ -1005,6 +1024,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     if (on('heart') && on('liver')) L.push('꼭 지킬 건 심장약 두 번의 공복뿐이에요. 간약은 식사와 상관없이 편한 시간에 드셔도 됩니다.');
     else if (on('heart')) L.push('심장약 두 번은 꼭 식사 1시간 전, 공복에 주세요.');
     else if (on('liver')) L.push('간약은 식사와 상관없이 편한 시간에 드셔도 됩니다.');
+    if (['balance', 'omega', 'lacto', 'joint'].some(on)) L.push('아침 영양제 4가지는 밥이나 약과 섞어 먹여도 됩니다.');
     if (withTip && S.tip) L.push(S.tip);
     if (url) L.push(url);
     L.push('');

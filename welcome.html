@@ -394,10 +394,7 @@
   var DEFAULT = '굿모닝펫동물병원';
   function param(k) { try { return new URLSearchParams(location.search).get(k) || ''; } catch (e) { return ''; } }
   var h = '';
-  try {
-    var raw = localStorage.getItem('gnet_settings_v1');
-    if (raw) h = (JSON.parse(raw) || {}).hospital || '';
-  } catch (e) {}
+  /* 병원 이름은 주소(?hospital=)로만 판단합니다 — 이 기기에 남은 다른 병원 값은 보지 않습니다. */
   var p = param('hospital');
   if (p) h = p;
   h = String(h || '').trim();
