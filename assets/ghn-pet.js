@@ -1,0 +1,515 @@
+/* =========================================================
+   굿모닝펫 GHN · 보호자 화면 (내 아이 건강관리표)
+   ---------------------------------------------------------
+   주소: ghn.html#guardian=박윤아&pet=타리  (또는 ?guardian=&pet=)
+   자료: assets/ghn/p/<hash>.json  ← 아이별 기록(빌드로 생성)
+        assets/ghn/i/<2>.json     ← 이름 → 기록 찾기(해시 인덱스)
+   원칙: 없는 자료는 지어내지 않습니다. 확인된 숫자만 이유에 씁니다.
+   ========================================================= */
+(function () {
+  'use strict';
+  var PEPPER = 'gmpet-ghn-2026';
+  var BASE = location.origin + location.pathname.replace(/[^/]*$/, '');
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var el = function (tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function md(s) {                       /* 2026-11-03 → 11/03 */
+    s = String(s || '');
+    return s.length >= 10 ? s.slice(5, 7) + '/' + s.slice(8, 10) : s;
+  }
+  function mdy(s) {                      /* 2026-11-03 → 2026. 11. 03 */
+    s = String(s || '');
+    return s.length >= 10 ? s.slice(0, 4) + '. ' + s.slice(5, 7) + '. ' + s.slice(8, 10) : s;
+  }
+  function wd(s) {
+    try {
+      var d = new Date(String(s) + 'T00:00:00');
+      return ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    } catch (e) { return ''; }
+  }
+  function norm(s) {
+    s = String(s == null ? '' : s).normalize('NFKC').replace(/[（]/g, '(').replace(/[）]/g, ')');
+    s = s.replace(/\([^)]*\)/g, '');
+    return s.replace(/[\s\/\\·.,\-_\[\]{}:;’'"~!?|@#$%^&*+=<>]/g, '').toLowerCase();
+  }
+  function hex(buf) {
+    return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+      return ('0' + b.toString(16)).slice(-2);
+    }).join('');
+  }
+  function keyOf(guardian, pet) {
+    var raw = PEPPER + '|' + norm(pet) + '|' + (guardian === '*' ? '*' : norm(guardian));
+    if (!(window.crypto && crypto.subtle)) return Promise.reject(new Error('이 브라우저에서는 기록을 열 수 없습니다'));
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw))
+      .then(function (b) { return hex(b).slice(0, 20); });
+  }
+  function jget(u) {
+    return fetch(u, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+  }
+
+  /* ---------------- 주소에서 이름 읽기 ---------------- */
+  var qs = new URLSearchParams(location.search);
+  var hs = new URLSearchParams(location.hash.replace(/^#/, ''));
+  var PET = (qs.get('pet') || hs.get('pet') || '').trim();
+  var GUARD = (qs.get('guardian') || qs.get('owner') || hs.get('guardian') || hs.get('owner') || '').trim();
+  if (!PET) return;                        /* 이름이 없으면 직원 화면 그대로 */
+
+  document.body.classList.add('guard');
+  var staff = document.getElementById('wStaff');
+  var host = document.getElementById('wGuard');
+  if (staff) staff.hidden = true;
+  host.hidden = false;
+
+  var REC = null, SLUG = '', ANS = { q1: '', q1c: [], q1t: '', q2: '', q2sel: [], q3: '', q3t: '' };
+  var K = 'ghn_ans_v1::';
+
+  /* ================= 자료 찾기 ================= */
+  function findRecord() {
+    return keyOf(GUARD, PET).then(function (key) {
+      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json')
+        .then(function (m) { return m[key] || null; })
+        .catch(function () { return null; })
+        .then(function (slug) {
+          if (!slug && GUARD) {          /* 보호자 없이 아이 이름만 보낸 경우 */
+            return keyOf('*', PET).then(function (k2) {
+              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json')
+                .then(function (m) { return m[k2] || null; }).catch(function () { return null; });
+            });
+          }
+          return slug;
+        })
+        .then(function (slug) {
+          if (!slug) return null;
+          SLUG = slug;
+          return jget(BASE + 'assets/ghn/p/' + slug + '.json');
+        });
+    });
+  }
+
+  /* ================= 제품 수치·이유 ================= */
+  function numOf(name) {
+    if (typeof window.GHN_NUM_FIND !== 'function') return null;
+    return window.GHN_NUM_FIND(name);
+  }
+  function formOf(name, num) {
+    if (num && num.form) return num.form;
+    var n = String(name || '');
+    if (/캔|파우치/.test(n)) return '습식';
+    if (/화식/.test(n)) return '화식';
+    if (/반습식/.test(n)) return '반습식';
+    if (/캡슐|정\b|포\b|시럽|액상|파우더|분말/.test(n)) return '보조제';
+    if (/사료|처방식|키블/.test(n)) return '건식';
+    if (/간식|껌|트릿|츄/.test(n)) return '간식';
+    return '제품';
+  }
+  function numLine(name, nowList) {
+    var r = numOf(name);
+    if (!r) return '';
+    var bits = [];
+    if (r.f != null) bits.push('지방 <span class="num">' + r.f + '%</span>');
+    if (r.p != null) bits.push('단백 <span class="num">' + r.p + '%</span>');
+    if (r.fib != null) bits.push('조섬유 <span class="num">' + r.fib + '%</span>');
+    if (r.moist != null) bits.push('수분 <span class="num">' + r.moist + '%</span>');
+    if (!bits.length) return '';
+    /* 지금 먹는 것과 나란히 — 같은 제품은 비교하지 않습니다 */
+    var cur = null;
+    (nowList || []).forEach(function (f) {
+      if (cur) return;
+      var x = numOf(f.n || f);
+      if (x && x.id !== r.id && x.f != null) cur = x;
+    });
+    var cmp = '';
+    if (cur && r.f != null && cur.f > r.f) {
+      var diff = Math.round((cur.f - r.f) * 10) / 10;
+      var ratio = Math.round((cur.f / r.f) * 10) / 10;
+      cmp = ' — 지금 급여 중인 ' + esc(cur.id) + '(' + cur.f + '%)보다 ' +
+        (ratio >= 2 ? '1/' + ratio + ' 수준' : diff + '%p 낮음');
+    }
+    return bits.join(' · ') + cmp;
+  }
+
+  /* ================= 추천 목록 만들기 ================= */
+  var ANIMAL = { 개: '강아지', 고양이: '고양이' };
+
+  function tagCrit(tags) {
+    if (!tags.length) return '';
+    var t = G_PRODUCTS.tag(tags[0]);
+    if (!t) return '';
+    return '<b>' + esc(t.ko) + '</b> — ' + esc(t.explain || t.care || '');
+  }
+  function tagPicks(tagId, cat, n) {
+    var out = [];
+    for (var i = 0; i < n; i++) {
+      var p = G_PRODUCTS.pick(tagId, cat, i);
+      if (p) out.push({ n: p.name, why: p.why || '', rank: i + 1 });
+    }
+    return out;
+  }
+  function buildPlan(rec) {
+    var cur = (window.GHN_CUR || {})[SLUG] || null;
+    var nowList = [];
+    (rec.pu || []).forEach(function (x) {
+      if ((x.k === '밥' || x.k === '간식') && nowList.length < 4) nowList.push(x);
+    });
+    if (cur && cur.now) nowList = cur.now.concat(nowList);
+    if (cur) {
+      return { crit: cur.crit, diet: cur.diet || [], sup: cur.sup || [], now: nowList };
+    }
+    var tags = (window.G_PRODUCTS && G_PRODUCTS.detect) ? G_PRODUCTS.detect(rec.tagsrc || '', 3) : [];
+    var diet = [], sup = [];
+    if (tags.length) {
+      diet = tagPicks(tags[0], 'food', 3);
+      if (tags[1]) {
+        var extraFood = tagPicks(tags[1], 'food', 1);
+        if (extraFood.length && !diet.some(function (d) { return d.n === extraFood[0].n; })) diet.push(extraFood[0]);
+      }
+      sup = tagPicks(tags[0], 'sup', 2);
+      if (tags[1]) {
+        var s2 = tagPicks(tags[1], 'sup', 1);
+        if (s2.length && !sup.some(function (s) { return s.n === s2[0].n; })) sup.push(s2[0]);
+      }
+      /* 숫자가 확인된 제품을 앞으로 */
+      diet.sort(function (a, b) { return (numOf(b.n) ? 1 : 0) - (numOf(a.n) ? 1 : 0); });
+      diet.forEach(function (d, i) { d.rank = i + 1; });
+    }
+    return { crit: tagCrit(tags), diet: diet, sup: sup, now: nowList, tags: tags };
+  }
+
+  function againList(rec, plan) {
+    var used = {};
+    plan.diet.concat(plan.sup).forEach(function (x) { used[norm(x.n).slice(0, 8)] = 1; });
+    var out = [];
+    (rec.pu || []).forEach(function (x) {
+      if (out.length >= 4) return;
+      if (['밥', '간식', '보조제', '예방약', '용품'].indexOf(x.k) < 0) return;
+      var k = norm(x.n).slice(0, 8);
+      if (used[k]) return;
+      used[k] = 1;
+      out.push(x);
+    });
+    return out;
+  }
+
+  /* ================= 화면 그리기 ================= */
+  function save() {
+    try { localStorage.setItem(K + SLUG, JSON.stringify(ANS)); } catch (e) {}
+  }
+  function restore() {
+    try {
+      var v = JSON.parse(localStorage.getItem(K + SLUG) || 'null');
+      if (v) ANS = Object.assign(ANS, v);
+    } catch (e) {}
+  }
+
+  function renderHead(rec) {
+    $('#ghWho').textContent = (rec.g || GUARD) + ' 보호자님';
+    $('#ghPet').textContent = rec.p;
+    var sub = [];
+    if (rec.br) sub.push(rec.br);
+    if (rec.lv) sub.push('마지막 내원 ' + mdy(rec.lv));
+    $('#ghSub').textContent = sub.join(' · ');
+    var chips = [];
+    if (rec.na && rec.na.d) {
+      chips.push('<span>다음 예약 <b>' + mdy(rec.na.d) + '(' + wd(rec.na.d) + ')' +
+        (rec.na.t ? ' ' + esc(rec.na.t) : '') + '</b></span>');
+    }
+    if (rec.pc) chips.push('<span>올해 구매 <b>' + rec.pc + '회</b></span>');
+    $('#ghChips').innerHTML = chips.join('');
+  }
+
+  function qBlock(num, title, sub) {
+    return '<div class="qcard"><div class="qh"><span class="qn">' + num + '</span><h2>' + title + '</h2></div>' +
+      (sub ? '<div class="qsub">' + sub + '</div>' : '') + '<div class="qbody"></div></div>';
+  }
+
+  function renderQuestions(rec, plan) {
+    var body = $('#ghBody');
+    body.innerHTML = '';
+
+    /* ---------- 1. 자세히 보고 싶은 곳 ---------- */
+    var d1 = el('div');
+    d1.innerHTML = qBlock(1, '자세히 보고 싶은 곳 있나요?', '피부병변·혹·불편한 곳을 알려주세요');
+    var b1 = $('.qbody', d1);
+    var g1 = el('div', 'big2');
+    g1.innerHTML = '<button type="button" data-v="no">없어요</button><button type="button" data-v="yes">있어요</button>';
+    b1.appendChild(g1);
+    var o1 = el('div', 'open'); o1.hidden = true;
+    var chips = ['피부·털', '귀', '눈', '치아·입', '관절·다리', '배변·소변', '기침·호흡', '기타'];
+    var ch = el('div', 'chips');
+    chips.forEach(function (c) {
+      var b = el('button', '', c); b.type = 'button'; b.dataset.c = c;
+      b.addEventListener('click', function () {
+        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        ANS.q1c = Array.prototype.map.call(ch.querySelectorAll('button[aria-pressed="true"]'), function (x) { return x.dataset.c; });
+        save();
+      });
+      ch.appendChild(b);
+    });
+    o1.appendChild(ch);
+    var ta1 = el('textarea', 'tin');
+    ta1.placeholder = '예: 오른쪽 귀를 3일 전부터 자꾸 긁어요';
+    ta1.style.marginTop = '9px';
+    ta1.addEventListener('input', function () { ANS.q1t = ta1.value; save(); });
+    o1.appendChild(ta1);
+    if (rec.lb) {
+      var lb = el('div', 'lumpbox');
+      var parts = [];
+      if (rec.lb.marks) parts.push(esc(rec.lb.marks));
+      if (rec.lb.last) parts.push('최근 확인 ' + mdy(rec.lb.last));
+      if (rec.lb.note) parts.push(esc(rec.lb.note.slice(0, 200)));
+      else if (rec.lb.op) parts.push(esc(rec.lb.op));
+      lb.innerHTML = '<b>🩺 지난번에 기록된 곳</b>' + parts.join('<br>');
+      o1.appendChild(lb);
+    }
+    b1.appendChild(o1);
+    [].forEach.call(g1.querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () {
+        ANS.q1 = b.dataset.v;
+        [].forEach.call(g1.querySelectorAll('button'), function (x) {
+          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+        });
+        o1.hidden = ANS.q1 !== 'yes';
+        save();
+      });
+    });
+    body.appendChild(d1);
+
+    /* ---------- 2. 미리 준비 ---------- */
+    var d2 = el('div');
+    d2.innerHTML = qBlock(2, '미리 준비해드릴 것이 있나요?', '지난 구매내역과 이번 추천을 보고 골라주세요');
+    var b2 = $('.qbody', d2);
+    var g2 = el('div', 'big2');
+    g2.innerHTML = '<button type="button" data-v="no">없어요</button><button type="button" data-v="yes">있어요</button>';
+    b2.appendChild(g2);
+    var o2 = el('div', 'open'); o2.hidden = true;
+
+    if (plan.now.length) {
+      var nf = el('div', 'nowfood');
+      var nl = plan.now.slice(0, 3).map(function (x) {
+        var nn = numOf(x.n);
+        return esc(String(x.n).slice(0, 30)) + (nn && nn.f != null ? ' <span class="nv">지방 ' + nn.f + '%</span>' : '');
+      });
+      nf.innerHTML = '<b>지금 먹고 있는 것</b><br>' + nl.join(' · ');
+      o2.appendChild(nf);
+    }
+
+    function cardWrap(title, items, kind) {
+      if (!items.length) return;
+      var lbl = el('div', 'sec-lbl', title); o2.appendChild(lbl);
+      items.forEach(function (it) {
+        var btn = el('button', 'opt'); btn.type = 'button';
+        btn.setAttribute('aria-pressed', ANS.q2sel.indexOf(it.n) >= 0 ? 'true' : 'false');
+        var nm = numOf(it.n);
+        var form = formOf(it.n, nm);
+        var rank = kind === 'again' ? '<span class="rank again">지난 구매</span>' : '<span class="rank">' + (it.rank || 1) + '순위</span>';
+        var whyNum = numLine(it.n, plan.now);
+        var whyBits = [];
+        if (whyNum) whyBits.push(whyNum);
+        if (it.why) whyBits.push(esc(it.why));
+        var meta = '';
+        if (kind === 'again') meta = md(it.d) + ' 구매' + (it.c && it.c > 1 ? ' · ' + it.c + '회' : '') + (it.q && it.q <= 30 ? ' · ' + it.q + '개' : '');
+        btn.innerHTML = '<span class="bx">✓</span><span class="tx">' +
+          '<span class="nm">' + rank + '<span class="form">' + esc(form) + '</span>' + esc(it.n) + '</span>' +
+          (whyBits.length ? '<span class="why">: ' + whyBits.join(' · ') + '</span>' : '') +
+          (meta ? '<span class="meta">' + meta + '</span>' : '') + '</span>';
+        btn.addEventListener('click', function () {
+          var on = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+          var i = ANS.q2sel.indexOf(it.n);
+          if (i >= 0) ANS.q2sel.splice(i, 1); else ANS.q2sel.push(it.n);
+          save();
+        });
+        o2.appendChild(btn);
+      });
+    }
+    if (plan.crit) {
+      var cr = el('div', 'crit'); cr.innerHTML = '■ 식단 기준 · ' + plan.crit;
+      o2.appendChild(cr);
+    }
+    cardWrap('■ 식단 추천 순위', plan.diet, 'rec');
+    cardWrap('■ 함께 드리면 좋은 것', plan.sup, 'rec');
+    cardWrap('■ 지난번에 사가신 것 (다시 필요하면 체크)', againList(rec, plan), 'again');
+    if (!plan.diet.length && !plan.sup.length && !againList(rec, plan).length) {
+      o2.appendChild(el('div', 'empty', '이번에 챙길 제품 기록이 없습니다. 필요하시면 아래에 적어 주세요.'));
+    }
+    b2.appendChild(o2);
+    [].forEach.call(g2.querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () {
+        ANS.q2 = b.dataset.v;
+        [].forEach.call(g2.querySelectorAll('button'), function (x) {
+          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+        });
+        o2.hidden = ANS.q2 !== 'yes';
+        save();
+      });
+    });
+    body.appendChild(d2);
+
+    /* ---------- 3. 차량 ---------- */
+    var d3 = el('div');
+    d3.innerHTML = qBlock(3, '차량이 바뀌었나요?', '주차 자리를 미리 잡아 두겠습니다');
+    var b3 = $('.qbody', d3);
+    var g3 = el('div', 'big2');
+    g3.innerHTML = '<button type="button" data-v="no">변경 없어요</button><button type="button" data-v="yes">바뀌었어요</button>';
+    b3.appendChild(g3);
+    var o3 = el('div', 'open'); o3.hidden = true;
+    var ci = el('input', 'tin');
+    ci.type = 'text'; ci.placeholder = '예: 12가 3456 · 흰색 SUV'; ci.style.minHeight = '0';
+    ci.addEventListener('input', function () { ANS.q3t = ci.value; save(); });
+    o3.appendChild(ci);
+    b3.appendChild(o3);
+    [].forEach.call(g3.querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () {
+        ANS.q3 = b.dataset.v;
+        [].forEach.call(g3.querySelectorAll('button'), function (x) {
+          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+        });
+        o3.hidden = ANS.q3 !== 'yes';
+        save();
+      });
+    });
+    body.appendChild(d3);
+
+    /* ---------- 이전 검사결과 · 원장님 코멘트 ---------- */
+    var d4 = el('div', 'qcard');
+    var h4 = '<div class="qh"><span class="qn">＋</span><h2>이전 검사결과 · 원장님 코멘트</h2></div>' +
+      '<div class="qsub">지난 진료 기록 그대로입니다. 이번에 이어서 볼 수 있게 모았습니다.</div>';
+    var inner = '';
+    if (rec.cm && rec.cm.t) {
+      inner += '<div class="cmtbox" style="margin-top:12px">' +
+        '<div class="d">' + mdy(rec.cm.d) + ' 원장님 코멘트</div>' +
+        (rec.cm.h ? '<div class="h">' + esc(rec.cm.h) + '</div>' : '') +
+        '<div class="t">' + esc(rec.cm.t) + '</div></div>';
+    } else {
+      inner += '<div class="empty" style="margin-top:10px">최근 코멘트 기록이 없습니다. 진료 때 원장님이 직접 안내드립니다.</div>';
+    }
+    var due = [];
+    var dueLabel = { '재검': '재검', '초음파': '초음파', '뚜아': '뚜아검사', '항체': '항체검사' };
+    Object.keys(rec.due || {}).forEach(function (k) {
+      if (!rec.due[k]) return;
+      due.push('<span>' + esc(dueLabel[k] || k) + ' <b>' + mdy(rec.due[k]) + '</b></span>');
+    });
+    if (due.length) inner += '<div class="duerow">' + due.join('') + '</div>';
+    d4.innerHTML = h4 + inner;
+    body.appendChild(d4);
+
+    /* ---------- 구매내역 ---------- */
+    var d5 = el('div', 'qcard');
+    d5.innerHTML = '<div class="qh"><span class="qn">🧾</span><h2>구매내역</h2></div>' +
+      '<div class="qsub">' + (rec.pu && rec.pu.length ? '올해 병원에서 사가신 것 · 최근 순' : '올해 구매 기록이 없습니다') + '</div>';
+    if (rec.pu && rec.pu.length) {
+      var tb = el('table', 'buys');
+      var rowsHtml = rec.pu.map(function (x, i) {
+        return '<tr' + (i >= 8 ? ' class="hid" hidden' : '') + '><td class="dt">' + md(x.d) + '</td><td>' + esc(x.n) +
+          '</td><td class="qt">' + (x.q && x.q <= 30 ? '×' + x.q : (x.c > 1 ? x.c + '회' : '')) + '</td></tr>';
+      }).join('');
+      tb.innerHTML = '<tbody>' + rowsHtml + '</tbody>';
+      d5.appendChild(tb);
+      if (rec.pu.length > 8) {
+        var mb = el('button', 'morebtn', '구매내역 더 보기 (' + rec.pu.length + '건)');
+        mb.type = 'button';
+        mb.addEventListener('click', function () {
+          [].forEach.call(tb.querySelectorAll('tr.hid'), function (r) { r.hidden = false; });
+          mb.remove();
+        });
+        d5.appendChild(mb);
+      }
+    }
+    body.appendChild(d5);
+
+    /* ---------- 보내기 ---------- */
+    var bar = el('div', 'sendbar');
+    var cb = el('button', 'btn solid wide', '📋 이 내용 그대로 복사하기');
+    cb.type = 'button';
+    cb.addEventListener('click', function () { copyText(rec, plan, cb); });
+    bar.appendChild(cb);
+    body.appendChild(bar);
+
+    /* 복원 */
+    restore();
+    if (ANS.q1) [].forEach.call(g1.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', b.dataset.v === ANS.q1 ? 'true' : 'false');
+    });
+    o1.hidden = ANS.q1 !== 'yes';
+    ta1.value = ANS.q1t || '';
+    [].forEach.call(ch.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', (ANS.q1c || []).indexOf(b.dataset.c) >= 0 ? 'true' : 'false');
+    });
+    if (ANS.q2) [].forEach.call(g2.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', b.dataset.v === ANS.q2 ? 'true' : 'false');
+    });
+    o2.hidden = ANS.q2 !== 'yes';
+    if (ANS.q3) [].forEach.call(g3.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', b.dataset.v === ANS.q3 ? 'true' : 'false');
+    });
+    o3.hidden = ANS.q3 !== 'yes';
+    ci.value = ANS.q3t || '';
+  }
+
+  function copyText(rec, plan, btn) {
+    var L = [];
+    L.push('[내원 전 건강관리표] ' + rec.p + ' / ' + (rec.g || GUARD) + ' · ' + mdy(G.today()));
+    L.push('');
+    L.push('1. 자세히 보고 싶은 곳: ' + (ANS.q1 === 'yes' ? '있어요' : ANS.q1 === 'no' ? '없어요' : '—'));
+    if (ANS.q1 === 'yes') {
+      if ((ANS.q1c || []).length) L.push('   · ' + ANS.q1c.join(', '));
+      if (ANS.q1t) L.push('   · ' + ANS.q1t.trim());
+    }
+    L.push('2. 미리 준비해드릴 것: ' + (ANS.q2 === 'yes' ? '있어요' : ANS.q2 === 'no' ? '없어요' : '—'));
+    if (ANS.q2 === 'yes' && ANS.q2sel.length) ANS.q2sel.forEach(function (n) { L.push('   · ' + n); });
+    L.push('3. 차량: ' + (ANS.q3 === 'yes' ? '바뀌었어요' + (ANS.q3t ? ' — ' + ANS.q3t.trim() : '') : ANS.q3 === 'no' ? '변경 없어요' : '—'));
+    if (rec.na && rec.na.d) {
+      L.push('');
+      L.push('* 다음 예약: ' + mdy(rec.na.d) + '(' + wd(rec.na.d) + ')' + (rec.na.t ? ' ' + rec.na.t : ''));
+    }
+    L.push('- 굿모닝펫동물병원');
+    G.copy(L.join('\n')).then(function (ok) {
+      G.toast(ok ? '복사했어요 — 카톡 GoodPet에 붙여넣어 주세요' : '복사가 막혔어요. 길게 눌러 직접 복사해 주세요');
+    });
+  }
+
+  function notFound() {
+    var body = $('#ghBody');
+    $('#ghWho').textContent = GUARD ? GUARD + ' 보호자님' : '보호자님';
+    $('#ghPet').textContent = PET;
+    $('#ghSub').textContent = '아직 이 아이의 자료를 찾지 못했습니다';
+    body.innerHTML =
+      '<div class="qcard"><div class="qh"><span class="qn">?</span><h2>이름을 한 번만 확인해 주세요</h2></div>' +
+      '<div class="empty" style="margin-top:8px">' +
+      '보호자 이름과 아이 이름이 병원 기록과 같아야 열립니다. (예: 보호자 <b>박윤아</b> · 아이 <b>타리</b>)<br>' +
+      '계속 안 열리면 카톡 <b>goodpet</b>으로 알려주세요 — 바로 확인해 드리겠습니다.</div>' +
+      '<div class="grid2" style="margin-top:10px">' +
+      '<div class="field"><label>보호자</label><input id="nfG" type="text" value="' + esc(GUARD) + '"></div>' +
+      '<div class="field"><label>아이</label><input id="nfP" type="text" value="' + esc(PET) + '"></div></div>' +
+      '<div class="btns"><button class="btn solid wide" id="nfGo" type="button">다시 열기</button></div>' +
+      '<p class="note">직원이 보내드린 주소를 그대로 눌러 주시면 됩니다.</p></div>';
+    $('#nfGo').addEventListener('click', function () {
+      var g = $('#nfG').value.trim(), p = $('#nfP').value.trim();
+      location.hash = 'guardian=' + encodeURIComponent(g) + '&pet=' + encodeURIComponent(p);
+      location.reload();
+    });
+  }
+
+  /* ================= 시작 ================= */
+  findRecord().then(function (rec) {
+    if (!rec) { notFound(); return; }
+    REC = rec;
+    renderHead(rec);
+    var plan = buildPlan(rec);
+    renderQuestions(rec, plan);
+    document.title = rec.p + ' 건강관리표 | 굿모닝펫';
+  }).catch(function (e) {
+    notFound();
+  });
+})();

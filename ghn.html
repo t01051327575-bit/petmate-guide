@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GHN 내원 전 건강관리표 | 굿모닝펫 A~Z 그물망 시리즈</title>
-<meta name="description" content="굿모닝펫 GHN — 내원 전 식욕·음수·배변·구토·기침·활동량·복약·생리를 8항목으로 적어 병원에 보내는 건강관리표와 내원 전 안내 문구를 만듭니다.">
+<meta name="description" content="굿모닝펫 GHN — 아이 이름으로 열면 그 아이의 실제 구매내역·이전 검사결과·원장님 코멘트·혹 기록이 함께 열리고, 3가지만 표시하면 내원 준비가 끝납니다.">
+<meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#eaf6fb">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -15,30 +16,152 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="굿모닝펫동물병원">
 <meta property="og:title" content="GHN · 내원 전 건강관리표 | 굿모닝펫 A~Z 그물망 시리즈">
-<meta property="og:description" content="굿모닝펫 GHN — 내원 전 식욕·음수·배변·구토·기침·활동량·복약·생리를 8항목으로 적어 병원에 보내는 건강관리표와 내원 전 안내 문구를 만듭니다.">
+<meta property="og:description" content="아이 이름으로 열면 구매내역·검사결과·원장님 코멘트가 함께 열립니다.">
 <meta property="og:url" content="https://t01051327575-bit.github.io/petmate-guide/ghn.html">
 <meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GHN · 내원 전 건강관리표">
-<meta name="twitter:description" content="굿모닝펫 GHN — 내원 전 식욕·음수·배변·구토·기침·활동량·복약·생리를 8항목으로 적어 병원에 보내는 건강관리표와 내원 전 안내 문구를 만듭니다.">
+<meta name="twitter:description" content="아이 이름으로 열면 구매내역·검사결과·원장님 코멘트가 함께 열립니다.">
 <meta name="twitter:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
 <link rel="stylesheet" href="assets/g-common.css?v=20261210e">
 <link rel="stylesheet" href="assets/g-practice.css?v=20261128c">
+<style>
+  /* ================= 보호자 화면 (내 아이 건강관리표) ================= */
+  body.guard #g-top, body.guard #g-footer, body.guard .webnav, body.guard .philo { display: none !important; }
+  body.guard .wrap { max-width: 620px; padding-top: 14px; }
+  .gh-head { padding: 16px 16px 14px; border-radius: 22px; color: #fff;
+    background: linear-gradient(140deg, #2f86b5, #3aa0c9 55%, #62c0d8); box-shadow: 0 10px 24px rgba(47,134,181,.22); }
+  .gh-head .who { font-size: 13.5px; font-weight: 800; opacity: .92; }
+  .gh-head h1 { margin: 5px 0 4px; font-size: 27px; line-height: 1.2; letter-spacing: -.03em; font-weight: 900; }
+  .gh-head .sub { font-size: 13px; opacity: .95; line-height: 1.55; }
+  .gh-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+  .gh-chips span { font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 999px;
+    background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.35); }
+  .gh-chips span b { font-weight: 900; }
+  .qcard { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 15px 15px 14px;
+    margin: 12px 0; box-shadow: 0 6px 18px rgba(47,134,181,.07); }
+  .qcard .qh { display: flex; align-items: baseline; gap: 8px; }
+  .qcard .qn { flex: 0 0 auto; width: 25px; height: 25px; border-radius: 9px; background: var(--soft);
+    color: var(--brand-d); font-size: 13.5px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .qcard h2 { font-size: 17.5px; font-weight: 900; letter-spacing: -.02em; color: var(--ink); margin: 0; line-height: 1.35; }
+  .qcard .qsub { font-size: 12.5px; color: var(--muted); font-weight: 700; margin: 6px 0 0 33px; line-height: 1.5; }
+  .qbody { margin-top: 12px; }
+  .big2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .big2 button { min-height: 56px; font-size: 16.5px; font-weight: 900; border-radius: 15px;
+    border: 1px solid var(--line); background: #f6fbfd; color: var(--brand-d); }
+  .big2 button[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand);
+    box-shadow: 0 8px 18px rgba(47,134,181,.22); }
+  .open { margin-top: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chips button { font-size: 13.5px; font-weight: 800; padding: 9px 13px; border-radius: 999px;
+    border: 1px solid var(--line); background: #fff; color: var(--ink-soft); }
+  .chips button[aria-pressed="true"] { background: var(--soft); border-color: var(--brand); color: var(--brand-d); }
+  .tin { width: 100%; border: 1px solid var(--line); border-radius: 13px; padding: 11px 12px; font-size: 14.5px;
+    font-family: inherit; background: #fff; color: var(--ink); min-height: 62px; resize: vertical; }
+  .tin:focus { outline: 2px solid var(--soft2); border-color: var(--brand); }
+
+  /* 추천 제품 카드 */
+  .nowfood { border-radius: 14px; background: #fffaf0; border: 1px solid #f0e0bd; padding: 11px 12px;
+    font-size: 13px; line-height: 1.6; color: #7a5a20; margin-top: 12px; }
+  .nowfood b { color: #6a4a12; }
+  .nowfood .nv { font-weight: 900; }
+  .sec-lbl { display: flex; align-items: center; gap: 7px; margin: 16px 0 8px; font-size: 13px;
+    font-weight: 900; color: var(--brand-d); letter-spacing: -.01em; }
+  .sec-lbl::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--badge-line); }
+  .crit { font-size: 12.8px; line-height: 1.6; color: var(--ink-soft); background: var(--soft);
+    border: 1px solid var(--badge-line); border-radius: 12px; padding: 9px 11px; }
+  .crit b { color: var(--brand-d); }
+  .opt { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; padding: 12px 12px;
+    border: 1px solid var(--line); border-radius: 15px; background: #fff; margin: 8px 0; }
+  .opt[aria-pressed="true"] { border-color: var(--brand); background: linear-gradient(180deg, var(--soft), #fff);
+    box-shadow: 0 8px 18px rgba(47,134,181,.10); }
+  .opt .bx { flex: 0 0 auto; width: 23px; height: 23px; border-radius: 7px; border: 2px solid var(--badge-line);
+    background: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; color: #fff; margin-top: 2px; }
+  .opt[aria-pressed="true"] .bx { background: var(--brand); border-color: var(--brand); }
+  .opt .tx { flex: 1 1 auto; min-width: 0; }
+  .opt .nm { font-size: 14.8px; font-weight: 900; color: var(--ink); line-height: 1.4; letter-spacing: -.02em; }
+  .opt .nm .rank { display: inline-block; font-size: 11.5px; font-weight: 900; color: #fff; background: var(--brand-d);
+    border-radius: 6px; padding: 1px 6px; margin-right: 5px; vertical-align: 2px; }
+  .opt .nm .rank.again { background: #8a6c2f; }
+  .opt .form { font-size: 11.5px; font-weight: 900; color: var(--brand-d); background: var(--soft);
+    border: 1px solid var(--badge-line); border-radius: 6px; padding: 1px 6px; margin-right: 5px; vertical-align: 2px; }
+  .opt .why { font-size: 12.8px; line-height: 1.6; color: var(--ink-soft); margin-top: 5px; word-break: keep-all; }
+  .opt .why b { color: var(--brand-d); font-weight: 900; }
+  .opt .why .num { color: #a3560f; font-weight: 900; }
+  .opt .meta { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 4px; }
+
+  /* 지난 기록 · 코멘트 · 구매내역 */
+  .lumpbox { border-radius: 14px; border: 1px solid #f3cfdb; background: #fdeaee; color: #7a1626;
+    padding: 11px 12px; font-size: 13px; line-height: 1.62; margin-top: 11px; }
+  .lumpbox b { display: block; font-size: 13.5px; margin-bottom: 3px; }
+  .cmtbox { border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; background: #fff; }
+  .cmtbox .d { font-size: 11.5px; font-weight: 900; color: var(--brand-d); letter-spacing: .02em; }
+  .cmtbox .t { font-size: 13.6px; line-height: 1.65; color: var(--ink-soft); margin-top: 5px; white-space: pre-wrap; word-break: keep-all; }
+  .cmtbox .h { font-size: 14px; font-weight: 900; color: var(--ink); margin-top: 3px; }
+  .duerow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .duerow span { font-size: 12px; font-weight: 800; color: var(--ink-soft); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; }
+  .duerow span b { color: var(--brand-d); }
+  table.buys { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.buys td { padding: 8px 4px; border-bottom: 1px dashed var(--line); color: var(--ink-soft); vertical-align: top; line-height: 1.45; }
+  table.buys td.dt { width: 52px; color: var(--brand-d); font-weight: 900; white-space: nowrap; }
+  table.buys td.qt { width: 40px; text-align: right; color: var(--muted); font-weight: 800; white-space: nowrap; }
+  .morebtn { width: 100%; margin-top: 8px; font-size: 13px; font-weight: 800; color: var(--brand-d);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+  .empty { font-size: 13px; color: var(--muted); line-height: 1.6; padding: 4px 2px; }
+  .sendbar { position: sticky; bottom: 0; z-index: 5; margin: 14px -16px -20px; padding: 11px 16px calc(11px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(246,251,253,0), #f6fbfd 38%); }
+  .sendbar .btn { min-height: 54px; font-size: 16px; }
+  .gh-foot { text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.7; margin: 18px 0 6px; }
+  .gh-foot b { color: var(--brand-d); }
+  .warn { font-size: 12.5px; line-height: 1.6; color: #7d3b33; background: #fff5f4; border: 1px solid #f6d9d5;
+    border-radius: 12px; padding: 10px 11px; }
+  @media (max-width: 380px) {
+    .gh-head h1 { font-size: 24px; }
+    .big2 button { font-size: 15.5px; min-height: 52px; }
+    .opt .nm { font-size: 14px; }
+  }
+</style>
 </head>
 <body data-code="GHN">
 <div id="g-top"></div>
 
-<div class="wrap">
+<!-- ==================================================================
+     보호자 화면 — 주소에 아이 이름이 있으면 이 화면이 열립니다
+     예: ghn.html#guardian=박윤아&pet=타리
+     ================================================================== -->
+<div class="wrap" id="wGuard" hidden>
+  <div class="gh-head">
+    <div class="who" id="ghWho">보호자님</div>
+    <h1 id="ghPet">우리 아이</h1>
+    <div class="sub" id="ghSub"></div>
+    <div class="gh-chips" id="ghChips"></div>
+  </div>
+
+  <div id="ghBody"></div>
+
+  <div class="gh-foot">
+    <b>굿모닝펫동물병원</b> · 유희진 진심경영멘토<br>
+    이 화면은 보호자님께 보낸 개인 건강관리표입니다. 다른 사람에게 공유하지 마세요.<br>
+    문의: 카톡 goodpet · 네이버 톡톡
+  </div>
+</div>
+
+<!-- ==================================================================
+     직원 화면 — 병원에서 쓰는 건강관리표·내원 전 안내 (기존 그대로)
+     ================================================================== -->
+<div class="wrap" id="wStaff">
+
   <header class="page-hero">
     <div class="hero-top">
       <span class="code-chip">GHN</span>
       <span class="eng-chip">H · Health</span>
     </div>
     <h1>내원 전 건강관리표</h1>
-    <p>보호자가 집에서 8가지만 표시하면, 진료실에서 10분을 아끼는 건강관리표가 완성됩니다.</p>
-    <div class="marks"><span>실전 앱 바로 열기</span><span>8항목 작성·복사</span><span>내원 전 안내</span></div>
+    <p>보호자가 집에서 3가지만 표시하면, 진료실에서 10분을 아끼는 건강관리표가 완성됩니다.</p>
+    <div class="marks"><span>실전 앱 바로 열기</span><span>아이별 자료 자동 연결</span><span>내원 전 안내</span></div>
   </header>
 
   <section class="card" id="liveApp">
@@ -47,59 +170,30 @@
       <a class="btn solid wide" id="openLiveSheet" href="https://pet-previsit-checklist.t01051327575.chatgpt.site" target="_blank" rel="noopener">📋 실전 GHN 건강관리표 열기</a>
       <a class="btn ghost wide" id="openStaffInbox" href="https://pet-previsit-checklist.t01051327575.chatgpt.site/staff" target="_blank" rel="noopener">📥 직원 접수함 열기</a>
     </div>
-    <p class="note">보호자께는 첫 번째 버튼 주소를 그대로 보내 주세요. 직원 접수함은 <b>ChatGPT 로그인</b> 후 열리고, 로그인 없이 열면 로그인 화면으로 넘어갑니다. 인터넷이 불안하거나 카톡으로 바로 받아야 할 때는 아래 <b>2번 칸</b>의 8항목 표를 복사해 쓰시면 됩니다.</p>
+    <p class="note">보호자께 보낼 때는 <b>아이별 주소</b>를 그대로 쓰시면 됩니다 — <b>ghn.html#guardian=보호자&amp;pet=아이</b>. 구매내역·검사결과·원장님 코멘트·혹 기록이 그 아이 것으로 자동으로 열립니다. 직원 접수함은 <b>ChatGPT 로그인</b> 후 열립니다.</p>
   </section>
 
   <section class="card">
     <div class="sec-head"><span class="num">1</span><h2>이 칸이 하는 일<small>H · Health — 진료실에 들어오기 전에 이미 절반은 진단되는 칸</small></h2></div>
-    <p>진료실에서 “언제부터요?”를 묻는 시간이 가장 아깝습니다. <b>집에서 8가지만 표시해 오면</b> 그 시간이 진료로 바뀝니다.</p>
+    <p>진료실에서 “언제부터요?”를 묻는 시간이 가장 아깝습니다. <b>3가지만 표시해 오면</b> 그 시간이 진료로 바뀝니다.</p>
     <ul class="clean">
-      <li>식욕·음수·배변·구토·기침·활동량·복약·생리를 <b>눌러서 표시</b>합니다.</li>
-      <li>작성한 표를 <b>그대로 복사</b>해 카톡으로 보내면 접수에 바로 반영됩니다.</li>
-      <li>병원에서는 <b>내원 전 안내</b>를 만들어 보호자에게 보냅니다.</li>
+      <li><b>1. 자세히 보고 싶은 곳</b> — 혹·피부·귀·눈, 지난 기록과 함께</li>
+      <li><b>2. 미리 준비해드릴 것</b> — 지난 구매내역과 이번 추천 제품을 <b>이유와 숫자까지</b> 보여드립니다</li>
+      <li><b>3. 차량 변경</b> — 주차 자리 안내가 정확해집니다</li>
     </ul>
   </section>
 
   <section class="card">
-    <div class="sec-head"><span class="num">2</span><h2>건강관리표 작성<small>보호자가 내원 전에 · 1분이면 끝</small></h2></div>
+    <div class="sec-head"><span class="num">2</span><h2>아이별 건강관리표 주소 만들기<small>보호자에게 카톡으로 보낼 주소 · 이름만 넣으면 됩니다</small></h2></div>
     <div class="grid2">
-      <div class="field"><label>보호자</label><input id="guardian" type="text" placeholder="예: 김민지"></div>
-      <div class="field"><label>아이</label><input id="pet" type="text" placeholder="예: 콩이"></div>
+      <div class="field"><label>보호자</label><input id="guardian" type="text" placeholder="예: 박윤아"></div>
+      <div class="field"><label>아이</label><input id="pet" type="text" placeholder="예: 타리"></div>
     </div>
-    <div class="field"><label>내원일</label><input id="date" type="date"></div>
-
-    <div class="field"><label>식욕</label>
-      <select data-h="식욕"><option>평소와 같음</option><option>줄었음</option><option>전혀 안 먹음</option><option>평소보다 많음</option></select>
-    </div>
-    <div class="field"><label>음수</label>
-      <select data-h="음수"><option>평소와 같음</option><option>줄었음</option><option>많이 마심</option><option>물을 못 마심</option></select>
-    </div>
-    <div class="field"><label>배변·배뇨</label>
-      <select data-h="배변·배뇨"><option>정상</option><option>묽은 변</option><option>변비</option><option>피 섞임</option><option>소변이 잘 안 나옴</option><option>횟수가 늘었음</option></select>
-    </div>
-    <div class="field"><label>구토</label>
-      <select data-h="구토"><option>없음</option><option>1~2회</option><option>3회 이상</option><option>물만 토함</option><option>피가 섞임</option></select>
-    </div>
-    <div class="field"><label>기침·호흡</label>
-      <select data-h="기침·호흡"><option>없음</option><option>가끔 기침</option><option>밤에 심함</option><option>숨이 참</option><option>입 벌리고 숨쉬음</option></select>
-    </div>
-    <div class="field"><label>활동량</label>
-      <select data-h="활동량"><option>평소와 같음</option><option>조금 처짐</option><option>많이 처짐</option><option>산책을 피함</option></select>
-    </div>
-    <div class="field"><label>복약</label>
-      <select data-h="복약"><option>먹는 약 없음</option><option>처방약 복용 중</option><option>영양제 복용 중</option><option>약을 끊었음</option></select>
-    </div>
-    <div class="field"><label>생리·임신 가능성</label>
-      <select data-h="생리·임신"><option>해당 없음(중성화)</option><option>발정 중</option><option>발정 전</option><option>임신 가능성 있음</option></select>
-    </div>
-    <div class="field"><label>마지막 식사 <span class="hint">몇 시에 무엇을</span></label><input id="lastMeal" type="text" placeholder="예: 오늘 07시 사료 반 컵"></div>
-    <div class="field"><label>그 밖에 걱정되는 점</label><textarea id="worry" style="min-height:76px" placeholder="예: 오른쪽 귀를 자꾸 긁어요. 3일 전부터."></textarea></div>
-
-    <div class="copybox" id="sheetBox">보호자·아이 이름을 넣으면 건강관리표가 만들어집니다.</div>
     <div class="btns">
-      <button class="btn primary wide" id="copySheet" type="button">📋 건강관리표 복사</button>
+      <button class="btn solid wide" id="makeLink" type="button">🔗 보호자 주소 만들기 · 미리 보기</button>
     </div>
-    <p class="note">복사한 내용을 카톡 <b>GoodPet</b>으로 보내 주시면, 접수할 때 함께 확인합니다.</p>
+    <div class="copybox" id="linkBox">보호자·아이 이름을 넣으면 그 아이의 건강관리표 주소가 만들어집니다.</div>
+    <p class="note">주소는 <b>보호자 이름 + 아이 이름</b>으로 그 아이 자료를 찾습니다. 같은 이름이 여럿이면 보호자 이름까지 정확히 넣어 주세요.</p>
   </section>
 
   <section class="card">
@@ -112,7 +206,10 @@
         <select id="fast"><option>해당 없음 (평소처럼 식사)</option><option>6시간 금식 · 3시간 금수</option><option>2시간 전부터 금식</option><option>검사 때문에 대소변 보지 않고 오기</option></select>
       </div>
     </div>
-    <div class="field"><label>챙길 것 <span class="hint">쉼표로 구분</span></label><input id="bring" type="text" placeholder="예: 복용 중인 약, 이전 검사지, 좋아하는 담요"></div>
+    <div class="grid2">
+      <div class="field"><label>내원일</label><input id="date" type="date"></div>
+      <div class="field"><label>챙길 것 <span class="hint">쉼표로 구분</span></label><input id="bring" type="text" placeholder="예: 복용 중인 약, 이전 검사지"></div>
+    </div>
     <div class="field"><label>덧붙일 말 <span class="hint">선택</span></label><input id="extra" type="text" placeholder="예: 도착하면 카톡 주세요"></div>
   </section>
 
@@ -145,41 +242,34 @@
 </div>
 
 <script src="assets/g-common.js?v=20261210d"></script>
+<script src="assets/g-products.js?v=20261128b"></script>
+<script src="assets/ghn-nutri.js?v=20261210a"></script>
+<script src="assets/ghn-cur.js?v=20261210a"></script>
 <script>
-
+/* ============================ 직원 화면 ============================ */
 (function () {
   var $ = G.q;
+  if (!document.getElementById('date')) return;
   $('#date').value = G.today();
-  var sel = G.qa('select[data-h]');
-  var textInputs = ['guardian', 'pet', 'date', 'lastMeal', 'worry', 'visit', 'fast', 'bring', 'extra'];
-  textInputs.forEach(function (id) {
-    var el = $('#' + id);
-    el.addEventListener('input', refresh);
-    el.addEventListener('change', refresh);
-  });
-  sel.forEach(function (s) { s.addEventListener('change', refresh); });
-
-  function sheetText() {
-    var d = G.settings();
-    var g = ($('#guardian').value || '').trim() || '보호자';
-    var p = ($('#pet').value || '').trim() || '우리 아이';
-    var date = ($('#date').value || G.today()).replace(/-/g, '. ');
-    var lines = sel.map(function (s) {
-      return '· ' + s.getAttribute('data-h') + ': ' + s.value;
-    });
-    var meal = ($('#lastMeal').value || '').trim();
-    var worry = ($('#worry').value || '').trim();
-    return '[내원 전 건강관리표]\n' +
-      p + ' / ' + g + ' · ' + date + '\n\n' +
-      lines.join('\n') + '\n' +
-      (meal ? '· 마지막 식사: ' + meal + '\n' : '') +
-      (worry ? '\n걱정되는 점: ' + worry + '\n' : '') +
-      '\n- ' + d.hospital;
+  var textInputs = ['guardian', 'pet', 'date', 'bring', 'extra', 'visit', 'fast'];
+  function refreshLink() {
+    var g = ($('#guardian').value || '').trim();
+    var p = ($('#pet').value || '').trim();
+    if (!g || !p) { $('#linkBox').textContent = '보호자·아이 이름을 넣으면 그 아이의 건강관리표 주소가 만들어집니다.'; return; }
+    var url = location.origin + location.pathname + '#guardian=' + encodeURIComponent(g) + '&pet=' + encodeURIComponent(p);
+    $('#linkBox').textContent = url;
   }
-  $('#copySheet').addEventListener('click', function () {
-    G.copy(sheetText()).then(function (ok) {
-      G.toast(ok ? '건강관리표를 복사했어요 — 카톡에 붙여넣기 하세요' : '복사가 막혔어요. 길게 눌러 직접 복사해 주세요');
-    });
+  textInputs.forEach(function (id) {
+    var el = $('#' + id); if (!el) return;
+    el.addEventListener('input', refreshLink);
+    el.addEventListener('change', refreshLink);
+  });
+  refreshLink();
+  $('#makeLink').addEventListener('click', function () {
+    var g = ($('#guardian').value || '').trim(), p = ($('#pet').value || '').trim();
+    if (!g || !p) { G.toast('보호자와 아이 이름을 넣어 주세요'); return; }
+    location.hash = 'guardian=' + encodeURIComponent(g) + '&pet=' + encodeURIComponent(p);
+    location.reload();
   });
 
   var kit = G.outKit({
@@ -194,7 +284,7 @@
       var head = '🐾 ' + g + '님, ' + p + ' ' + date + ' ' + $('#visit').value + ' 예약 안내입니다.\n\n';
       var body = '· 금식: ' + $('#fast').value + '\n' +
         '· 챙길 것: ' + (($('#bring').value || '').trim() || '복용 중인 약, 이전 검사지') + '\n' +
-        '· 집에서 확인: 식욕·음수·배변·구토·기침·활동량\n' +
+        '· 집에서 확인: 불편한 곳 · 미리 준비할 것 · 차량 변경\n' +
         (($('#extra').value || '').trim() ? '· ' + $('#extra').value.trim() + '\n' : '');
       var tail = '\n진료는 월·화·수 09:00–12:00, 비대기 접수는 08:30–11:00입니다.\n' +
         '오시기 전 카톡 한 줄 주시면 대기 상황을 알려 드립니다.\n문의: 카톡 goodpet · 네이버 톡톡\n- ' + d.hospital;
@@ -205,15 +295,10 @@
     note: '금식·복약 안내는 <b>틀리면 수술이 취소</b>됩니다. 보내기 전에 원장님 기준을 한 번 더 확인하세요.'
   });
 
-  function refresh() {
-    $('#sheetBox').textContent = sheetText();
-    if (kit) kit.refresh();
-  }
-  refresh();
   try { G.prefill(); } catch (e) {}
 })();
-
 </script>
+<script src="assets/ghn-pet.js?v=20261210a"></script>
 <script src="assets/g-practice.js?v=20261128c"></script>
 <script src="assets/pwa.js?v=20261128a"></script>
 <script src="assets/g-counter.js?v=20261208c" data-page="ghn"></script>

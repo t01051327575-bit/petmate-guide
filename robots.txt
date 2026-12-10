@@ -1,0 +1,3 @@
+# 굿모닝펫 G-시리즈 · 검색 노출 최소화
+User-agent: *
+Disallow: /assets/ghn/
