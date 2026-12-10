@@ -1,617 +1,625 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>굿모닝펫 참관 맞춤 코칭 SWOT 진단기</title>
-  <style>
-    :root {
-      --primary: #059669;
-      --primary-light: #ecfdf5;
-      --primary-dark: #047857;
-      --secondary: #0284c7;
-      --secondary-light: #e0f2fe;
-      --text: #1e293b;
-      --text-muted: #64748b;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --border: #e2e8f0;
-      --strength: #059669;
-      --weakness: #e11d48;
-      --opportunity: #2563eb;
-      --threat: #d97706;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", Roboto, "Segoe UI", sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 90px; }
-    .header { background: linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%); color: white; padding: 24px 20px 20px; text-align: center; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; box-shadow: 0 4px 12px rgba(4,120,87,0.15); }
-    .header .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 8px; backdrop-filter: blur(4px); }
-    .header h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 4px; }
-    .header p { font-size: 13px; opacity: 0.9; }
-    
-    .progress-bar-container { background: white; margin: 16px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    .steps { display: flex; justify-content: space-between; position: relative; margin-bottom: 4px; }
-    .step-item { display: flex; flex-direction: column; align-items: center; z-index: 1; flex: 1; }
-    .step-dot { width: 28px; height: 28px; border-radius: 50%; background: #e2e8f0; color: #64748b; font-size: 12px; font-weight: bold; display: flex; align-items: center; justify-content: center; margin-bottom: 4px; transition: all 0.2s; }
-    .step-item.active .step-dot { background: var(--primary); color: white; box-shadow: 0 0 0 3px rgba(5,150,105,0.2); }
-    .step-item.done .step-dot { background: var(--primary-dark); color: white; }
-    .step-label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
-    .step-item.active .step-label { color: var(--primary); font-weight: 700; }
-    
-    .container { max-width: 540px; margin: 0 auto; padding: 0 16px; }
-    .card { background: var(--card); border-radius: 16px; border: 1px solid var(--border); padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
-    .card-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
-    .card-subtitle { font-size: 13px; color: var(--text-muted); margin-top: -8px; margin-bottom: 14px; }
-    
-    /* Form inputs */
-    .form-group { margin-bottom: 14px; }
-    .form-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #334155; }
-    .form-input { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 14px; background: #fff; transition: border 0.2s; }
-    .form-input:focus { border-color: var(--primary); outline: none; }
-    .role-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .role-btn { padding: 10px 8px; border: 1.5px solid var(--border); border-radius: 10px; background: white; font-size: 13px; font-weight: 600; cursor: pointer; text-align: center; transition: all 0.2s; }
-    .role-btn.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
-    
-    /* Selection pills / cards */
-    .swot-section-title { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; margin: 16px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--border); }
-    .swot-section-title.s { color: var(--strength); border-color: var(--strength); }
-    .swot-section-title.w { color: var(--weakness); border-color: var(--weakness); }
-    .swot-section-title.o { color: var(--opportunity); border-color: var(--opportunity); }
-    .swot-section-title.t { color: var(--threat); border-color: var(--threat); }
-    
-    .choice-list { display: flex; flex-direction: column; gap: 8px; }
-    .choice-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px; background: #fff; cursor: pointer; transition: all 0.2s; user-select: none; }
-    .choice-item:active { transform: scale(0.99); }
-    .choice-item.selected { border-color: var(--primary); background: #f0fdf4; box-shadow: 0 2px 5px rgba(5,150,105,0.08); }
-    .choice-item.selected.w-type { border-color: var(--weakness); background: #fff1f2; }
-    .choice-item.selected.o-type { border-color: var(--opportunity); background: #eff6ff; }
-    .choice-item.selected.t-type { border-color: var(--threat); background: #fffbeb; }
-    .checkbox-box { width: 20px; height: 20px; border-radius: 6px; border: 2px solid #cbd5e1; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
-    .choice-item.selected .checkbox-box { background: var(--primary); border-color: var(--primary); color: white; }
-    .choice-item.selected.w-type .checkbox-box { background: var(--weakness); border-color: var(--weakness); }
-    .choice-item.selected.o-type .checkbox-box { background: var(--opportunity); border-color: var(--opportunity); }
-    .choice-item.selected.t-type .checkbox-box { background: var(--threat); border-color: var(--threat); }
-    .choice-text { font-size: 13.5px; font-weight: 500; color: #1e293b; line-height: 1.4; }
-    .choice-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-    
-    /* Result SWOT 2x2 Grid */
-    .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-    .swot-box { border-radius: 12px; padding: 12px; border: 1.5px solid; }
-    .swot-box.s { background: #f0fdf4; border-color: #86efac; }
-    .swot-box.w { background: #fff1f2; border-color: #fecdd3; }
-    .swot-box.o { background: #eff6ff; border-color: #bfdbfe; }
-    .swot-box.t { background: #fffbeb; border-color: #fde68a; }
-    .swot-box-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 13px; font-weight: 800; }
-    .swot-box.s .swot-box-header { color: #047857; }
-    .swot-box.w .swot-box-header { color: #be123c; }
-    .swot-box.o .swot-box-header { color: #1d4ed8; }
-    .swot-box.t .swot-box-header { color: #b45309; }
-    .swot-tag { font-size: 10.5px; padding: 2px 6px; border-radius: 4px; font-weight: 700; background: white; border: 1px solid currentColor; }
-    .swot-list { list-style: none; font-size: 12px; color: #334155; }
-    .swot-list li { margin-bottom: 4px; position: relative; padding-left: 10px; line-height: 1.35; }
-    .swot-list li::before { content: "•"; position: absolute; left: 0; font-weight: bold; }
-    
-    /* Strategy Solution Cards */
-    .solution-card { border-radius: 12px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--border); background: white; }
-    .solution-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
-    .solution-badge.so { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-    .solution-badge.st { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
-    .solution-badge.wo { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
-    .solution-badge.wt { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
-    .solution-title { font-size: 14.5px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
-    .solution-desc { font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 8px; }
-    .solution-points { background: #f8fafc; border-radius: 8px; padding: 10px 12px; font-size: 12px; color: #334155; border-left: 3px solid var(--primary); }
-    .solution-points li { margin-bottom: 4px; list-style-position: inside; }
-    
-    /* Bottom Nav Bar */
-    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-top: 1px solid var(--border); padding: 12px 16px; display: flex; gap: 10px; max-width: 540px; margin: 0 auto; z-index: 100; }
-    .btn { flex: 1; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; text-align: center; border: none; transition: all 0.2s; }
-    .btn-prev { background: #f1f5f9; color: #475569; flex: 0 0 80px; }
-    .btn-next { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(5,150,105,0.25); }
-    .btn-next:active { transform: scale(0.98); }
-    .btn-copy { background: #0284c7; color: white; }
-    
-    @media print {
-      body { background: white; padding: 0; }
-      .header, .progress-bar-container, .bottom-bar, .no-print { display: none !important; }
-      .container { max-width: 100%; padding: 0; }
-      .card { border: 1px solid #ccc; box-shadow: none; break-inside: avoid; }
-      .swot-grid { break-inside: avoid; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#047857">
+<title>굿모닝펫 참관 사전 진단</title>
+<style>
+  :root{
+    --primary:#059669; --primary-dark:#047857; --primary-deep:#065f46; --primary-light:#ecfdf5;
+    --text:#1e293b; --muted:#64748b; --bg:#f4f7f5; --card:#ffffff; --border:#e2e8f0;
+    --s:#059669; --w:#e11d48; --o:#2563eb; --t:#d97706;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;
+    font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo",Roboto,"Malgun Gothic",sans-serif;}
+  body{background:var(--bg);color:var(--text);line-height:1.5;padding-bottom:104px;}
+  .header{background:linear-gradient(135deg,#065f46 0%,#047857 55%,#0d9488 100%);color:#fff;padding:26px 20px 22px;
+    text-align:center;border-bottom-left-radius:22px;border-bottom-right-radius:22px;box-shadow:0 6px 18px rgba(4,120,87,.18);}
+  .header .badge{display:inline-block;background:rgba(255,255,255,.18);padding:5px 13px;border-radius:20px;font-size:12px;font-weight:600;margin-bottom:9px;}
+  .header h1{font-size:21px;font-weight:800;letter-spacing:-.6px;margin-bottom:5px;}
+  .header p{font-size:12.5px;opacity:.92;}
+
+  .container{max-width:540px;margin:0 auto;padding:0 15px;}
+
+  .progress{background:#fff;margin:14px 0 12px;padding:12px 10px 10px;border-radius:14px;border:1px solid var(--border);}
+  .steps{display:flex;justify-content:space-between;}
+  .step-item{display:flex;flex-direction:column;align-items:center;flex:1;gap:4px;}
+  .step-dot{width:26px;height:26px;border-radius:50%;background:#e6ebf1;color:#64748b;font-size:12px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;transition:all .2s;}
+  .step-item.active .step-dot{background:var(--primary);color:#fff;box-shadow:0 0 0 3px rgba(5,150,105,.18);}
+  .step-item.done .step-dot{background:var(--primary-dark);color:#fff;}
+  .step-label{font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:-.2px;}
+  .step-item.active .step-label{color:var(--primary-dark);font-weight:800;}
+
+  .card{background:var(--card);border-radius:16px;border:1px solid var(--border);padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(15,23,42,.04);}
+  .card-title{font-size:15.5px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px;display:flex;align-items:center;gap:7px;}
+  .card-sub{font-size:12.5px;color:var(--muted);line-height:1.55;margin-bottom:14px;}
+  .hint{background:var(--primary-light);border:1px solid #bbf7d0;color:#065f46;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.5;margin-bottom:14px;}
+
+  .form-group{margin-bottom:15px;}
+  .form-group:last-child{margin-bottom:0;}
+  .form-label{display:block;font-size:12.5px;font-weight:800;margin-bottom:6px;color:#334155;letter-spacing:-.2px;}
+  .form-label .req{color:var(--w);margin-left:2px;}
+  .form-input{width:100%;padding:13px 14px;border:1.5px solid var(--border);border-radius:11px;font-size:14.5px;background:#fff;color:var(--text);}
+  .form-input:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px rgba(5,150,105,.10);}
+  textarea.form-input{min-height:84px;resize:vertical;line-height:1.55;font-size:13.5px;}
+  .err{border-color:var(--w)!important;background:#fff7f8;}
+
+  .role-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .role-btn{padding:12px 8px;border:1.5px solid var(--border);border-radius:11px;background:#fff;font-size:12.5px;font-weight:700;
+    cursor:pointer;text-align:center;color:#475569;line-height:1.3;transition:all .15s;}
+  .role-btn.selected{border-color:var(--primary);background:var(--primary-light);color:var(--primary-deep);box-shadow:0 0 0 2px rgba(5,150,105,.10);}
+
+  .sec-title{font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:6px;margin:18px 0 9px;padding-bottom:6px;border-bottom:2px solid var(--border);letter-spacing:-.3px;}
+  .sec-title:first-of-type{margin-top:2px;}
+  .sec-title.s{color:var(--s);border-color:#a7f3d0;}
+  .sec-title.w{color:var(--w);border-color:#fecdd3;}
+  .sec-title.o{color:var(--o);border-color:#bfdbfe;}
+  .sec-title.t{color:var(--t);border-color:#fde68a;}
+  .sec-title small{font-weight:600;color:var(--muted);font-size:11px;margin-left:auto;letter-spacing:0;}
+
+  .choice-list{display:flex;flex-direction:column;gap:7px;}
+  .choice{display:flex;align-items:flex-start;gap:10px;padding:12px 13px;border:1.5px solid var(--border);border-radius:12px;
+    background:#fff;cursor:pointer;transition:all .15s;user-select:none;}
+  .choice:active{transform:scale(.995);}
+  .choice.selected{border-color:var(--primary);background:#f0fdf4;box-shadow:0 2px 6px rgba(5,150,105,.08);}
+  .choice.selected.w-type{border-color:var(--w);background:#fff1f3;}
+  .choice.selected.o-type{border-color:var(--o);background:#f0f6ff;}
+  .choice.selected.t-type{border-color:var(--t);background:#fffbeb;}
+  .tick{width:20px;height:20px;border-radius:6px;border:2px solid #cbd5e1;display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;margin-top:1px;font-size:12px;color:#fff;font-weight:800;}
+  .choice.selected .tick{background:var(--primary);border-color:var(--primary);}
+  .choice.selected.w-type .tick{background:var(--w);border-color:var(--w);}
+  .choice.selected.o-type .tick{background:var(--o);border-color:var(--o);}
+  .choice.selected.t-type .tick{background:var(--t);border-color:var(--t);}
+  .choice-t{font-size:13.5px;font-weight:600;color:#1e293b;line-height:1.4;letter-spacing:-.2px;}
+  .choice-d{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45;}
+
+  .tag-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+  .tag{border:1.5px solid var(--border);border-radius:20px;padding:10px 8px;font-size:12px;font-weight:700;color:#475569;
+    background:#fff;text-align:center;cursor:pointer;line-height:1.3;transition:all .15s;}
+  .tag.selected{border-color:var(--primary);background:var(--primary-light);color:var(--primary-deep);}
+  .tag-hint{font-size:11.5px;color:var(--muted);margin:-2px 0 9px;}
+
+  .note-sec{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;padding:12px;margin-top:14px;}
+  .note-sec .form-label{font-size:12px;color:#475569;}
+
+  .check-list{display:flex;flex-direction:column;gap:8px;}
+  .check-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:10px 12px;background:#f8fafc;border-radius:10px;}
+  .check-row span:first-child{color:var(--muted);font-weight:600;flex-shrink:0;}
+  .check-row span:last-child{font-weight:700;text-align:right;}
+
+  .done-wrap{text-align:center;padding:26px 12px 10px;}
+  .done-icon{width:76px;height:76px;border-radius:50%;background:var(--primary-light);border:2px solid #a7f3d0;
+    display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 18px;}
+  .done-msg{font-size:16px;font-weight:800;line-height:1.6;color:var(--primary-deep);letter-spacing:-.4px;}
+  .done-sub{font-size:13px;color:var(--muted);margin-top:14px;line-height:1.6;}
+
+  .copy-box{width:100%;padding:12px;border-radius:11px;border:1px solid var(--border);background:#f8fafc;color:#1e293b;
+    font-size:12px;line-height:1.55;min-height:150px;resize:vertical;-webkit-user-select:text;user-select:text;font-family:inherit;}
+  .copy-status{font-size:12px;color:var(--primary-dark);font-weight:700;margin-top:8px;min-height:16px;}
+
+  .bottom-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);
+    border-top:1px solid var(--border);padding:11px 15px calc(11px + env(safe-area-inset-bottom));display:flex;gap:9px;
+    max-width:540px;margin:0 auto;z-index:100;}
+  .btn{flex:1;padding:15px;border-radius:13px;font-size:15px;font-weight:800;cursor:pointer;text-align:center;border:none;
+    letter-spacing:-.3px;transition:transform .12s, filter .12s;font-family:inherit;}
+  .btn:active{transform:scale(.985);}
+  .btn-prev{background:#eef2f6;color:#475569;flex:0 0 74px;font-size:14px;}
+  .btn-next{background:linear-gradient(135deg,#059669,#047857);color:#fff;box-shadow:0 6px 16px rgba(5,150,105,.28);}
+  .btn-submit{background:linear-gradient(135deg,#0d9488,#047857);color:#fff;box-shadow:0 6px 16px rgba(13,148,136,.30);}
+  .btn-alt{background:#0284c7;color:#fff;}
+  .btn:disabled{opacity:.55;box-shadow:none;}
+  .hidden{display:none!important;}
+  @media (max-width:360px){
+    .role-options,.tag-grid{grid-template-columns:1fr;}
+    .step-label{font-size:9.5px;}
+  }
+</style>
 </head>
 <body>
 
-  <div class="header">
-    <span class="badge">🐾 굿모닝펫 맞춤 참관 프로그램</span>
-    <h1>참관 신청자 SWOT 코칭 진단</h1>
-    <p>클릭 몇 번으로 내 병원·개인 역량을 진단하고 1:1 맞춤 코칭을 받으세요</p>
+<div class="header">
+  <span class="badge">🐾 굿모닝펫 맞춤 참관 프로그램</span>
+  <h1>참관 사전 진단</h1>
+  <p>3분이면 끝납니다 · 해당하는 곳을 톡톡 눌러 주세요</p>
+</div>
+
+<div class="container">
+
+  <div class="progress" id="progress">
+    <div class="steps">
+      <div class="step-item active" id="nav-1"><div class="step-dot">1</div><div class="step-label">기본 정보</div></div>
+      <div class="step-item" id="nav-2"><div class="step-dot">2</div><div class="step-label">병원 SWOT</div></div>
+      <div class="step-item" id="nav-3"><div class="step-dot">3</div><div class="step-label">나의 SWOT</div></div>
+      <div class="step-item" id="nav-4"><div class="step-dot">4</div><div class="step-label">제출</div></div>
+    </div>
   </div>
 
-  <div class="container">
-    
-    <!-- Progress Indicator -->
-    <div class="progress-bar-container">
-      <div class="steps">
-        <div class="step-item active" id="step-nav-1">
-          <div class="step-dot">1</div>
-          <div class="step-label">기본 정보</div>
+  <!-- STEP 1 -->
+  <div id="page-1">
+    <div class="card">
+      <div class="card-title">📝 기본 정보</div>
+      <div class="card-sub">참관 당일 준비에 필요한 최소한의 정보만 여쭙습니다.</div>
+
+      <div class="form-group">
+        <label class="form-label">성함<span class="req">*</span></label>
+        <input type="text" class="form-input" id="f-name" placeholder="예) 김민석" autocomplete="name">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">소속 / 병원명<span class="req">*</span></label>
+        <input type="text" class="form-input" id="f-org" placeholder="예) 바오밥동물병원 / 서울대 수의대 / 개원 준비 중">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">현재 구분<span class="req">*</span></label>
+        <div class="role-options" id="role-options">
+          <div class="role-btn selected" data-role="원장 (개원의)">원장 (개원의)</div>
+          <div class="role-btn" data-role="봉직 수의사">봉직 수의사</div>
+          <div class="role-btn" data-role="동물보건사 (테크니션)">동물보건사 (테크니션)</div>
+          <div class="role-btn" data-role="수의대·보건학과 학생">수의대·보건학과 학생</div>
         </div>
-        <div class="step-item" id="step-nav-2">
-          <div class="step-dot">2</div>
-          <div class="step-label">병원 SWOT</div>
-        </div>
-        <div class="step-item" id="step-nav-3">
-          <div class="step-dot">3</div>
-          <div class="step-label">개인 SWOT</div>
-        </div>
-        <div class="step-item" id="step-nav-4">
-          <div class="step-dot">4</div>
-          <div class="step-label">코칭 리포트</div>
-        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">연락처</label>
+        <input type="tel" class="form-input" id="f-phone" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel">
       </div>
     </div>
-
-    <!-- STEP 1: Basic Info -->
-    <div class="step-page" id="page-1">
-      <div class="card">
-        <div class="card-title">📝 신청자 기본 정보</div>
-        <div class="card-subtitle">부원장님이 맞춤 코칭을 준비하기 위해 필요한 기본 정보입니다.</div>
-        
-        <div class="form-group">
-          <label class="form-label">성함</label>
-          <input type="text" class="form-input" id="applicant-name" placeholder="예: 김민석 수의사">
-        </div>
-        
-        <div class="form-group">
-          <label class="form-label">소속 / 병원명</label>
-          <input type="text" class="form-input" id="applicant-hospital" placeholder="예: 바오밥동물병원 (또는 서울대 수의대)">
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">현재 구분</label>
-          <div class="role-options">
-            <div class="role-btn selected" onclick="setRole(this, '원장(개원의)')">원장 (개원의)</div>
-            <div class="role-btn" onclick="setRole(this, '봉직 수의사')">봉직 수의사</div>
-            <div class="role-btn" onclick="setRole(this, '동물보건사(테크니션)')">동물보건사 (테크니션)</div>
-            <div class="role-btn" onclick="setRole(this, '수의대·보건학과 학생')">수의대·보건학과 학생</div>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">연락처</label>
-          <input type="tel" class="form-input" id="applicant-phone" placeholder="010-0000-0000">
-        </div>
-      </div>
-    </div>
-
-    <!-- STEP 2: Hospital SWOT -->
-    <div class="step-page" id="page-2" style="display: none;">
-      <div class="card">
-        <div class="card-title">🏥 1단계: 병원 (개원 환경) SWOT 진단</div>
-        <div class="card-subtitle">현재 병원(또는 개원 예정 환경)에 해당하는 항목을 1개 이상 톡톡 터치해 주세요.</div>
-
-        <div class="swot-section-title s">💪 S (강점) — 우리 병원의 핵심 경쟁력</div>
-        <div class="choice-list" id="list-h-s"></div>
-
-        <div class="swot-section-title w">⚠️ W (약점) — 현재 겪고 있는 운영 한계</div>
-        <div class="choice-list" id="list-h-w"></div>
-
-        <div class="swot-section-title o">✨ O (기회) — 살릴 수 있는 외부 시장 기회</div>
-        <div class="choice-list" id="list-h-o"></div>
-
-        <div class="swot-section-title t">⚡ T (위협) — 주변 환경의 위협 요인</div>
-        <div class="choice-list" id="list-h-t"></div>
-      </div>
-    </div>
-
-    <!-- STEP 3: Personal SWOT -->
-    <div class="step-page" id="page-3" style="display: none;">
-      <div class="card">
-        <div class="card-title">👤 2단계: 나(원장/수의사) 개인 SWOT 진단</div>
-        <div class="card-subtitle">나의 진료 스타일, 성향, 개인적인 고민에 해당하는 항목을 톡톡 터치해 주세요.</div>
-
-        <div class="swot-section-title s">🌟 S (강점) — 나의 가장 큰 역량·무기</div>
-        <div class="choice-list" id="list-p-s"></div>
-
-        <div class="swot-section-title w">💭 W (고민) — 혼자 감당하기 어려운 약점</div>
-        <div class="choice-list" id="list-p-w"></div>
-
-        <div class="swot-section-title o">🚀 O (기회) — 도전하고 싶은 영역</div>
-        <div class="choice-list" id="list-p-o"></div>
-
-        <div class="swot-section-title t">🌧️ T (불안) — 심리적 부담·두려움</div>
-        <div class="choice-list" id="list-p-t"></div>
-      </div>
-    </div>
-
-    <!-- STEP 4: Final SWOT & Coaching Report -->
-    <div class="step-page" id="page-4" style="display: none;">
-      
-      <!-- Hospital SWOT Grid -->
-      <div class="card">
-        <div class="card-title">🏥 우리 병원 SWOT 분석표</div>
-        <div class="card-subtitle" id="h-swot-summary-title">선택하신 데이터를 4분면 매트릭스로 정리했습니다.</div>
-        
-        <div class="swot-grid">
-          <div class="swot-box s">
-            <div class="swot-box-header"><span>💪 STRENGTHS</span><span class="swot-tag">강점</span></div>
-            <ul class="swot-list" id="grid-h-s"></ul>
-          </div>
-          <div class="swot-box w">
-            <div class="swot-box-header"><span>⚠️ WEAKNESSES</span><span class="swot-tag">약점</span></div>
-            <ul class="swot-list" id="grid-h-w"></ul>
-          </div>
-          <div class="swot-box o">
-            <div class="swot-box-header"><span>✨ OPPORTUNITIES</span><span class="swot-tag">기회</span></div>
-            <ul class="swot-list" id="grid-h-o"></ul>
-          </div>
-          <div class="swot-box t">
-            <div class="swot-box-header"><span>⚡ THREATS</span><span class="swot-tag">위협</span></div>
-            <ul class="swot-list" id="grid-h-t"></ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- Personal SWOT Grid -->
-      <div class="card">
-        <div class="card-title">👤 원장(수의사) 개인 SWOT 분석표</div>
-        <div class="card-subtitle" id="p-swot-summary-title">나의 성향과 역량 4분면 매트릭스입니다.</div>
-        
-        <div class="swot-grid">
-          <div class="swot-box s">
-            <div class="swot-box-header"><span>🌟 STRENGTHS</span><span class="swot-tag">역량</span></div>
-            <ul class="swot-list" id="grid-p-s"></ul>
-          </div>
-          <div class="swot-box w">
-            <div class="swot-box-header"><span>💭 WEAKNESSES</span><span class="swot-tag">고민</span></div>
-            <ul class="swot-list" id="grid-p-w"></ul>
-          </div>
-          <div class="swot-box o">
-            <div class="swot-box-header"><span>🚀 OPPORTUNITIES</span><span class="swot-tag">기회</span></div>
-            <ul class="swot-list" id="grid-p-o"></ul>
-          </div>
-          <div class="swot-box t">
-            <div class="swot-box-header"><span>🌧️ THREATS</span><span class="swot-tag">불안</span></div>
-            <ul class="swot-list" id="grid-p-t"></ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- Coaching Solutions -->
-      <div class="card">
-        <div class="card-title">💡 유희진 부원장의 1:1 맞춤 코칭 솔루션</div>
-        <div class="card-subtitle">진단 결과를 바탕으로 굿모닝펫 23년 실전 노하우를 매칭한 전략입니다.</div>
-        
-        <div id="solution-cards-container"></div>
-      </div>
-
-      <!-- Recommended Program -->
-      <div class="card">
-        <div class="card-title">🎯 이번 참관 추천 집중 코스</div>
-        <div class="solution-points" id="recommended-visit-points"></div>
-      </div>
-
-      <!-- Selectable Report Text Box (for easy copy in app) -->
-      <div class="card" id="copy-box-card" style="display:none;">
-        <div class="card-title">📋 진단서 카톡 전송용 요약</div>
-        <div class="card-subtitle" id="copy-status-msg">아래 내용을 길게 눌러 전체 선택·복사해서 부원장님께 보내주세요.</div>
-        <textarea id="report-plain-text" readonly rows="10" style="width:100%; padding:12px; border-radius:10px; border:1px solid var(--border); font-size:12.5px; line-height:1.5; background:#f8fafc; color:#1e293b; user-select:text; -webkit-user-select:text;"></textarea>
-      </div>
-
-    </div>
-
   </div>
 
-  <!-- Bottom Navigation -->
-  <div class="bottom-bar">
-    <button class="btn btn-prev" id="btn-prev" onclick="prevStep()" style="display: none;">이전</button>
-    <button class="btn btn-next" id="btn-next" onclick="nextStep()">다음 단계로 (1/4)</button>
+  <!-- STEP 2 -->
+  <div id="page-2" class="hidden">
+    <div class="card">
+      <div class="card-title">🏥 병원 SWOT</div>
+      <div class="card-sub">지금 병원(개원 준비 중이면 앞으로 만들 병원)에 해당하는 항목을 <b>여러 개</b> 눌러 주세요. 꼭 다 고르실 필요는 없습니다.</div>
+
+      <div class="sec-title s">💪 강점 S <small>우리 병원의 무기</small></div>
+      <div class="choice-list" id="list-h-s"></div>
+
+      <div class="sec-title w">⚠️ 약점 W <small>지금 겪는 한계</small></div>
+      <div class="choice-list" id="list-h-w"></div>
+
+      <div class="sec-title o">✨ 기회 O <small>살릴 수 있는 흐름</small></div>
+      <div class="choice-list" id="list-h-o"></div>
+
+      <div class="sec-title t">⚡ 위협 T <small>주변의 부담 요인</small></div>
+      <div class="choice-list" id="list-h-t"></div>
+
+      <div class="note-sec">
+        <label class="form-label">그 밖에 병원 이야기 (자유롭게)</label>
+        <textarea class="form-input" id="f-hmemo" placeholder="예) 얼마 전부터 초음파를 새로 들였고, 오후에는 예약 환자가 몰려 대기가 길어집니다."></textarea>
+      </div>
+    </div>
   </div>
 
-  <script>
-    let currentStep = 1;
-    let selectedRole = "원장(개원의)";
+  <!-- STEP 3 -->
+  <div id="page-3" class="hidden">
+    <div class="card">
+      <div class="card-title">👤 나의 SWOT</div>
+      <div class="card-sub">나의 성향과 고민에 가까운 것을 <b>여러 개</b> 눌러 주세요.</div>
 
-    const H_DATA = {
-      s: [
-        { id: "hs1", text: "2차/대학병원급 수련 및 풍부한 임상·수술 경력", desc: "난치성 환자나 고난도 수술을 소화할 수 있는 임상 기초 체력" },
-        { id: "hs2", text: "보호자 눈높이에 맞춘 친절하고 꼼꼼한 설명", desc: "환자 한 마리당 충분한 시간을 쏟아 신뢰를 얻는 진료 스타일" },
-        { id: "hs3", text: "최신 검사 장비 및 쾌적한 원내 환경", desc: "정밀 진단이 가능한 최신 혈액·초음파·방사선 장비 구비" },
-        { id: "hs4", text: "정직한 진료 철학과 과잉 진료 없는 투명성", desc: "필요한 검사와 처치만 권하여 보호자의 충성도가 높음" }
-      ],
-      w: [
-        { id: "hw1", text: "1인 원장 진료의 극심한 체력적 한계 및 과부하", desc: "진료·수술·상담·차팅·경영까지 혼자 도맡아 퇴근 후 탈진" },
-        { id: "hw2", text: "신규 환자 유입 정체 및 특정 보호자 의존", desc: "마케팅이나 체계적 유입 통로가 없어 입소문에만 기대는 상태" },
-        { id: "hw3", text: "진료 수가·약가 책정의 기준 부족 및 마진 누수", desc: "원가 분석 없이 주변 시세에 맞추다 보니 수익성이 낮음" },
-        { id: "hw4", text: "직원 잦은 교체 및 업무 매뉴얼 부재", desc: "직원이 바뀔 때마다 처음부터 다시 가르쳐야 하는 반복 피로" }
-      ],
-      o: [
-        { id: "ho1", text: "노령견·만성질환 정기 관리(FMT·검진) 수요 급증", desc: "단순 질병 치료를 넘어 평생 관리해 주는 병원에 대한 보호자 니즈" },
-        { id: "ho2", text: "공장식 대형병원보다 믿을 수 있는 1인 주치의 선호", desc: "담당의가 바뀌지 않고 내 아이를 처음부터 끝까지 봐주는 병원 선호" },
-        { id: "ho3", text: "IT/AI 자동화 도입으로 1인 병원 효율 극대화", desc: "차트·카톡·안내문을 자동화하여 직원 2명 몫을 시스템으로 대체 가능" }
-      ],
-      t: [
-        { id: "ht1", text: "인근 대형 24시 병원의 공격적 마케팅 및 시설 경쟁", desc: "화려한 시설과 24시간 진료를 앞세워 경증 환자까지 흡수" },
-        { id: "ht2", text: "경기 침체 및 물가 상승으로 인한 보호자 의료비 부담", desc: "진료비에 민감해져 치료나 검사를 미루거나 가격 비교 심화" },
-        { id: "ht3", text: "동물보건사/직원 채용 시장의 불안정 및 인건비 상승", desc: "숙련된 스태프를 구하기 어렵고 잦은 이탈로 운영 차질" }
-      ]
-    };
+      <div class="sec-title s">🌟 강점 S <small>내 안의 무기</small></div>
+      <div class="choice-list" id="list-p-s"></div>
 
-    const P_DATA = {
-      s: [
-        { id: "ps1", text: "보호자의 아픔에 깊이 공감하고 경청하는 능력", desc: "보호자가 먼저 마음을 열고 긴 대화를 나누게 만드는 친화력" },
-        { id: "ps2", text: "새로운 치료법과 지식을 끊임없이 배우려는 열정", desc: "세미나·학회·참관을 찾아다니며 최신 지견을 적극 흡수함" },
-        { id: "ps3", text: "환자를 내 가족처럼 여기는 높은 책임감과 윤리의식", desc: "퇴근 후에도 환자 차트를 열어보고 걱정하는 진심 어린 태도" }
-      ],
-      w: [
-        { id: "pw1", text: "수가(비용)를 당당히 말하거나 거절하기가 너무 어려움", desc: "보호자 눈치가 보여 할인을 남발하거나 청구를 빼먹는 악순환" },
-        { id: "pw2", text: "진료 외 경영·노무·세무·사입 지식의 부재", desc: "숫자와 세무, 거래처 관리를 잘 몰라 막연한 불안감이 큼" },
-        { id: "pw3", text: "보호자의 불만이나 컴플레인에 쉽게 상처받고 번아웃", desc: "작은 오해나 거친 말 한마디에도 며칠 동안 심리적 타격" }
-      ],
-      o: [
-        { id: "po1", text: "나만의 고유한 진료 철학을 담은 '평생 주치의' 브랜딩", desc: "원장의 인간적 매력과 진심을 보고 찾아오는 찐팬 보호자 확보" },
-        { id: "po2", text: "선배 원장의 밀착 멘토링을 통한 시행착오 단축", desc: "실패와 성공을 모두 겪어본 경영멘토의 실전 솔루션 전수" },
-        { id: "po3", text: "효율적인 진료 시간표 도입으로 워라밸 회복", desc: "수요일 오후 휴진이나 비대기 예약 시스템으로 삶의 질 확보" }
-      ],
-      t: [
-        { id: "pt1", text: "개원 후 실패하거나 빚만 남을까 봐 생기는 극심한 두려움", desc: "대출금과 고정비 부담 속에서 혼자 모든 것을 책임져야 하는 고립감" },
-        { id: "pt2", text: "임상 실력에 대한 끊임없는 자기의심과 가면증후군", desc: "더 잘하는 원장들과 비교하며 내 실력이 부족하다고 자책함" }
-      ]
-    };
+      <div class="sec-title w">💭 약점 W <small>혼자 감당하기 어려운 것</small></div>
+      <div class="choice-list" id="list-p-w"></div>
 
-    const selections = {
-      hs: new Set(["hs1", "hs2"]),
-      hw: new Set(["hw1", "hw2"]),
-      ho: new Set(["ho1", "ho2"]),
-      ht: new Set(["ht1", "ht2"]),
-      ps: new Set(["ps1", "ps2"]),
-      pw: new Set(["pw1", "pw2"]),
-      po: new Set(["po1", "po2"]),
-      pt: new Set(["pt1"])
-    };
+      <div class="sec-title o">🚀 기회 O <small>해 보고 싶은 것</small></div>
+      <div class="choice-list" id="list-p-o"></div>
 
-    function setRole(el, role) {
-      selectedRole = role;
-      document.querySelectorAll(".role-btn").forEach(btn => {
-        btn.classList.toggle("selected", btn === el);
+      <div class="sec-title t">🌧️ 위협 T <small>마음의 부담</small></div>
+      <div class="choice-list" id="list-p-t"></div>
+
+      <div class="note-sec">
+        <label class="form-label">그 밖에 나에 대해 (자유롭게)</label>
+        <textarea class="form-input" id="f-pmemo" placeholder="예) 진료는 자신 있는데 직원과의 소통에서 자꾸 지칩니다."></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎯 내가 진짜 원하는 것</div>
+      <div class="card-sub">참관에서 가장 얻고 싶은 것을 골라 주세요. <b>여러 개</b> 가능합니다.</div>
+      <div class="tag-grid" id="tag-want"></div>
+      <div class="note-sec" style="margin-top:12px;">
+        <label class="form-label">내 말로 덧붙이고 싶다면</label>
+        <textarea class="form-input" id="f-wantmemo" placeholder="예) 5년 안에 내 병원을 여는 게 목표입니다. 지금은 수가·원가 감각이 없어 그게 제일 불안합니다."></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✨ 내가 잘하는 것</div>
+      <div class="card-sub">남들이 자주 알아주는 나의 강점입니다. <b>여러 개</b> 가능합니다.</div>
+      <div class="tag-grid" id="tag-good"></div>
+      <div class="note-sec" style="margin-top:12px;">
+        <label class="form-label">내 말로 덧붙이고 싶다면</label>
+        <textarea class="form-input" id="f-goodmemo" placeholder="예) 보호자분들이 상담 후에 '설명이 제일 편하다'고 해 주십니다."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4: confirm -->
+  <div id="page-4" class="hidden">
+    <div class="card">
+      <div class="card-title">📮 제출 전 확인</div>
+      <div class="card-sub">아래 내용으로 유희진 진심경영멘토님께 전달됩니다.</div>
+      <div class="check-list" id="confirm-list"></div>
+      <div class="hint" style="margin-top:14px;margin-bottom:0;">
+        제출하시면 진단 내용은 <b>유희진 진심경영멘토님께만</b> 전달됩니다. 참관 당일 이 내용을 바탕으로 맞춤 코칭을 준비합니다.
+      </div>
+    </div>
+
+    <div class="card hidden" id="copy-card">
+      <div class="card-title">📋 마지막 한 번만 더</div>
+      <div class="card-sub" id="copy-guide">아래 내용을 복사해서 카카오톡으로 보내 주시면 접수가 확실해집니다.</div>
+      <textarea class="copy-box" id="copy-text" readonly></textarea>
+      <div class="copy-status" id="copy-status"></div>
+    </div>
+  </div>
+
+  <!-- STEP 5: done -->
+  <div id="page-5" class="hidden">
+    <div class="card">
+      <div class="done-wrap">
+        <div class="done-icon">✅</div>
+        <div class="done-msg">참관 사전 진단이<br>유희진 진심경영멘토님께 전달되었습니다.<br>참관 당일 맞춤 코칭으로 뵙겠습니다!</div>
+        <div class="done-sub">보내 주신 내용은 참관 준비에만 사용됩니다.<br>궁금하신 점은 편하게 연락 주세요.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="bottom-bar" id="bottom-bar">
+  <button class="btn btn-prev hidden" id="btn-prev" type="button">이전</button>
+  <button class="btn btn-next" id="btn-next" type="button">다음</button>
+</div>
+
+<script>
+/* ────────────────────────────────────────────────────────────────
+   접수 서버 주소
+   swot-sync.gs 를 배포한 뒤 나온 …/exec 주소를 아래 따옴표 안에 넣고 커밋하면
+   신청자 제출이 구글 시트 '참관_SWOT_코칭_접수함'에 자동으로 쌓입니다.
+   비워 두면 '복사해서 카톡으로 보내기' 방식으로 동작합니다.
+   ──────────────────────────────────────────────────────────────── */
+const ENDPOINT = "";
+
+const H_OPTS = {
+  s:[
+    {id:"hs1",t:"2차·대학병원급 수련과 풍부한 임상·수술 경력",d:"고난도 수술과 중증 환자를 소화하는 기초 체력"},
+    {id:"hs2",t:"보호자 눈높이에 맞춘 친절하고 꼼꼼한 설명",d:"한 마리당 충분한 시간을 쓰는 진료 스타일"},
+    {id:"hs3",t:"최신 검사 장비와 쾌적한 원내 환경",d:"정밀 진단이 가능한 혈액·초음파·방사선"},
+    {id:"hs4",t:"정직한 진료, 과잉 진료 없는 투명성",d:"필요한 검사만 권해 신뢰가 두터움"},
+    {id:"hs5",t:"오래 다닌 단골 보호자층과 입소문",d:"10년 넘게 다니는 보호자와 소개 환자"},
+    {id:"hs6",t:"대기 짧은 빠른 검사·처치 흐름",d:"원내에서 하루 안에 검사·결과까지 끝냄"}
+  ],
+  w:[
+    {id:"hw1",t:"1인 원장 진료의 체력적 한계와 과부하",d:"진료·수술·상담·차팅·경영을 혼자 도맡음"},
+    {id:"hw2",t:"신규 환자 유입 정체, 입소문 의존",d:"알릴 통로가 없어 기다리는 상태"},
+    {id:"hw3",t:"수가·약가 기준 부족, 마진 누수",d:"원가 분석 없이 주변 시세에 맞춤"},
+    {id:"hw4",t:"직원 잦은 교체와 업무 매뉴얼 부재",d:"사람이 바뀔 때마다 처음부터 다시 교육"},
+    {id:"hw5",t:"예약 없이 몰리는 내원으로 대기·진료 질 흔들림",d:"오후 시간대 대기가 길어짐"},
+    {id:"hw6",t:"병원을 알릴 채널(블로그·SNS·안내물) 부족",d:"홍보물을 만들 시간이 없음"}
+  ],
+  o:[
+    {id:"ho1",t:"노령견·만성질환 정기 관리(FMT·검진) 수요 증가",d:"치료를 넘어 평생 관리해 주는 병원을 찾음"},
+    {id:"ho2",t:"공장형 대형병원보다 믿을 수 있는 1인 주치의 선호",d:"담당의가 바뀌지 않는 병원을 원함"},
+    {id:"ho3",t:"IT·AI 자동화로 1인 병원 효율 극대화",d:"차트·안내문 자동화로 사람 몫을 시스템이 대신"},
+    {id:"ho4",t:"반려가구 증가와 진료비 지출 인식 변화",d:"아이 건강에 쓰는 돈을 아끼지 않는 보호자 증가"},
+    {id:"ho5",t:"지역 커뮤니티·블로그로 신뢰 쌓기 쉬워진 환경",d:"작은 병원도 기록으로 신뢰를 쌓을 수 있음"}
+  ],
+  t:[
+    {id:"ht1",t:"인근 대형·24시 병원의 마케팅과 시설 경쟁",d:"화려한 시설로 경증 환자까지 흡수"},
+    {id:"ht2",t:"경기 침체·물가 상승으로 인한 보호자 의료비 부담",d:"검사·치료를 미루고 가격을 비교함"},
+    {id:"ht3",t:"동물보건사·직원 채용난과 인건비 상승",d:"숙련 스태프를 구하기 어려움"},
+    {id:"ht4",t:"동네 병원 수 증가로 인한 환자 분산",d:"반경 1km 안에 새 병원이 계속 생김"}
+  ]
+};
+
+const P_OPTS = {
+  s:[
+    {id:"ps1",t:"보호자의 아픔에 깊이 공감하고 경청하는 능력",d:"보호자가 먼저 마음을 열고 이야기함"},
+    {id:"ps2",t:"새 치료법과 지식을 끊임없이 배우는 열정",d:"세미나·학회·참관을 찾아다님"},
+    {id:"ps3",t:"환자를 내 가족처럼 여기는 책임감과 윤리의식",d:"퇴근 후에도 차트를 다시 열어 봄"},
+    {id:"ps4",t:"꼼꼼한 기록과 정리",d:"차트·장부·재고를 빠뜨리지 않음"},
+    {id:"ps5",t:"손이 빠르고 일 처리가 정확함",d:"처치·검사 준비가 군더더기 없음"},
+    {id:"ps6",t:"어려운 설명도 쉽게 풀어 말하는 힘",d:"전문용어를 보호자 언어로 바꿔 전함"}
+  ],
+  w:[
+    {id:"pw1",t:"수가를 당당히 말하거나 거절하기 어려움",d:"눈치가 보여 할인·청구 누락이 생김"},
+    {id:"pw2",t:"진료 외 경영·노무·세무·사입 지식 부족",d:"숫자와 거래처 관리가 막막함"},
+    {id:"pw3",t:"컴플레인에 상처받고 번아웃",d:"말 한마디에 며칠 마음이 무거움"},
+    {id:"pw4",t:"일을 혼자 떠안고 위임을 못 함",d:"직원에게 맡기면 불안해 다시 내가 함"},
+    {id:"pw5",t:"우선순위를 못 정해 늘 급한 일에 쫓김",d:"중요한 일이 계속 밀림"},
+    {id:"pw6",t:"새로 시작한 일을 중간에 놓는 편",d:"계획은 좋은데 지속이 어려움"}
+  ],
+  o:[
+    {id:"po1",t:"나만의 진료 철학으로 '평생 주치의' 브랜딩",d:"진심을 알아보는 단골 보호자를 만들고 싶음"},
+    {id:"po2",t:"선배 원장의 밀착 멘토링으로 시행착오 단축",d:"겪어본 사람의 실전 해법을 배우고 싶음"},
+    {id:"po3",t:"효율적인 시간표로 워라밸 회복",d:"휴진·비대기 예약으로 삶의 질을 찾고 싶음"},
+    {id:"po4",t:"자동화·시스템으로 반복 업무 줄이기",d:"안내문·차트·리마인드를 자동으로 돌리고 싶음"},
+    {id:"po5",t:"기록·콘텐츠로 신뢰 자산 쌓기",d:"블로그·사례로 병원의 진심을 보여주고 싶음"}
+  ],
+  t:[
+    {id:"pt1",t:"개원 후 실패·빚에 대한 두려움",d:"고정비와 대출을 혼자 책임져야 하는 부담"},
+    {id:"pt2",t:"임상 실력에 대한 자기의심(가면증후군)",d:"더 잘하는 원장과 비교하며 자책함"},
+    {id:"pt3",t:"직원과의 갈등·소통 부담",d:"지적을 하면 관계가 상할까 조심스러움"},
+    {id:"pt4",t:"보호자 기대와 실제 진료 사이의 부담",d:"기대에 못 미칠까 늘 긴장됨"},
+    {id:"pt5",t:"시간이 없어 배움·휴식을 못 챙김",d:"쉬는 날에도 병원 생각이 떠나지 않음"}
+  ]
+};
+
+const WANT_OPTS = [
+  {id:"w1",t:"매출·수익 구조 개선"},
+  {id:"w2",t:"워라밸·시스템화"},
+  {id:"w3",t:"보호자 신뢰·재방문"},
+  {id:"w4",t:"직무 전문성·성장"},
+  {id:"w5",t:"개원·독립 준비"},
+  {id:"w6",t:"팀·조직 안정"},
+  {id:"w7",t:"나만의 브랜딩·콘텐츠"},
+  {id:"w8",t:"진료의 질·의료 완성도"}
+];
+
+const GOOD_OPTS = [
+  {id:"g1",t:"보호자 공감·소통"},
+  {id:"g2",t:"꼼꼼한 기록·정리"},
+  {id:"g3",t:"진료·수술 술기"},
+  {id:"g4",t:"팀 분위기 조율"},
+  {id:"g5",t:"빠른 실행력"},
+  {id:"g6",t:"손재주·디테일"},
+  {id:"g7",t:"설명·교육"},
+  {id:"g8",t:"숫자·데이터"},
+  {id:"g9",t:"기획·콘텐츠"}
+];
+
+const SEL = { hs:new Set(), hw:new Set(), ho:new Set(), ht:new Set(),
+              ps:new Set(), pw:new Set(), po:new Set(), pt:new Set(),
+              want:new Set(), good:new Set() };
+
+let step = 1;
+let role = "원장 (개원의)";
+let submitted = false;
+
+/* ── render ───────────────────────────────────────────── */
+function optRow(item, key, cls){
+  const on = SEL[key].has(item.id);
+  return `<div class="choice ${cls} ${on?"selected":""}" data-key="${key}" data-id="${item.id}">
+    <div class="tick">${on?"✓":""}</div>
+    <div><div class="choice-t">${item.t}</div>${item.d?`<div class="choice-d">${item.d}</div>`:""}</div>
+  </div>`;
+}
+function renderList(elId, list, key, cls){
+  document.getElementById(elId).innerHTML = list.map(i=>optRow(i,key,cls)).join("");
+}
+function renderTags(elId, list, key){
+  document.getElementById(elId).innerHTML = list.map(i=>
+    `<div class="tag ${SEL[key].has(i.id)?"selected":""}" data-key="${key}" data-id="${i.id}">${i.t}</div>`
+  ).join("");
+}
+function paintToggles(){
+  renderList("list-h-s",H_OPTS.s,"hs",""); renderList("list-h-w",H_OPTS.w,"hw","w-type");
+  renderList("list-h-o",H_OPTS.o,"ho","o-type"); renderList("list-h-t",H_OPTS.t,"ht","t-type");
+  renderList("list-p-s",P_OPTS.s,"ps",""); renderList("list-p-w",P_OPTS.w,"pw","w-type");
+  renderList("list-p-o",P_OPTS.o,"po","o-type"); renderList("list-p-t",P_OPTS.t,"pt","t-type");
+  renderTags("tag-want",WANT_OPTS,"want"); renderTags("tag-good",GOOD_OPTS,"good");
+}
+document.addEventListener("click", e=>{
+  const roleBtn = e.target.closest(".role-btn");
+  if(roleBtn){
+    document.querySelectorAll(".role-btn").forEach(b=>b.classList.remove("selected"));
+    roleBtn.classList.add("selected"); role = roleBtn.dataset.role; return;
+  }
+  const t = e.target.closest(".choice, .tag");
+  if(t && t.dataset.key){
+    const k = t.dataset.key, id = t.dataset.id;
+    if(SEL[k].has(id)) SEL[k].delete(id); else SEL[k].add(id);
+    t.classList.toggle("selected", SEL[k].has(id));
+    const tick = t.querySelector(".tick");
+    if(tick) tick.textContent = SEL[k].has(id) ? "✓" : "";
+  }
+});
+
+/* ── step flow ────────────────────────────────────────── */
+function show(n){
+  step = n;
+  for(let i=1;i<=5;i++) document.getElementById("page-"+i).classList.toggle("hidden", i!==n);
+  for(let i=1;i<=4;i++){
+    const nav = document.getElementById("nav-"+i);
+    nav.classList.toggle("active", i===Math.min(n,4));
+    nav.classList.toggle("done", i<Math.min(n,4));
+  }
+  const prev = document.getElementById("btn-prev");
+  const next = document.getElementById("btn-next");
+  const bar  = document.getElementById("bottom-bar");
+
+  if(n===1){ prev.classList.add("hidden"); next.textContent="다음"; next.className="btn btn-next"; bar.classList.remove("hidden"); }
+  else if(n===2){ prev.classList.remove("hidden"); next.textContent="다음"; next.className="btn btn-next"; }
+  else if(n===3){ prev.classList.remove("hidden"); next.textContent="제출 화면으로"; next.className="btn btn-next"; }
+  else if(n===4){ prev.classList.remove("hidden"); next.textContent="제출하기"; next.className="btn btn-submit"; }
+  else { bar.classList.add("hidden"); }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function markErr(el, msg){
+  el.classList.add("err");
+  el.placeholder = msg;
+  el.focus();
+  setTimeout(()=>el.classList.remove("err"), 2200);
+}
+function need(set, msg, anchorId){
+  if(set.size>0) return true;
+  const anchor = anchorId ? document.getElementById(anchorId) : null;
+  const card = anchor ? anchor.closest(".card") : document.querySelector("#page-"+step+" .card");
+  const box = document.createElement("div");
+  box.className = "hint";
+  box.style.background = "#fff1f3"; box.style.borderColor = "#fecdd3"; box.style.color = "#be123c";
+  box.style.marginTop = "12px"; box.style.marginBottom = "0";
+  box.textContent = msg;
+  card.appendChild(box);
+  box.scrollIntoView({behavior:"smooth", block:"center"});
+  setTimeout(()=>box.remove(), 4500);
+  return false;
+}
+
+let needManual = false;
+
+document.getElementById("btn-prev").addEventListener("click", ()=>{ if(step>1 && !submitted) show(step-1); });
+document.getElementById("btn-next").addEventListener("click", ()=>{
+  if(submitted) return;
+  if(step===4 && needManual){ submitted = true; show(5); return; }
+  if(step===1){
+    const name = document.getElementById("f-name");
+    const org  = document.getElementById("f-org");
+    if(!name.value.trim()) return markErr(name,"성함을 입력해 주세요");
+    if(!org.value.trim())  return markErr(org,"소속 또는 병원명을 입력해 주세요");
+    return show(2);
+  }
+  if(step===2){
+    const any = SEL.hs.size+SEL.hw.size+SEL.ho.size+SEL.ht.size;
+    if(any===0){ need(SEL.hs,"병원 SWOT을 한 개 이상 눌러 주세요","list-h-s"); return; }
+    return show(3);
+  }
+  if(step===3){
+    if(!need(SEL.want,"'내가 진짜 원하는 것'을 한 개 이상 골라 주세요","tag-want")) return;
+    if(!need(SEL.good,"'내가 잘하는 것'을 한 개 이상 골라 주세요","tag-good")) return;
+    renderConfirm(); return show(4);
+  }
+  if(step===4){ submit(); }
+});
+
+/* ── data ─────────────────────────────────────────────── */
+function textsOf(list, set){ return list.filter(i=>set.has(i.id)).map(i=>i.t); }
+function collect(){
+  return {
+    v: 1,
+    ts: new Date().toISOString(),
+    name: document.getElementById("f-name").value.trim(),
+    org: document.getElementById("f-org").value.trim(),
+    role: role,
+    phone: document.getElementById("f-phone").value.trim(),
+    h: { s:textsOf(H_OPTS.s,SEL.hs), w:textsOf(H_OPTS.w,SEL.hw), o:textsOf(H_OPTS.o,SEL.ho), t:textsOf(H_OPTS.t,SEL.ht),
+         memo: document.getElementById("f-hmemo").value.trim() },
+    p: { s:textsOf(P_OPTS.s,SEL.ps), w:textsOf(P_OPTS.w,SEL.pw), o:textsOf(P_OPTS.o,SEL.po), t:textsOf(P_OPTS.t,SEL.pt),
+         memo: document.getElementById("f-pmemo").value.trim() },
+    want: { sel:textsOf(WANT_OPTS,SEL.want), memo: document.getElementById("f-wantmemo").value.trim() },
+    good: { sel:textsOf(GOOD_OPTS,SEL.good), memo: document.getElementById("f-goodmemo").value.trim() }
+  };
+}
+function b64url(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  bytes.forEach(b=>{ bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function summaryLine(d){
+  const parts = [];
+  parts.push(`병원 SWOT ${d.h.s.length+d.h.w.length+d.h.o.length+d.h.t.length}개`);
+  parts.push(`나의 SWOT ${d.p.s.length+d.p.w.length+d.p.o.length+d.p.t.length}개`);
+  parts.push(`원하는 것 ${d.want.sel.length}개`);
+  parts.push(`잘하는 것 ${d.good.sel.length}개`);
+  return parts.join(" · ");
+}
+function renderConfirm(){
+  needManual = false;
+  document.getElementById("copy-card").classList.add("hidden");
+  document.getElementById("copy-status").textContent = "";
+  const btn = document.getElementById("btn-next");
+  btn.disabled = false; btn.textContent = "제출하기"; btn.className = "btn btn-submit";
+  const d = collect();
+  document.getElementById("confirm-list").innerHTML = `
+    <div class="check-row"><span>성함</span><span>${escapeHtml(d.name)}</span></div>
+    <div class="check-row"><span>소속/병원</span><span>${escapeHtml(d.org)}</span></div>
+    <div class="check-row"><span>현재 구분</span><span>${escapeHtml(d.role)}</span></div>
+    <div class="check-row"><span>연락처</span><span>${d.phone?escapeHtml(d.phone):"미입력"}</span></div>
+    <div class="check-row"><span>진단 내용</span><span>${summaryLine(d)}</span></div>`;
+}
+function escapeHtml(s){ return String(s||"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function plainText(d){
+  const L = [];
+  L.push("[굿모닝펫 참관 사전 진단]");
+  L.push("");
+  L.push(`· 성함: ${d.name} (${d.role})`);
+  L.push(`· 소속/병원: ${d.org}`);
+  L.push(`· 연락처: ${d.phone||"미입력"}`);
+  L.push("");
+  L.push("[병원 SWOT]");
+  L.push(`S: ${d.h.s.join(", ")||"-"}`);
+  L.push(`W: ${d.h.w.join(", ")||"-"}`);
+  L.push(`O: ${d.h.o.join(", ")||"-"}`);
+  L.push(`T: ${d.h.t.join(", ")||"-"}`);
+  if(d.h.memo) L.push(`메모: ${d.h.memo}`);
+  L.push("");
+  L.push("[나의 SWOT]");
+  L.push(`S: ${d.p.s.join(", ")||"-"}`);
+  L.push(`W: ${d.p.w.join(", ")||"-"}`);
+  L.push(`O: ${d.p.o.join(", ")||"-"}`);
+  L.push(`T: ${d.p.t.join(", ")||"-"}`);
+  if(d.p.memo) L.push(`메모: ${d.p.memo}`);
+  L.push("");
+  L.push(`[내가 진짜 원하는 것] ${d.want.sel.join(", ")||"-"}`);
+  if(d.want.memo) L.push(`  ${d.want.memo}`);
+  L.push(`[내가 잘하는 것] ${d.good.sel.join(", ")||"-"}`);
+  if(d.good.memo) L.push(`  ${d.good.memo}`);
+  L.push("");
+  L.push("[SWOT1]" + b64url(JSON.stringify(d)) + "[/SWOT1]");
+  return L.join("\n");
+}
+
+/* ── submit ───────────────────────────────────────────── */
+async function submit(){
+  const btn = document.getElementById("btn-next");
+  if(submitted) return;
+  btn.disabled = true; btn.textContent = "보내는 중…";
+  const d = collect();
+
+  if(ENDPOINT){
+    try{
+      await fetch(ENDPOINT, {
+        method:"POST", mode:"no-cors",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body: JSON.stringify(d)
       });
+      submitted = true; show(5); return;
+    }catch(err){
+      /* 네트워크 실패 → 복사 방식으로 안내 */
     }
+  }
 
-    function renderChoices(containerId, list, typeKey, typeClass) {
-      const container = document.getElementById(containerId);
-      container.innerHTML = "";
-      list.forEach(item => {
-        const isSelected = selections[typeKey].has(item.id);
-        const div = document.createElement("div");
-        div.className = `choice-item ${typeClass} ${isSelected ? "selected" : ""}`;
-        div.onclick = () => {
-          if (selections[typeKey].has(item.id)) {
-            if (selections[typeKey].size > 1) selections[typeKey].delete(item.id);
-          } else {
-            selections[typeKey].add(item.id);
-          }
-          div.classList.toggle("selected", selections[typeKey].has(item.id));
-        };
-        div.innerHTML = `
-          <div class="checkbox-box">${isSelected ? "✓" : ""}</div>
-          <div>
-            <div class="choice-text">${item.text}</div>
-            <div class="choice-desc">${item.desc}</div>
-          </div>
-        `;
-        container.appendChild(div);
-      });
-    }
+  // 폴백: 복사해서 카톡으로 보내기
+  needManual = true;
+  btn.disabled = false;
+  const card = document.getElementById("copy-card");
+  card.classList.remove("hidden");
+  document.getElementById("copy-guide").textContent =
+    "아래 내용을 복사해서 유희진 진심경영멘토님 카카오톡으로 보내 주세요. 복사가 안 되면 상자를 길게 눌러 전체 선택 후 복사하시면 됩니다.";
+  const ta = document.getElementById("copy-text");
+  ta.value = plainText(d);
+  copyFrom(ta, document.getElementById("copy-status"));
+  card.scrollIntoView({behavior:"smooth", block:"start"});
 
-    function initLists() {
-      renderChoices("list-h-s", H_DATA.s, "hs", "");
-      renderChoices("list-h-w", H_DATA.w, "hw", "w-type");
-      renderChoices("list-h-o", H_DATA.o, "ho", "o-type");
-      renderChoices("list-h-t", H_DATA.t, "ht", "t-type");
+  btn.textContent = "카톡으로 보냈습니다";
+}
 
-      renderChoices("list-p-s", P_DATA.s, "ps", "");
-      renderChoices("list-p-w", P_DATA.w, "pw", "w-type");
-      renderChoices("list-p-o", P_DATA.o, "po", "o-type");
-      renderChoices("list-p-t", P_DATA.t, "pt", "t-type");
-    }
+function copyFrom(ta, statusEl){
+  try{
+    ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+    const ok = document.execCommand && document.execCommand("copy");
+    if(ok){ statusEl.textContent = "✅ 복사되었습니다. 카카오톡에 붙여넣어 보내 주세요."; return; }
+  }catch(e){}
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ta.value).then(
+      ()=>{ statusEl.textContent = "✅ 복사되었습니다. 카카오톡에 붙여넣어 보내 주세요."; },
+      ()=>{ statusEl.textContent = "👇 상자를 길게 눌러 전체 선택 후 복사해 주세요."; }
+    );
+    return;
+  }
+  statusEl.textContent = "👇 상자를 길게 눌러 전체 선택 후 복사해 주세요.";
+}
 
-    function updateStepUI() {
-      for (let i = 1; i <= 4; i++) {
-        document.getElementById(`page-${i}`).style.display = (i === currentStep) ? "block" : "none";
-        const nav = document.getElementById(`step-nav-${i}`);
-        nav.classList.toggle("active", i === currentStep);
-        nav.classList.toggle("done", i < currentStep);
-      }
-      
-      const btnPrev = document.getElementById("btn-prev");
-      const btnNext = document.getElementById("btn-next");
-      
-      if (currentStep === 1) {
-        btnPrev.style.display = "none";
-        btnNext.innerText = "다음: 병원 SWOT 진단 (2/4)";
-        btnNext.className = "btn btn-next";
-      } else if (currentStep === 2) {
-        btnPrev.style.display = "block";
-        btnNext.innerText = "다음: 개인 SWOT 진단 (3/4)";
-        btnNext.className = "btn btn-next";
-      } else if (currentStep === 3) {
-        btnPrev.style.display = "block";
-        btnNext.innerText = "결과 분석 & 솔루션 보기 (4/4)";
-        btnNext.className = "btn btn-next";
-      } else if (currentStep === 4) {
-        btnPrev.style.display = "block";
-        btnNext.innerText = "📋 부원장님께 카톡으로 진단서 보내기";
-        btnNext.className = "btn btn-copy";
-        renderResults();
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function nextStep() {
-      if (currentStep === 1) {
-        const nameInput = document.getElementById("applicant-name");
-        if (!nameInput.value.trim()) {
-          nameInput.style.borderColor = "#e11d48";
-          nameInput.placeholder = "성함을 먼저 입력해 주세요!";
-          nameInput.focus();
-          return;
-        }
-        nameInput.style.borderColor = "";
-      }
-      if (currentStep < 4) {
-        currentStep++;
-        updateStepUI();
-      } else {
-        copyReportToClipboard();
-      }
-    }
-
-    function prevStep() {
-      if (currentStep > 1) {
-        currentStep--;
-        updateStepUI();
-      }
-    }
-
-    function renderResults() {
-      const name = document.getElementById("applicant-name").value || "신청자";
-      const hospital = document.getElementById("applicant-hospital").value || "우리 병원";
-      
-      document.getElementById("h-swot-summary-title").innerText = `${hospital}의 4분면 분석 결과입니다.`;
-      document.getElementById("p-swot-summary-title").innerText = `${name} (${selectedRole}) 님의 역량 4분면 분석 결과입니다.`;
-
-      function populateList(gridId, dataList, selSet) {
-        const ul = document.getElementById(gridId);
-        ul.innerHTML = "";
-        dataList.forEach(item => {
-          if (selSet.has(item.id)) {
-            const li = document.createElement("li");
-            li.innerText = item.text;
-            ul.appendChild(li);
-          }
-        });
-      }
-
-      populateList("grid-h-s", H_DATA.s, selections.hs);
-      populateList("grid-h-w", H_DATA.w, selections.hw);
-      populateList("grid-h-o", H_DATA.o, selections.ho);
-      populateList("grid-h-t", H_DATA.t, selections.ht);
-
-      populateList("grid-p-s", P_DATA.s, selections.ps);
-      populateList("grid-p-w", P_DATA.w, selections.pw);
-      populateList("grid-p-o", P_DATA.o, selections.po);
-      populateList("grid-p-t", P_DATA.t, selections.pt);
-
-      // Generate Strategic Solutions
-      const container = document.getElementById("solution-cards-container");
-      container.innerHTML = `
-        <div class="solution-card">
-          <span class="solution-badge so">🚀 SO 성장 전략 (강점으로 기회 선점)</span>
-          <div class="solution-title">'평생 주치의' 고유 브랜딩과 정기 케어(FMT/검진) 패키지화</div>
-          <div class="solution-desc">임상 실력과 공감 능력을 결합하여 단순 아픈 아이 치료가 아닌, 23년 전통의 굿모닝펫처럼 '스무 살까지 함께하는 평생 주치의'로 포지셔닝합니다.</div>
-          <ul class="solution-points">
-            <li>단발성 진료에서 1년 정기 검진 및 장내미생물(FMT) 정기 관리 모델로 전환</li>
-            <li>보호자 신뢰를 극대화하는 '오픈 수술실' 및 투명한 진료 과정 공개</li>
-          </ul>
-        </div>
-
-        <div class="solution-card">
-          <span class="solution-badge wo">⚙️ WO 혁신 전략 (기회로 약점 극복)</span>
-          <div class="solution-title">G-시리즈 26종 자동화로 1인 병원의 체력 한계와 직원 피로 해소</div>
-          <div class="solution-desc">원장님이 진료 외 업무에 쏟는 에너지를 시스템으로 덜어냅니다. 카톡 문안, 내원 전 안내(GHN), 실시간 차트(GCN)를 디지털화합니다.</div>
-          <ul class="solution-points">
-            <li>복잡한 설명 없이 1클릭으로 끝나는 보호자 안내문 자동 생성 시스템 도입</li>
-            <li>직원이 바뀌어도 실수 없는 단일 창구 매뉴얼화로 반복 교육 피로 제거</li>
-          </ul>
-        </div>
-
-        <div class="solution-card">
-          <span class="solution-badge st">🛡️ ST 차별화 전략 (강점으로 위협 돌파)</span>
-          <div class="solution-title">대형 24시 병원이 흉내 낼 수 없는 1:1 밀착 감동 케어 락인</div>
-          <div class="solution-desc">화려한 시설 경쟁을 피하고, 원장님의 따뜻한 공감과 섬세한 추적 관리를 무기로 충성 보호자층을 결속시킵니다.</div>
-          <ul class="solution-points">
-            <li>진료 3일 뒤 상태 안부, 30일 투약 체크표(G-30N)로 퇴원 후 케어 차별화</li>
-            <li>가격 비교에 흔들리지 않는 대체 불가능한 주치의 유대감 형성</li>
-          </ul>
-        </div>
-
-        <div class="solution-card">
-          <span class="solution-badge wt">⚖️ WT 리스크 방어 (약점과 위협 동시 방어)</span>
-          <div class="solution-title">비대기 예약 룰과 투명한 수가 체계로 번아웃 및 경영 누수 차단</div>
-          <div class="solution-desc">수가를 말하기 어려워하거나 시간에 쫓겨 지치지 않도록, 병원 운영 규칙과 예약 시스템을 정착시킵니다.</div>
-          <ul class="solution-points">
-            <li>현장 접수와 예약 환자를 분리하는 엄격한 비예약대기(비대기) 룰 확립</li>
-            <li>원가 분석 기반의 사입·재고(GAN/GLN) 관리로 마진 누수 원천 차단</li>
-          </ul>
-        </div>
-      `;
-
-      // Recommended Points
-      const points = document.getElementById("recommended-visit-points");
-      points.innerHTML = `
-        <p style="font-weight:700; margin-bottom:6px; color:#065f46;">📌 ${name} 님을 위한 굿모닝펫 참관 맞춤 체크포인트 4선:</p>
-        <li><strong>1. 장봉환 원장님의 1:1 진료 상담 및 보호자 소통 현장</strong> (공감과 원칙의 균형)</li>
-        <li><strong>2. G-시리즈 26종 디지털 그물망 시스템</strong> (차트·카톡·안내문이 자동으로 도는 법)</li>
-        <li><strong>3. 유희진 부원장의 1:1 경영 코칭</strong> (수가 책정, 사입 원가 절감, 1인 병원 루틴)</li>
-        <li><strong>4. 퇴근 후 지치지 않는 굿모닝펫 2인 인력 운영 구조</strong> (원무-진료실 손발 맞추기)</li>
-      `;
-    }
-
-    function copyReportToClipboard() {
-      const name = document.getElementById("applicant-name").value || "신청자";
-      const hospital = document.getElementById("applicant-hospital").value || "미정";
-      const phone = document.getElementById("applicant-phone").value || "미입력";
-
-      function getTexts(dataList, selSet) {
-        return dataList.filter(i => selSet.has(i.id)).map(i => i.text).join(", ");
-      }
-
-      const reportText = `[굿모닝펫 참관 맞춤 코칭 SWOT 진단서]
-
-■ 신청자 정보
-· 성함: ${name} (${selectedRole})
-· 소속/병원: ${hospital}
-· 연락처: ${phone}
-
-■ 🏥 병원 SWOT 진단
-· 강점(S): ${getTexts(H_DATA.s, selections.hs)}
-· 약점(W): ${getTexts(H_DATA.w, selections.hw)}
-· 기회(O): ${getTexts(H_DATA.o, selections.ho)}
-· 위협(T): ${getTexts(H_DATA.t, selections.ht)}
-
-■ 👤 개인 SWOT 진단
-· 강점(S): ${getTexts(P_DATA.s, selections.ps)}
-· 약점(W): ${getTexts(P_DATA.w, selections.pw)}
-· 기회(O): ${getTexts(P_DATA.o, selections.po)}
-· 위협(T): ${getTexts(P_DATA.t, selections.pt)}
-
-■ 💡 맞춤 코칭 희망 분야
-· 1인 병원 자동화(G-시리즈) 및 진료 외 업무 다이어트
-· 평생주치의 브랜딩과 정기 검진·FMT 특화 케어
-· 유희진 부원장님 1:1 맞춤 경영 코칭
-
-부원장님, 위 진단 결과 확인 부탁드립니다! 😊`;
-
-      const boxCard = document.getElementById("copy-box-card");
-      const textArea = document.getElementById("report-plain-text");
-      const statusMsg = document.getElementById("copy-status-msg");
-      boxCard.style.display = "block";
-      textArea.value = reportText;
-      textArea.focus();
-      textArea.select();
-      try {
-        if (document.execCommand && document.execCommand("copy")) {
-          statusMsg.innerText = "✅ 진단서가 복사되었습니다! 아래 내용이 안 붙으면 길게 눌러 복사해 주세요.";
-        } else {
-          statusMsg.innerText = "👇 아래 상자를 길게 눌러 복사한 뒤 부원장님 카톡에 붙여넣어 주세요.";
-        }
-      } catch (e) {
-        statusMsg.innerText = "👇 아래 상자를 길게 눌러 복사한 뒤 부원장님 카톡에 붙여넣어 주세요.";
-      }
-      boxCard.scrollIntoView({ behavior: "smooth" });
-    }
-
-    window.onload = initLists;
-  </script>
+paintToggles();
+</script>
 </body>
 </html>
