@@ -190,10 +190,10 @@ ul.ck .star{color:#c0392b;font-weight:900}
     <div class="lc-top"><b>🔑 접속</b><span class="pill">ID 저장 체크</span></div>
     <span class="url">krsl.komipharm.co.kr</span>
     <dl>
-      <dt>아이디</dt><dd>goodpet</dd>
-      <dt>비밀번호</dt><dd><small>원내 데스크 PC에 저장된 값 확인</small></dd>
+      <dt>아이디</dt><dd id="krId">goodpet</dd>
+      <dt>비밀번호</dt><dd><small id="krPwNote">원내 데스크 PC에 저장된 값 확인</small></dd>
     </dl>
-    <p class="note" style="margin-top:7px">비밀번호는 이 페이지에 적지 않습니다. 접속이 안 되면 원내 저장 값을 확인하고, 비어 있으면 원장님께 여쭙습니다.</p>
+    <p class="note" id="krNote" style="margin-top:7px">비밀번호는 이 페이지에 적지 않습니다. 접속이 안 되면 원내 저장 값을 확인하고, 비어 있으면 원장님께 여쭙습니다.</p>
   </section>
 
   <!-- KPI 4칸 -->
@@ -214,13 +214,13 @@ ul.ck .star{color:#c0392b;font-weight:900}
 
   <!-- ① 로그인 -->
   <section class="card">
-    <div class="sec-head"><span class="num">1</span><h2>로그인<small>krsl.komipharm.co.kr · ID goodpet</small></h2></div>
+    <div class="sec-head"><span class="num">1</span><h2>로그인<small id="krSec1Small">krsl.komipharm.co.kr · ID goodpet</small></h2></div>
     <ul class="ck">
       <li><label><input type="checkbox" data-k="l1"><span>주소창에 <b>krsl.komipharm.co.kr</b> → 오른쪽 위 <b>[LOGIN]</b></span></label></li>
-      <li><label><input type="checkbox" data-k="l2"><span>아이디 <b>goodpet</b>, 비밀번호 입력 후 <b>[LOGIN]</b> (아이디저장 체크)</span></label></li>
+      <li><label><input type="checkbox" data-k="l2"><span id="krIdStep">아이디 <b>goodpet</b>, 비밀번호 입력 후 <b>[LOGIN]</b> (아이디저장 체크)</span></label></li>
       <li><label><input type="checkbox" data-k="l3"><span>상단 메뉴 <b>[광견병항체가검사접수]</b> 클릭</span></label></li>
     </ul>
-    <div class="callout"><b>수의사 정보는 자동 입력됩니다.</b> 장봉환 · JANGBONGHWAN · 굿모닝펫동물병원이 마이페이지에 저장돼 있어 접수 화면에 그대로 들어갑니다. 비어 있으면 <b>[내정보]</b>부터 채워 주세요.</div>
+    <div class="callout" id="krVet"><b>수의사 정보는 자동 입력됩니다.</b> 장봉환 · JANGBONGHWAN · 굿모닝펫동물병원이 마이페이지에 저장돼 있어 접수 화면에 그대로 들어갑니다. 비어 있으면 <b>[내정보]</b>부터 채워 주세요.</div>
   </section>
 
   <!-- ② 접수 입력 -->
@@ -336,7 +336,7 @@ ul.ck .star{color:#c0392b;font-weight:900}
 
   <div class="toolbar noprint">
     <button class="btn solid" id="printBtn" type="button">🖨 A4 1장 인쇄</button>
-    <a class="btn ghost" href="assets/krsl/krsl-guide-1p.pdf" target="_blank" rel="noopener">📄 1장 가이드 PDF</a>
+    <a class="btn ghost" id="krPdf" href="assets/krsl/krsl-guide-1p.pdf" target="_blank" rel="noopener">📄 1장 가이드 PDF</a>
   </div>
 
   <div class="foot">
@@ -400,5 +400,38 @@ ul.ck .star{color:#c0392b;font-weight:900}
 <script src="assets/g-practice.js?v=20261128c"></script>
 <script src="assets/pwa.js?v=20261128a"></script>
 <script src="assets/g-counter.js?v=20261208c" data-page="krsl"></script>
+<script>
+/* 타 병원 모드 — 주소의 병원명이 굿모닝펫이 아니면 원내 전용 값(아이디 goodpet ·
+   담당 수의사 · 원내 저장값 안내)을 빼고 범용 문구·타 병원용 1장 PDF로 바꿉니다.
+   굿모닝펫 기본 주소로 열 때는 아무것도 바꾸지 않습니다. */
+(function () {
+  function normName(h) { return String(h == null ? '' : h).replace(/\s+/g, ''); }
+  var s = (window.G && G.settings) ? G.settings() : {};
+  var hosp = normName(s.hospital);
+  var isGM = !hosp || hosp === '굿모닝펫동물병원' || hosp === '굿모닝펫';
+  if (isGM) return;
+
+  function el(id) { return document.getElementById(id); }
+  function set(id, text) { var e = el(id); if (e) e.textContent = text; }
+  function html(id, markup) { var e = el(id); if (e) e.innerHTML = markup; }
+
+  /* 접속 카드 */
+  set('krId', '각 병원 계정');
+  set('krPwNote', '원내 KRSL 계정 비밀번호');
+  set('krNote', '아이디·비밀번호는 병원마다 다릅니다. 원내 KRSL 계정으로 로그인하고, 계정이 없으면 코미팜 070-7166-8738로 문의해 주세요.');
+
+  /* ① 로그인 */
+  set('krSec1Small', 'krsl.komipharm.co.kr · 각 병원 계정');
+  html('krIdStep', '각 병원 <b>KRSL 계정(ID·비밀번호)</b> 입력 후 <b>[LOGIN]</b> (아이디저장 체크)');
+  html('krVet', '<b>수의사 정보는 마이페이지에 저장됩니다.</b> 저장된 이름·병원이 접수 화면에 그대로 들어가니, 비어 있으면 <b>[내정보]</b>부터 채워 주세요.');
+
+  /* 1장 가이드 — 타 병원용 PDF */
+  var pdf = el('krPdf');
+  if (pdf) {
+    pdf.setAttribute('href', 'assets/krsl/krsl-guide-1p-vet.pdf');
+    pdf.textContent = '📄 1장 가이드 PDF (타 병원용)';
+  }
+})();
+</script>
 </body>
 </html>
