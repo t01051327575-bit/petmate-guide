@@ -101,6 +101,32 @@
 .stickybar .btn{flex:1 1 0;min-height:48px;font-size:13.5px;padding:0 8px}
 .stickybar.show{display:flex}
 body.hasbar{padding-bottom:78px}
+
+/* ---------- 🆘 G-SOS ---------- */
+#gsos{scroll-margin-top:86px}
+#gsos.sosflash{animation:sosflash 1.8s ease}
+@keyframes sosflash{0%{box-shadow:0 0 0 0 rgba(200,63,52,.42)}70%{box-shadow:0 0 0 14px rgba(200,63,52,0)}100%{box-shadow:0 0 0 0 rgba(200,63,52,0)}}
+.sosbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 9px}
+.sosbadge{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:900;letter-spacing:.02em;color:#fff;
+  background:linear-gradient(135deg,#e0574a,#c33f34);border-radius:999px;padding:5px 12px;box-shadow:0 4px 12px rgba(195,63,52,.22)}
+.sosbar .st{font-size:11.5px;font-weight:800;color:#a8443a;line-height:1.45}
+.soslist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.soslist li{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.55;color:var(--ink-soft);
+  background:#fff8f7;border:1px solid #f6ddd8;border-radius:12px;padding:8px 11px}
+.soslist li b{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:#e0574a;color:#fff;font-size:11.5px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;margin-top:1px}
+#sosMsg{min-height:124px;font-size:13px;background:#fffdfd;border:1px solid #f6ddd8;margin-top:10px}
+#gsos .callout{background:#fff8f7;border-color:#f6ddd8;color:#7d3b33}
+#gsos .callout b{color:#a8443a}
+.sosflow{margin-top:9px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 11px}
+.sosflow summary{cursor:pointer;font-size:11.5px;font-weight:900;color:var(--brand-d);padding:9px 0;line-height:1.5;list-style:none}
+.sosflow summary::-webkit-details-marker{display:none}
+.sosflow summary::after{content:" ▾";font-size:10px;color:var(--muted)}
+.sosflow[open] summary::after{content:" ▴"}
+.sosflow .sf{padding:0 0 10px;font-size:12px;line-height:1.65;color:var(--ink-soft)}
+.sosflow .sf ol{margin:0 0 7px 17px;padding:0}
+.sosflow .sf li{margin:4px 0}
+.sosflow .sf a{color:var(--brand-d);font-weight:800;text-decoration:none;border-bottom:1px solid var(--badge-line)}
 </style>
 <link rel="stylesheet" href="assets/g-practice.css?v=20261128c">
 </head>
@@ -125,6 +151,7 @@ body.hasbar{padding-bottom:78px}
       <div class="fx"><b>2</b><span><em>영양제·간식·밥 Best 확인</em><br>각 칸에서 1·2·3 중 보낼 것을 고르고, 안 맞으면 체크 해제·교체.</span></div>
       <div class="fx"><b>3</b><span><em>① 결과 코멘트 복사 → ② 급여/재구매 복사</em><br>카톡에 그대로 붙여넣습니다.</span></div>
     </div>
+    <p class="recnote" style="margin-top:9px">🆘 아이가 안 좋을 때는 결과 코멘트보다 <a href="#gsos" style="color:#c33f34;font-weight:900;text-decoration:none">G-SOS 문진 4가지</a>가 먼저입니다.</p>
   </section>
 
   <section class="card">
@@ -142,6 +169,37 @@ body.hasbar{padding-bottom:78px}
       <div class="field"><label>다음 재검·예약일 <span class="hint">선택</span></label><input id="next" type="date"></div>
       <div class="field"><label>재검 항목 <span class="hint">예: 면역</span></label><input id="nextItem" type="text" placeholder="예: 면역 수치" autocomplete="off"></div>
     </div>
+  </section>
+
+  <!-- 🆘 G-SOS · 아이가 안 좋을 때 -->
+  <section class="card" id="gsos">
+    <div class="sosbar"><span class="sosbadge">🆘 G-SOS</span><span class="st">아이가 안 좋을 때 — 결과 코멘트보다 이 문진이 먼저입니다</span></div>
+    <div class="sec-head"><span class="num">🆘</span><h2>G-SOS · 안 좋을 때 문진 4가지<small>사진 · 먹는 것 · 약 · 배변 — 이 4가지만 받으면 대조가 됩니다</small></h2></div>
+    <ul class="soslist">
+      <li><b>1</b><span>상태 사진이나 짧은 영상</span></li>
+      <li><b>2</b><span>현재 먹는 사료·간식·보조제</span></li>
+      <li><b>3</b><span>복용 중인 약과 최근 변화(새 음식·환경 등)</span></li>
+      <li><b>4</b><span>배변 주기 및 증상 시작 시점</span></li>
+    </ul>
+    <textarea class="msg" id="sosMsg" spellcheck="false" aria-label="G-SOS 보호자 전달 문구"></textarea>
+    <div class="msg-foot"><div class="count" id="wrapSos"><b id="cntSos">0</b> / 400자</div><span class="note" id="noteSos"></span></div>
+    <div class="btns">
+      <button class="btn primary bigcopy" id="copySos" type="button">📋 G-SOS 문진 복사</button>
+      <button class="btn ghost" id="resetSos" type="button">↺ 다시 만들기</button>
+    </div>
+    <div class="callout"><b>원내·AI 처리 흐름:</b> ① 보호자 4종 수신 → ② 코멘트·검사결과 대조 → ③ G-F-N 사료·간식 권장 → ④ G-C-N 기록</div>
+    <details class="sosflow">
+      <summary>각 단계에서 무엇을 하나요?</summary>
+      <div class="sf">
+        <ol>
+          <li>받은 4종을 <b>한 줄씩 표로</b> 정리합니다 — 사진은 찍은 날짜와 함께.</li>
+          <li><a href="gcn.html">G-C-N</a> 기존 코멘트와 <a href="gdn.html">G-D-N</a> 검사 결과를 같은 아이 이름으로 대조합니다.</li>
+          <li><a href="gfn.html">G-F-N</a>에서 그 소견에 맞는 <b>사료·간식</b>을 권장하고, 지금 먹는 것과 겹치면 빼서 안내합니다.</li>
+          <li>대조 결과·안내·다음 예약을 <a href="gcn.html">G-C-N</a>에 기록해 다음 진료에서 이어 봅니다.</li>
+        </ol>
+        <p style="margin:0">보호자가 4가지를 다 못 올려도 <b>사진과 증상 시작 시점</b>만 있으면 대조를 시작합니다.</p>
+      </div>
+    </details>
   </section>
 
   <section class="card">
@@ -245,6 +303,7 @@ body.hasbar{padding-bottom:78px}
 </div>
 
 <script src="assets/g-products.js?v=20261128b"></script>
+<script src="assets/g-sos.js?v=20261210a"></script>
 <script src="assets/g-common.js?v=20261210c"></script>
 <script>
 (function () {
@@ -266,6 +325,26 @@ body.hasbar{padding-bottom:78px}
   function petName() { return val('pet') || '우리 아이'; }
   function guardianName() { return val('guardian') || '보호자'; }
   function shortDate(d) { var p = String(d || '').split('-'); return p.length === 3 ? ((+p[1]) + '/' + (+p[2])) : ''; }
+
+  /* ---------- 🆘 G-SOS (아이가 안 좋을 때 문진) ---------- */
+  var sosDirty = false;
+  function sosText() {
+    if (typeof G_SOS === 'undefined') return '';
+    var contact = (typeof G.contact === 'function' && G.contact()) || '카톡 goodpet · 네이버 톡톡';
+    return G_SOS.build({ pet: val('pet'), guardian: val('guardian'), hospital: hosp(), contact: contact });
+  }
+  function paintSos(force) {
+    var ta = $('#sosMsg');
+    if (!ta) return;
+    if (sosDirty && !force) return;
+    var t = sosText();
+    ta.value = t;
+    sosDirty = false;
+    var n = G.count(t);
+    if ($('#cntSos')) $('#cntSos').textContent = String(n);
+    if ($('#wrapSos')) $('#wrapSos').classList.toggle('over', n > LIMIT);
+    if ($('#noteSos')) $('#noteSos').textContent = n > LIMIT ? '400자 초과 — 문구를 줄여 주세요' : '보호자·아이 이름이 첫 줄에 들어갑니다';
+  }
 
   /* ---------- 소견 ---------- */
   function buildChips() {
@@ -662,6 +741,7 @@ body.hasbar{padding-bottom:78px}
     var shortUsed = state.shortOrder && state.shortFor === orderLink();
     setOut('msg2', 'cnt2', 'wrap2', 'note2', t2, shortUsed ? '짧은 링크로 넣었습니다' : '');
     setOut('msg3', 'cnt3', 'wrap3', 'note3', t3, '');
+    paintSos();
     var l = orderLink() || rebuyLink();
     var lt = $('#linkText');
     lt.textContent = l;
@@ -769,6 +849,27 @@ body.hasbar{padding-bottom:78px}
     $('#copy1').addEventListener('click', cp('#msg1'));
     $('#copy2').addEventListener('click', cp('#msg2'));
     $('#copy3').addEventListener('click', cp('#msg3'));
+    if ($('#sosMsg')) {
+      $('#sosMsg').addEventListener('input', function () {
+        sosDirty = true;
+        var n = G.count($('#sosMsg').value);
+        if ($('#cntSos')) $('#cntSos').textContent = String(n);
+        if ($('#wrapSos')) $('#wrapSos').classList.toggle('over', n > LIMIT);
+        if ($('#noteSos')) $('#noteSos').textContent = n > LIMIT ? '400자 초과 — 문구를 줄여 주세요' : '직접 고친 문구 그대로 복사됩니다';
+      });
+    }
+    if ($('#copySos')) $('#copySos').addEventListener('click', function () {
+      var v = $('#sosMsg').value;
+      if (!v) { G.toast('문구를 먼저 만들어 주세요'); return; }
+      G.copy(v).then(function (ok) {
+        G.toast(ok ? 'G-SOS 문진을 복사했습니다 — 카톡에 붙여넣으세요' : '복사가 막혔어요 — 문구를 길게 눌러 직접 복사해 주세요');
+      });
+    });
+    if ($('#resetSos')) $('#resetSos').addEventListener('click', function () {
+      sosDirty = false;
+      paintSos(true);
+      G.toast('G-SOS 문구를 다시 만들었습니다');
+    });
     $('#barCopy1').addEventListener('click', cp('#msg1'));
     $('#barCopy2').addEventListener('click', cp('#msg2'));
     $('#share1').addEventListener('click', function () { G.share($('#msg1').value); });
@@ -815,6 +916,19 @@ body.hasbar{padding-bottom:78px}
     }
   }
 
+  /* ---------- #gsos 앵커로 바로 공유 ---------- */
+  function focusSos() {
+    var h = String(window.location.hash || '').toLowerCase().replace('#', '');
+    if (h !== 'gsos') return;
+    var el = $('#gsos');
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); }
+    el.classList.remove('sosflash');
+    void el.offsetWidth;
+    el.classList.add('sosflash');
+    setTimeout(function () { el.classList.remove('sosflash'); }, 2400);
+  }
+
   /* ---------- 시작 ---------- */
   function init() {
     buildChips();
@@ -823,6 +937,9 @@ body.hasbar{padding-bottom:78px}
     bindOut();
     prefill();
     recompute(true);
+    paintSos(true);
+    setTimeout(focusSos, 80);
+    window.addEventListener('hashchange', focusSos);
     if (window.matchMedia && window.matchMedia('(max-width: 680px)').matches) {
       document.body.classList.add('hasbar');
       $('#stickybar').classList.add('show');

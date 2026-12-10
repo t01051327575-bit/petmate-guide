@@ -612,6 +612,17 @@
     .mk-go{font-size:15.4px;padding:15px 14px}
     .pv-copy{font-size:14.8px;padding:13px}
   }
+  /* ---------- 🆘 G-SOS ---------- */
+  .sos-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:7px}
+  .sos-list li{display:flex;gap:9px;align-items:flex-start;font-size:13.4px;line-height:1.6;color:var(--ink);
+    background:#fff7f6;border:1px solid #f6dcd7;border-radius:12px;padding:9px 12px}
+  .sos-list li b{flex:0 0 auto;width:21px;height:21px;border-radius:50%;background:#df574a;color:#fff;font-size:12px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .sos-step .num{background:#fdecea;color:#c0402f}
+  .sos-step .bubble{background:#fffdfd;border:1px solid #f3ddd8;box-shadow:none}
+  .sos-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,#e0574a,#c03a2e);border-radius:999px;padding:3px 10px;vertical-align:2px;letter-spacing:.02em}
+
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important}
   }
@@ -646,6 +657,17 @@
       <span style="display:block;font-size:11.5px;line-height:1.45;color:rgba(255,255,255,.92);margin-top:2px">코멘트 하나로 결과·검사 해설·급여 안내 + 이 아이에게 맞는 사료·처방제 Best 1·2·3</span>
     </span>
     <span style="font-size:17px;opacity:.9">›</span>
+  </a>
+
+  <a href="#sos" style="display:flex;align-items:center;gap:11px;text-decoration:none;margin:0 0 12px;
+     background:linear-gradient(140deg,#fdf1ef,#fbe4e0);color:#9e3427;border:1px solid #f2cfc8;border-radius:16px;padding:12px 14px;
+     box-shadow:0 8px 22px rgba(192,64,47,.10)">
+    <span style="font-size:19px">🆘</span>
+    <span style="flex:1 1 auto;min-width:0">
+      <b style="display:block;font-size:13.5px;letter-spacing:-.01em">G-SOS · 아이가 안 좋을 때 문진 4가지</b>
+      <span style="display:block;font-size:11.5px;line-height:1.45;color:#a85746;margin-top:2px">사진·영상 / 먹는 사료·간식·보조제 / 먹는 약·최근 변화 / 배변·증상 시작 시점</span>
+    </span>
+    <span style="font-size:17px;opacity:.8">›</span>
   </a>
 
   <div class="privacy">
@@ -951,6 +973,43 @@
       <div class="tip">
         <div class="ic">💡</div>
         <div><b>팁.</b> 같은 보호자에게 최근 1주일 내 보낸 펫메이트 링크는 겹치지 않게 다른 링크로 바꿔 주세요. 재진 보호자에게 비슷한 안내가 반복되면 성의가 떨어져 보이니까요.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🆘 G-SOS STEP -->
+  <section class="step sos-step" id="sos">
+    <div class="step-head">
+      <div class="num">🆘</div>
+      <div>
+        <h2><span class="sos-badge">🆘 G-SOS</span> 아이가 안 좋을 때 문진 4가지</h2>
+        <span class="hint">아이가 안 좋다는 연락을 받으면 진료 기록을 열기 전에 이 4가지를 먼저 받습니다. 아래 문구를 그대로 복사해 보내세요 — 병원 이름은 1단계에서 적은 이름으로 들어갑니다.</span>
+      </div>
+    </div>
+    <div class="step-body">
+      <ul class="sos-list">
+        <li><b>1</b><span>상태 사진이나 짧은 영상</span></li>
+        <li><b>2</b><span>현재 먹는 사료·간식·보조제</span></li>
+        <li><b>3</b><span>복용 중인 약과 최근 변화(새 음식·환경 등)</span></li>
+        <li><b>4</b><span>배변 주기 및 증상 시작 시점</span></li>
+      </ul>
+
+      <div class="bubble" id="sosPreview"></div>
+      <div class="metaline">
+        <span class="pill">공백 포함 <b id="sosCnt">0</b>자</span>
+        <span class="pill">400자 미만</span>
+        <span class="pill">앞뒤 따옴표 없이</span>
+      </div>
+
+      <button type="button" class="pv-copy" id="sosCopy">📋 G-SOS 문진 복사하기</button>
+
+      <div class="tip" style="margin-top:12px">
+        <div class="ic">🧭</div>
+        <div><b>원내 처리 흐름.</b> ① 보호자 4종 수신 → ② 코멘트·검사결과 대조 → ③ G-F-N 사료·간식 권장 → ④ G-C-N 기록</div>
+      </div>
+      <div class="tip">
+        <div class="ic">💡</div>
+        <div><b>팁.</b> 4가지를 다 못 올려도 <b>사진과 증상 시작 시점</b>만 있으면 대조를 시작합니다. 응급이 의심되면 문구를 보내고 바로 전화로 안내하세요.</div>
       </div>
     </div>
   </section>
@@ -1925,6 +1984,7 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
     if (exHospEl) exHospEl.textContent = hospitalLine();
     if (confidEl) confidEl.textContent = '🔒 ' + (n ? n : '우리 병원') + ' 내부 전용 · 자료 외부 유출 금지';
     if (made) renderResult();
+    paintSos();
   }
 
   /* 병원이 바뀌면 이 병원 것만 남긴다 — 코멘트·파일·결과는 메모리에만 있고 즉시 버린다 */
@@ -4603,6 +4663,47 @@ A girl's best friend 동물매개치료|동물매개치료, 도우미견, 다운
       showToast('이 기기에 저장된 병원 이름·슬로건·배경 색과 카드 목록을 모두 지웠어요. 입력한 코멘트와 파일도 비웠습니다.', '🗑️');
     });
   }
+
+  /* ===================== 🆘 G-SOS · 아이가 안 좋을 때 문진 4가지 =====================
+     400자 이내 · 앞뒤 따옴표 없이 · 문단마다 빈 줄 · 병원 이름은 1단계 「우리 병원 이름」 변수 */
+  var SOS_ITEMS = [
+    '상태 사진이나 짧은 영상',
+    '현재 먹는 사료·간식·보조제',
+    '복용 중인 약과 최근 변화(새 음식·환경 등)',
+    '배변 주기 및 증상 시작 시점'
+  ];
+  function sosText(){
+    var items = SOS_ITEMS.map(function(t, i){ return (i + 1) + '. ' + t; }).join('\n');
+    var bodyTxt = '아이 상태 확인을 위해 아래 4가지를 올려주세요.\n\n' + items +
+      '\n\n확인 후 검사·진료 기록을 대조해 맞춤 안내드리겠습니다.';
+    var n = hospitalName();
+    return '🆘 아이가 안 좋을 때 — 상태 확인 4가지\n\n' + bodyTxt + (n ? '\n\n- ' + n : '');
+  }
+  function paintSos(){
+    var el = document.getElementById('sosPreview');
+    if (!el) return;
+    var t = sosText();
+    el.textContent = t;
+    var c = document.getElementById('sosCnt');
+    if (c) c.textContent = String(t.length);
+  }
+  function initSos(){
+    var btn = document.getElementById('sosCopy');
+    if (!btn) return;
+    btn.addEventListener('click', function(){
+      var t = sosText();
+      copyText(t, function(){
+        btn.classList.add('done');
+        btn.textContent = '✔ 복사됐어요 — 카톡에 붙여넣으세요';
+        setTimeout(function(){ btn.classList.remove('done'); btn.textContent = '📋 G-SOS 문진 복사하기'; }, 2200);
+        showToast('G-SOS 문진을 복사했습니다. 보호자 카톡에 붙여넣으세요.', '🆘');
+      }, function(){
+        showToast('복사가 막혔어요. 문구를 길게 눌러 직접 복사해 주세요.', '⚠️');
+      });
+    });
+    paintSos();
+  }
+  initSos();
 
   bootHospital();
 
