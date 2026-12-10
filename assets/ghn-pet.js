@@ -82,13 +82,13 @@
   /* ================= 자료 찾기 ================= */
   function findRecord() {
     return keyOf(GUARD, PET).then(function (key) {
-      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261210h')
+      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261210k')
         .then(function (m) { return m[key] || null; })
         .catch(function () { return null; })
         .then(function (slug) {
           if (!slug && GUARD) {          /* 보호자 없이 아이 이름만 보낸 경우 */
             return keyOf('*', PET).then(function (k2) {
-              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261210h')
+              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261210k')
                 .then(function (m) { return m[k2] || null; }).catch(function () { return null; });
             });
           }
@@ -97,7 +97,7 @@
         .then(function (slug) {
           if (!slug) return null;
           SLUG = slug;
-          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261210h');
+          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261210k');
         });
     });
   }
@@ -117,7 +117,7 @@
     if (/사상충|넥스가드|심패리카|레볼루션|하트가드|넵트라|브라벡토|접종|백신/.test(n)) return '예방';
     if (/\d(\.\d+)?kg/i.test(n) && /USF|S\/O|처방|사료|GI|LF|K\/F|J\/F|O\/F|A3/.test(n)) return '건식';
     if (/샴푸|물티슈|방향제|패드|칫솔|배변|세정/.test(n)) return '용품';
-    if (/캡슐|정\b|포\b|시럽|액상|파우더|분말|캡|타블릿/.test(n)) return '보조제';
+    if (/캡슐|정\b|포\b|시럽|액상|파우더|분말|캡|타블릿|fibor|fib/i.test(n)) return '보조제';
     if (/사료|처방식|키블/.test(n)) return '건식';
     if (/간식|껌|트릿|츄/.test(n)) return '간식';
     return '제품';
@@ -142,8 +142,9 @@
     if (cur && r.f != null && cur.f > r.f) {
       var diff = Math.round((cur.f - r.f) * 10) / 10;
       var ratio = Math.round((cur.f / r.f) * 10) / 10;
-      cmp = ' — 지금 급여 중인 ' + esc(cur.id) + '(' + cur.f + '%)보다 ' +
-        (ratio >= 2 ? (ratio === 2 ? '절반' : '1/' + ratio + ' 수준') : diff + '%p 낮음');
+      var pct = Math.round((r.f / cur.f) * 100);
+      cmp = ' — 지금 급여 중인 ' + esc(cur.id) + '(' + cur.f + '%)의 ' +
+        (pct <= 5 ? '1/20 이하' : pct + '% 수준') + (pct <= 60 ? '' : ' (' + diff + '%p 낮음)');
     }
     return bits.join(' · ') + cmp;
   }
@@ -214,7 +215,7 @@
     var out = [], seenLabel = {};
     (rec.pu || []).forEach(function (x) {
       if (out.length >= 4) return;
-      if (['밥', '간식', '보조제', '예방약', '용품'].indexOf(x.k) < 0) return;
+      if (['밥', '간식', '보조제', '예방약'].indexOf(x.k) < 0) return;   /* 샴푸·용품은 준비 목록에서 뺀다 */
       var tk = tokens(x.n);
       if (tk.some(function (t) { return used[t]; })) return;
       var label = (String(x.n).split(' · ')[0] || '').slice(0, 12);
