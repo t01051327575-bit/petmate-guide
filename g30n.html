@@ -435,7 +435,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
 
       <p class="g3-gh">먹는 약</p>
       <div class="g3-chklist" id="listMed"></div>
-      <p class="g3-gh">보조영양제</p>
+      <p class="g3-gh">보조영양제 <span class="hint">(12:00 밥과 함께 4종 · 16:00 따로 4종)</span></p>
       <div class="g3-chklist" id="listSup"></div>
       <p class="g3-gh">잠시 쉬는 것</p>
       <div class="g3-chklist" id="listRest"></div>
@@ -1535,7 +1535,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
 
   /* ---------- 시작 ---------- */
   checklist($('#listMed'), ['heart', 'liver', 'gut']);
-  checklist($('#listSup'), ['renal', 'livsup', 'cardibex', 'eye', 'lacto', 'joint', 'balance', 'omega']);
+  checklist($('#listSup'), ['balance', 'omega', 'lacto', 'joint', 'renal', 'livsup', 'cardibex', 'eye']);
   checklist($('#listRest'), ['complivit']);
   $('#gasCode').value = GAS;
 
