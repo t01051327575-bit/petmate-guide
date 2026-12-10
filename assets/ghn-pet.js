@@ -82,13 +82,13 @@
   /* ================= 자료 찾기 ================= */
   function findRecord() {
     return keyOf(GUARD, PET).then(function (key) {
-      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261210k')
+      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261210n')
         .then(function (m) { return m[key] || null; })
         .catch(function () { return null; })
         .then(function (slug) {
           if (!slug && GUARD) {          /* 보호자 없이 아이 이름만 보낸 경우 */
             return keyOf('*', PET).then(function (k2) {
-              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261210k')
+              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261210n')
                 .then(function (m) { return m[k2] || null; }).catch(function () { return null; });
             });
           }
@@ -97,7 +97,7 @@
         .then(function (slug) {
           if (!slug) return null;
           SLUG = slug;
-          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261210k');
+          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261210n');
         });
     });
   }
@@ -121,6 +121,7 @@
     if (/캡슐|정\b|포\b|시럽|액상|파우더|분말|캡|타블릿|fibor|fib|\dml/i.test(n)) return '보조제';
     if (/사료|처방식|키블/.test(n)) return '건식';
     if (/간식|껌|트릿|츄/.test(n)) return '간식';
+    if (/영양제|유산균|보조|프로바이오|엑스토닌|락토|젤|겔|\d+g\b/.test(n)) return '보조제';
     return '제품';
   }
   function numLine(name, nowList) {
