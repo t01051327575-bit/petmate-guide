@@ -871,7 +871,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     if (cur) {
       modal({
         title: '이미 급여 완료로 체크돼 있어요',
-        text: '오늘 ' + cur.t + '에 ' + (cur.who || '가족') + '가 ' + r.title + '을(를) 먹였습니다.\n중복 급여에 주의하세요!',
+        text: '오늘 ' + cur.t + '에 ' + (cur.who || '가족') + '가 ' + r.title + G.josa(r.title, '을', '를') + ' 먹였습니다.\n중복 급여에 주의하세요!',
         no: '그대로 두기', yes: '체크 취소',
         onYes: function () {
           delete log[key]; saveLog(); syncPush(key); render(); G.toast('체크를 취소했습니다');
