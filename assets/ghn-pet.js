@@ -63,7 +63,12 @@
   var hs = new URLSearchParams(location.hash.replace(/^#/, ''));
   var PET = (qs.get('pet') || hs.get('pet') || '').trim();
   var GUARD = (qs.get('guardian') || qs.get('owner') || hs.get('guardian') || hs.get('owner') || '').trim();
-  if (!PET) return;                        /* 이름이 없으면 직원 화면 그대로 */
+  if (!PET) {                              /* 이름이 없으면 직원 화면 그대로 */
+    window.addEventListener('hashchange', function () {
+      if (/#.*(guardian|owner|pet)=/.test(location.hash)) location.reload();
+    });
+    return;
+  }
 
   document.body.classList.add('guard');
   var staff = document.getElementById('wStaff');
