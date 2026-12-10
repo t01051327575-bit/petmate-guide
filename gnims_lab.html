@@ -241,6 +241,16 @@ b,strong{color:var(--ink)}
 .tone span{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-top:1px}
 .tone[aria-pressed="true"]{border-color:var(--brand);background:var(--soft);color:var(--brand-d)}
 #g-footer .mentor{margin:2px 0 6px;font-size:12px;font-weight:800;color:var(--brand-d);opacity:.9}
+#g-footer .g-slogan{
+  margin:2px auto 10px;padding:10px 14px;max-width:430px;
+  border-radius:14px;border:1px solid var(--badge-line);
+  background:linear-gradient(150deg,var(--soft),var(--soft2));
+  color:var(--brand-d);font-size:13px;font-weight:900;line-height:1.5;
+  letter-spacing:-.01em;text-align:center;word-break:keep-all;
+}
+#g-footer .g-slogan .hb{color:var(--accent-d);white-space:nowrap}
+#g-footer{text-align:center;padding:26px 0 4px;font-size:12px;color:var(--muted);line-height:1.8}
+#g-footer .b{color:var(--ink-soft);font-weight:800}
 /* 벌집 칸 색도 진하기에 따라 (테마와 무관하게 역할색 기준) */
 html[data-tone="strong"] .hex.t-care .face{background:linear-gradient(160deg,#e2f2fc 0%,#aed6ef 100%)}
 html[data-tone="strong"] .hex.t-clinic .face{background:linear-gradient(160deg,#ddf7ec 0%,#a3e0c8 100%)}
@@ -1738,6 +1748,8 @@ var G = (function () {
     host.innerHTML =
       '<div class="b">' + esc(s.hospital) + ' · G-시리즈 A~Z 그물망</div>' +
       '<div class="mentor">유희진 진심경영멘토</div>' +
+      /* 모든 G-시리즈 공통 슬로건 (2026-12-10 지시) */
+      '<div class="g-slogan">보호자도, 원장님도, 근무자도, 아이도 행복해지는 <span class="hb">굿모닝펫의 G-시리즈</span></div>' +
       '직원도 편하고 · 보호자도 편하고 · 병원에도 좋은 평생 주치의 시스템<br>' +
       (onPortal ? '' : '<div class="portal-row"><a class="g-portal-foot" href="net.html">🐝 A~Z 전체 보기 · 26칸 벌집 포털</a></div>') +
       '<span class="small">G = Goodmorningpet · A~Z = 26개 연결 · N = Net(그물망)</span>';

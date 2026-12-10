@@ -768,6 +768,8 @@ var G = (function () {
     host.innerHTML =
       '<div class="b">' + esc(s.hospital) + ' · G-시리즈 A부터 Z까지 그물망</div>' +
       '<div class="mentor">유희진 진심경영멘토</div>' +
+      /* 모든 G-시리즈 공통 슬로건 (2026-12-10 지시 · 굿모닝펫·타 병원 모드 모두 그대로 노출) */
+      '<div class="g-slogan">보호자도, 원장님도, 근무자도, 아이도 행복해지는 <span class="hb">굿모닝펫의 G-시리즈</span></div>' +
       '직원도 편하고 · 보호자도 편하고 · 병원에도 좋은 평생 주치의 시스템<br>' +
       (onPortal ? '' : '<div class="portal-row"><a class="g-portal-foot" href="net.html">🐝 A부터 Z까지 전체 보기 · 26칸 벌집 포털</a></div>') +
       '<span class="small">G = Goodmorningpet · A부터 Z까지 = 26개 연결 · N = Net(그물망)</span>';

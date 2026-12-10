@@ -206,6 +206,18 @@ b,strong{color:var(--ink)}
 .tone span{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-top:1px}
 .tone[aria-pressed="true"]{border-color:var(--brand);background:var(--soft);color:var(--brand-d)}
 #g-footer .mentor{margin:2px 0 6px;font-size:12px;font-weight:800;color:var(--brand-d);opacity:.9}
+/* G-시리즈 공통 슬로건 — 모든 G 페이지 하단에 빠짐없이 (2026-12-10 지시) */
+#g-footer .g-slogan{
+  margin:2px auto 10px;padding:10px 14px;max-width:430px;
+  border-radius:14px;border:1px solid var(--badge-line);
+  background:linear-gradient(150deg,var(--soft),var(--soft2));
+  color:var(--brand-d);font-size:13px;font-weight:900;line-height:1.5;
+  letter-spacing:-.01em;text-align:center;word-break:keep-all;
+}
+#g-footer .g-slogan .hb{color:var(--accent-d);white-space:nowrap}
+/* #g-footer는 div라서 footer{} 기본 서체가 안 먹던 것을 맞춘다 (2026-12-10) */
+#g-footer{text-align:center;padding:26px 0 4px;font-size:12px;color:var(--muted);line-height:1.8}
+#g-footer .b{color:var(--ink-soft);font-weight:800}
 /* 벌집 칸 색도 진하기에 따라 (테마와 무관하게 역할색 기준) */
 html[data-tone="strong"] .hex.t-care .face{background:linear-gradient(160deg,#e2f2fc 0%,#aed6ef 100%)}
 html[data-tone="strong"] .hex.t-clinic .face{background:linear-gradient(160deg,#ddf7ec 0%,#a3e0c8 100%)}
