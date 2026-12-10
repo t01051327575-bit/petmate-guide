@@ -336,6 +336,11 @@ body.hasbar{padding-bottom:78px}
     var contact = (typeof G.contact === 'function' && G.contact()) || '카톡 goodpet · 네이버 톡톡';
     return G_SOS.build({ pet: val('pet'), guardian: val('guardian'), hospital: hosp(), contact: contact });
   }
+  function autoGrow(ta) {
+    if (!ta) return;
+    ta.style.height = 'auto';
+    ta.style.height = Math.max(212, ta.scrollHeight + 4) + 'px';
+  }
   function paintSos(force) {
     var ta = $('#sosMsg');
     if (!ta) return;
@@ -343,6 +348,7 @@ body.hasbar{padding-bottom:78px}
     var t = sosText();
     ta.value = t;
     sosDirty = false;
+    autoGrow(ta);
     var n = G.count(t);
     if ($('#cntSos')) $('#cntSos').textContent = String(n);
     if ($('#wrapSos')) $('#wrapSos').classList.toggle('over', n > LIMIT);
@@ -855,6 +861,7 @@ body.hasbar{padding-bottom:78px}
     if ($('#sosMsg')) {
       $('#sosMsg').addEventListener('input', function () {
         sosDirty = true;
+        autoGrow($('#sosMsg'));
         var n = G.count($('#sosMsg').value);
         if ($('#cntSos')) $('#cntSos').textContent = String(n);
         if ($('#wrapSos')) $('#wrapSos').classList.toggle('over', n > LIMIT);

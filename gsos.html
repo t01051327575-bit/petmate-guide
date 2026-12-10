@@ -142,7 +142,13 @@
     if (dirty && !force) return;
     var t = build();
     ta.value = t; dirty = false;
+    autoGrow(ta);
     count(t, '보호자·아이 이름이 첫 줄에 들어갑니다');
+  }
+  function autoGrow(ta) {
+    if (!ta) return;
+    ta.style.height = 'auto';
+    ta.style.height = Math.max(236, ta.scrollHeight + 4) + 'px';
   }
   function count(t, note) {
     var n = G.count(t);
@@ -153,6 +159,7 @@
 
   $('#sosMsg').addEventListener('input', function () {
     dirty = true;
+    autoGrow($('#sosMsg'));
     count($('#sosMsg').value, '직접 고친 문구 그대로 복사됩니다');
   });
   ['guardian', 'pet'].forEach(function (id) {
