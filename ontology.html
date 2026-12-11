@@ -1072,7 +1072,7 @@ footer b{color:var(--ink-soft)}
     var bb;
     try { bb = gNode.node().getBBox(); } catch (e) { return; }
     if (!bb || !bb.width || !bb.height) return;
-    var pad = 12;
+    var pad = 18;
     var k = Math.max(0.6, Math.min(1, (W - pad * 2) / bb.width, (H - pad * 2) / bb.height));
     var cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
     var t = d3.zoomIdentity.translate(W / 2 - cx * k, H / 2 - cy * k).scale(k);
