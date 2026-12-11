@@ -5,17 +5,17 @@
  * - GCN(원장님 뷰)은 시트 `G-SOS` 탭을 gviz로 읽어 그 아이 카드에 🆘 G-SOS 상자로 보여 준다.
  * 배포: 웹 앱 · 실행 주체 나 · 액세스 모든 사용자
  */
-var VERSION = '2026-12-11-v3';
+var VERSION = '2026-12-11-v4';
 var SHEET_ID = '1qBrHBcGRy0LDrCrj11HS5bZr3a-T1J32nFGZOF09dG8'; // GCN_실시간_데이터
 var TAB = 'G-SOS';
 var MAIL_TO = 't01051327575@gmail.com';
 var ROOT_NAME = 'G-SOS_접수';
 var HEADERS = ['접수ID', '접수시각', '아이', '보호자', '연락처', '한 줄 상태', '사진 수', '영상 수',
   '폴더 링크', '사진 링크', '영상 링크', '먹는 것', '약·최근 변화', '배변·증상', '체크', '보호자 메모',
-  '요약', '상세', '폴더ID', '원장님 확인', '원장님 메모', '제출경로'];
+  '요약', '상세', '폴더ID', '원장님 확인', '원장님 메모', '제출경로', '접수일시'];
 var C = { id: 1, at: 2, pet: 3, guardian: 4, phone: 5, line: 6, photoN: 7, videoN: 8,
   folder: 9, photos: 10, videos: 11, food: 12, meds: 13, toilet: 14, chips: 15, memo: 16,
-  summary: 17, detail: 18, folderId: 19, docCheck: 20, docMemo: 21, via: 22 };
+  summary: 17, detail: 18, folderId: 19, docCheck: 20, docMemo: 21, via: 22, atDisp: 23 };
 var MAX_MEDIA_BYTES = 14 * 1024 * 1024;
 
 function doGet(e) {
@@ -62,6 +62,9 @@ function submit_(b) {
 
   var atDate = new Date();
   var at = Utilities.formatDate(atDate, 'Asia/Seoul', 'yyyy-MM-dd HH:mm');
+  /* GCN·시트에서 시간대에 흔들리지 않게 "2026-12-11(금) 22:56" 글자로도 함께 남긴다
+     (시트 시간대가 UTC라 날짜 셀을 그대로 보이면 9시간 어긋나므로 표시용 글자를 따로 둔다) */
+  var atDisp = kstStamp_(atDate);
   var line = makeLine_(chips, toilet, plannedPhoto, plannedVideo);
   var summary = summaryOf_({
     at: at, pet: pet, guardian: guardian, phone: phone, food: food, meds: meds,
@@ -80,9 +83,9 @@ function submit_(b) {
     id, atDate, pet, guardian, phone, line, 0, 0,
     folder ? folder.url : '', '', '',
     food, meds, toilet, chips, memo,
-    summary, detail, folder && folder.folder ? folder.folder.getId() : '', '', '', via
+    summary, detail, folder && folder.folder ? folder.folder.getId() : '', '', '', via, atDisp
   ]]);
-  [C.folder, C.photos, C.videos, C.summary, C.detail, C.folderId].forEach(function (c) {
+  [C.folder, C.photos, C.videos, C.summary, C.detail, C.folderId, C.atDisp].forEach(function (c) {
     sh.getRange(row, c).setNumberFormat('@');
   });
   sh.getRange(row, C.at).setNumberFormat('yyyy-mm-dd hh:mm');
@@ -247,7 +250,8 @@ function sheet_() {
     sh.setColumnWidth(C.id, 100); sh.setColumnWidth(C.at, 130); sh.setColumnWidth(C.summary, 360);
     sh.setColumnWidth(C.food, 220); sh.setColumnWidth(C.meds, 220); sh.setColumnWidth(C.toilet, 240);
   } else if (String(sh.getRange(1, 1).getValue() || '') !== HEADERS[0] ||
-    String(sh.getRange(1, C.summary).getValue() || '') !== HEADERS[C.summary - 1]) {
+    String(sh.getRange(1, C.summary).getValue() || '') !== HEADERS[C.summary - 1] ||
+    String(sh.getRange(1, C.atDisp).getValue() || '') !== HEADERS[C.atDisp - 1]) {
     sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
     sh.setFrozenRows(1);
   }
@@ -363,5 +367,12 @@ function str_(v, max) {
   return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max || 200);
 }
 function pad2_(n) { n = Number(n) || 1; return n < 10 ? '0' + n : '' + n; }
+/* "2026-12-11(금) 22:56" — 시트 시간대와 상관없이 KST 그대로 읽히는 표시용 글자 */
+function kstStamp_(d) {
+  var wk = ['', '월', '화', '수', '목', '금', '토', '일'];
+  var dow = Number(Utilities.formatDate(d, 'Asia/Seoul', 'u'));
+  return Utilities.formatDate(d, 'Asia/Seoul', 'yyyy-MM-dd') + '(' + (wk[dow] || '') + ') ' +
+    Utilities.formatDate(d, 'Asia/Seoul', 'HH:mm');
+}
 function nowStr_() { return Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm'); }
 function todayStr_() { return Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd'); }

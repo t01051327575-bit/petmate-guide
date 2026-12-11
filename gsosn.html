@@ -599,7 +599,7 @@ footer{margin:20px 0 6px;text-align:center;font-size:12px;color:#a08d90;line-hei
       submitting = false;
       btn.disabled = false;
       btn.innerHTML = '📤 병원으로 바로 올리기';
-      showDone(out.res, out.fin, out.failed, chips);
+      showDone(out.res, out.fin, out.failed, picked.chips3 || [], chips);
     }).catch(function(e){
       submitting = false;
       btn.disabled = false;
@@ -612,11 +612,12 @@ footer{margin:20px 0 6px;text-align:center;font-size:12px;color:#a08d90;line-hei
 
   /* ---------- 완료 ---------- */
   var summaryText = '';
-  function showDone(res, fin, failed, chips){
+  function showDone(res, fin, failed, labels, chips){
+    labels = labels || [];
     var p = Number((fin && fin.photos) || 0), v = Number((fin && fin.videos) || 0);
     var line = [];
     if (p || v) line.push('사진 ' + p + '장' + (v ? ' · 영상 ' + v + '개' : ''));
-    if (chips.length) line.push(chips.slice(0,3).join(' · '));
+    if (labels.length) line.push(labels.slice(0,3).join(' · '));
     $('#doneLine').textContent = '확인 후 검사·진료 기록과 대조해 안내드리겠습니다.' +
       (line.length ? ' (' + line.join(' · ') + ')' : '');
     $('#doneId').textContent = '접수번호 ' + String(res.id || '').slice(0,6).toUpperCase() + ' · ' + (res.at || '');
@@ -628,7 +629,7 @@ footer{margin:20px 0 6px;text-align:center;font-size:12px;color:#a08d90;line-hei
       '접수번호 ' + String(res.id || '').slice(0,6).toUpperCase() + ' · ' + (res.at || ''),
       '① 사진·영상: ' + (p || v ? '사진 ' + p + '장' + (v ? ' · 영상 ' + v + '개' : '') : '없음'),
       '② 먹는 것: ' + (val('food') || '-'),
-      '③ 약·최근 변화: ' + (val('meds') || '-') + (chips.length ? ' (' + chips.join(', ') + ')' : ''),
+      '③ 약·최근 변화: ' + (val('meds') || '-') + (labels.length ? ' (' + labels.join(', ') + ')' : ''),
       '④ 배변·증상: ' + (val('toilet') || '-'),
       val('memo') ? '메모: ' + val('memo') : '',
       '',
@@ -637,6 +638,7 @@ footer{margin:20px 0 6px;text-align:center;font-size:12px;color:#a08d90;line-hei
 
     $('#sosForm').style.display = 'none';
     $('#done').classList.add('on');
+    $('#bar').style.display = 'none';
     window.scrollTo({ top: 0, behavior: 'smooth' });
     try { localStorage.removeItem(DRAFT); } catch(e){}
   }
@@ -653,6 +655,7 @@ footer{margin:20px 0 6px;text-align:center;font-size:12px;color:#a08d90;line-hei
     summaryText = '';
     $('#done').classList.remove('on');
     $('#sosForm').style.display = '';
+    $('#bar').style.display = '';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
