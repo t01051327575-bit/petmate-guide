@@ -65,7 +65,7 @@ a{color:var(--brand-d)}
 .kicker i{width:7px;height:7px;border-radius:50%;background:var(--brand);display:inline-block}
 .top h1{margin:7px 0 4px;font-size:24px;line-height:1.25;letter-spacing:-.035em;font-weight:900}
 .top h1 .em{color:var(--brand-d)}
-.lede{margin:0;font-size:13px;color:var(--muted);font-weight:600;max-width:720px}
+.lede{margin:0;font-size:13px;color:var(--muted);font-weight:600;max-width:720px;word-break:keep-all}
 .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:800;color:var(--ink-soft);box-shadow:var(--shadow-s)}
 .stat b{color:var(--brand-d);font-size:13px;margin-right:3px}
@@ -211,6 +211,12 @@ footer b{color:var(--ink-soft)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- 반응형 ---------- */
+@media (max-height:820px) and (min-width:981px){
+  .top .wrap{padding-top:13px;padding-bottom:11px}
+  .top h1{font-size:21px;margin-top:4px}
+  .lede{display:none}
+  .stats{margin-top:10px}
+}
 @media (max-width:980px){
   .main{grid-template-columns:1fr}
   .stage{height:62vh;min-height:400px}
