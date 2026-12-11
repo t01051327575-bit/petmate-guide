@@ -406,7 +406,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     <div class="c30-set">
       <div class="field">
         <label for="pet">아이 이름</label>
-        <input id="pet" type="text" placeholder="예: 마랑" autocomplete="off" maxlength="20">
+        <input id="pet" type="text" placeholder="예: 콩이" autocomplete="off" maxlength="20">
       </div>
       <div class="field">
         <label for="date">처치일 (Day 1)</label>
@@ -414,8 +414,8 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       </div>
       <div class="field c30-nxfield">
         <label for="next">다음 예약일 <span class="hint">(선택 · 비우면 표시하지 않습니다)</span></label>
-        <input id="next" type="text" placeholder="예: 2027-01-05 09:30" autocomplete="off" maxlength="40" inputmode="text">
-        <p class="note c30-nxhint" id="nextHint" hidden>날짜를 읽지 못했습니다. <b>2027-01-05 09:30</b> 처럼 넣어 주세요.</p>
+        <input id="next" type="text" placeholder="예: 2026-12-24 10:00" autocomplete="off" maxlength="40" inputmode="text">
+        <p class="note c30-nxhint" id="nextHint" hidden>날짜를 읽지 못했습니다. <b>2026-12-24 10:00</b> 처럼 넣어 주세요.</p>
       </div>
     </div>
     <div class="c30-days">
@@ -618,12 +618,14 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     { n: '4주차 · 마무리',  from: 22, to: 30 }
   ];
   var CFG_KEY = 'care30.cfg.v2';
+  /* 링크(?pet=…) 없이 그냥 열었을 때 보이는 기본 아이 — 실제 환자 이름이 기본값으로 남지 않게 합니다 */
+  var DEFAULT_PET = '누아 (유희진)';
   var KEY_PREFIX = 'care30.v2|';
   var OLD_PREFIX = 'care30.v1|';
 
   var state = {
     type: 'dental',
-    pet: '',
+    pet: DEFAULT_PET,
     date: '',
     days: 5,
     next: '',
@@ -817,9 +819,9 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     try {
       var o = JSON.parse(raw);
       if (o && typeof o === 'object') {
-        if (typeof o.pet === 'string') state.pet = o.pet;
-        if (typeof o.date === 'string') state.date = o.date;
-        if (typeof o.next === 'string') state.next = o.next;
+        /* 아이 이름·처치일·다음 예약일(o.pet·o.date·o.next)은 일부러 이어받지 않습니다 —
+           지난번에 쓰던 다른 아이 이름(예전 기본값 '마랑')이 기본 접속 화면에 남지 않게,
+           매번 링크 값이나 기본값 '누아 (유희진)'·오늘·비움에서 시작합니다 */
         /* 예전에 먹는/바르는 시간을 따로 저장한 폰은 하나로 합쳐 이어받습니다 */
         if (ngTime(o.tAlarm)) state.tAlarm = o.tAlarm;
         else if (ngTime(o.tMed)) state.tAlarm = o.tMed;
@@ -1520,28 +1522,34 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       var kn = $('#kakaoNote');
       if (kn) kn.hidden = false;
     }
+    /* 주소로 들어온 값 (?type=&pet=&date=&days=&next=) — 링크로 받은 값만 씁니다 */
+    var qt = '', qp = '', qd = '', qn = 0, qx = '';
+    var linked = false;
+    try {
+      linked = (window.location.search || '').length > 1;
+      var sp = new URLSearchParams(window.location.search);
+      qt = sp.get('type') || sp.get('ty') || '';
+      qp = (sp.get('pet') || '').trim();
+      qd = sp.get('date') || '';
+      qn = parseInt(sp.get('days'), 10);
+      qx = (sp.get('next') || '').replace(/\+/g, ' ').trim();
+    } catch (e) {}
+
+    /* 아이 이름·처치일·다음 예약일은 이 폰에 저장된 지난 값(다른 아이)을 이어받지 않습니다 —
+       링크가 있으면 링크 값만, 링크 없이 그냥 열면 기본값 '누아 (유희진)' · 오늘 · 비움으로 시작합니다 */
+    state.pet = qp || (linked ? '' : DEFAULT_PET);
+    state.date = /^\d{4}-\d{2}-\d{2}$/.test(qd) ? qd : '';
+    state.next = qx;
+    if (qn >= 3 && qn <= 14) state.days = qn;
     if (!state.date) state.date = dateOf(new Date());
+    state.nx = parseNext(state.next);
+    if (qt) state.type = typeById(matchType(qt) || 'dental').id;
+
     $('#pet').value = state.pet;
     $('#date').value = state.date;
     $('#days').value = String(state.days);
     $('#next').value = state.next;
     if ($('#tAlarm')) $('#tAlarm').value = timeOr(state.tAlarm, '09:00');
-
-    /* 주소로 들어온 값 (?type=&pet=&date=&days=&next=) — 링크로 받은 값이 먼저입니다 */
-    var qt = '';
-    try {
-      var sp = new URLSearchParams(window.location.search);
-      qt = sp.get('type') || sp.get('ty') || '';
-      var qp = (sp.get('pet') || '').trim();
-      var qd = sp.get('date') || '';
-      var qn = parseInt(sp.get('days'), 10);
-      var qx = (sp.get('next') || '').replace(/\+/g, ' ').trim();
-      if (qp) $('#pet').value = qp;
-      if (/^\d{4}-\d{2}-\d{2}$/.test(qd)) $('#date').value = qd;
-      if (qn >= 3 && qn <= 14) $('#days').value = String(qn);
-      if (qx) $('#next').value = qx;
-    } catch (e) {}
-    if (qt) state.type = typeById(matchType(qt) || 'dental').id;
 
     if (!state.onByType[state.type]) state.onByType[state.type] = presetOn(state.type);
     state.on = mergeOn(state.type, state.onByType[state.type]);
