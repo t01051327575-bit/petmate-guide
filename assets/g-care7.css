@@ -1,0 +1,68 @@
+/* =========================================================
+   굿모닝펫 · 원장님 건강관리법 7종 (G-CARE7) 공통 스타일
+   - ckd.html(신장)에서 쓰던 관리포인트 카드 모양을 그대로 씁니다.
+   - 7종 탭 · 단계 배지 · 오늘 할 일 · 위험 신호만 새로 추가했습니다.
+   ========================================================= */
+
+/* ---------- 7종 탭 ---------- */
+.hc-nav{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin:0 0 12px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.hc-nav::-webkit-scrollbar{display:none}
+.hc-nav a{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:1px;
+  min-width:62px;padding:7px 9px;border:1px solid var(--line,#e3edf2);border-radius:12px;
+  background:#fff;text-decoration:none;color:var(--muted,#6b8a96);font-weight:800;line-height:1.15}
+.hc-nav a .n{font-size:12.5px;letter-spacing:-.02em}
+.hc-nav a .k{font-size:9.5px;font-weight:900;letter-spacing:.06em;opacity:.75}
+.hc-nav a.on{border-color:var(--brand,#2f86b5);background:linear-gradient(180deg,var(--soft,#eaf6fb),#fff);
+  color:var(--brand-d,#1d5f7f);box-shadow:0 4px 12px rgba(47,134,181,.12)}
+.hc-nav a.hub{background:#f7fbfd}
+
+/* ---------- 단계 배지 ---------- */
+.hc .stg{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hc .stg .no{flex:0 0 auto;width:64px;height:64px;border-radius:20px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;background:#fff;border:1px solid var(--badge-line,#dcebf2);
+  box-shadow:0 6px 16px rgba(47,134,181,.10)}
+.hc .stg .no b{font-size:26px;font-weight:900;line-height:1;color:var(--brand-d,#1d5f7f)}
+.hc .stg .no span{font-size:9.5px;font-weight:900;letter-spacing:.08em;color:var(--muted,#6b8a96);margin-top:2px}
+.hc .stg .tx{flex:1 1 190px;min-width:0}
+.hc .stg .tx .t1{font-size:17px;font-weight:900;letter-spacing:-.02em;color:var(--ink,#173240)}
+.hc .stg .tx .t2{font-size:12.5px;color:var(--muted,#6b8a96);font-weight:700;margin-top:3px;line-height:1.5}
+
+/* ---------- 관리포인트 카드 (ckd.html과 같은 모양) ---------- */
+.hc .ckp{border:1px solid var(--line,#e3edf2);border-radius:16px;padding:12px 13px;margin:9px 0;
+  background:var(--bg,#fbfdfe)}
+.hc .ckp.on{border-color:var(--brand,#2f86b5);background:linear-gradient(180deg,var(--soft,#eaf6fb),#fff);
+  box-shadow:0 6px 18px rgba(47,134,181,.10)}
+.hc .ckp-h{display:flex;align-items:flex-start;gap:9px}
+.hc .ckp-ic{flex:0 0 auto;width:30px;height:30px;border-radius:10px;background:#fff;border:1px solid var(--line,#e3edf2);
+  display:flex;align-items:center;justify-content:center;font-size:15px}
+.hc .ckp-h .nm{flex:1 1 auto;min-width:0}
+.hc .ckp-h .nm b{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.02em;color:var(--ink,#173240);line-height:1.35}
+.hc .ckp-h .nm b::before{content:"■ ";color:var(--brand-d,#1d5f7f)}
+.hc .ckp-h .nm .act{display:block;font-size:12.5px;color:var(--brand-d,#1d5f7f);font-weight:800;margin-top:3px;line-height:1.5}
+.hc .ckp-q{margin-top:9px;padding:9px 10px;background:#fff;border:1px dashed var(--badge-line,#dcebf2);
+  border-radius:11px;font-size:12.5px;line-height:1.6;color:var(--ink-soft,#3c5560)}
+.hc .ckp-q b{display:block;font-size:10.5px;font-weight:900;letter-spacing:.06em;color:var(--muted,#6b8a96);margin-bottom:3px}
+.hc .ckp-d{font-size:12.5px;line-height:1.6;color:var(--ink-soft,#3c5560);margin:8px 2px 0}
+.hc .ckp-t{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:9px}
+
+/* ---------- 오늘 할 일 · 위험 신호 ---------- */
+.hc .tdl{list-style:none;margin:0;padding:0}
+.hc .tdl li{display:flex;gap:8px;align-items:flex-start;padding:7px 2px;border-bottom:1px dashed var(--line,#e3edf2);
+  font-size:13.5px;line-height:1.55;color:var(--ink-soft,#3c5560)}
+.hc .tdl li:last-child{border-bottom:0}
+.hc .tdl li::before{content:"□";font-weight:900;color:var(--brand,#2f86b5);font-size:13px;line-height:1.5}
+.hc .rf{border:1px solid #f3d3d3;background:#fff6f6;border-radius:14px;padding:11px 13px;margin-top:10px}
+.hc .rf b{display:block;font-size:12.5px;font-weight:900;color:#b03a3a;margin-bottom:5px}
+.hc .rf ul{margin:0;padding-left:17px}
+.hc .rf li{font-size:13px;line-height:1.6;color:#7d3b3b;padding:1px 0}
+
+/* ---------- 체중 계산기 ---------- */
+.hc .wcalc{margin-top:10px;background:#fff;border:1px solid var(--line,#e3edf2);border-radius:14px;padding:11px 12px}
+.hc .wcalc .row{display:flex;gap:8px;flex-wrap:wrap}
+.hc .wcalc .row .f{flex:1 1 120px;min-width:0}
+.hc .wcalc .f label{display:block;font-size:11.5px;font-weight:900;color:var(--muted,#6b8a96);margin-bottom:3px}
+.hc .wcalc .f input{width:100%;padding:9px 10px;border:1px solid var(--line,#e3edf2);border-radius:10px;
+  font-size:15px;font-weight:800;color:var(--ink,#173240);background:#fbfdfe}
+.hc .wcalc .res{margin-top:9px;font-size:13px;line-height:1.7;color:var(--ink-soft,#3c5560)}
+.hc .wcalc .res b{color:var(--brand-d,#1d5f7f)}

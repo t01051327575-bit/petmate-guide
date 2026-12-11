@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CKD 신부전 관리포인트 | 굿모닝펫 G-시리즈</title>
+<title>신장 건강관리법 (CKD) | 굿모닝펫 원장님 건강관리법</title>
 <meta name="description" content="Creatinine·SDMA를 넣으면 IRIS 만성신장질환(CKD) 1~4단계와 서브스테이지가 바로 나오고, 장봉환 원장님 실제 코멘트로 만든 관리포인트(■ 항목 << 권장 조치)와 보호자 카톡 400자 안내까지 한 화면에서 만듭니다.">
 <meta name="theme-color" content="#eaf6fb">
 <link rel="manifest" href="manifest.webmanifest">
@@ -25,6 +25,7 @@
 <meta name="twitter:description" content="Creatinine·SDMA만 넣으면 단계가 나오고, 그 단계에 맞는 원장님 관리포인트와 보호자 안내까지.">
 <meta name="twitter:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
 <link rel="stylesheet" href="assets/g-common.css?v=20261210e">
+<link rel="stylesheet" href="assets/g-care7.css?v=20261211a">
 <style>
   /* ---------- 이 페이지 전용 ---------- */
   .ckd .seg{margin-bottom:12px}
@@ -87,13 +88,25 @@
 
   <header class="page-hero">
     <div class="hero-top">
-      <span class="code-chip">G-CKD</span>
+      <span class="code-chip">7종 2/7 · G-CKD</span>
       <span class="eng-chip">Kidney · IRIS 1~4</span>
     </div>
-    <h1>신부전 <span class="em">관리포인트</span></h1>
-    <p>Creatinine·SDMA만 넣으면 단계가 나오고, 그 단계에 맞는 <b>원장님 관리포인트</b>와 <b>보호자 안내 문구</b>까지 한 번에 정리됩니다.</p>
+    <h1>신장 <span class="em">건강관리법</span></h1>
+    <p>Creatinine·SDMA만 넣으면 단계가 나오고, 그 단계에 맞는 <b>원장님 관리포인트</b>와 <b>보호자 안내 문구</b>까지 한 번에 정리됩니다. 원장님 건강관리법 7종 중 <b>신장</b> 칸입니다.</p>
     <div class="marks"><span>IRIS 단계 판정</span><span>■ 항목 &lt;&lt; 권장 조치</span><span>카톡 400자</span></div>
   </header>
+
+
+  <nav class="hc-nav" aria-label="원장님 건강관리법 7종">
+    <a class="hub" href="care.html"><span class="n">7종</span><span class="k">전체</span></a>
+    <a href="care-heart.html"><span class="n">심장</span><span class="k">HEART</span></a>
+    <a class="on" href="ckd.html"><span class="n">신장</span><span class="k">KIDNEY</span></a>
+    <a href="care-joint.html"><span class="n">관절</span><span class="k">JOINT</span></a>
+    <a href="care-skin.html"><span class="n">피부</span><span class="k">SKIN</span></a>
+    <a href="care-dental.html"><span class="n">치과</span><span class="k">DENTAL</span></a>
+    <a href="care-weight.html"><span class="n">체중</span><span class="k">WEIGHT</span></a>
+    <a href="care-condition.html"><span class="n">컨디션</span><span class="k">CONDITION</span></a>
+  </nav>
 
   <!-- ============ 1. IRIS 단계 판정 ============ -->
   <section class="card" id="stage">
@@ -208,6 +221,7 @@
   <section class="card flat">
     <div class="sec-head"><span class="num">6</span><h2>이어서 쓰는 칸<small>신부전은 한 번 보고 끝나지 않습니다</small></h2></div>
     <div class="btns">
+      <a class="btn ghost" href="care.html">건강관리법 7종</a>
       <a class="btn ghost" href="gcn.html">진료보드 (GCN)</a>
       <a class="btn ghost" href="gdn.html">검사 해설 (GDN)</a>
       <a class="btn ghost" href="ghn.html">건강관리표 (GHN)</a>
@@ -378,7 +392,7 @@
     if (stage >= 3) todo.push('<b>수액</b> — 피하수액 하루 100 mL부터, 먹는 물이 줄면 시작');
     else todo.push('<b>음수</b> — 물그릇 하루 두 번, 하루 250~300 mL 이상');
     if (stage >= 2) todo.push('<b>식단</b> — 신장 처방식 위주, 고기·짠 간식 중단');
-    else todo.push('<b>식단</b> — 시니어 사료로, 짜고 기름진 간식 줄이기');
+    else todo.push('<b>식단</b> — 체중에 맞춘 사료로, 짜고 기름진 간식 줄이기');
     if (stage >= 2) todo.push('<b>약</b> — 신장 유산균(레날어드밴스·아조딜), 인 높으면 레나크린');
     else todo.push('<b>약</b> — 신장 유산균 꾸준히, 2달 뒤 재검');
     if (stage >= 3) todo.push('<b>확인</b> — 빈혈(HCT)·구토·식욕·체중 함께 기록');
@@ -424,8 +438,8 @@
       ic: '🍚', nm: '신장 처방식', act: '신장 처방식 위주 식단 · 고기 간식은 주지 않기',
       stages: [2, 3, 4],
       q: '신장 처방식 위주의 식단이 필요하며, 고기 간식 등의 급여는 피해야 합니다.',
-      qd: '2025-01-14 · 처방식을 안 먹으면 시니어용으로라도(2023-10-30)',
-      d: '1단계는 처방식까지 필요 없는 경우가 많아 시니어 사료·간식으로 칼슘과 신장 부담을 줄입니다(2026-04-07).'
+      qd: '2025-01-14 · 처방식을 안 먹으면 그에 준해 조정(2023-10-30)',
+      d: '1단계는 처방식까지 필요 없는 경우가 많아 체중과 칼슘에 맞춘 사료·간식으로 신장 부담을 줄입니다(2026-04-07).'
     },
     {
       ic: '💊', nm: '신장 보조제·독소 흡착제', act: '레날어드밴스·아조딜(유산균) + 레나크린(흡착제)',
@@ -565,7 +579,7 @@
     4: '먹는 물에 더해 피하수액 100 mL를 매일'
   };
   var DIET = {
-    1: '시니어 사료로, 짜고 기름진 간식은 줄여 주세요',
+    1: '체중에 맞춘 사료로, 짜고 기름진 간식은 줄여 주세요',
     2: '신장 처방식 위주로, 고기 간식은 주지 마세요',
     3: '신장 처방식 위주, 인이 높으면 인 흡착제를 함께',
     4: '신장 처방식 캔·액상을 물에 섞어 조금씩 자주'

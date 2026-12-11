@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>체중 건강관리법 | 굿모닝펫 원장님 건강관리법</title>
+<meta name="description" content="체중과 몸 상태(BCS)로 지금 단계를 고르고, 하루 필요 열량·급여량 계산과 장봉환 원장님의 체중 관리 포인트, 보호자 카톡 400자를 한 번에 만듭니다.">
+<meta name="theme-color" content="#eaf6fb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="건강관리법 7종">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="굿모닝펫동물병원">
+<meta property="og:title" content="체중 건강관리법 | 굿모닝펫 원장님 건강관리법">
+<meta property="og:description" content="체중과 몸 상태(BCS)로 지금 단계를 고르고, 하루 필요 열량·급여량 계산과 장봉환 원장님의 체중 관리 포인트, 보호자 카톡 400자를 한 번에 만듭니다.">
+<meta property="og:url" content="https://t01051327575-bit.github.io/petmate-guide/care-weight.html">
+<meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/g-common.css?v=20261210e">
+<link rel="stylesheet" href="assets/g-care7.css?v=20261211a">
+</head>
+<body data-code="CARE" data-hc="weight">
+<div id="g-top"></div>
+
+<div class="wrap hc">
+
+  <header class="page-hero">
+    <div class="hero-top">
+      <span class="code-chip">G-CARE7 6/7</span>
+      <span class="eng-chip">Weight · BCS · 하루 열량</span>
+    </div>
+    <h1>체중 <span class="em">건강관리법</span></h1>
+    <p>체중은 <b>칼로리 · 간식 · 관절</b> 세 가지로 결정됩니다. 지금 상태를 고르고 체중을 넣으면 하루 열량 기준까지 바로 계산됩니다.</p>
+    <div class="marks"><span>BCS 1~9</span><span>하루 열량 계산</span><span>카톡 400자</span></div>
+  </header>
+
+  <nav class="hc-nav" id="hc-nav" aria-label="원장님 건강관리법 7종"></nav>
+
+  <!-- ============ 1. 지금 상태 ============ -->
+  <section class="card" id="step1">
+    <div class="sec-head"><span class="num">1</span><h2>지금 몸 상태(BCS) 고르기<small>BCS는 갈비뼈·허리선을 손으로 만져 보는 1~9 단계입니다 (4~5가 적정)</small></h2></div>
+    <div class="seg" id="hc-seg"></div>
+    <div id="hc-stage" style="margin-top:10px"></div>
+    <div class="wcalc">
+      <div class="row">
+        <div class="f"><label>지금 체중 (kg)</label><input id="hc-w" type="text" inputmode="decimal" placeholder="예: 7.4" autocomplete="off"></div>
+        <div class="f"><label>목표 체중 (kg · 선택)</label><input id="hc-wt" type="text" inputmode="decimal" placeholder="예: 6.9" autocomplete="off"></div>
+      </div>
+      <div class="res" id="hc-wres"></div>
+      <p class="tiny" style="margin:7px 2px 0">하루 열량은 안정 시 필요량(RER, 70×체중^0.75)을 기준으로 계산합니다. 간식 양도 이 안에 포함해서 나눠 주세요. 실제 급여량은 사료 칼로리 표시를 보고 원장님과 한 번 맞춥니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. 관리포인트 ============ -->
+  <section class="card" id="points">
+    <div class="sec-head"><span class="num">2</span><h2>원장님 코멘트로 만든 관리포인트<small>■ 항목 &lt;&lt; 권장 조치 · 고른 단계에 맞는 항목이 먼저 보입니다</small></h2></div>
+    <p>원장님 코멘트에서 <b>체중·칼로리·식사량 관리 지시</b>만 뽑았습니다. 인용문은 실제 코멘트 문장 그대로입니다.</p>
+    <div class="seg" id="hc-fseg">
+      <button type="button" data-f="on" aria-pressed="true">지금 단계만</button>
+      <button type="button" data-f="all" aria-pressed="false">전체 보기</button>
+    </div>
+    <div id="hc-points"></div>
+    <div class="btns"><button class="btn ghost wide" id="hc-pcopy" type="button">📋 ■ 관리포인트 전체 복사 (직원 교육·시트용)</button></div>
+    <div class="callout"><b>쓰는 법:</b> 단계를 고른 뒤 <b>‘지금 단계만’</b>을 보면 오늘 보호자에게 말할 것만 남습니다. 그대로 4번 카톡 문구에 반영됩니다.</div>
+  </section>
+
+  <!-- ============ 3. 보호자 정보 ============ -->
+  <section class="card" id="msgcard">
+    <div class="sec-head"><span class="num">3</span><h2>보호자 안내 정보<small>이름만 넣으면 아래 카톡 문구가 바로 완성됩니다</small></h2></div>
+    <div class="grid2">
+      <div class="field"><label>보호자</label><input id="guardian" type="text" placeholder="예: 김민지" autocomplete="off"></div>
+      <div class="field"><label>아이</label><input id="pet" type="text" placeholder="예: 콩이" autocomplete="off"></div>
+    </div>
+    <div class="field"><label>다시 볼 날 <span class="hint">선택 · 비우면 단계에 맞춰 자동</span></label>
+      <input id="recheck" type="text" placeholder="예: 2월 10일" autocomplete="off"></div>
+    <p class="note">수치를 그대로 나열하지 않고 <b>“지금 어느 단계이고, 오늘 무엇을 하면 되는지”</b>만 남깁니다. 보낸 뒤 고쳐도 됩니다.</p>
+  </section>
+
+  <div id="out"></div>
+
+  <!-- ============ 5. 오늘 할 일 ============ -->
+  <section class="card" id="today">
+    <div class="sec-head"><span class="num">5</span><h2>오늘 집에서 할 일<small>단계를 고르면 그 단계의 할 일만 남습니다</small></h2></div>
+    <div id="hc-todo"></div>
+    <div class="callout" style="margin-top:10px"><b>다음 확인 시점</b> — <span id="hc-recheck">단계를 고르면 나옵니다.</span></div>
+    <div id="hc-redflag"></div>
+  </section>
+
+  <!-- ============ 6. 연결 ============ -->
+  <section class="card flat">
+    <div class="sec-head"><span class="num">6</span><h2>이어서 쓰는 칸<small>한 번 보고 끝나지 않게</small></h2></div>
+    <div class="btns">
+      <a class="btn ghost" href="care.html">건강관리법 7종</a>
+      <a class="btn ghost" href="ghn.html">건강관리표 (GHN)</a>
+      <a class="btn ghost" href="gtn.html">카톡 안내 (GTN)</a>
+      <a class="btn ghost" href="gcn.html">진료보드 (GCN)</a>
+      <a class="btn ghost" href="gwn.html">체중 기록 (GWN)</a>
+      <a class="btn ghost wide" href="net.html">🐝 A부터 Z까지 전체 보기 (포털)</a>
+    </div>
+    <div class="callout"><b>그물망 연결:</b> 오늘 상태는 이 칸에서 <b>카톡 400자</b>로 보내고, 집에서 적는 항목은 <b>GHN 건강관리표</b>, 다음 검사일은 <b>진료보드(GCN)</b>로 이어집니다.</div>
+  </section>
+
+  <nav class="webnav" aria-label="건강관리법 이웃 칸">
+    <a class="prev" href="care-dental.html"><span class="k">◀ 이전 · DENTAL</span><span class="v">치과</span></a>
+    <a class="next" href="care-condition.html"><span class="k">다음 · CONDITION ▶</span><span class="v">컨디션</span></a>
+  </nav>
+
+  <div class="philo">
+    <div class="q">굿모닝펫 · 원장님 건강관리법 7종</div>
+    <div class="d" style="font-weight:800;color:#2f6f7e;margin-top:-2px">굿모닝펫동물병원 유희진 진심경영멘토</div>
+    <div class="d">체중은 숫자 하나로 심장·관절·피부가 함께 좋아지는 유일한 관리입니다.</div>
+    <div class="three"><span>보호자가 덜 헷갈리고</span><span>원장님 설명이 짧아지고</span><span>근무자는 그대로 안내</span></div>
+  </div>
+
+  <p class="tiny" style="margin:14px 2px 0;line-height:1.6">
+    ※ 이 안내는 병원에서 쓰는 관리 기준을 보호자 언어로 정리한 것입니다. 진단과 처방은 진료 후에 정해지며,
+    같은 증상이라도 아이마다 원인이 다를 수 있습니다. 약 이름과 용량은 원장님 처방을 따릅니다.
+  </p>
+
+  <div id="g-footer"></div>
+</div>
+
+<script src="assets/g-common.js?v=20261210f"></script>
+<script>window.HC = {"key": "weight", "name": "체중", "h1": "체중 <span class=\"em\">건강관리법</span>", "eng": "Weight · BCS · 하루 열량", "desc": "체중과 몸 상태(BCS)로 지금 단계를 고르고, 하루 필요 열량·급여량 계산과 장봉환 원장님의 체중 관리 포인트, 보호자 카톡 400자를 한 번에 만듭니다.", "lede": "체중은 <b>칼로리 · 간식 · 관절</b> 세 가지로 결정됩니다. 지금 상태를 고르고 체중을 넣으면 하루 열량 기준까지 바로 계산됩니다.", "marks": ["<span>BCS 1~9</span>", "<span>하루 열량 계산</span>", "<span>카톡 400자</span>"], "step1": "지금 몸 상태(BCS) 고르기", "step1sub": "BCS는 갈비뼈·허리선을 손으로 만져 보는 1~9 단계입니다 (4~5가 적정)", "stageHint": "잘 먹는데도 살이 빠지면 <b>4번</b>이 아니라 진료가 먼저입니다(갑상선·소화기 검사).", "extra_stage": "    <div class=\"wcalc\">\n      <div class=\"row\">\n        <div class=\"f\"><label>지금 체중 (kg)</label><input id=\"hc-w\" type=\"text\" inputmode=\"decimal\" placeholder=\"예: 7.4\" autocomplete=\"off\"></div>\n        <div class=\"f\"><label>목표 체중 (kg · 선택)</label><input id=\"hc-wt\" type=\"text\" inputmode=\"decimal\" placeholder=\"예: 6.9\" autocomplete=\"off\"></div>\n      </div>\n      <div class=\"res\" id=\"hc-wres\"></div>\n      <p class=\"tiny\" style=\"margin:7px 2px 0\">하루 열량은 안정 시 필요량(RER, 70×체중^0.75)을 기준으로 계산합니다. 간식 양도 이 안에 포함해서 나눠 주세요. 실제 급여량은 사료 칼로리 표시를 보고 원장님과 한 번 맞춥니다.</p>\n    </div>", "points_lead": "원장님 코멘트에서 <b>체중·칼로리·식사량 관리 지시</b>만 뽑았습니다. 인용문은 실제 코멘트 문장 그대로입니다.", "grades": [{"k": 1, "label": "마름 (BCS 3 이하)", "note": "갈비뼈·척추가 만져지고 허리선이 깊게 들어감", "check": "먹는 양이 충분한데도 마르면 <b>원인 검사</b>가 먼저입니다."}, {"k": 2, "label": "적정 (BCS 4~5)", "note": "갈비뼈가 살짝 만져지고 허리선이 보임", "check": "지금이 가장 좋은 상태입니다. <b>체중을 재는 습관</b>만으로도 유지됩니다."}, {"k": 3, "label": "조금 나감 (BCS 6~7)", "note": "갈비뼈가 잘 안 만져지고 허리선이 흐려짐", "check": "지금 5%만 줄여도 관절·심장 부담이 달라집니다."}, {"k": 4, "label": "많이 나감 (BCS 8~9)", "note": "허리선이 없고 배가 처짐, 움직임이 줄어듦", "check": "바로 감량이 필요한 단계입니다. 단식을 하지 말고 <b>급여량으로</b> 줄입니다."}], "points": [{"ic": "⚖️", "nm": "칼로리는 급여량으로 조절합니다", "act": "사료 계량컵·저울로 재서 주기 · 하루 양을 먼저 나누기", "q": "잘먹으면서 살이 찌는 경우는 칼로리가 오버되는 경우므로 식사 량 조절이 필요 합니다.", "qd": "2026-11-24", "stages": [3, 4], "d": "‘눈대중’이 가장 흔한 원인입니다. 같은 컵이라도 사료마다 무게가 다릅니다."}, {"ic": "🍖", "nm": "간식을 늘리면 밥을 줄입니다", "act": "간식 칼로리를 하루 양에서 빼기 · 사람 음식 금지", "q": "체중 증가-> 간식을 늘리면 사료량을 조금 줄이면서 칼로리 조절이 필요 합니다.", "qd": "2026-12-01", "stages": [3, 4], "d": "간식은 하루 열량의 10% 안이 기준입니다. 훈련용 간식은 잘게 쪼개 쓰면 양이 줄어듭니다."}, {"ic": "🦵", "nm": "관절과 함께 봅니다", "act": "감량 + 연골 강화제 · 미끄럼 방지", "q": "체중 관리와 연골 강화제는 설사가 멎은뒤 꾸준히 급여하는게 좋습니다.", "qd": "2026-12-02", "stages": [3, 4], "d": "체중이 줄면 관절 통증이 같이 줄어 활동이 늘고, 다시 감량이 쉬워집니다."}, {"ic": "📉", "nm": "줄일 때는 한 번에 5%씩", "act": "목표를 5% 단위로 나누고 2주마다 체중 확인", "qd": "원장님·GWN 기준", "stages": [2, 3, 4], "d": "큰 목표는 2주 만에 포기하게 됩니다. 5%를 한 번 달성하고 다음 목표를 잡습니다."}, {"ic": "🩺", "nm": "먹는데도 줄면 검사가 먼저", "act": "갑상선·소화기 검사 · 먹는 양과 배변 기록", "q": "병적으로 살이 찌는 경우는 갑상선 기능 저하증일 경우 입니다. 이때는 움직임 저하 식욕 저하 등이 동반 됩니다.", "qd": "2026-11-24", "stages": [1], "d": "살이 빠지는 것은 원인이 따로 있습니다. 감량보다 검사가 먼저인 경우가 많습니다."}], "todo": {"1": ["먹는 양·배변 기록하기", "체중 일주일에 한 번 재기", "원인 검사 일정 잡기"], "2": ["같은 체중계로 일주일에 한 번", "간식 양 재서 주기", "산책 시간 지키기"], "3": ["하루 급여량을 저울로 재기", "간식은 하루 열량 10% 안으로", "2주마다 체중 확인", "관절 아이면 산책은 평지로"], "4": ["목표 체중 5%부터 시작", "사람 음식 완전히 끊기", "2주마다 체중 확인", "관절·심장 상태 함께 확인"]}, "todoAll": ["급여량 재기", "간식 10% 안", "2주마다 체중"], "recheck": {"1": "2주 안에 원인 검사", "2": "3개월 뒤 체중 확인", "3": "2주마다 체중 · 1개월 뒤 상담", "4": "2주마다 체중 · 1개월 뒤 혈액 확인"}, "recheckShort": {"1": "2주", "2": "3개월", "3": "2주", "4": "2주"}, "recheckAll": "2주~3개월", "redflag": ["먹는데도 계속 빠짐", "물을 갑자기 많이 마심", "배가 부풀고 토함", "움직임이 갑자기 줄고 숨이 참", "체중이 2주에 5% 이상 빠짐"], "kakao": {"title": "체중", "ready": "지금 체중과 목표 체중을 알려주시면 하루 열량과 관리 안내를 여기에 맞춰 만들어 드립니다.", "stage": {"1": "지금은 마른 상태입니다. 먹는 양을 늘리기 전에 원인을 먼저 확인하는 것이 좋습니다.", "2": "지금은 적정 체중입니다. 이 상태를 유지하는 것이 가장 좋은 관리입니다.", "3": "조금 나간 상태입니다. 급여량을 재는 것만으로도 5% 감량이 가능합니다.", "4": "많이 나간 상태입니다. 단식하지 말고 하루 급여량으로 천천히 줄입니다."}, "today": {"1": ["먹는 양 기록", "원인 검사 일정"], "2": ["일주일에 한 번 체중"], "3": ["급여량 저울로 재기", "간식 10% 안", "2주마다 체중"], "4": ["목표 5%부터 시작", "사람 음식 끊기", "2주마다 체중"]}}, "philo": "체중은 숫자 하나로 심장·관절·피부가 함께 좋아지는 유일한 관리입니다."};</script>
+<script src="assets/g-care7.js?v=20261211a"></script>
+<script src="assets/pwa.js?v=20261128a"></script>
+<script src="assets/g-counter.js?v=20261208c" data-page="weight"></script>
+</body>
+</html>
