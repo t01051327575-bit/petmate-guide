@@ -619,7 +619,7 @@
       var p = ($('#pet').value || '').trim() || '우리 아이';
       var n = state.stage;
       if (!n) {
-        return '🐾 ' + g + '님, ' + p + ' 신장 검사 결과 안내입니다.\n\n' +
+        return '🐾 ' + g + ' 님, ' + p + ' 신장 검사 결과 안내입니다.\n\n' +
           '위에서 수치를 넣으면 단계와 관리 안내가 여기에 맞춰 만들어집니다.\n\n' +
           '궁금한 점은 카톡으로 편하게 물어보세요.\n- ' + s.hospital;
       }
@@ -629,7 +629,7 @@
       if (state.ip != null) ev.push('인 ' + state.ip);
 
       var rc = ($('#recheck').value || '').trim() || RECHECK[n];
-      var head = '🐾 ' + g + '님, ' + p + ' 신장 ' + n + '단계 관리 안내입니다.';
+      var head = '🐾 ' + g + ' 님, ' + p + ' 신장 ' + n + '단계 관리 안내입니다.';
       var stageP = '지금 수치는 IRIS ' + n + '단계' + (ev.length ? ' (' + ev.join(' · ') + ')' : '') +
         '로 확인됩니다. ' + SLINE[n];
       var listP = '오늘부터 챙겨 주세요.\n' +

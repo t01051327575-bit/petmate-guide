@@ -151,8 +151,7 @@
 
   /* ---------- 3-1. 체중 계산기 (체중 페이지 전용) ---------- */
   function paintWeight() {
-    var host = $('#hc-wcalc');
-    if (!host) return;
+    if (!$('#hc-wres') && !$('#hc-w')) return;  /* 체중 페이지에만 있는 칸 */
     var w = parseFloat(($('#hc-w') || {}).value);
     var tg = parseFloat(($('#hc-wt') || {}).value);
     state.weight = isFinite(w) && w > 0 ? w : null;
