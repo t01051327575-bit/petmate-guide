@@ -1526,13 +1526,14 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     var qt = '', qp = '', qd = '', qn = 0, qx = '';
     var linked = false;
     try {
-      linked = (window.location.search || '').length > 1;
       var sp = new URLSearchParams(window.location.search);
       qt = sp.get('type') || sp.get('ty') || '';
       qp = (sp.get('pet') || '').trim();
       qd = sp.get('date') || '';
       qn = parseInt(sp.get('days'), 10);
       qx = (sp.get('next') || '').replace(/\+/g, ' ').trim();
+      /* 우리 링크 값이 하나라도 있으면 '링크로 연 것'으로 봅니다 (?v=… 같은 캐시 방지용 주소는 제외) */
+      linked = !!(qt || qp || qd || (qn >= 3 && qn <= 14) || qx);
     } catch (e) {}
 
     /* 아이 이름·처치일·다음 예약일은 이 폰에 저장된 지난 값(다른 아이)을 이어받지 않습니다 —
