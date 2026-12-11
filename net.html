@@ -283,6 +283,22 @@
 }
 html.sheet-open body{overflow:hidden}
 
+/* ===== 27번째 연결 · 온톨로지 네트워크 맵 ===== */
+.ontoc{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;margin:0 0 10px;
+  border:1px solid var(--badge-line);border-radius:16px;padding:11px 13px;min-height:60px;
+  background:linear-gradient(145deg,#fff,var(--soft));box-shadow:0 3px 14px rgba(23,58,72,.07);
+  -webkit-tap-highlight-color:transparent}
+.ontoc:active{transform:scale(.99)}
+.ontoc:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(47,134,181,.18)}
+.ontoc .ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:19px;line-height:1;background:#fff;border:1px solid var(--badge-line)}
+.ontoc .tx{flex:1 1 auto;min-width:0}
+.ontoc .tx .k{display:block;font-size:10.5px;font-weight:900;letter-spacing:.03em;color:var(--brand-d)}
+.ontoc .tx b{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.02em;color:var(--ink);line-height:1.3;margin-top:1px}
+.ontoc .tx span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.42;margin-top:2px;word-break:keep-all}
+.ontoc .go{flex:0 0 auto;font-size:17px;font-weight:900;color:var(--brand)}
+@media (min-width:700px){.ontoc .tx b{font-size:14.5px}}
+
 /* ===== 26종 한눈에 (팁) 배너 ===== */
 .tipscta{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;margin:0 0 12px;
   border:1px solid #f2d79a;background:linear-gradient(150deg,#fffdf4,#fff5da);border-radius:16px;padding:11px 13px;
@@ -454,6 +470,16 @@ html.sheet-open body{overflow:hidden}
     <p class="m3-note">나머지 A~Z는 아래 <b>전체 A~Z 펼쳐보기</b>에서 · 검색은 언제나 바로 됩니다</p>
   </section>
 
+  <a class="ontoc" id="ontoCta" href="./ontology.html" aria-label="온톨로지 네트워크 맵 열기 — 부서·사람·앱·규칙·문서가 어떻게 이어지는지 보는 지도">
+    <span class="ic" aria-hidden="true">🕸️</span>
+    <span class="tx">
+      <span class="k">27번째 연결 · 26칸 밖</span>
+      <b>온톨로지 네트워크 맵</b>
+      <span>부서·사람·앱·7대 관리포인트·규칙·문서가 어떻게 이어지는지 한 장으로 · 77노드 180연결</span>
+    </span>
+    <span class="go" aria-hidden="true">›</span>
+  </a>
+
   <section class="card honey-card" id="honey">
     <div class="searchrow">
       <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="찾는 칸 바로 검색 (예: 사입, 건강관리표, gcn)" aria-label="A~Z 26칸 검색">
@@ -532,6 +558,12 @@ html.sheet-open body{overflow:hidden}
   <a class="tipscta" id="g30nCta" href="g30n.html">
     <span class="ic" aria-hidden="true">💊</span>
     <span class="tx"><b>하루 투약·보조제 시간표 (G-30N)</b><span>심장약 식전 1시간 · 간약 식사 무관 → 오전·오후 시간표 + 제품 사진 + 먹였어요 체크</span></span>
+    <span class="go" aria-hidden="true">›</span>
+  </a>
+
+  <a class="tipscta" id="ontoCta2" href="./ontology.html">
+    <span class="ic" aria-hidden="true">🕸️</span>
+    <span class="tx"><b>온톨로지 네트워크 맵 (27번째 연결)</b><span>26칸이 서로 어떻게 이어지는지 한 장 지도로 · 노드를 누르면 연결이 밝아지고 검색으로 경로를 찾습니다</span></span>
     <span class="go" aria-hidden="true">›</span>
   </a>
 
