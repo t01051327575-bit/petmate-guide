@@ -63,6 +63,7 @@
   .stat .k{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
   .stat .v{font-size:19px;font-weight:900;letter-spacing:-.03em;color:var(--brand-d);line-height:1.25;margin-top:2px}
   .stat .v .u{font-size:12px;color:var(--ink-soft);font-weight:800;margin-left:2px;letter-spacing:0}
+  .stat .v .n{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
   .stat .d{font-size:11.5px;color:var(--muted);margin-top:2px}
 
   .tl{list-style:none;margin:12px 0 0;padding:0 0 0 15px;border-left:2px solid var(--badge-line)}
@@ -153,10 +154,10 @@
     <div class="sec-head"><span class="num">1</span><h2>23년의 기록<small>분당의 작은 1인 동물병원에서 시작했습니다</small></h2></div>
     <p>2003년 분당에서 첫 진료를 시작했습니다. 그때부터 지금까지 아이를 끝까지 보는 평생 주치의로 같은 자리를 지키고 있습니다.</p>
     <div class="stats">
-      <div class="stat"><div class="k">개원</div><div class="v">2003<span class="u">년</span></div><div class="d">분당에서 첫 진료</div></div>
-      <div class="stat"><div class="k">2026년</div><div class="v">23<span class="u">년차</span></div><div class="d">보호자님의 소개로 이어온 시간</div></div>
-      <div class="stat"><div class="k">수술</div><div class="v">21,425<span class="u">건</span></div><div class="d">원장님이 직접 집도</div></div>
-      <div class="stat"><div class="k">건강검진</div><div class="v">19,617<span class="u">건</span></div><div class="d">원내에서 직접 검사</div></div>
+      <div class="stat"><div class="k">개원</div><div class="v"><span class="n" data-count="2003" data-plain="1">2003</span><span class="u">년</span></div><div class="d">분당에서 첫 진료</div></div>
+      <div class="stat"><div class="k">2026년</div><div class="v"><span class="n" data-count="23" data-plain="1">23</span><span class="u">년차</span></div><div class="d">보호자님의 소개로 이어온 시간</div></div>
+      <div class="stat"><div class="k">수술</div><div class="v"><span class="n" data-count="21425">21,425</span><span class="u">건</span></div><div class="d">원장님이 직접 집도</div></div>
+      <div class="stat"><div class="k">건강검진</div><div class="v"><span class="n" data-count="19617">19,617</span><span class="u">건</span></div><div class="d">원내에서 직접 검사</div></div>
     </div>
     <div class="callout"><b>내 아이라면, 나라면.</b> 말 못 하는 아이들의 입장과 엄마·아빠 보호자의 입장에서 먼저 판단합니다. 수술은 <b>최다 경험 · 최소 절개 · 최단 시간 · 완벽 봉합 · 완전 무통</b> 5원칙으로 합니다.</div>
   </section>
@@ -165,8 +166,8 @@
     <div class="sec-head"><span class="num">2</span><h2>2003 → 2026<small>한 줄씩 이어온 시간</small></h2></div>
     <ol class="tl">
       <li><span class="y">2003</span><span class="t">분당의 작은 1인 동물병원</span><span class="d">첫 진료를 시작했습니다. 그해부터 지금까지 매달 빠짐없이 사료 기부와 봉사를 이어오고 있습니다.</span></li>
-      <li><span class="y">2005</span><span class="t">수술 268건 · 건강검진 246건에서 시작</span><span class="d">모든 기록을 원장님이 직접 남기며 한 건씩 쌓았습니다.</span></li>
-      <li><span class="y">2007</span><span class="t">수술 1,150건 · 건강검진 1,053건</span><span class="d">누적 기록이 네 자리로 늘었습니다.</span></li>
+      <li><span class="y">2005</span><span class="t">누적 수술 268건 · 건강검진 246건</span><span class="d">개원 초창기부터 원장님이 직접 집도하고 기록하며 한 건씩 쌓아 온 기록입니다.</span></li>
+      <li><span class="y">2007</span><span class="t">누적 수술 1,150건 · 건강검진 1,053건</span><span class="d">누적 기록이 네 자리로 늘었습니다.</span></li>
       <li><span class="y">2017 – 2022</span><span class="t">“예방이 곧 치료”라는 믿음</span><span class="d">그물망 솔루션 · 뚜아검진 · 오픈 수술실을 갖췄습니다.</span></li>
       <li><span class="y">2023</span><span class="t">MBN 뉴스7 · 서울수의컨퍼런스에 소개된 1인 동물병원</span></li>
       <li><span class="y">2024 – 2025</span><span class="t">위기를 이겨낸 복귀</span><span class="d">아이해듀 1~5기 · 1년치 예약 마감 · 보호자 CPR 교육을 진행했습니다.</span></li>
@@ -418,6 +419,76 @@
   }
 })();
 
+</script>
+<script>
+/* 1번 '23년의 기록' 숫자 카운트업 — 카드가 화면에 들어오면 1부터 목표 숫자까지 올라간다 (2026-12-11)
+   HTML에는 최종 숫자가 그대로 적혀 있다. JS가 없거나 오류가 나면 그 숫자가 그대로 남는다. */
+(function () {
+  var els = [].slice.call(document.querySelectorAll('.stats .v .n[data-count]'));
+  if (!els.length) return;
+  var DUR = 1600;
+
+  /* data-plain="1" 은 콤마 없이(년·년차), 나머지는 1,150처럼 콤마를 넣어 보여 준다 */
+  function num(el, n) {
+    if (el.getAttribute('data-plain')) return String(n);
+    try { return n.toLocaleString('en-US'); } catch (e) { return String(n); }
+  }
+  function land(el) { el.textContent = num(el, parseInt(el.getAttribute('data-count'), 10)); }
+
+  var reduce = false;
+  try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  if (reduce) return;   /* 움직임 줄이기 설정이면 최종 숫자를 그대로 둔다 */
+
+  /* 최종값이 한 프레임 보였다가 1로 떨어지는 깜빡임을 막으려고 첫 그리기 전에 1로 맞춘다 */
+  try {
+    for (var i = 0; i < els.length; i++) els[i].textContent = '1';
+  } catch (e) {
+    for (var j = 0; j < els.length; j++) { try { land(els[j]); } catch (e2) {} }
+    return;
+  }
+
+  function run(el) {
+    if (el.getAttribute('data-done')) return;
+    el.setAttribute('data-done', '1');
+    var to = parseInt(el.getAttribute('data-count'), 10);
+    if (!isFinite(to)) { try { land(el); } catch (e) {} return; }
+    var t0 = 0;
+    function frame(ts) {
+      try {
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / DUR);
+        var e = 1 - Math.pow(1 - p, 3);          /* 끝에서 부드럽게 멈춘다 */
+        if (p < 1) {
+          el.textContent = num(el, 1 + Math.round((to - 1) * e));
+          requestAnimationFrame(frame);
+        } else {
+          land(el);
+        }
+      } catch (err) { try { land(el); } catch (e2) {} }
+    }
+    try { requestAnimationFrame(frame); } catch (e) { try { land(el); } catch (e2) {} }
+    /* 탭이 가려져 rAF가 멈춰도 최종 숫자로는 반드시 안착한다 */
+    setTimeout(function () { try { land(el); } catch (e) {} }, DUR + 700);
+  }
+
+  var box = document.querySelector('.stats');
+  var started = false;
+  function startAll() {
+    if (started) return;
+    started = true;
+    for (var i = 0; i < els.length; i++) { try { run(els[i]); } catch (e) { try { land(els[i]); } catch (e2) {} } }
+  }
+
+  if (!('IntersectionObserver' in window) || !box) { startAll(); return; }
+  try {
+    var io = new IntersectionObserver(function (rows) {
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i].isIntersecting) { startAll(); io.disconnect(); return; }
+      }
+    }, { threshold: 0.3 });
+    io.observe(box);
+  } catch (e) { startAll(); }
+})();
 </script>
 <script src="assets/pwa.js?v=20261128a"></script>
 <script src="assets/g-counter.js?v=20261208c" data-page="gvn"></script>
