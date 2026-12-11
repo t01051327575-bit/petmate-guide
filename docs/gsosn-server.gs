@@ -5,7 +5,7 @@
  * - GCN(원장님 뷰)은 시트 `G-SOS` 탭을 gviz로 읽어 그 아이 카드에 🆘 G-SOS 상자로 보여 준다.
  * 배포: 웹 앱 · 실행 주체 나 · 액세스 모든 사용자
  */
-var VERSION = '2026-12-11-v4';
+var VERSION = '2026-12-11-v5';
 var SHEET_ID = '1qBrHBcGRy0LDrCrj11HS5bZr3a-T1J32nFGZOF09dG8'; // GCN_실시간_데이터
 var TAB = 'G-SOS';
 var MAIL_TO = 't01051327575@gmail.com';
@@ -176,7 +176,7 @@ function makeLine_(chips, toilet, photoN, videoN) {
   if (!bits.length) bits.push('상태 확인 요청');
   var media = '';
   if (photoN || videoN) media = ' — 사진 ' + photoN + (videoN ? ' · 영상 ' + videoN : '');
-  return ('🆘 ' + bits.join(' · ') + media).slice(0, 200);
+  return ('🚨 ' + bits.join(' · ') + media).slice(0, 200);
 }
 function startPhrase_(toilet) {
   var t = String(toilet || '');
@@ -185,7 +185,7 @@ function startPhrase_(toilet) {
 }
 function summaryOf_(o) {
   var L = [];
-  L.push('🆘 G-SOS-N 접수 · ' + o.at);
+  L.push('🚨 G-SOS-N 접수 · ' + o.at);
   L.push('아이: ' + o.pet + (o.guardian ? ' / 보호자: ' + o.guardian : '') + (o.phone ? ' (' + o.phone + ')' : ''));
   L.push('');
   var media = (o.photoN || o.videoN)
