@@ -451,6 +451,7 @@ footer b{color:var(--ink-soft)}
     })
     .call(d3.drag()
       .on('start', function (ev, d) {
+        userTouched = true;
         if (!ev.active) sim.alphaTarget(0.22).restart();
         d.fx = d.x; d.fy = d.y;
       })
@@ -488,6 +489,7 @@ footer b{color:var(--ink-soft)}
   var zoom = d3.zoom().scaleExtent([0.32, 3.2])
     .on('zoom', function (ev) {
       root.attr('transform', ev.transform);
+      if (ev.sourceEvent) userTouched = true;
       var k = ev.transform.k;
       svgEl.setAttribute('data-zoom', k < 0.5 ? 'far' : (k < 0.72 ? 'out' : 'in'));
     });
@@ -524,6 +526,7 @@ footer b{color:var(--ink-soft)}
   var hitWord = '';
   var catKey = null;      // 범례 칩: 'cat:app' | 'dept:d_wonmu' | null
   var focusIds = null;
+  var userTouched = false; // 사용자가 직접 줌·이동하면 자동 맞춤을 멈춘다
 
   function neighborsOf(id) { return neigh[id] || []; }
 
@@ -1003,6 +1006,21 @@ footer b{color:var(--ink-soft)}
     layAnchors();
     sim.force('center', d3.forceCenter(W / 2, H / 2));
     sim.force('charge', d3.forceManyBody().strength(-265 * SCALE).distanceMax(440 * SCALE));
+  }
+  var roTimer = null, roBusy = false;
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      if (roBusy) return;
+      clearTimeout(roTimer);
+      roTimer = setTimeout(function () {
+        var r = stageEl.getBoundingClientRect();
+        if (Math.abs(r.width - W) < 2 && Math.abs(r.height - H) < 2) return;
+        roBusy = true;
+        measure();
+        if (!userTouched) fitView();
+        setTimeout(function () { roBusy = false; }, 60);
+      }, 260);
+    }).observe(stageEl);
   }
   var rTimer = null;
   window.addEventListener('resize', function () {
