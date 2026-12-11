@@ -3,189 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>🆘 G-SOS · 아이가 안 좋을 때 문진 4가지 | 굿모닝펫 G-T-N</title>
-<meta name="description" content="아이가 안 좋을 때 보호자에게 바로 보내는 G-SOS 문진 — 상태 사진·영상 / 먹는 사료·간식·보조제 / 복용 중인 약과 최근 변화 / 배변 주기와 증상 시작 시점, 4가지를 400자 카톡 한 통으로.">
-<meta name="theme-color" content="#eaf6fb">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://t01051327575-bit.github.io/petmate-guide/gtn.html#gsos">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="굿모닝펫동물병원">
-<meta property="og:title" content="🆘 G-SOS · 아이가 안 좋을 때 문진 4가지">
-<meta property="og:description" content="사진·영상 / 먹는 사료·간식·보조제 / 먹는 약과 최근 변화 / 배변·증상 시작 시점 — 4가지를 받아 검사·진료 기록과 대조합니다.">
-<meta property="og:url" content="https://t01051327575-bit.github.io/petmate-guide/gsos.html">
-<meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="🆘 G-SOS · 아이가 안 좋을 때 문진 4가지">
-<meta name="twitter:description" content="사진·영상 / 먹는 것 / 약·최근 변화 / 배변·증상 시점 — 4가지를 400자 카톡 한 통으로.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="icon" href="assets/icon-192.png" sizes="192x192">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="굿모닝펫">
-<link rel="stylesheet" href="assets/g-common.css?v=20261210e">
+<title>🆘 G-SOS-N · 아이가 안 좋을 때 바로 올리기 | 굿모닝펫동물병원</title>
+<meta name="description" content="아이가 안 좋을 때 보호자가 링크에서 바로 상태 사진·영상과 4가지 문진을 올리는 G-SOS-N 화면으로 이동합니다.">
+<meta name="theme-color" content="#fdeceb">
+<meta name="robots" content="noindex,follow">
+<meta http-equiv="refresh" content="0; url=gsosn.html">
+<link rel="canonical" href="https://t01051327575-bit.github.io/petmate-guide/gsosn.html">
 <style>
-  .sos-wrap{max-width:760px}
-  /* 머리 — G-SOS 배지가 가장 먼저 보이게 */
-  .sos-hero{position:relative;overflow:hidden}
-  .sos-hero .sos-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .sos-badge{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:900;letter-spacing:.02em;color:#fff;
-    background:linear-gradient(135deg,#e0574a,#bf3a2f);border-radius:999px;padding:7px 14px;box-shadow:0 8px 20px rgba(191,58,47,.26)}
-  .sos-hero h1{margin:10px 0 6px}
-  .sos-hero h1 .big{color:#c33f34}
-  .sos-items{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
-  .sos-items li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.55;color:var(--ink-soft);
-    background:#fff8f7;border:1px solid #f6ddd8;border-radius:12px;padding:9px 12px}
-  .sos-items li b{flex:0 0 auto;width:21px;height:21px;border-radius:50%;background:#e0574a;color:#fff;font-size:12px;font-weight:900;
-    display:flex;align-items:center;justify-content:center;margin-top:1px}
-  #sosMsg{width:100%;min-height:236px;font-family:inherit;font-size:13px;line-height:1.7;color:var(--ink);
-    background:#fffdfd;border:1px solid #f6ddd8;border-radius:14px;padding:12px 13px;resize:vertical}
-  #sosMsg:focus{outline:none;border-color:#e0574a;box-shadow:0 0 0 3px rgba(224,87,74,.13)}
-  .sos-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:var(--muted)}
-  .sos-foot .count b{color:var(--ink-soft)}
-  .sos-foot .count.over b{color:var(--danger)}
-  .sos-btns{display:grid;gap:8px;margin-top:11px}
-  .sos-btns .btn{min-height:52px;font-size:16px;font-weight:900}
-  .sos-flow{margin-top:11px;border:1px solid var(--line);border-radius:13px;background:var(--bg);padding:11px 13px;font-size:12.5px;line-height:1.7;color:var(--ink-soft)}
-  .sos-flow b{color:var(--brand-d)}
-  .sos-links{display:grid;gap:8px;margin-top:2px}
-  @media (min-width:640px){.sos-links{grid-template-columns:1fr 1fr}}
-  .sos-link{display:flex;align-items:center;gap:10px;text-decoration:none;border:1px solid var(--line);border-radius:14px;
-    background:#fff;padding:11px 13px;box-shadow:0 1px 2px rgba(16,45,52,.04)}
-  .sos-link .em{font-size:19px;line-height:1}
-  .sos-link .tx{flex:1 1 auto;min-width:0}
-  .sos-link .tx b{display:block;font-size:13.5px;font-weight:900;color:var(--ink);letter-spacing:-.01em}
-  .sos-link .tx span{display:block;font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:1px}
-  .sos-link .go{flex:0 0 auto;font-size:17px;color:var(--brand);font-weight:900}
+  :root{--bg:#fdf3f2;--card:#fff;--ink:#2a1f22;--sub:#7a6469;--line:#f0dcd9;--sos:#d9483b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:17px;line-height:1.6;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px}
+  .box{max-width:520px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 22px;
+    box-shadow:0 2px 10px rgba(60,20,15,.06);text-align:center}
+  .em{font-size:40px;line-height:1}
+  h1{font-size:21px;margin:10px 0 6px;letter-spacing:-.3px}
+  p{margin:6px 0;color:var(--sub);font-size:15px}
+  a.go{display:block;margin-top:16px;background:var(--sos);color:#fff;text-decoration:none;font-weight:900;
+    font-size:17px;border-radius:14px;padding:15px 10px}
+  .small{font-size:12.5px;color:#a08d90;margin-top:14px}
 </style>
 </head>
-<body data-code="GTN">
-<div id="g-top"></div>
-
-<div class="wrap sos-wrap">
-  <header class="page-hero sos-hero">
-    <div class="sos-top">
-      <span class="sos-badge">🆘 G-SOS</span>
-      <span class="eng-chip">G-T-N 안 한 칸 · 아이가 안 좋을 때</span>
-    </div>
-    <h1>안 좋을 때 <span class="big">문진 4가지</span></h1>
-    <p>아이가 갑자기 안 좋다는 연락을 받으면, 진료 기록을 열기 전에 <b>이 4가지를 먼저 받습니다.</b> 보호자에게 그대로 보낼 문구를 아래에서 한 번에 복사하세요.</p>
-    <div class="marks"><span>400자 이내</span><span>앞뒤 따옴표 없이</span><span>문단마다 빈 줄</span></div>
-  </header>
-
-  <section class="card">
-    <div class="sec-head"><span class="num">1</span><h2>보호자·아이<small>적으면 문구 첫 줄에 들어갑니다 (선택)</small></h2></div>
-    <div class="grid2">
-      <div class="field"><label>보호자</label><input id="guardian" type="text" placeholder="예: 전희자" autocomplete="off"></div>
-      <div class="field"><label>아이</label><input id="pet" type="text" placeholder="예: 까미" autocomplete="off"></div>
-    </div>
-  </section>
-
-  <section class="card">
-    <div class="sec-head"><span class="num">2</span><h2>받을 4가지<small>사진·먹는 것·약·배변 — 이것만 있으면 대조가 됩니다</small></h2></div>
-    <ul class="sos-items">
-      <li><b>1</b><span>상태 사진이나 짧은 영상</span></li>
-      <li><b>2</b><span>현재 먹는 사료·간식·보조제</span></li>
-      <li><b>3</b><span>복용 중인 약과 최근 변화(새 음식·환경 등)</span></li>
-      <li><b>4</b><span>배변 주기 및 증상 시작 시점</span></li>
-    </ul>
-    <textarea id="sosMsg" spellcheck="false" aria-label="G-SOS 보호자 전달 문구" style="margin-top:12px"></textarea>
-    <div class="sos-foot">
-      <span class="count" id="sosWrap"><b id="sosCnt">0</b> / 400자</span>
-      <span id="sosNote">보호자·아이 이름이 첫 줄에 들어갑니다</span>
-    </div>
-    <div class="sos-btns">
-      <button class="btn solid" id="copySos" type="button">📋 G-SOS 문진 복사</button>
-      <button class="btn ghost" id="resetSos" type="button">↺ 다시 만들기</button>
-    </div>
-    <div class="sos-flow">
-      <b>원내·AI 처리 흐름</b><br>
-      ① 보호자 4종 수신 → ② 코멘트·검사결과 대조 → ③ G-F-N 사료·간식 권장 → ④ G-C-N 기록
-    </div>
-  </section>
-
-  <section class="card">
-    <div class="sec-head"><span class="num">3</span><h2>이어서 할 일<small>4가지를 받은 뒤 바로 넘어갑니다</small></h2></div>
-    <div class="sos-links">
-      <a class="sos-link" href="gtn.html#gsos"><span class="em">💬</span><span class="tx"><b>G-T-N 진료 코멘트 3종</b><span>결과 코멘트 · 급여 안내 · 검사 해설</span></span><span class="go">›</span></a>
-      <a class="sos-link" href="gfn.html"><span class="em">🍚</span><span class="tx"><b>G-F-N 맞춤 사료·간식</b><span>지금 먹는 것과 겹치지 않게 권장</span></span><span class="go">›</span></a>
-      <a class="sos-link" href="gcn.html"><span class="em">🩺</span><span class="tx"><b>G-C-N 진료보드</b><span>기존 코멘트·기록 대조와 이어 쓰기</span></span><span class="go">›</span></a>
-      <a class="sos-link" href="gdn.html"><span class="em">🧪</span><span class="tx"><b>G-D-N 검사 결과</b><span>수치·해설을 보호자 언어로</span></span><span class="go">›</span></a>
-    </div>
-    <p class="note" style="margin-top:10px">이 페이지는 <b>G-T-N 안 G-SOS 한 칸</b>을 바로 여는 지름길입니다. 주소를 뒤에 <b>#gsos</b>로 붙여 보내면 같은 자리로 열립니다.</p>
-  </section>
-
-  <div id="g-footer"></div>
+<body>
+<div class="box">
+  <div class="em">🆘</div>
+  <h1>G-SOS-N 화면으로 이동합니다</h1>
+  <p>사진·영상과 4가지를 <b>화면에서 바로</b> 올리는 새 화면으로 연결됩니다.</p>
+  <p>자동으로 넘어가지 않으면 아래 버튼을 눌러 주세요.</p>
+  <a class="go" id="go" href="gsosn.html">🆘 아이가 안 좋을 때 바로 올리기</a>
+  <div class="small">굿모닝펫동물병원 유희진 진심경영멘토</div>
 </div>
-
-<script src="assets/g-sos.js?v=20261210a"></script>
-<script src="assets/g-common.js?v=20261210f"></script>
 <script>
-(function () {
-  'use strict';
-  var $ = G.q, LIMIT = 400, dirty = false;
-
-  function val(id) { var el = $('#' + id); return el ? String(el.value || '').trim() : ''; }
-  function hosp() { return G.settings().hospital || '굿모닝펫동물병원'; }
-  function contact() {
-    var k = G.settings().kakao || '';
-    if (k) return /^https?:/i.test(k) ? '카톡 ' + k : '카톡 ' + k;
-    return (typeof G.contact === 'function' && G.contact()) || '카톡 goodpet · 네이버 톡톡';
-  }
-  function build() {
-    if (typeof G_SOS === 'undefined') return '';
-    return G_SOS.build({ pet: val('pet'), guardian: val('guardian'), hospital: hosp(), contact: contact() });
-  }
-  function paint(force) {
-    var ta = $('#sosMsg');
-    if (!ta) return;
-    if (dirty && !force) return;
-    var t = build();
-    ta.value = t; dirty = false;
-    autoGrow(ta);
-    count(t, '보호자·아이 이름이 첫 줄에 들어갑니다');
-  }
-  function autoGrow(ta) {
-    if (!ta) return;
-    ta.style.height = 'auto';
-    ta.style.height = Math.max(236, ta.scrollHeight + 4) + 'px';
-  }
-  function count(t, note) {
-    var n = G.count(t);
-    $('#sosCnt').textContent = String(n);
-    $('#sosWrap').classList.toggle('over', n > LIMIT);
-    $('#sosNote').textContent = n > LIMIT ? '400자 초과 — 문구를 줄여 주세요' : (note || '');
-  }
-
-  $('#sosMsg').addEventListener('input', function () {
-    dirty = true;
-    autoGrow($('#sosMsg'));
-    count($('#sosMsg').value, '직접 고친 문구 그대로 복사됩니다');
-  });
-  ['guardian', 'pet'].forEach(function (id) {
-    $('#' + id).addEventListener('input', function () { paint(); });
-    $('#' + id).addEventListener('change', function () { paint(); });
-  });
-  $('#copySos').addEventListener('click', function () {
-    var v = $('#sosMsg').value;
-    if (!v) { G.toast('문구를 먼저 만들어 주세요'); return; }
-    G.copy(v).then(function (ok) {
-      G.toast(ok ? 'G-SOS 문진을 복사했습니다 — 카톡에 붙여넣으세요' : '복사가 막혔어요 — 문구를 길게 눌러 직접 복사해 주세요');
-    });
-  });
-  $('#resetSos').addEventListener('click', function () { dirty = false; paint(true); G.toast('G-SOS 문구를 다시 만들었습니다'); });
-  document.addEventListener('g-settings', function () { paint(); });
-
-  try {
-    var sp = new URLSearchParams(window.location.search);
-    if (sp.get('pet')) $('#pet').value = sp.get('pet');
-    if (sp.get('guardian')) $('#guardian').value = sp.get('guardian');
-  } catch (e) {}
-
-  paint(true);
+(function(){
+  var q = location.search || '';
+  var h = location.hash || '';
+  var target = 'gsosn.html' + q + (h && h !== '#gsos' ? h : '');
+  document.getElementById('go').setAttribute('href', target);
+  location.replace(target);
 })();
 </script>
-<script src="assets/pwa.js?v=20261128b"></script>
-<script src="assets/g-counter.js?v=20261208c" data-page="gtn"></script>
 </body>
 </html>

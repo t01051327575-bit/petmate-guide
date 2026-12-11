@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🆘 G-SOS-N · 아이가 안 좋을 때 바로 올리기 | 굿모닝펫동물병원</title>
+<meta name="description" content="아이가 안 좋을 때 보호자가 링크에서 바로 상태 사진·영상과 4가지 문진을 올리면 병원 드라이브·시트로 접수되는 화면입니다.">
+<meta name="theme-color" content="#fdeceb">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="굿모닝펫동물병원">
+<meta property="og:title" content="🆘 G-SOS-N · 아이가 안 좋을 때 바로 올려주세요">
+<meta property="og:description" content="상태 사진·영상 / 먹는 것 / 약·최근 변화 / 배변·증상 — 4가지를 화면에서 바로 올리면 병원에 접수됩니다.">
+<meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192">
+<style>
+:root{
+  --bg:#fdf3f2; --card:#fff; --ink:#2a1f22; --sub:#7a6469; --line:#f0dcd9;
+  --sos:#d9483b; --sos-d:#b8342a; --sos-soft:#fdeceb; --sos-line:#f3c8c2;
+  --blue:#2f7fb8; --blue-soft:#eaf4fb; --ok:#178a5b; --ok-soft:#e8f7ef;
+  --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:17px; line-height:1.55; -webkit-text-size-adjust:100%;
+  padding-bottom:calc(108px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px 26px}
+header.top{padding:18px 4px 6px}
+.clinic{font-size:13.5px;color:var(--sub);font-weight:700;letter-spacing:.2px}
+h1{font-size:26px;line-height:1.28;margin:8px 0 6px;letter-spacing:-.5px}
+h1 .big{color:var(--sos)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:900;color:#fff;
+  background:linear-gradient(135deg,#e0574a,#bf3a2f);border-radius:999px;padding:6px 13px;
+  box-shadow:0 8px 20px rgba(191,58,47,.22)}
+.intro{margin:12px 0 0;padding:14px 16px;background:var(--sos-soft);border:1px solid var(--sos-line);
+  border-radius:14px;font-size:15.5px;line-height:1.62;color:#5d2a26}
+.intro b{color:var(--sos-d)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:14px 0;
+  box-shadow:0 1px 2px rgba(60,20,15,.05)}
+.card h2{font-size:18px;margin:0 0 10px;display:flex;align-items:center;gap:9px;letter-spacing:-.2px}
+.card h2 .n{display:inline-flex;width:27px;height:27px;border-radius:9px;background:var(--sos-soft);color:var(--sos-d);
+  align-items:center;justify-content:center;font-size:15px;font-weight:900;flex:0 0 auto}
+.card h2 .must{font-size:12px;font-weight:800;color:#fff;background:var(--sos);border-radius:999px;padding:2px 8px}
+.field{margin:10px 0}
+.field label{display:block;font-size:14px;font-weight:800;color:var(--sub);margin-bottom:6px}
+.field input[type=text],.field input[type=tel],.field textarea{
+  width:100%;font-size:17px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;
+  background:#fffdfd;color:var(--ink);font-family:inherit;
+}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--sos);background:#fff}
+.field textarea{min-height:84px;resize:vertical;line-height:1.6}
+.hint{display:block;font-size:13px;color:var(--sub);font-weight:500;margin-top:5px;line-height:1.5}
+.grid2{display:grid;gap:10px}
+@media(min-width:520px){.grid2{grid-template-columns:1fr 1fr}}
+/* 사진·영상 */
+.mrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.mbtn{-webkit-appearance:none;appearance:none;font-family:inherit;font-size:15.5px;font-weight:800;
+  border:1.5px dashed #e5b9b2;background:#fffafa;color:var(--sos-d);border-radius:12px;padding:12px 14px;
+  min-height:50px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.mbtn:active{background:#fdeceb}
+.thumbs{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.thumb{position:relative;width:92px;height:92px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .x{position:absolute;top:3px;right:3px;width:25px;height:25px;border-radius:50%;border:0;
+  background:rgba(0,0,0,.66);color:#fff;font-size:15px;line-height:25px;padding:0;cursor:pointer}
+.thumb .k{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:11px;
+  text-align:center;padding:1px 0;font-weight:700}
+.empty{font-size:14px;color:var(--sub);margin-top:10px}
+/* 칩 */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 0}
+.chip{-webkit-appearance:none;appearance:none;font-family:inherit;font-size:15px;font-weight:700;
+  border:1.5px solid var(--line);background:#fffafa;color:var(--sub);border-radius:999px;padding:9px 14px;
+  min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--sos-soft);border-color:var(--sos);color:var(--sos-d);font-weight:900}
+.chips .lab{flex:0 0 100%;font-size:13.5px;font-weight:800;color:var(--sub);margin:6px 0 -2px}
+/* 제출 바 */
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+  box-shadow:0 -6px 20px rgba(60,20,15,.08);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:20}
+.bar .in{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .cnt{font-size:12.5px;color:var(--sub);line-height:1.35;flex:0 0 auto;max-width:38%;font-weight:700}
+.bar .cnt b{color:var(--sos-d);font-size:14px;display:block}
+.submit{-webkit-appearance:none;appearance:none;flex:1 1 auto;min-height:56px;border:0;border-radius:14px;
+  background:linear-gradient(135deg,#e0574a,#bf3a2f);color:#fff;font-family:inherit;font-size:18.5px;font-weight:900;
+  letter-spacing:-.2px;cursor:pointer;box-shadow:0 8px 18px rgba(191,58,47,.28)}
+.submit:disabled{opacity:.62;box-shadow:none}
+.spin{display:inline-block;width:15px;height:15px;border:2.5px solid rgba(255,255,255,.45);border-top-color:#fff;
+  border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:7px}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* 완료 화면 */
+.done{display:none;text-align:center;padding:26px 6px 10px}
+.done.on{display:block}
+.done .ok{font-size:52px;line-height:1}
+.done h2{font-size:23px;margin:10px 0 6px;justify-content:center;color:var(--ok)}
+.done p{margin:6px 0;font-size:15.5px;color:var(--sub)}
+.done .id{display:inline-block;margin-top:8px;font-size:13px;color:var(--sub);background:#f6f2f1;
+  border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:700}
+.done .btns{display:grid;gap:9px;margin-top:16px}
+.btn{-webkit-appearance:none;appearance:none;font-family:inherit;font-size:16.5px;font-weight:900;
+  border-radius:13px;min-height:54px;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.btn.solid{background:var(--sos);border-color:var(--sos);color:#fff}
+.btn.kakao{background:#fee500;border-color:#f6dc00;color:#3b1e1e}
+.btn.ghost{background:#fff}
+/* 직원용 */
+details.staff{margin:20px 0 6px;border:1px solid var(--line);border-radius:14px;background:#fffaf9;padding:2px 14px 12px}
+details.staff summary{cursor:pointer;font-size:14.5px;font-weight:900;color:var(--sub);padding:12px 0;list-style:none}
+details.staff summary::-webkit-details-marker{display:none}
+details.staff summary .ar{float:right;color:var(--sos);font-weight:900}
+details.staff .body{padding-top:4px}
+details.staff .lnk{display:block;width:100%;word-break:break-all;font-size:12.5px;color:var(--blue);
+  background:#fff;border:1px dashed #cfe0ee;border-radius:10px;padding:9px 11px;margin:6px 0 8px;line-height:1.5}
+details.staff textarea{width:100%;min-height:150px;font-family:inherit;font-size:13px;line-height:1.65;
+  border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;color:var(--ink);resize:vertical}
+details.staff .row2{display:grid;gap:8px;margin-top:8px}
+@media(min-width:520px){details.staff .row2{grid-template-columns:1fr 1fr}}
+details.staff .btn{min-height:50px;font-size:15px}
+details.staff .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:7px;
+  font-size:12px;color:var(--sub);font-weight:700}
+details.staff .foot.over{color:var(--sos-d)}
+footer{margin:20px 0 6px;text-align:center;font-size:12px;color:#a08d90;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:calc(94px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(14px);
+  background:rgba(38,22,22,.94);color:#fff;font-size:14.5px;font-weight:700;padding:11px 16px;border-radius:12px;
+  max-width:86vw;text-align:center;opacity:0;pointer-events:none;transition:.22s;z-index:40;line-height:1.45}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.err{margin:10px 0 0;padding:11px 13px;border-radius:12px;background:#fdeaee;border:1px solid #f3c8c2;
+  color:#a0261f;font-size:14.5px;font-weight:700;line-height:1.5;display:none}
+.err.on{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="clinic" id="clinicName">굿모닝펫동물병원</div>
+    <div><span class="badge">🆘 G-SOS-N</span></div>
+    <h1>아이가 안 좋을 때<br><span class="big">바로 올려주세요</span></h1>
+    <div class="intro">
+      사진·영상과 <b>4가지를 이 화면에서 바로</b> 올리시면 병원에 접수됩니다.<br>
+      진료 기록을 열기 전에 <b>이 4가지를 먼저</b> 봅니다.
+    </div>
+  </header>
+
+  <!-- 완료 화면 -->
+  <section class="card done" id="done">
+    <div class="ok">✅</div>
+    <h2>병원에 자료가 올라갔습니다!</h2>
+    <p id="doneLine">확인 후 검사·진료 기록과 대조해 안내드리겠습니다.</p>
+    <div class="id" id="doneId">접수번호 -</div>
+    <div class="btns">
+      <button class="btn kakao" type="button" id="copySummary">💬 카톡으로도 요약 복사</button>
+      <button class="btn ghost" type="button" id="again">＋ 하나 더 올리기</button>
+    </div>
+  </section>
+
+  <form id="sosForm" novalidate>
+    <!-- 0. 누구 -->
+    <section class="card">
+      <h2><span class="n">0</span>누구 아이인가요?</h2>
+      <div class="grid2">
+        <div class="field">
+          <label for="pet">아이 이름 <span style="color:var(--sos)">*</span></label>
+          <input id="pet" type="text" placeholder="예: 까미" autocomplete="off" enterkeyhint="next">
+        </div>
+        <div class="field">
+          <label for="guardian">보호자 성함</label>
+          <input id="guardian" type="text" placeholder="예: 전희자" autocomplete="off" enterkeyhint="next">
+        </div>
+      </div>
+      <div class="field">
+        <label for="phone">연락처(뒷자리만 적으셔도 됩니다)</label>
+        <input id="phone" type="tel" inputmode="tel" placeholder="예: 010-1234-5678 또는 5678" autocomplete="off">
+      </div>
+    </section>
+
+    <!-- 1. 사진·영상 -->
+    <section class="card">
+      <h2><span class="n">1</span>상태 사진이나 짧은 영상</h2>
+      <div class="mrow">
+        <button class="mbtn" type="button" id="btnPhotoCam">📷 사진 찍기</button>
+        <button class="mbtn" type="button" id="btnPhotoPick">🖼️ 사진 선택</button>
+        <button class="mbtn" type="button" id="btnVideoCam">🎥 영상 찍기</button>
+        <button class="mbtn" type="button" id="btnVideoPick">🎬 영상 선택</button>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="empty" id="mediaEmpty">아직 올린 사진·영상이 없습니다. (사진은 여러 장, 영상은 15초·8MB까지)</div>
+      <span class="hint">구토·설사·절뚝임처럼 <b>지금 모습</b>이 담기게 찍어 주세요. 사진은 올릴 때 자동으로 용량을 줄입니다.</span>
+    </section>
+
+    <!-- 2. 먹는 것 -->
+    <section class="card">
+      <h2><span class="n">2</span>지금 먹는 사료·간식·보조제</h2>
+      <div class="field">
+        <textarea id="food" placeholder="예: 로얄캐닌 미니 어덜트 하루 2번 / 간식은 닭가슴살 수제 / 유산균 보조제 먹는 중"></textarea>
+        <span class="hint">제품 이름을 모르시면 봉투에 적힌 이름 그대로 적어 주세요. 사진에 봉투가 같이 찍혀도 좋습니다.</span>
+      </div>
+    </section>
+
+    <!-- 3. 약·최근 변화 -->
+    <section class="card">
+      <h2><span class="n">3</span>복용 중인 약과 최근 변화</h2>
+      <div class="chips" id="chips3">
+        <span class="lab">요즘 이런 게 있었나요? (여러 개 눌러도 됩니다)</span>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <textarea id="meds" placeholder="예: 심장약 하루 2번 먹는 중 / 3일 전에 사료를 바꿨어요 / 이사한 뒤부터 그래요"></textarea>
+        <span class="hint">처방약 이름을 모르시면 약 봉투를 사진으로 찍어 주셔도 됩니다.</span>
+      </div>
+    </section>
+
+    <!-- 4. 배변·증상 시작 -->
+    <section class="card">
+      <h2><span class="n">4</span>배변 주기와 증상 시작 시점</h2>
+      <div class="chips" id="chipsStart">
+        <span class="lab">언제부터 그랬나요?</span>
+      </div>
+      <div class="chips" id="chipsPoop">
+        <span class="lab">배변은 어땠나요?</span>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <textarea id="toilet" placeholder="예: 어제 저녁부터 설사 3번, 오늘 아침은 물처럼 / 구토는 새벽 5시에 한 번"></textarea>
+      </div>
+      <div class="field">
+        <label for="memo">병원에 꼭 전하고 싶은 말 (선택)</label>
+        <textarea id="memo" placeholder="예: 어제부터 물을 잘 안 마셔요. 지금은 힘이 없어 보여요." style="min-height:70px"></textarea>
+      </div>
+      <div class="err" id="err"></div>
+    </section>
+  </form>
+
+  <!-- 직원용 -->
+  <details class="staff" id="staff">
+    <summary>🏥 직원용 — 보호자에게 보낼 링크·카톡 문구 <span class="ar">▾</span></summary>
+    <div class="body">
+      <div class="grid2">
+        <div class="field">
+          <label for="sPet">아이 이름</label>
+          <input id="sPet" type="text" placeholder="예: 까미" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="sGuardian">보호자 성함</label>
+          <input id="sGuardian" type="text" placeholder="예: 전희자" autocomplete="off">
+        </div>
+      </div>
+      <a class="lnk" id="sLink" href="#" target="_blank" rel="noopener noreferrer">https://t01051327575-bit.github.io/petmate-guide/gsosn.html</a>
+      <div class="row2">
+        <button class="btn solid" type="button" id="copyLink">🔗 보호자용 G-SOS-N 링크 복사</button>
+        <button class="btn kakao" type="button" id="copyMsg">📋 400자 카톡 안내 문구 복사</button>
+      </div>
+      <textarea id="sMsg" spellcheck="false" aria-label="보호자 전달용 카톡 문구" style="margin-top:10px"></textarea>
+      <div class="foot" id="sFoot"><span>400자 이내 · 앞뒤 따옴표 없이 · 문단마다 빈 줄</span><span><b id="sCnt">0</b> / 400자</span></div>
+      <span class="hint">링크를 그대로 보내면 보호자가 <b>이름을 다시 적지 않아도</b> 되고, 올린 자료가 그 아이로 접수됩니다.</span>
+    </div>
+  </details>
+
+  <footer>사진·영상은 병원에서만 확인합니다 · 굿모닝펫동물병원 유희진 진심경영멘토</footer>
+</div>
+
+<div class="bar" id="bar">
+  <div class="in">
+    <div class="cnt" id="cntBox"><b id="cntMedia">사진 0 · 영상 0</b><span id="cntNote">4가지 중 적은 것만 올리셔도 됩니다</span></div>
+    <button class="submit" type="button" id="submitBtn">📤 병원으로 바로 올리기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<input type="file" id="fPhotoCam" accept="image/*" capture="environment" hidden>
+<input type="file" id="fPhotoPick" accept="image/*" multiple hidden>
+<input type="file" id="fVideoCam" accept="video/*" capture="environment" hidden>
+<input type="file" id="fVideoPick" accept="video/*" hidden>
+
+<script>
+(function(){
+  'use strict';
+  var API = 'https://script.google.com/macros/s/AKfycbxCB-OTQ1qL0C3q7H2Acj6LYdbXKM6R1dhcPYMBLmyBEpNcdsrQdmbt2mX3bsMfMNYn/exec';
+  var PHOTO_MAX = 1600, PHOTO_Q = 0.82, VIDEO_SEC = 15, VIDEO_MAX = 8 * 1024 * 1024;
+  var BASE = location.origin + location.pathname;
+
+  var $ = function(s){ return document.querySelector(s); };
+  var params = new URLSearchParams(location.search);
+  var qPet = (params.get('pet') || '').trim();
+  var qGuardian = (params.get('guardian') || '').trim();
+  var clinic = (params.get('clinic') || '').trim();
+
+  var PHOTO_MAX_COUNT = 6;
+  var media = [];        /* {kind:'photo'|'video', blob, name, url, dur} */
+  var picked = {};       /* chip 그룹별 선택값 */
+  var submitting = false;
+
+  /* ---------- 초기 ---------- */
+  if (clinic) $('#clinicName').textContent = clinic;
+  if (qPet) $('#pet').value = qPet;
+  if (qGuardian) $('#guardian').value = qGuardian;
+  $('#sPet').value = qPet;
+  $('#sGuardian').value = qGuardian;
+
+  /* 아이 이름은 보호자 화면과 직원용 칸이 같이 움직입니다 */
+  $('#pet').addEventListener('input', function(){ $('#sPet').value = this.value; paintLink(); saveDraft(); countMedia(); });
+  $('#guardian').addEventListener('input', function(){ $('#sGuardian').value = this.value; paintLink(); saveDraft(); });
+  $('#sPet').addEventListener('input', function(){ if(!qPet) $('#pet').value = this.value; paintLink(); });
+  $('#sGuardian').addEventListener('input', function(){ if(!qGuardian) $('#guardian').value = this.value; paintLink(); });
+
+  /* ---------- 칩 ---------- */
+  var CHIPS3 = ['새 사료로 바꿈','새 간식·수제식','환경 변화(이사·여행)','새 가족·새 동물','구토','설사','식욕 저하','물 안 마심','기침·재채기','절뚝임','피부·귀 긁음','약 복용 중'];
+  var CHIPS_START = ['오늘','어제','2~3일 전','일주일 이상'];
+  var CHIPS_POOP = ['정상','무름','설사','혈변','변비','구토'];
+  function buildChips(box, list, group){
+    list.forEach(function(t){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = t;
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function(){
+        var on = b.getAttribute('aria-pressed') !== 'true';
+        if (group === 'start' || group === 'poop') {
+          /* 시작 시점·배변 상태는 한 줄에서 하나씩 */
+          Array.prototype.forEach.call(box.querySelectorAll('.chip'), function(o){ o.setAttribute('aria-pressed','false'); });
+        }
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        readChips(); saveDraft();
+      });
+      box.appendChild(b);
+    });
+  }
+  buildChips($('#chips3'), CHIPS3, 'meds');
+  buildChips($('#chipsStart'), CHIPS_START, 'start');
+  buildChips($('#chipsPoop'), CHIPS_POOP, 'poop');
+  function readChips(){
+    picked = {};
+    ['chips3','chipsStart','chipsPoop'].forEach(function(id){
+      picked[id] = Array.prototype.filter.call(document.querySelectorAll('#'+id+' .chip'), function(b){
+        return b.getAttribute('aria-pressed') === 'true';
+      }).map(function(b){ return b.textContent; });
+    });
+    return picked;
+  }
+
+  /* ---------- 사진·영상 ---------- */
+  $('#btnPhotoCam').addEventListener('click', function(){ $('#fPhotoCam').click(); });
+  $('#btnPhotoPick').addEventListener('click', function(){ $('#fPhotoPick').click(); });
+  $('#btnVideoCam').addEventListener('click', function(){ $('#fVideoCam').click(); });
+  $('#btnVideoPick').addEventListener('click', function(){ $('#fVideoPick').click(); });
+
+  $('#fPhotoCam').addEventListener('change', function(){ addFiles(this.files, 'photo'); this.value=''; });
+  $('#fPhotoPick').addEventListener('change', function(){ addFiles(this.files, 'photo'); this.value=''; });
+  $('#fVideoCam').addEventListener('change', function(){ addFiles(this.files, 'video'); this.value=''; });
+  $('#fVideoPick').addEventListener('change', function(){ addFiles(this.files, 'video'); this.value=''; });
+
+  function addFiles(files, kind){
+    files = Array.prototype.slice.call(files || []);
+    if (!files.length) return;
+    if (kind === 'video' && media.some(function(m){ return m.kind === 'video'; })) {
+      toast('영상은 1개만 올릴 수 있습니다. 다른 영상은 사진으로 올려 주세요');
+      return;
+    }
+    files.forEach(function(f){
+      var isVideo = /^video\//.test(f.type) || kind === 'video';
+      if (!isVideo) {
+        if (media.filter(function(m){ return m.kind === 'photo'; }).length >= PHOTO_MAX_COUNT) {
+          toast('사진은 ' + PHOTO_MAX_COUNT + '장까지 올릴 수 있습니다'); return;
+        }
+        compressPhoto(f).then(function(out){ pushMedia('photo', out, f.name); }).catch(function(){
+          pushMedia('photo', f, f.name);   /* 압축 실패 시 원본 그대로 */
+        });
+      } else {
+        var v = document.createElement('video');
+        v.preload = 'metadata';
+        var url = URL.createObjectURL(f);
+        v.onloadedmetadata = function(){
+          var dur = v.duration || 0;
+          URL.revokeObjectURL(url);
+          if (dur > VIDEO_SEC + 0.6) {
+            toast('영상은 ' + VIDEO_SEC + '초까지입니다. 짧게 다시 찍어 주세요 (' + Math.round(dur) + '초)');
+            return;
+          }
+          if (f.size > VIDEO_MAX) {
+            toast('영상은 8MB까지입니다. 짧게 찍거나 사진으로 올려 주세요');
+            return;
+          }
+          pushMedia('video', f, f.name || 'video.mp4', dur);
+        };
+        v.onerror = function(){ URL.revokeObjectURL(url); pushMedia('video', f, f.name || 'video.mp4'); };
+        v.src = url;
+      }
+    });
+  }
+  function pushMedia(kind, blob, name, dur){
+    var m = { kind: kind, blob: blob, name: name || (kind === 'video' ? 'video.mp4' : 'photo.jpg'), dur: dur || 0 };
+    m.url = URL.createObjectURL(blob);
+    media.push(m);
+    paintMedia();
+  }
+  function paintMedia(){
+    var box = $('#thumbs');
+    box.innerHTML = '';
+    media.forEach(function(m, i){
+      var d = document.createElement('div');
+      d.className = 'thumb';
+      if (m.kind === 'video') {
+        var v = document.createElement('video');
+        v.src = m.url; v.muted = true; v.playsInline = true;
+        d.appendChild(v);
+      } else {
+        var img = document.createElement('img');
+        img.src = m.url; img.alt = '올린 사진';
+        d.appendChild(img);
+      }
+      var k = document.createElement('span');
+      k.className = 'k'; k.textContent = m.kind === 'video' ? ('영상' + (m.dur ? ' ' + Math.round(m.dur) + '초' : '')) : '사진';
+      d.appendChild(k);
+      var x = document.createElement('button');
+      x.type = 'button'; x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label','삭제');
+      x.addEventListener('click', function(){ media.splice(i,1); paintMedia(); saveDraft(); });
+      d.appendChild(x);
+      box.appendChild(d);
+    });
+    $('#mediaEmpty').style.display = media.length ? 'none' : 'block';
+    countMedia();
+  }
+  function countMedia(){
+    var p = media.filter(function(m){ return m.kind === 'photo'; }).length;
+    var v = media.filter(function(m){ return m.kind === 'video'; }).length;
+    $('#cntMedia').textContent = '사진 ' + p + ' · 영상 ' + v;
+    var filled = [val('food'), val('meds'), val('toilet')].filter(Boolean).length;
+    var on = Object.keys(picked).reduce(function(n,k){ return n + (picked[k] ? picked[k].length : 0); }, 0);
+    $('#cntNote').textContent = (p + v) ? '올릴 준비가 됐습니다' : (filled || on ? '글로 적은 내용으로도 접수됩니다' : '4가지 중 적은 것만 올리셔도 됩니다');
+  }
+  function compressPhoto(file){
+    return new Promise(function(resolve, reject){
+      if (!/^image\//.test(file.type)) { reject(new Error('not image')); return; }
+      var img = new Image();
+      var url = URL.createObjectURL(file);
+      img.onload = function(){
+        try {
+          var w = img.naturalWidth, h = img.naturalHeight;
+          var scale = Math.min(1, PHOTO_MAX / Math.max(w, h));
+          var cw = Math.round(w * scale), ch = Math.round(h * scale);
+          var cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          cv.getContext('2d').drawImage(img, 0, 0, cw, ch);
+          cv.toBlob(function(b){
+            URL.revokeObjectURL(url);
+            if (b && b.size > 0) resolve(b); else reject(new Error('empty'));
+          }, 'image/jpeg', PHOTO_Q);
+        } catch(e){ URL.revokeObjectURL(url); reject(e); }
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('load')); };
+      img.src = url;
+    });
+  }
+
+  /* ---------- 입력값 ---------- */
+  function val(id){ var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
+  ['food','meds','toilet','memo','phone'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', function(){ countMedia(); saveDraft(); });
+  });
+
+  /* ---------- 임시 저장(새로고침 대비) ---------- */
+  var DRAFT = 'gsosn_draft_v1';
+  function saveDraft(){
+    try {
+      localStorage.setItem(DRAFT, JSON.stringify({
+        pet: val('pet'), guardian: val('guardian'), phone: val('phone'),
+        food: val('food'), meds: val('meds'), toilet: val('toilet'), memo: val('memo'), chips: picked, at: Date.now()
+      }));
+    } catch(e){}
+  }
+  (function loadDraft(){
+    try {
+      var d = JSON.parse(localStorage.getItem(DRAFT) || 'null');
+      if (!d || !d.at || Date.now() - d.at > 12*3600*1000) return;
+      [['pet','pet'],['guardian','guardian'],['phone','phone'],['food','food'],['meds','meds'],['toilet','toilet'],['memo','memo']].forEach(function(p){
+        if (d[p[0]] && !val(p[1])) document.getElementById(p[1]).value = d[p[0]];
+      });
+      if (d.chips) {
+        ['chips3','chipsStart','chipsPoop'].forEach(function(id){
+          var list = d.chips[id] || [];
+          Array.prototype.forEach.call(document.querySelectorAll('#'+id+' .chip'), function(b){
+            b.setAttribute('aria-pressed', list.indexOf(b.textContent) >= 0 ? 'true' : 'false');
+          });
+        });
+        readChips();
+      }
+      if (val('pet') || val('food') || val('meds') || val('toilet')) toast('적던 내용을 그대로 불러왔습니다');
+    } catch(e){}
+  })();
+
+  /* ---------- 토스트 ---------- */
+  var tT = null;
+  function toast(msg){
+    var t = $('#toast');
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(tT); tT = setTimeout(function(){ t.classList.remove('on'); }, 3000);
+  }
+  function err(msg){
+    var e = $('#err');
+    if (!msg) { e.classList.remove('on'); e.textContent=''; return; }
+    e.textContent = msg; e.classList.add('on');
+  }
+
+  /* ---------- 서버 ---------- */
+  function post(obj){
+    return fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(obj)
+    }).then(function(r){ return r.text(); }).then(function(t){
+      var j = null;
+      try { j = JSON.parse(t); } catch(e){ throw new Error('병원 서버 응답을 읽지 못했습니다'); }
+      if (!j || j.ok === false) throw new Error((j && j.error) || '전송하지 못했습니다');
+      return j;
+    });
+  }
+  function blobToB64(blob){
+    return new Promise(function(res, rej){
+      var fr = new FileReader();
+      fr.onload = function(){
+        var s = String(fr.result || '');
+        var i = s.indexOf(',');
+        res(i >= 0 ? s.slice(i+1) : s);
+      };
+      fr.onerror = function(){ rej(new Error('파일을 읽지 못했습니다')); };
+      fr.readAsDataURL(blob);
+    });
+  }
+
+  /* ---------- 제출 ---------- */
+  $('#submitBtn').addEventListener('click', function(){ submit(); });
+  function submit(){
+    if (submitting) return;
+    err('');
+    readChips();
+    var pet = val('pet');
+    if (!pet) { toast('아이 이름을 먼저 적어 주세요'); $('#pet').focus(); return; }
+    var hasMedia = media.length > 0;
+    var hasText = !!(val('food') || val('meds') || val('toilet') || val('memo'));
+    var hasChip = ['chips3','chipsStart','chipsPoop'].some(function(k){ return (picked[k]||[]).length; });
+    if (!hasMedia && !hasText && !hasChip) {
+      err('사진·영상이나 4가지 중 하나는 적어 주세요. 그래야 병원에서 확인할 수 있습니다.');
+      toast('올릴 내용이 아직 없습니다');
+      return;
+    }
+
+    submitting = true;
+    var btn = $('#submitBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin"></span>병원으로 올리는 중…';
+
+    var chips = []
+      .concat(picked.chips3 || [])
+      .concat((picked.chipsStart || []).map(function(x){ return '시작: ' + x; }))
+      .concat((picked.chipsPoop || []).map(function(x){ return '배변: ' + x; }));
+    var photos = media.filter(function(m){ return m.kind === 'photo'; });
+    var videos = media.filter(function(m){ return m.kind === 'video'; });
+
+    var payload = {
+      action: 'submit',
+      pet: pet,
+      guardian: val('guardian'),
+      phone: val('phone'),
+      food: val('food'),
+      meds: val('meds'),
+      toilet: val('toilet'),
+      memo: val('memo'),
+      chips: chips,
+      photoN: photos.length,
+      videoN: videos.length,
+      via: qPet ? 'link' : 'direct',
+      ua: (navigator.userAgent || '').slice(0, 170)
+    };
+
+    var submitId = null;
+    post(payload).then(function(res){
+      submitId = res.id;
+      var queue = media.slice();
+      var idx = 0, failed = 0;
+      function next(){
+        if (idx >= queue.length) return { ok: true, failed: failed };
+        var m = queue[idx++];
+        btn.innerHTML = '<span class="spin"></span>사진·영상 ' + idx + '/' + queue.length + ' 올리는 중…';
+        return blobToB64(m.blob).then(function(b64){
+          return post({
+            action: 'media', id: submitId, kind: m.kind, seq: idx,
+            label: m.kind === 'video' ? '상태영상' : '상태사진',
+            name: m.name || (m.kind === 'video' ? 'video.mp4' : 'photo.jpg'),
+            mime: m.blob.type || (m.kind === 'video' ? 'video/mp4' : 'image/jpeg'),
+            data: b64
+          });
+        }).catch(function(){ failed++; }).then(next);
+      }
+      return next().then(function(r){
+        return post({ action: 'finalize', id: submitId }).catch(function(){ return {}; }).then(function(f){
+          return { res: res, fin: f, failed: failed };
+        });
+      });
+    }).then(function(out){
+      submitting = false;
+      btn.disabled = false;
+      btn.innerHTML = '📤 병원으로 바로 올리기';
+      showDone(out.res, out.fin, out.failed, chips);
+    }).catch(function(e){
+      submitting = false;
+      btn.disabled = false;
+      btn.innerHTML = '📤 병원으로 바로 올리기';
+      var msg = (e && e.message) || '전송하지 못했습니다';
+      err('올리지 못했습니다: ' + msg + ' — 적은 내용은 그대로 있으니 잠시 후 다시 눌러 주세요.');
+      toast('올리지 못했습니다. 다시 시도해 주세요');
+    });
+  }
+
+  /* ---------- 완료 ---------- */
+  var summaryText = '';
+  function showDone(res, fin, failed, chips){
+    var p = Number((fin && fin.photos) || 0), v = Number((fin && fin.videos) || 0);
+    var line = [];
+    if (p || v) line.push('사진 ' + p + '장' + (v ? ' · 영상 ' + v + '개' : ''));
+    if (chips.length) line.push(chips.slice(0,3).join(' · '));
+    $('#doneLine').textContent = '확인 후 검사·진료 기록과 대조해 안내드리겠습니다.' +
+      (line.length ? ' (' + line.join(' · ') + ')' : '');
+    $('#doneId').textContent = '접수번호 ' + String(res.id || '').slice(0,6).toUpperCase() + ' · ' + (res.at || '');
+    if (failed) $('#doneLine').textContent += ' 사진·영상 ' + failed + '개는 올라가지 않았습니다. 필요하시면 카톡으로 보내 주세요.';
+
+    summaryText = [
+      '🆘 ' + val('pet') + (val('guardian') ? ' (' + val('guardian') + ' 님)' : '') + ' — 상태 올렸습니다',
+      '',
+      '접수번호 ' + String(res.id || '').slice(0,6).toUpperCase() + ' · ' + (res.at || ''),
+      '① 사진·영상: ' + (p || v ? '사진 ' + p + '장' + (v ? ' · 영상 ' + v + '개' : '') : '없음'),
+      '② 먹는 것: ' + (val('food') || '-'),
+      '③ 약·최근 변화: ' + (val('meds') || '-') + (chips.length ? ' (' + chips.join(', ') + ')' : ''),
+      '④ 배변·증상: ' + (val('toilet') || '-'),
+      val('memo') ? '메모: ' + val('memo') : '',
+      '',
+      '확인 부탁드립니다 :)'
+    ].filter(function(x, i){ return !(x === '' && i === 8 && !val('memo')); }).join('\n').replace(/\n{3,}/g, '\n\n');
+
+    $('#sosForm').style.display = 'none';
+    $('#done').classList.add('on');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    try { localStorage.removeItem(DRAFT); } catch(e){}
+  }
+  $('#copySummary').addEventListener('click', function(){
+    copyText(summaryText).then(function(ok){
+      toast(ok ? '카톡에 붙여넣으세요' : '복사가 막혔어요 — 길게 눌러 직접 복사해 주세요');
+    });
+  });
+  $('#again').addEventListener('click', function(){
+    media = []; paintMedia();
+    ['food','meds','toilet','memo'].forEach(function(id){ document.getElementById(id).value = ''; });
+    Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(b){ b.setAttribute('aria-pressed','false'); });
+    readChips(); countMedia();
+    summaryText = '';
+    $('#done').classList.remove('on');
+    $('#sosForm').style.display = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---------- 복사 ---------- */
+  function copyText(t){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(t).then(function(){ return true; }).catch(function(){ return legacy(); });
+    }
+    return Promise.resolve(legacy());
+    function legacy(){
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = t; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch(e){ return false; }
+    }
+  }
+
+  /* ---------- 직원용 링크·문구 ---------- */
+  function gsosnLink(pet, guardian){
+    var q = [];
+    if (pet) q.push('pet=' + encodeURIComponent(pet));
+    if (guardian) q.push('guardian=' + encodeURIComponent(guardian));
+    if (clinic) q.push('clinic=' + encodeURIComponent(clinic));
+    return BASE + (q.length ? '?' + q.join('&') : '');
+  }
+  function paintLink(){
+    var pet = val('sPet'), guardian = val('sGuardian');
+    var url = gsosnLink(pet, guardian);
+    $('#sLink').textContent = url;
+    $('#sLink').href = url;
+    $('#sMsg').value = buildMsg(pet, guardian, url);
+    var n = count($('#sMsg').value);
+    $('#sCnt').textContent = n;
+    $('#sFoot').classList.toggle('over', n > 400);
+  }
+  function count(s){
+    /* 한글·이모지는 1자로 센다(카톡 글자수와 같게) */
+    return Array.from(String(s || '')).length;
+  }
+  function buildMsg(pet, guardian, url){
+    var head;
+    if (pet && guardian) head = '🆘 ' + pet + ' (' + guardian + ' 님) — 아이가 안 좋을 때';
+    else if (pet) head = '🆘 ' + pet + ' — 아이가 안 좋을 때';
+    else if (guardian) head = '🆘 ' + guardian + ' 님 — 아이가 안 좋을 때';
+    else head = '🆘 아이가 안 좋을 때 — 상태 확인 4가지';
+
+    var full = [
+      head, '',
+      '아래 4가지를 링크에서 바로 올려주세요.',
+      '1. 상태 사진이나 짧은 영상',
+      '2. 먹는 사료·간식·보조제',
+      '3. 복용 중인 약과 최근 변화',
+      '4. 배변 주기와 증상 시작 시점', '',
+      url, '',
+      '확인 후 검사·진료 기록과 대조해 안내드리겠습니다.',
+      '- 굿모닝펫동물병원'
+    ].join('\n');
+    if (count(full) <= 400) return full;
+
+    var short = [
+      head, '',
+      '사진·영상 / 먹는 것 / 약·최근 변화 / 배변·증상 — 4가지를 링크에서 바로 올려주세요.', '',
+      url, '',
+      '확인 후 바로 안내드리겠습니다.',
+      '- 굿모닝펫동물병원'
+    ].join('\n');
+    if (count(short) <= 400) return short;
+
+    return [head, '', url].join('\n');
+  }
+  $('#copyLink').addEventListener('click', function(){
+    copyText($('#sLink').href).then(function(ok){
+      toast(ok ? '보호자용 링크를 복사했습니다 — 카톡에 붙여넣으세요' : '복사가 막혔어요 — 주소를 길게 눌러 복사해 주세요');
+    });
+  });
+  $('#copyMsg').addEventListener('click', function(){
+    var v = $('#sMsg').value;
+    if (!v) { toast('문구를 먼저 만들어 주세요'); return; }
+    copyText(v).then(function(ok){
+      toast(ok ? '400자 안내 문구를 복사했습니다' : '복사가 막혔어요 — 문구를 길게 눌러 복사해 주세요');
+    });
+  });
+  $('#sMsg').addEventListener('input', function(){
+    var n = count(this.value);
+    $('#sCnt').textContent = n;
+    $('#sFoot').classList.toggle('over', n > 400);
+  });
+  if (clinic) $('#clinicName').textContent = clinic;
+
+  paintLink();
+  paintMedia();
+  readChips();
+  countMedia();
+})();
+</script>
+</body>
+</html>
