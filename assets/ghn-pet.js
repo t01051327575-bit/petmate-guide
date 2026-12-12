@@ -791,7 +791,7 @@
     btn.disabled = true;
     stat.hidden = false;
     stat.className = 'ghstat';
-    stat.textContent = '병원으로 보내는 중이에요…';
+    stat.textContent = '병원으로 보내는 중이에요… 20초쯤 걸릴 수 있어요.';
     fetch(WEBHOOK, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
