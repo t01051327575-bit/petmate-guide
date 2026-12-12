@@ -61,6 +61,23 @@
   .tin { width: 100%; border: 1px solid var(--line); border-radius: 13px; padding: 11px 12px; font-size: 14.5px;
     font-family: inherit; background: #fff; color: var(--ink); min-height: 62px; resize: vertical; }
   .tin:focus { outline: 2px solid var(--soft2); border-color: var(--brand); }
+  /* 1번 '있어요' 안 혹·피부 사진 */
+  .phup { margin-top: 2px; }
+  .phhint { font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.5; margin: -2px 0 8px; }
+  .phbtns { display: flex; gap: 8px; }
+  .phbtns .phbtn { flex: 1 1 0; min-height: 46px; font-size: 13.8px; font-weight: 900; border-radius: 13px;
+    border: 1px dashed var(--badge-line); background: #f6fbfd; color: var(--brand-d); }
+  .phbtns .phbtn:active { background: var(--soft); border-color: var(--brand); }
+  .phgrid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+  .phgrid:empty { display: none; }
+  .phcell { position: relative; width: 84px; height: 84px; border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--line); background: var(--bg); }
+  .phcell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .phcell .phdel { position: absolute; top: 3px; right: 3px; width: 24px; height: 24px; border-radius: 50%;
+    border: 0; background: rgba(20,30,40,.72); color: #fff; font-size: 12px; font-weight: 900; line-height: 1;
+    display: flex; align-items: center; justify-content: center; padding: 0; }
+  .phnote { font-size: 12px; font-weight: 800; color: var(--brand-d); line-height: 1.5; margin-top: 7px; }
+  .phnote:empty { display: none; }
 
   /* 추천 제품 카드 */
   .nowfood { border-radius: 14px; background: #fffaf0; border: 1px solid #f0e0bd; padding: 11px 12px;
@@ -408,7 +425,7 @@
   try { G.prefill(); } catch (e) {}
 })();
 </script>
-<script src="assets/ghn-pet.js?v=20261213g"></script>
+<script src="assets/ghn-pet.js?v=20261213h"></script>
 <script src="assets/g-practice.js?v=20261128c"></script>
 <script src="assets/pwa.js?v=20261128a"></script>
 <script src="assets/g-counter.js?v=20261208c" data-page="ghn"></script>

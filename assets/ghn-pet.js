@@ -81,6 +81,9 @@
   host.hidden = false;
 
   var REC = null, SLUG = '', ANS = { q1: '', q1c: [], q1t: '', q2: '', q2sel: [], q3: '', q3t: '', lump: '', memo: '' };
+  var PHOTOS = [];            /* 1번 '있어요' 안에서 고른 혹·피부 사진 (최대 4장) */
+  var PHOTO_MAX = 4;
+  var PHOTOK = 'ghn_ph_v1::';
   var K = 'ghn_ans_v1::';
   var SENTK = 'ghn_sent_v1::';
   /* 병원 접수 — GHN_실시간_수신_웹훅(GCN_실시간_데이터 시트 '예약' 탭 + 접수 메일).
@@ -270,6 +273,23 @@
   function save() {
     try { localStorage.setItem(K + SLUG, JSON.stringify(ANS)); } catch (e) {}
   }
+  function savePhotos() {
+    try {
+      sessionStorage.setItem(PHOTOK + SLUG, JSON.stringify(PHOTOS.map(function (p) {
+        return { name: p.name, b64: p.b64 };
+      })));
+    } catch (e) {}
+  }
+  function restorePhotos() {
+    try {
+      var v = JSON.parse(sessionStorage.getItem(PHOTOK + SLUG) || '[]');
+      if (Array.isArray(v)) {
+        PHOTOS = v.filter(function (p) { return p && p.b64; }).slice(0, PHOTO_MAX).map(function (p) {
+          return { name: p.name || '혹사진.jpg', b64: p.b64, url: 'data:image/jpeg;base64,' + p.b64 };
+        });
+      }
+    } catch (e) { PHOTOS = []; }
+  }
   function restore() {
     try {
       var v = JSON.parse(localStorage.getItem(K + SLUG) || 'null');
@@ -326,6 +346,7 @@
     g1.innerHTML = '<button type="button" data-v="no">없어요</button><button type="button" data-v="yes">있어요</button>';
     b1.appendChild(g1);
     var o1 = el('div', 'open'); o1.hidden = true;
+    var ph = photoBlock(g1, o1);
     var chips = ['피부·털', '귀', '눈', '치아·입', '관절·다리', '배변·소변', '기침·호흡', '기타'];
     var ch = el('div', 'chips');
     chips.forEach(function (c) {
@@ -353,6 +374,7 @@
       lb.innerHTML = '<b>🩺 지난번에 기록된 곳</b>' + parts.join('<br>');
       o1.appendChild(lb);
     }
+    if (ph) o1.appendChild(ph);
     b1.appendChild(o1);
     [].forEach.call(g1.querySelectorAll('button'), function (b) {      b.addEventListener('click', function () {
         ANS.q1 = b.dataset.v;
@@ -650,7 +672,7 @@
     var sb = el('button', 'btn solid wide', '🏥 병원에 제출하기');
     sb.type = 'button';
     sb.addEventListener('click', function () { submitAll(rec, sb, stat); });
-    var hint = el('div', 'sendhint', '1·2·3번과 추가 메모가 그대로 병원으로 갑니다');
+    var hint = el('div', 'sendhint', '1·2·3번·사진·추가 메모가 그대로 병원으로 갑니다');
     var cb = el('button', 'btn ghost wide small', '📋 이 내용 그대로 복사하기');
     cb.type = 'button';
     cb.addEventListener('click', function () { copyText(rec, plan, cb); });
@@ -671,7 +693,9 @@
     if (ANS.q1) [].forEach.call(g1.querySelectorAll('button'), function (b) {
       b.setAttribute('aria-pressed', b.dataset.v === ANS.q1 ? 'true' : 'false');
     });
-    o1.hidden = ANS.q1 !== 'yes';
+    restorePhotos();
+    renderPhotoGrid();
+    o1.hidden = ANS.q1 !== 'yes' && !PHOTOS.length;
     ta1.value = ANS.q1t || '';
     [].forEach.call(ch.querySelectorAll('button'), function (b) {
       b.setAttribute('aria-pressed', (ANS.q1c || []).indexOf(b.dataset.c) >= 0 ? 'true' : 'false');
@@ -707,6 +731,123 @@
     if (sec) {
       var target = document.getElementById(sec);
       if (target) setTimeout(function () { target.scrollIntoView({ block: 'start' }); }, 60);
+    }
+  }
+
+  /* ================= 1번 '있어요' 안의 혹·피부 사진 ================= */
+  function photoBlock(g1, o1) {
+    var wrap = el('div', 'phup');
+    wrap.id = 'q1ph';
+    var lbl = el('div', 'sec-lbl', '혹·피부 사진');
+    lbl.style.marginTop = '14px';
+    wrap.appendChild(lbl);
+    var hint = el('div', 'phhint', '병변 부위가 잘 보이게 찍어 주세요 · ' + PHOTO_MAX + '장까지');
+    wrap.appendChild(hint);
+    var row = el('div', 'phbtns');
+    var camBtn = el('button', 'phbtn', '📷 사진 찍기'); camBtn.type = 'button';
+    var galBtn = el('button', 'phbtn', '🖼 사진 고르기'); galBtn.type = 'button';
+    var cam = el('input'); cam.type = 'file'; cam.accept = 'image/*'; cam.id = 'q1cam';
+    cam.setAttribute('capture', 'environment'); cam.hidden = true;
+    var gal = el('input'); gal.type = 'file'; gal.accept = 'image/*'; gal.multiple = true; gal.id = 'q1gal'; gal.hidden = true;
+    row.appendChild(camBtn); row.appendChild(galBtn);
+    wrap.appendChild(row); wrap.appendChild(cam); wrap.appendChild(gal);
+    var grid = el('div', 'phgrid'); grid.id = 'q1phgrid';
+    wrap.appendChild(grid);
+    var note = el('div', 'phnote'); note.id = 'q1phnote';
+    wrap.appendChild(note);
+    camBtn.addEventListener('click', function () { cam.click(); });
+    galBtn.addEventListener('click', function () { gal.click(); });
+    [cam, gal].forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        addPhotos(inp.files, g1, o1);
+        inp.value = '';
+      });
+    });
+    return wrap;
+  }
+
+  function shrinkPhoto(file) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var MAX = 1000;
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          var sc = Math.min(1, MAX / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
+          var cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          var ctx = cv.getContext('2d');
+          ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cw, ch);
+          ctx.drawImage(img, 0, 0, cw, ch);
+          var data = cv.toDataURL('image/jpeg', 0.7);
+          URL.revokeObjectURL(url);
+          res({ name: '혹사진.jpg', b64: data.split(',')[1], url: data });
+        } catch (e) { URL.revokeObjectURL(url); rej(e); }
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        rej(new Error('이 사진은 브라우저에서 열 수 없어요(HEIC 등). JPG로 찍거나 저장해서 올려 주세요.'));
+      };
+      img.src = url;
+    });
+  }
+
+  function addPhotos(files, g1, o1) {
+    var list = Array.prototype.slice.call(files || []).filter(function (f) {
+      return f && /^image\//.test(f.type || '');
+    });
+    if (!list.length) return;
+    var room = PHOTO_MAX - PHOTOS.length;
+    if (room <= 0) { G.toast('사진은 ' + PHOTO_MAX + '장까지 올릴 수 있어요'); return; }
+    if (list.length > room) { G.toast('사진은 ' + PHOTO_MAX + '장까지라 ' + room + '장만 담았어요'); list = list.slice(0, room); }
+    var note = document.getElementById('q1phnote');
+    if (note) note.textContent = '사진을 준비하고 있어요…';
+    var chain = Promise.resolve();
+    list.forEach(function (f) {
+      chain = chain.then(function () {
+        return shrinkPhoto(f).then(function (p) { PHOTOS.push(p); }).catch(function (e) {
+          G.toast(e.message || '사진을 읽지 못했어요');
+        });
+      });
+    });
+    chain.then(function () {
+      if (PHOTOS.length && ANS.q1 !== 'yes') {
+        ANS.q1 = 'yes';
+        [].forEach.call(g1.querySelectorAll('button'), function (b) {
+          b.setAttribute('aria-pressed', b.dataset.v === 'yes' ? 'true' : 'false');
+        });
+        o1.hidden = false;
+        save();
+      }
+      savePhotos();
+      renderPhotoGrid();
+    });
+  }
+
+  function renderPhotoGrid() {
+    var grid = document.getElementById('q1phgrid');
+    var note = document.getElementById('q1phnote');
+    if (!grid) return;
+    grid.innerHTML = '';
+    PHOTOS.forEach(function (p, i) {
+      var cell = el('div', 'phcell');
+      var im = el('img'); im.src = p.url; im.alt = '혹·피부 사진 ' + (i + 1);
+      var del = el('button', 'phdel', '✕'); del.type = 'button';
+      del.setAttribute('aria-label', '사진 ' + (i + 1) + ' 지우기');
+      del.addEventListener('click', function () {
+        PHOTOS.splice(i, 1);
+        savePhotos();
+        renderPhotoGrid();
+      });
+      cell.appendChild(im); cell.appendChild(del);
+      grid.appendChild(cell);
+    });
+    if (note) {
+      note.textContent = PHOTOS.length
+        ? PHOTOS.length + '장 · 병원에 접수와 함께 보내드려요'
+        : '';
     }
   }
 
@@ -825,6 +966,7 @@
     notes.push('3. 차량: ' + (ANS.q3 === 'yes' ? '바뀌었어요' + (ANS.q3t.trim() ? ' — ' + ANS.q3t.trim() : '')
       : ANS.q3 === 'no' ? '변경 없어요' : '미선택'));
     if ((ANS.memo || '').trim()) notes.push('추가 메모: ' + ANS.memo.trim());
+    if (PHOTOS.length) notes.push('혹·피부 사진 ' + PHOTOS.length + '장 첨부(보호자 화면)');
 
     var L = rec.lumps;
     var hasLump = !!(L && L.recs && L.recs.length) || ANS.q1 === 'yes';
@@ -847,13 +989,19 @@
       changeRequest: ANS.q3 === 'yes' && ANS.q3t.trim() ? '차량 변경: ' + ANS.q3t.trim() : '',
       source: 'GHN 보호자 화면'
     };
+    if (PHOTOS.length) {
+      body.photoN = PHOTOS.length;
+      body.photos = PHOTOS.map(function (p, i) {
+        return { name: '혹사진' + (i + 1) + '.jpg', type: 'image/jpeg', data: p.b64 };
+      });
+    }
     if (TEST) body.dryRun = true;
     return body;
   }
 
   function submitAll(rec, btn, stat) {
     var body = buildPayload(rec);
-    if (!ANS.q1 && !ANS.q2 && !ANS.q3 && !(ANS.memo || '').trim() && !ANS.lump) {
+    if (!ANS.q1 && !ANS.q2 && !ANS.q3 && !(ANS.memo || '').trim() && !ANS.lump && !PHOTOS.length) {
       stat.hidden = false;
       stat.className = 'ghstat warnst';
       stat.textContent = '1·2·3번 중 하나만 골라도 접수됩니다. 아무것도 고르지 않으셨어요.';
@@ -896,6 +1044,7 @@
     if (ANS.q1 === 'yes') {
       if ((ANS.q1c || []).length) L.push('   · ' + ANS.q1c.join(', '));
       if (ANS.q1t) L.push('   · ' + ANS.q1t.trim());
+      if (PHOTOS.length) L.push('   · 혹·피부 사진 ' + PHOTOS.length + '장(화면에서 첨부)');
     }
     L.push('2. 미리 준비해드릴 것: ' + (ANS.q2 === 'yes' ? '있어요' : ANS.q2 === 'no' ? '없어요' : '—'));
     if (ANS.q2 === 'yes' && ANS.q2sel.length) ANS.q2sel.forEach(function (n) { L.push('   · ' + n); });
