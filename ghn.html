@@ -115,6 +115,9 @@
     padding: 11px 12px; font-size: 13px; line-height: 1.62; margin-top: 11px; }
   .lumpbox b { display: block; font-size: 13.5px; margin-bottom: 3px; }
   .cmtbox { border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; background: #fff; }
+  .cmitem { margin-top: 9px; }
+  .cmitem.cifirst { margin-top: 12px; }
+  .cmitem[hidden] { display: none; }
   .cmtbox .d { font-size: 11.5px; font-weight: 900; color: var(--brand-d); letter-spacing: .02em; }
   .cmtbox .t { font-size: 13.6px; line-height: 1.65; color: var(--ink-soft); margin-top: 5px; white-space: pre-wrap; word-break: keep-all; }
   .cmtbox .h { font-size: 14px; font-weight: 900; color: var(--ink); margin-top: 3px; }
@@ -134,6 +137,18 @@
   .pdfrow { display: flex; align-items: center; gap: 8px; padding: 11px 12px; border: 1px solid var(--line);
     border-radius: 13px; background: #fff; text-decoration: none; color: var(--ink); -webkit-tap-highlight-color: transparent; }
   .pdfrow[hidden] { display: none; }
+  .pdfitem[hidden] { display: none; }
+  .cmrow { text-align: right; margin-top: 5px; }
+  .cmbtn { font-size: 11.5px; font-weight: 900; color: var(--brand-d); background: var(--soft);
+    border: 1px solid var(--badge-line); border-radius: 999px; padding: 6px 11px; line-height: 1.2;
+    -webkit-tap-highlight-color: transparent; }
+  .cmbtn[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .pdfcm { margin-top: 5px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); padding: 10px 11px; }
+  .pdfcm[hidden] { display: none; }
+  .pdfcm .d { font-size: 11px; font-weight: 900; color: var(--brand-d); letter-spacing: .01em; }
+  .pdfcm .h { font-size: 13px; font-weight: 900; color: var(--ink); margin-top: 2px; }
+  .pdfcm .t { font-size: 12.6px; line-height: 1.62; color: var(--ink-soft); margin-top: 4px;
+    white-space: pre-wrap; word-break: keep-all; }
   .pdfrow:active { background: var(--soft); border-color: var(--brand); }
   .pdfrow .pd { flex: 0 0 76px; font-size: 12.5px; font-weight: 900; color: var(--brand-d); letter-spacing: -.01em;
     font-variant-numeric: tabular-nums; line-height: 1.25; }
@@ -161,6 +176,7 @@
     background: var(--bg); border: 1px solid var(--line); display: block; }
   .lrow .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .lrow .tx { flex: 1 1 auto; min-width: 0; }
+  .lhist .lrow[hidden] { display: none; }
   .lrow .dt { font-size: 11.5px; font-weight: 900; color: var(--brand-d); letter-spacing: .01em; }
   .lrow .loc { font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.5; margin-top: 3px;
     word-break: keep-all; }
@@ -371,7 +387,7 @@
   try { G.prefill(); } catch (e) {}
 })();
 </script>
-<script src="assets/ghn-pet.js?v=20261213a"></script>
+<script src="assets/ghn-pet.js?v=20261213b"></script>
 <script src="assets/g-practice.js?v=20261128c"></script>
 <script src="assets/pwa.js?v=20261128a"></script>
 <script src="assets/g-counter.js?v=20261208c" data-page="ghn"></script>

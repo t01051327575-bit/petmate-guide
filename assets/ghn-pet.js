@@ -91,13 +91,13 @@
   /* ================= 자료 찾기 ================= */
   function findRecord() {
     return keyOf(GUARD, PET).then(function (key) {
-      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261213a')
+      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261213b')
         .then(function (m) { return m[key] || null; })
         .catch(function () { return null; })
         .then(function (slug) {
           if (!slug && GUARD) {          /* 보호자 없이 아이 이름만 보낸 경우 */
             return keyOf('*', PET).then(function (k2) {
-              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261213a')
+              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261213b')
                 .then(function (m) { return m[k2] || null; }).catch(function () { return null; });
             });
           }
@@ -106,7 +106,7 @@
         .then(function (slug) {
           if (!slug) return null;
           SLUG = slug;
-          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261213a');
+          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261213b');
         });
     });
   }
@@ -486,11 +486,19 @@
     var h4 = '<div class="qh"><span class="qn">＋</span><h2>이전 검사결과 · 원장님 코멘트</h2></div>' +
       '<div class="qsub">지난 진료 기록 그대로입니다. 이번에 이어서 볼 수 있게 모았습니다.</div>';
     var inner = '';
-    if (rec.cm && rec.cm.t) {
-      inner += '<div class="cmtbox" style="margin-top:12px">' +
-        '<div class="d">' + mdy(rec.cm.d) + ' 원장님 코멘트</div>' +
-        (rec.cm.h ? '<div class="h">' + esc(rec.cm.h) + '</div>' : '') +
-        '<div class="t">' + esc(rec.cm.t) + '</div></div>';
+    /* 날짜별 원장님 코멘트 전체(cmList) — 최신 1건만 보이고 나머지는 '이전 코멘트 더 보기' */
+    var clist = (rec.cmList && rec.cmList.length) ? rec.cmList : (rec.cm && rec.cm.t ? [rec.cm] : []);
+    if (clist.length) {
+      clist.forEach(function (c, i) {
+        inner += '<div class="cmtbox cmitem' + (i ? ' hid' : ' cifirst') + '"' + (i ? ' hidden' : '') +
+          ' data-ci="' + i + '">' +
+          '<div class="d">' + mdy(c.d) + ' 원장님 코멘트</div>' +
+          (c.h ? '<div class="h">' + esc(c.h) + '</div>' : '') +
+          '<div class="t">' + esc(c.t) + '</div></div>';
+      });
+      if (clist.length > 1) {
+        inner += '<button class="morebtn cm-more" type="button">이전 코멘트 더 보기 (' + (clist.length - 1) + '건)</button>';
+      }
     } else {
       inner += '<div class="empty" style="margin-top:10px">최근 코멘트 기록이 없습니다. 진료 때 원장님이 직접 안내드립니다.</div>';
     }
@@ -503,6 +511,15 @@
     });
     if (due.length) inner += '<div class="duerow">' + due.join('') + '</div>';
     d4.innerHTML = h4 + inner;
+    var cmMore = d4.querySelector('.cm-more');
+    if (cmMore) {
+      cmMore.addEventListener('click', function () {
+        [].forEach.call(d4.querySelectorAll('.cmitem.hid'), function (b) {
+          b.hidden = false; b.classList.remove('hid');
+        });
+        cmMore.remove();
+      });
+    }
     body.appendChild(d4);
 
     /* ---------- 이전 검사결과 PDF (파일명에서 아이·보호자 일치한 것만) ---------- */
@@ -513,10 +530,11 @@
         '<div class="qsub">병원에서 보내드린 결과지 그대로입니다 · 최신순 ' + rec.pdf.length + '건</div>';
       var plist = el('div', 'pdflist');
       rec.pdf.forEach(function (x, i) {
-        var a = el('a', 'pdfrow' + (i >= 5 ? ' hid' : ''));
+        var item = el('div', 'pdfitem' + (i >= 5 ? ' hid' : ''));
+        if (i >= 5) item.hidden = true;
+        var a = el('a', 'pdfrow');
         a.href = 'https://drive.google.com/file/d/' + encodeURIComponent(x.i) + '/view';
         a.target = '_blank'; a.rel = 'noopener noreferrer';
-        if (i >= 5) a.hidden = true;
         var range = (x.d0 && x.d0 !== x.d) ? '<span class="rg">' + yd(x.d0) + '~</span>' : '';
         var sz = '';
         if (x.sz) sz = x.sz >= 1 ? x.sz + 'MB' : Math.round(x.sz * 1024) + 'KB';
@@ -524,14 +542,37 @@
           '<span class="px">' + esc(x.x || x.t || '검사') + '</span>' +
           (sz ? '<span class="sz">' + sz + '</span>' : '') +
           '<span class="go">열기</span>';
-        plist.appendChild(a);
+        item.appendChild(a);
+        /* 그 결과지 날짜(±3일)의 원장님 코멘트가 있으면 바로 펼쳐 볼 수 있게 */
+        var c = (x.ci != null && clist[x.ci]) ? clist[x.ci] : null;
+        if (c) {
+          var crow = el('div', 'cmrow');
+          var cb = el('button', 'cmbtn', '💬 코멘트');
+          cb.type = 'button';
+          cb.setAttribute('aria-pressed', 'false');
+          var panel = el('div', 'pdfcm');
+          panel.hidden = true;
+          panel.innerHTML = '<div class="d">' + mdy(c.d) + ' 원장님 코멘트</div>' +
+            (c.h ? '<div class="h">' + esc(c.h) + '</div>' : '') +
+            '<div class="t">' + esc(c.t) + '</div>';
+          cb.addEventListener('click', function () {
+            var open = panel.hidden;
+            panel.hidden = !open;
+            cb.setAttribute('aria-pressed', open ? 'true' : 'false');
+            cb.textContent = open ? '💬 코멘트 접기' : '💬 코멘트';
+          });
+          crow.appendChild(cb);
+          item.appendChild(crow);
+          item.appendChild(panel);
+        }
+        plist.appendChild(item);
       });
       dP.appendChild(plist);
       if (rec.pdf.length > 5) {
         var pm = el('button', 'pdfmore', '결과지 더 보기 (' + rec.pdf.length + '건)');
         pm.type = 'button';
         pm.addEventListener('click', function () {
-          [].forEach.call(dP.querySelectorAll('.pdfrow.hid'), function (r) { r.hidden = false; });
+          [].forEach.call(dP.querySelectorAll('.pdfitem.hid'), function (r) { r.hidden = false; });
           pm.remove();
         });
         dP.appendChild(pm);
@@ -667,8 +708,9 @@
       '<div class="qsub">' + esc(sub) + '</div>';
 
     var box = el('div', 'lhist');
-    L.recs.forEach(function (r) {
-      var row = el('div', 'lrow');
+    L.recs.forEach(function (r, idx) {
+      var row = el('div', 'lrow' + (idx ? ' hid' : ''));
+      if (idx) row.hidden = true;
       var ph = r.i
         ? '<a class="ph" href="' + esc(r.i) + '" target="_blank" rel="noopener"><img src="' + esc(r.i) +
           '" alt="' + esc(rec.p) + ' 병변 사진" loading="lazy" decoding="async" onerror="this.closest(\'.ph\').style.display=\'none\'"></a>'
@@ -693,8 +735,19 @@
       }
     });
     d.appendChild(box);
+    if (L.recs.length > 1) {
+      var lall = el('button', 'morebtn lump-more', '이전 기록 더 보기 (' + (L.recs.length - 1) + '건)');
+      lall.type = 'button';
+      lall.addEventListener('click', function () {
+        [].forEach.call(box.querySelectorAll('.lrow.hid'), function (r) {
+          r.hidden = false; r.classList.remove('hid');
+        });
+        lall.remove();
+      });
+      d.appendChild(lall);
+    }
     if (L.n && L.n > L.recs.length) {
-      d.appendChild(el('div', 'pdfnote', '전체 ' + L.n + '건 중 최근 ' + L.recs.length + '건입니다. 지난 기록은 진료 때 함께 봅니다.'));
+      d.appendChild(el('div', 'pdfnote', '기록 ' + L.n + '건 중 사진·소견이 남아 있는 ' + L.recs.length + '건입니다.'));
     }
 
     var lbl = el('div', 'sec-lbl', '요즘 어떻게 달라졌나요?');
