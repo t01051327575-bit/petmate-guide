@@ -80,19 +80,24 @@
   if (staff) staff.hidden = true;
   host.hidden = false;
 
-  var REC = null, SLUG = '', ANS = { q1: '', q1c: [], q1t: '', q2: '', q2sel: [], q3: '', q3t: '' };
+  var REC = null, SLUG = '', ANS = { q1: '', q1c: [], q1t: '', q2: '', q2sel: [], q3: '', q3t: '', lump: '', memo: '' };
   var K = 'ghn_ans_v1::';
+  var SENTK = 'ghn_sent_v1::';
+  /* 병원 접수 — GHN_실시간_수신_웹훅(GCN_실시간_데이터 시트 '예약' 탭 + 접수 메일).
+     기존 /staff 접수함 API는 다른 도메인 POST를 막아(CORS) 이 경로를 씁니다. */
+  var WEBHOOK = 'https://script.google.com/macros/s/AKfycbwOjKRtTmQRz7_w9b4jAnv1XjyqhSqrepfNS0BfAvVVtl7B3VgjGTi3HLqX34PPG8aAzQ/exec';
+  var TEST = (qs.get('test') === '1');   /* ?test=1 — 시트에 쓰지 않는 연동 시험 */
 
   /* ================= 자료 찾기 ================= */
   function findRecord() {
     return keyOf(GUARD, PET).then(function (key) {
-      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261210n')
+      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261212a')
         .then(function (m) { return m[key] || null; })
         .catch(function () { return null; })
         .then(function (slug) {
           if (!slug && GUARD) {          /* 보호자 없이 아이 이름만 보낸 경우 */
             return keyOf('*', PET).then(function (k2) {
-              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261210n')
+              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261212a')
                 .then(function (m) { return m[k2] || null; }).catch(function () { return null; });
             });
           }
@@ -101,7 +106,7 @@
         .then(function (slug) {
           if (!slug) return null;
           SLUG = slug;
-          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261210n');
+          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261212a');
         });
     });
   }
@@ -323,7 +328,7 @@
     ta1.style.marginTop = '9px';
     ta1.addEventListener('input', function () { ANS.q1t = ta1.value; save(); });
     o1.appendChild(ta1);
-    if (rec.lb) {
+    if (rec.lb && !(rec.lumps && rec.lumps.recs && rec.lumps.recs.length)) {
       var lb = el('div', 'lumpbox');
       var parts = [];
       if (rec.lb.marks) parts.push(esc(rec.lb.marks));
@@ -345,6 +350,8 @@
       });
     });
     body.appendChild(d1);
+    var lc = lumpCard(rec);
+    if (lc) body.appendChild(lc);
 
     /* ---------- 2. 미리 준비 ---------- */
     var d2 = el('div', 'anchor');
@@ -558,11 +565,38 @@
     }
     body.appendChild(d5);
 
+    /* ---------- 지난겨울(2025. 10~12) 내원 기록 ---------- */
+    var pv = rec.pv;
+    if (pv && pv.n) {
+      var d6 = el('div', 'qcard anchor');
+      d6.id = 'pv';
+      d6.innerHTML = '<div class="qh"><span class="qn">🕰</span><h2>지난겨울 기록</h2></div>' +
+        '<div class="qsub">2025년 10~12월에 병원에 <b>' + pv.n + '번</b> 오셨습니다 · 마지막 ' + mdy(pv.d1) + '</div>';
+      if (pv.days && pv.days.length) {
+        var dr = el('div', 'duerow');
+        dr.innerHTML = pv.days.map(function (x) { return '<span>' + yd(x) + '(' + wd(x) + ')</span>'; }).join('') +
+          (pv.n > pv.days.length ? '<span>외 ' + (pv.n - pv.days.length) + '번</span>' : '');
+        d6.appendChild(dr);
+      }
+      body.appendChild(d6);
+    }
+
+    body.appendChild(memoCard());
+
     /* ---------- 보내기 ---------- */
     var bar = el('div', 'sendbar');
-    var cb = el('button', 'btn solid wide', '📋 이 내용 그대로 복사하기');
+    var stat = el('div', 'ghstat');
+    stat.hidden = true;
+    var sb = el('button', 'btn solid wide', '🏥 병원에 제출하기');
+    sb.type = 'button';
+    sb.addEventListener('click', function () { submitAll(rec, sb, stat); });
+    var hint = el('div', 'sendhint', '1·2·3번과 추가 메모가 그대로 병원으로 갑니다');
+    var cb = el('button', 'btn ghost wide small', '📋 이 내용 그대로 복사하기');
     cb.type = 'button';
     cb.addEventListener('click', function () { copyText(rec, plan, cb); });
+    bar.appendChild(stat);
+    bar.appendChild(sb);
+    bar.appendChild(hint);
     bar.appendChild(cb);
     body.appendChild(bar);
 
@@ -591,11 +625,195 @@
     });
     o3.hidden = ANS.q3 !== 'yes';
     ci.value = ANS.q3t || '';
+    /* 추가 메모 · 혹 변화 — 저장해 둔 값 되살리기 */
+    var mt = document.querySelector('#memo textarea');
+    if (mt) mt.value = ANS.memo || '';
+    [].forEach.call(document.querySelectorAll('.lchg button'), function (b) {
+      b.setAttribute('aria-pressed', b.dataset.v === ANS.lump ? 'true' : 'false');
+    });
+    var prevSent = '';
+    try { prevSent = localStorage.getItem(SENTK + SLUG) || ''; } catch (e) {}
+    if (prevSent && prevSent.indexOf((G.today ? G.today() : '') ) === 0 && !TEST) {
+      var st = document.querySelector('.sendbar .ghstat');
+      var sbtn = document.querySelector('.sendbar .btn.solid');
+      if (st) {
+        st.hidden = false;
+        st.className = 'ghstat okst';
+        st.textContent = '오늘 ' + prevSent.slice(11) + '에 제출하셨어요. 고친 내용이 있으면 다시 보내주세요.';
+      }
+      if (sbtn) sbtn.textContent = '🏥 고친 내용 다시 제출하기';
+    }
     var sec = (qs.get('s') || hs.get('s') || '').trim();
     if (sec) {
       var target = document.getElementById(sec);
       if (target) setTimeout(function () { target.scrollIntoView({ block: 'start' }); }, 60);
     }
+  }
+
+  /* ================= 혹 기록 카드 ================= */
+  var LUMP_OPTS = [['same', '그대로'], ['big', '커졌어요'], ['small', '작아졌어요'], ['new', '새로 생겼어요']];
+  function lumpLabel(v) {
+    for (var i = 0; i < LUMP_OPTS.length; i++) if (LUMP_OPTS[i][0] === v) return LUMP_OPTS[i][1];
+    return '';
+  }
+  function lumpCard(rec) {
+    var L = rec.lumps;
+    if (!L || !L.recs || !L.recs.length) return null;
+    var d = el('div', 'qcard anchor');
+    d.id = 'lump';
+    var sub = '병원에서 찍은 사진과 그날 원장님이 남기신 소견입니다';
+    if (L.last) sub += ' · 마지막 확인 ' + mdy(L.last);
+    d.innerHTML = '<div class="qh"><span class="qn">🩺</span><h2>혹 · 피부병변 기록</h2></div>' +
+      '<div class="qsub">' + esc(sub) + '</div>';
+
+    var box = el('div', 'lhist');
+    L.recs.forEach(function (r) {
+      var row = el('div', 'lrow');
+      var ph = r.i
+        ? '<a class="ph" href="' + esc(r.i) + '" target="_blank" rel="noopener"><img src="' + esc(r.i) +
+          '" alt="' + esc(rec.p) + ' 병변 사진" loading="lazy" decoding="async" onerror="this.closest(\'.ph\').style.display=\'none\'"></a>'
+        : '';
+      var when = r.d ? yd(r.d) + '(' + wd(r.d) + ')' : '';
+      var long = r.t && r.t.length > 80;
+      row.innerHTML = ph + '<div class="tx">' +
+        (when ? '<div class="dt">' + when + ' 병원 기록</div>' : '') +
+        (r.m ? '<div class="loc">' + esc(r.m) + '</div>' : '') +
+        (r.t ? '<div class="op' + (long ? ' clamp' : '') + '">' + esc(r.t) + '</div>' : '') +
+        (long ? '<button class="lmore" type="button">소견 더 보기</button>' : '') +
+        '</div>';
+      box.appendChild(row);
+      if (long) {
+        var mb = row.querySelector('.lmore');
+        mb.addEventListener('click', function () {
+          var op = row.querySelector('.op');
+          var on = op.classList.toggle('open');
+          op.classList.toggle('clamp', !on);
+          mb.textContent = on ? '접기' : '소견 더 보기';
+        });
+      }
+    });
+    d.appendChild(box);
+    if (L.n && L.n > L.recs.length) {
+      d.appendChild(el('div', 'pdfnote', '전체 ' + L.n + '건 중 최근 ' + L.recs.length + '건입니다. 지난 기록은 진료 때 함께 봅니다.'));
+    }
+
+    var lbl = el('div', 'sec-lbl', '요즘 어떻게 달라졌나요?');
+    d.appendChild(lbl);
+    var chg = el('div', 'lchg');
+    LUMP_OPTS.forEach(function (o) {
+      var b = el('button', '', o[1]);
+      b.type = 'button';
+      b.dataset.v = o[0];
+      b.setAttribute('aria-pressed', ANS.lump === o[0] ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        ANS.lump = ANS.lump === o[0] ? '' : o[0];
+        [].forEach.call(chg.querySelectorAll('button'), function (x) {
+          x.setAttribute('aria-pressed', x.dataset.v === ANS.lump ? 'true' : 'false');
+        });
+        save();
+      });
+      chg.appendChild(b);
+    });
+    d.appendChild(chg);
+    d.appendChild(el('div', 'pdfnote', '고르신 내용은 병원으로 함께 전달됩니다.'));
+    return d;
+  }
+
+  /* ================= 추가 메모 ================= */
+  function memoCard() {
+    var d = el('div', 'qcard anchor');
+    d.id = 'memo';
+    d.innerHTML = '<div class="qh"><span class="qn">✍️</span><h2>병원에 함께 전할 말</h2></div>' +
+      '<div class="qsub">하고 싶으신 말이 있으면 적어 주세요 · 선택</div>';
+    var ta = el('textarea', 'tin');
+    ta.placeholder = '예: 지난번 약을 다 먹었는데도 자꾸 긁어요';
+    ta.style.marginTop = '10px';
+    ta.value = ANS.memo || '';
+    ta.addEventListener('input', function () { ANS.memo = ta.value; save(); });
+    d.appendChild(ta);
+    return d;
+  }
+
+  /* ================= 병원으로 제출 ================= */
+  function buildPayload(rec) {
+    var notes = [];
+    var q1 = ANS.q1 === 'yes' ? '있어요' : ANS.q1 === 'no' ? '없어요' : '미선택';
+    var q1line = '1. 자세히 보고 싶은 곳: ' + q1;
+    if (ANS.q1 === 'yes') {
+      var bits = [];
+      if ((ANS.q1c || []).length) bits.push(ANS.q1c.join(', '));
+      if ((ANS.q1t || '').trim()) bits.push(ANS.q1t.trim());
+      if (bits.length) q1line += ' — ' + bits.join(' · ');
+    }
+    notes.push(q1line);
+    var q2 = ANS.q2 === 'yes' ? '있어요' : ANS.q2 === 'no' ? '없어요' : '미선택';
+    var q2line = '2. 미리 준비: ' + q2;
+    if (ANS.q2 === 'yes' && ANS.q2sel.length) q2line += ' — ' + ANS.q2sel.join(', ');
+    notes.push(q2line);
+    notes.push('3. 차량: ' + (ANS.q3 === 'yes' ? '바뀌었어요' + (ANS.q3t.trim() ? ' — ' + ANS.q3t.trim() : '')
+      : ANS.q3 === 'no' ? '변경 없어요' : '미선택'));
+    if ((ANS.memo || '').trim()) notes.push('추가 메모: ' + ANS.memo.trim());
+
+    var L = rec.lumps;
+    var hasLump = !!(L && L.recs && L.recs.length) || ANS.q1 === 'yes';
+    var lumpMemo = '';
+    if (L && L.recs && L.recs.length) {
+      var head = ANS.lump ? lumpLabel(ANS.lump) : '변화 미선택';
+      lumpMemo = head + (L.last ? ' · 최근 확인 ' + mdy(L.last) : '');
+      if (L.marks) lumpMemo += ' · ' + L.marks;
+      if (ANS.q1 === 'yes' && (ANS.q1t || '').trim()) lumpMemo += ' · ' + ANS.q1t.trim();
+    }
+    var body = {
+      petName: rec.p,
+      guardianName: rec.g || GUARD,
+      visitDate: (rec.na && rec.na.d) || '',
+      visitTime: (rec.na && rec.na.t) || '',
+      items: ANS.q2 === 'yes' ? ANS.q2sel : [],
+      notes: notes.join(' / '),
+      hasLump: hasLump,
+      lumpMemo: lumpMemo.slice(0, 300),
+      changeRequest: ANS.q3 === 'yes' && ANS.q3t.trim() ? '차량 변경: ' + ANS.q3t.trim() : '',
+      source: 'GHN 보호자 화면'
+    };
+    if (TEST) body.dryRun = true;
+    return body;
+  }
+
+  function submitAll(rec, btn, stat) {
+    var body = buildPayload(rec);
+    if (!ANS.q1 && !ANS.q2 && !ANS.q3 && !(ANS.memo || '').trim() && !ANS.lump) {
+      stat.hidden = false;
+      stat.className = 'ghstat warnst';
+      stat.textContent = '1·2·3번 중 하나만 골라도 접수됩니다. 아무것도 고르지 않으셨어요.';
+      G.toast('1·2·3번 중 하나를 골라 주세요');
+      return;
+    }
+    btn.disabled = true;
+    stat.hidden = false;
+    stat.className = 'ghstat';
+    stat.textContent = '병원으로 보내는 중이에요…';
+    fetch(WEBHOOK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.json(); }).then(function (out) {
+      if (!out || out.ok === false) throw new Error((out && out.error) || '접수되지 않았어요');
+      var when = new Date();
+      var hh = ('0' + when.getHours()).slice(-2), mi = ('0' + when.getMinutes()).slice(-2);
+      try { localStorage.setItem(SENTK + SLUG, G.today() + ' ' + hh + ':' + mi); } catch (e) {}
+      stat.className = 'ghstat okst';
+      stat.textContent = TEST
+        ? '연동 시험 전송이 끝났어요(시트에는 기록하지 않음).'
+        : '병원으로 전달했어요 · ' + hh + ':' + mi + '. 원무과에서 확인합니다.';
+      btn.textContent = '✓ 전달됨';
+      btn.classList.add('done');
+      btn.disabled = true;
+    }).catch(function (e) {
+      btn.disabled = false;
+      stat.className = 'ghstat warnst';
+      stat.textContent = '전송이 되지 않았어요. 잠시 뒤 다시 눌러 주시거나, 아래 복사하기로 카톡 goodpet에 보내주세요.';
+      G.toast('전송 실패 — 다시 시도하거나 복사해 주세요');
+    });
   }
 
   function copyText(rec, plan, btn) {
@@ -610,6 +828,10 @@
     L.push('2. 미리 준비해드릴 것: ' + (ANS.q2 === 'yes' ? '있어요' : ANS.q2 === 'no' ? '없어요' : '—'));
     if (ANS.q2 === 'yes' && ANS.q2sel.length) ANS.q2sel.forEach(function (n) { L.push('   · ' + n); });
     L.push('3. 차량: ' + (ANS.q3 === 'yes' ? '바뀌었어요' + (ANS.q3t ? ' — ' + ANS.q3t.trim() : '') : ANS.q3 === 'no' ? '변경 없어요' : '—'));
+    if (rec.lumps && ANS.lump) {
+      L.push('4. 혹 기록: ' + lumpLabel(ANS.lump) + (rec.lumps.last ? ' (최근 확인 ' + mdy(rec.lumps.last) + ')' : ''));
+    }
+    if ((ANS.memo || '').trim()) L.push('추가 메모: ' + ANS.memo.trim());
     if (rec.na && rec.na.d) {
       L.push('');
       L.push('* 다음 예약: ' + mdy(rec.na.d) + '(' + wd(rec.na.d) + ')' + (rec.na.t ? ' ' + rec.na.t : ''));

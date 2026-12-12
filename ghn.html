@@ -146,13 +146,46 @@
   .pdfmore { width: 100%; margin-top: 8px; font-size: 13px; font-weight: 800; color: var(--brand-d);
     background: var(--bg); border: 1px dashed var(--badge-line); border-radius: 12px; padding: 10px; }
   .pdfnote { margin-top: 9px; font-size: 12px; color: var(--muted); line-height: 1.55; word-break: keep-all; }
-  .sendbar { position: sticky; bottom: 0; z-index: 5; margin: 14px -16px -20px; padding: 11px 16px calc(11px + env(safe-area-inset-bottom));
-    background: linear-gradient(180deg, rgba(246,251,253,0), #f6fbfd 38%); }
+  .sendbar { position: relative; bottom: auto; z-index: 5; margin: 14px 0 4px; padding: 0;
+    background: transparent; }
   .sendbar .btn { min-height: 54px; font-size: 16px; }
   .gh-foot { text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.7; margin: 18px 0 6px; }
   .gh-foot b { color: var(--brand-d); }
   .warn { font-size: 12.5px; line-height: 1.6; color: #7d3b33; background: #fff5f4; border: 1px solid #f6d9d5;
     border-radius: 12px; padding: 10px 11px; }
+  /* 혹·피부병변 기록 */
+  .lhist { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
+  .lrow { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 14px;
+    background: #fff; padding: 9px; }
+  .lrow .ph { flex: 0 0 88px; width: 88px; height: 88px; border-radius: 11px; overflow: hidden;
+    background: var(--bg); border: 1px solid var(--line); display: block; }
+  .lrow .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lrow .tx { flex: 1 1 auto; min-width: 0; }
+  .lrow .dt { font-size: 11.5px; font-weight: 900; color: var(--brand-d); letter-spacing: .01em; }
+  .lrow .loc { font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.5; margin-top: 3px;
+    word-break: keep-all; }
+  .lrow .op { font-size: 12.6px; color: var(--ink-soft); line-height: 1.62; margin-top: 5px; word-break: keep-all; }
+  .lrow .op.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .lmore { margin-top: 5px; font-size: 12px; font-weight: 800; color: var(--brand-d); background: var(--soft);
+    border: 1px solid var(--badge-line); border-radius: 8px; padding: 4px 9px; }
+  .lchg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+  .lchg button { min-height: 44px; font-size: 13px; font-weight: 900; border-radius: 12px; padding: 4px 2px;
+    border: 1px solid var(--line); background: #f6fbfd; color: var(--brand-d); letter-spacing: -.03em;
+    word-break: keep-all; line-height: 1.25; }
+  .lchg button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff;
+    box-shadow: 0 6px 14px rgba(47,134,181,.2); }
+
+  /* 제출 */
+  .sendhint { text-align: center; font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 6px; }
+  .sendbar .btn.ghost.small { min-height: 44px; font-size: 13.5px; margin-top: 8px; }
+  .sendbar .btn.done { background: #2f9e73; border-color: #2f9e73; color: #fff; }
+  .ghstat { font-size: 12.8px; font-weight: 800; line-height: 1.55; border-radius: 12px; padding: 10px 12px;
+    margin-bottom: 9px; word-break: keep-all; background: var(--soft); color: var(--brand-d);
+    border: 1px solid var(--badge-line); }
+  .ghstat[hidden] { display: none; }
+  .ghstat.okst { background: #eaf8f1; border-color: #bfe6d4; color: #1f6b4f; }
+  .ghstat.warnst { background: #fff5f4; border-color: #f6d9d5; color: #7d3b33; }
+
   @media (max-width: 380px) {
     .gh-head h1 { font-size: 24px; }
     .big2 button { font-size: 15.5px; min-height: 52px; }
@@ -333,7 +366,7 @@
   try { G.prefill(); } catch (e) {}
 })();
 </script>
-<script src="assets/ghn-pet.js?v=20261210r"></script>
+<script src="assets/ghn-pet.js?v=20261212a"></script>
 <script src="assets/g-practice.js?v=20261128c"></script>
 <script src="assets/pwa.js?v=20261128a"></script>
 <script src="assets/g-counter.js?v=20261208c" data-page="ghn"></script>
