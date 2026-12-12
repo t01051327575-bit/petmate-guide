@@ -1127,7 +1127,7 @@ body.report-mode .report-only{display:block}
     html += chartCard({ key: 'lv', title: '좌심실 크기', sub: 'LVIDDn', ref: REF.lv, refTxt: '1.7', fmt: dLv, kind: 'lv', empty: 'LVIDDn 기록이 없습니다' });
     html += chartCard({ key: 'fs', title: '심장 수축력', sub: 'FS %', ref: null, refTxt: '', fmt: function (v) { return d1(v) + '%'; }, kind: 'fs', empty: 'FS 기록이 없습니다' });
     var hasVhs = sorted().some(function (r) { return n(r.vhs) != null; });
-    html += chartCard({ key: 'vhs', title: '흉부 방사선', sub: 'VHS', ref: REF.vhs, refTxt: '10.5', fmt: d1, kind: 'vhs', empty: 'VHS 기록이 없습니다 (엑스레이를 찍은 회차에만)' });
+    if (hasVhs) html += chartCard({ key: 'vhs', title: '흉부 방사선', sub: 'VHS', ref: REF.vhs, refTxt: '10.5', fmt: d1, kind: 'vhs', empty: 'VHS 기록이 없습니다' });
     host.innerHTML = html;
   }
 
