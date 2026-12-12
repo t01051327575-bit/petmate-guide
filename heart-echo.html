@@ -14,10 +14,10 @@
 <meta name="apple-mobile-web-app-title" content="심장초음파">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="굿모닝펫동물병원">
-<meta property="og:title" content="심장초음파 관리평가 | ACVIM B2 · MINE score 2 자동 정리">
-<meta property="og:description" content="심초음파 수치만 넣으면 단계 판정·기준 충족·그래프·심장 애니메이션·보호자 리포트가 한 번에. 굿모닝펫 G-시리즈.">
+<meta property="og:title" content="소중한 우리 아이의 심장이야기 | 평생주치의 굿모닝펫">
+<meta property="og:description" content="굿모닝펫동물병원 장봉환 대표원장의 심장초음파 관리평가 리포트 — ACVIM 단계·검사 수치·심장 사진에 집에서 하는 심장 관리법 5가지까지. 평생주치의와 함께 스무 살까지.">
 <meta property="og:url" content="https://t01051327575-bit.github.io/petmate-guide/heart-echo.html">
-<meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
+<meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/img/echo/og_heart_echo.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -128,6 +128,7 @@ details.rform[open]>summary{border-bottom:1px dashed var(--line);margin-bottom:1
 
 .sum-title{margin:1px 0 0;font-size:21px;line-height:1.3;letter-spacing:-.035em;font-weight:900;color:var(--g-ink)}
 .sum-title .nm{color:var(--mint-d)}
+.sum-title .own{color:#3b5a55}
 .sum-title small{display:block;font-size:12px;letter-spacing:-.01em;font-weight:800;color:var(--g-muted);margin-top:4px;line-height:1.45}
 .sum-meta{font-size:11px;color:var(--g-muted);font-weight:800;margin-top:7px;line-height:1.6;word-break:keep-all}
 
@@ -378,6 +379,36 @@ body.report-mode .crit thead th{background:var(--mint-soft)}
 body.report-mode .report-only{display:block}
 .report-only{display:none}
 
+/* ================= 8. 원장님이 알려주는 심장 관리법 ================= */
+.care-lead{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin:2px 0 12px;font-weight:700;letter-spacing:-.01em}
+.care-lead b{color:var(--g-ink)}
+.care5{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:9px}
+.c5{position:relative;border:1px solid #d9eae6;background:#fff;border-radius:16px;padding:12px 13px 11px;
+  box-shadow:0 4px 14px rgba(15,80,74,.06);border-left:4px solid var(--mint)}
+.c5 .ct{font-size:13.5px;font-weight:900;color:var(--g-ink);letter-spacing:-.02em;line-height:1.45}
+.c5 .ct b{color:var(--mint-d)}
+.c5 .cp{margin:6px 0 0;font-size:12px;line-height:1.7;color:#3c5a55;font-weight:600;letter-spacing:-.01em}
+.c5 .cp b{color:var(--coral-d);font-weight:900}
+.c5 .ctag{display:inline-block;margin-top:8px;font-size:10px;font-weight:900;color:var(--mint-d);
+  background:var(--mint-soft);border:1px solid var(--mint-line);border-radius:999px;padding:3px 9px}
+.c5.em{border-left-color:var(--coral);background:linear-gradient(180deg,#fff8f5,#fff)}
+.c5.em .ct b{color:var(--coral-d)}
+.c5.em .ctag{color:var(--coral-d);background:#fff1ec;border-color:var(--coral-line)}
+.c5 .cn{position:absolute;top:11px;right:12px;width:21px;height:21px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:900;
+  color:#fff;background:var(--mint-d);line-height:1}
+.c5.em .cn{background:var(--coral-d)}
+.c5 .ct{padding-right:26px}
+.care-extra{margin-top:11px;display:grid;gap:7px}
+.ce{font-size:11.5px;line-height:1.65;font-weight:700;color:#415f5a;background:var(--g-tint);
+  border:1px solid var(--g-line);border-radius:12px;padding:9px 11px;letter-spacing:-.01em}
+.ce b{color:var(--mint-d);font-weight:900}
+.ce.energ{border-left:3px solid var(--mint)}
+#sec-care .btn.wide{margin-top:11px}
+.care-src{margin:9px 0 0;font-size:10.5px;line-height:1.6;color:var(--muted);font-weight:700}
+.care-src b{color:var(--ink-soft)}
+@media (min-width:560px){.care5{grid-template-columns:1fr 1fr}.c5.em{grid-column:1/-1}}
+
 /* ---------- 작은 화면 ---------- */
 @media (max-width:400px){
   .echo .page-hero h1{font-size:24px}
@@ -510,8 +541,8 @@ body.report-mode .report-only{display:block}
       <span class="eng-chip">심초음파 · ACVIM · MINE score 2</span>
     </div>
     <h1>심장초음파 <span class="em">관리평가</span></h1>
-    <p>심초음파 수치만 넣으면 <b>ACVIM 단계</b>와 <b>B2 기준 충족</b>을 자동으로 정리하고, 정상 심장과 우리 아이 심장의 <b>혈류 애니메이션</b>·수치 그래프·보호자 리포트까지 한 번에 만들어 드립니다.</p>
-    <div class="marks"><span>ACVIM B1·B2·C/D 자동판정</span><span>판막 역류 애니메이션</span><span>실제 초음파 사진</span><span>주치의 편지·친필 사인</span><span>보호자 리포트 링크</span><span>카톡 400자</span></div>
+    <p>심초음파 수치만 넣으면 <b>ACVIM 단계</b>와 <b>B2 기준 충족</b>을 자동으로 정리하고, 정상 심장과 우리 아이 심장의 <b>혈류 애니메이션</b>·수치 그래프·보호자 리포트까지 한 번에 만들어 드립니다. 검사 결과 옆에 <b>집에서 하는 심장 관리법 5가지</b>를 함께 담아, <b>평생주치의</b>와 함께 스무 살까지 갈 수 있게 정리합니다.</p>
+    <div class="marks"><span>평생주치의 · 스무 살까지</span><span>ACVIM B1·B2·C/D 자동판정</span><span>판막 역류 애니메이션</span><span>실제 초음파 사진</span><span>심장 관리법 5가지</span><span>주치의 편지·친필 사인</span><span>보호자 리포트 링크</span><span>카톡 400자</span></div>
   </header>
 
   <div class="report-mast" id="report-mast"></div>
@@ -641,11 +672,59 @@ body.report-mode .report-only{display:block}
     </p>
   </section>
 
-  <!-- ================= 7. 보내기 ================= -->
+  <!-- ================= 8. 원장님이 알려주는 심장 관리법 ================= -->
+  <section class="card" id="sec-care">
+    <div class="sec-head"><span class="num">8</span><h2>🏠 원장님이 알려주는 심장 관리법<small>펫메이트 〈반려동물 심장병 관리지침〉과 굿모닝펫 진료 코멘트에서, 보호자가 오늘부터 할 수 있는 것만 골랐습니다</small></h2></div>
+    <p class="care-lead">굿모닝펫 <b>평생주치의</b>가 검사 결과와 함께 집에서 할 일을 정리했습니다. 심장병은 <b>병원과 약만으로</b> 관리되지 않습니다. <b>집에서 매일 하는 다섯 가지</b>가 진행 속도를 바꿉니다. 위에서부터 오늘 하나씩 시작해 보세요.</p>
+    <ol class="care5">
+      <li class="c5">
+        <span class="cn">1</span>
+        <div class="ct">수면 중 1분 호흡수 <b>30회 미만</b> 체크</div>
+        <p class="cp">잠들었을 때 1분 동안 가슴이 오르내리는 횟수를 셉니다. <b>들숨+날숨이 1회</b>입니다. 30회 미만이면 정상, <b>30회 이상이면 폐에 물이 찬 신호</b>일 수 있어 그날 병원에 연락합니다.</p>
+        <span class="ctag">매일 · 잠든 직후 1분</span>
+      </li>
+      <li class="c5">
+        <span class="cn">2</span>
+        <div class="ct">처방약은 <b>정한 시간에</b>, 임의 중단 금지</div>
+        <p class="cp">심장약은 끊으면 다시 맞추기 어렵습니다. 식전 1시간이 원칙이고, 먹이기 힘들면 음식에 섞어도 됩니다. <b>빠뜨렸을 때 두 배로 먹이지 말고</b> 병원에 먼저 물어봐 주세요.</p>
+        <span class="ctag">매일 · 같은 시각</span>
+      </li>
+      <li class="c5">
+        <span class="cn">3</span>
+        <div class="ct">저염 · 체중 · <b>충분한 물</b> 관리</div>
+        <p class="cp">짠 음식·사람 음식·육포가 가장 흔한 원인입니다. 체중은 마른 것보다 <b>적정선을 주치의와 함께</b> 정합니다. 물이 부족하면 혈액이 끈끈해져 혈압이 올라가고, 이뇨제를 먹는 단계에서는 더 신경 써야 합니다.</p>
+        <span class="ctag">매일 · 식사와 물</span>
+      </li>
+      <li class="c5">
+        <span class="cn">4</span>
+        <div class="ct">흥분 · 격한 운동 · <b>더위</b> 주의</div>
+        <p class="cp">산책은 평지에서 짧게, 헐떡이면 바로 멈춥니다. 더운 낮 시간, 찬 공기로 급히 나가는 때, 목욕·미용·낯선 손님처럼 <b>심장이 빨리 뛰는 상황</b>을 먼저 줄여 주세요.</p>
+        <span class="ctag">산책 · 외출 전</span>
+      </li>
+      <li class="c5 em">
+        <span class="cn">5</span>
+        <div class="ct">기침 · 호흡곤란 · 실신은 <b>즉시 내원</b></div>
+        <p class="cp">밤새 멈추지 않는 기침, 가만히 있어도 숨이 차고 입을 벌리고 헐떡임, <b>기절·쓰러짐</b>, 혀·잇몸이 파랗게 보임, 약 먹고 30분이 넘게 숨이 가쁨 — 하나라도 있으면 그날 병원으로 오세요.</p>
+        <span class="ctag">응급 신호 5가지</span>
+      </li>
+    </ol>
+    <div class="care-extra">
+      <div class="ce energ"><b>재검은 끊지 않습니다.</b> B1은 6개월, B2는 3개월, C·D는 1개월 뒤 같은 기준으로 다시 비교합니다. 숫자 하나보다 <b>지난 검사와의 차이</b>가 판단 기준입니다.</div>
+      <div class="ce"><b>이 관리가 이어지려면</b> 조기에 발견하는 검진 · 주치의의 적절한 약물 처방 · 보호자의 세심한 관리, 이 세 가지가 함께 가야 합니다. 치주질환은 심장판막에 부담을 주므로 <b>양치와 스케일링 상담</b>도 함께 챙겨 주세요.</div>
+    </div>
+    <a class="btn ghost wide" href="care-heart.html">🫀 심장 건강관리법 전체 보기 — 원장님 관리포인트 · 단계별 할 일 · 카톡 문구</a>
+    <p class="care-src">관리 내용 출처 — 펫메이트 〈반려동물 심장병 관리지침〉(2023, Petmate) 과 굿모닝펫동물병원 장봉환 대표원장 진료 코멘트를 보호자 언어로 정리했습니다. 약의 종류·용량과 재검 시기는 진료 후 원장님이 정하며, 이 안내는 진단을 대신하지 않습니다.</p>
+  </section>
+
+  <!-- ================= 9. 보내기 ================= -->
   <section class="card share ed-only" id="sec-share">
-    <div class="sec-head"><span class="num">8</span><h2>보호자에게 보내기<small>링크·파일·카톡 문구 세 가지로 나갑니다</small></h2></div>
+    <div class="sec-head"><span class="num">9</span><h2>보호자에게 보내기<small>링크·파일·카톡 문구 세 가지로 나갑니다</small></h2></div>
     <div class="field"><label>보호자 리포트 링크 <span class="hint">입력창 없이 리포트만 보입니다</span></label>
       <input class="url" id="share-url" type="text" readonly value=""></div>
+    <div class="field"><label>아이별 고정 주소 <span class="hint">아이 이름이 주소·카톡 제목에 고정으로 들어갑니다</span></label>
+      <input class="url" id="share-pet-url" type="text" readonly value=""></div>
+    <p class="share-tip" id="pet-url-tip"><b>아이별 주소는 이름이 고정입니다.</b> 예 — 보호자 <b>강지현</b> · 아이 <b>시루</b> → <code>echo/siru.html</code>, 카톡 제목 <b>“소중한 강지현 님의 시루 심장이야기”</b>. 주소가 비어 있으면 아직 만들지 않은 아이이니 <code>generate_echo_page.py</code>로 페이지를 만들면 그대로 열립니다. 바로 보낼 때는 위의 <b>#r=</b> 링크를 쓰세요.</p>
+    <div class="btns"><button class="btn ghost wide" id="copy-pet-link" type="button">🏷 아이별 고정 주소 복사</button></div>
     <div class="btns">
       <button class="btn primary" id="copy-link" type="button">🔗 리포트 링크 복사</button>
       <button class="btn ghost" id="open-report" type="button">👁 리포트 미리보기</button>
@@ -661,9 +740,9 @@ body.report-mode .report-only{display:block}
     <p class="share-tip"><b>링크는 데이터를 담아 보냅니다.</b> 보호자가 열면 입력창 없이 리포트만 보이고, 원장님·직원이 열면 그대로 다시 입력·수정할 수 있습니다. 링크가 길면 짧은 주소로 줄여 보내도 됩니다.</p>
   </section>
 
-  <!-- ================= 9. 보호자 칭찬 · 주치의 편지 ================= -->
+  <!-- ================= 10. 보호자 칭찬 · 주치의 편지 ================= -->
   <section class="card" id="sec-letter">
-    <div class="sec-head"><span class="num">9</span><h2>보호자님께 드리는 칭찬 · 주치의 편지<small>검사 결과와 함께 전하는 마음입니다 · 문구는 그 자리에서 고칠 수 있습니다</small></h2></div>
+    <div class="sec-head"><span class="num">10</span><h2>보호자님께 드리는 칭찬 · 주치의 편지<small>검사 결과와 함께 전하는 마음입니다 · 문구는 그 자리에서 고칠 수 있습니다</small></h2></div>
     <div id="praiseCard"></div>
     <div id="letterCard"></div>
     <details class="rform ed-only" id="lform">
@@ -1046,7 +1125,7 @@ body.report-mode .report-only{display:block}
       '<svg class="ecg" viewBox="0 0 240 18" preserveAspectRatio="none" aria-hidden="true">' +
         '<polyline points="0,10 52,10 58,10 62,6 66,14 70,10 96,10 104,10 108,4 112,16 116,10 240,10" stroke="#0f9d87" stroke-opacity=".55"/>' +
         '<polyline class="b" points="104,10 108,4 112,16 116,10"/></svg>' +
-      '<h2 class="sum-title"><span class="nm">' + esc(pet.name || '우리 아이') + '</span>의 심장초음파 관리평가' +
+      '<h2 class="sum-title">' + reportTitleHTML() +
         '<small>' + esc(diag) + ' · ' + esc(st.label) + '</small></h2>' +
       '<div class="sum-meta">' + meta.map(esc).join(' · ') + '</div>' +
       '<div class="sum-lead' + (isWarn ? ' warn' : '') + '">' + esc(lead) +
@@ -1885,6 +1964,34 @@ body.report-mode .report-only{display:block}
 
   function baseUrl() { return location.href.split('#')[0].split('?')[0]; }
 
+  /* 아이 이름 → 주소 조각 (한글은 로마자로) — 시루 → siru, 콩이 → kongi */
+  function petSlug(name) {
+    var s = String(name || '').trim();
+    if (!s) return '';
+    var IN = ['g', 'kk', 'n', 'd', 'tt', 'r', 'm', 'b', 'pp', 's', 'ss', '', 'j', 'jj', 'ch', 'k', 't', 'p', 'h'];
+    var VO = ['a', 'ae', 'ya', 'yae', 'eo', 'e', 'yeo', 'ye', 'o', 'wa', 'wae', 'oe', 'yo', 'u', 'wo', 'we', 'wi', 'yu', 'eu', 'ui', 'i'];
+    var FI = ['', 'k', 'k', 'k', 'n', 'n', 'n', 't', 'l', 'l', 'l', 'l', 'l', 'l', 'l', 'l', 'm', 'p', 'p', 't', 't', 'ng', 't', 't', 'k', 't', 'p', 't'];
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c >= 0xAC00 && c <= 0xD7A3) {
+        var k = c - 0xAC00;
+        out += IN[Math.floor(k / 588)] + VO[Math.floor((k % 588) / 28)] + FI[k % 28];
+      } else if (/[0-9a-zA-Z]/.test(s.charAt(i))) out += s.charAt(i).toLowerCase();
+      else if (/[\s._-]/.test(s.charAt(i))) out += '-';
+    }
+    return out.replace(/-+/g, '-').replace(/^-|-$/g, '');
+  }
+  /* 아이별 고정 주소 — 저장소 뿌리의 echo/{slug}.html */
+  function petPageUrl() {
+    var s = petSlug(S.pet.name);
+    if (!s) return '';
+    var b = baseUrl();
+    var dir = b.substring(0, b.lastIndexOf('/') + 1);
+    if (/\/echo\/$/.test(dir)) dir = dir.replace(/echo\/$/, '');
+    return dir + 'echo/' + s + '.html';
+  }
+
   var URL_CUT = false;
   function reportUrl() {
     URL_CUT = false;
@@ -1961,6 +2068,10 @@ body.report-mode .report-only{display:block}
     var u = reportUrl();
     var linkEl = $('#share-url');
     if (linkEl) linkEl.value = u;
+    var petEl = $('#share-pet-url');
+    if (petEl) petEl.value = petPageUrl();
+    var tip = $('#pet-url-tip');
+    if (tip && S.slot === 'link') tip.style.display = 'none';
     var hint = $('#share-hint');
     if (hint) {
       if (URL_CUT) {
@@ -2081,17 +2192,32 @@ body.report-mode .report-only{display:block}
   }
 
   /* ---------------- 리포트 머리말·꼬리말 ---------------- */
+  /* 리포트 제목 — 보호자 성함이 있으면 "소중한 {보호자} 님의 {아이} 심장이야기" */
+  function ownerName() { return String(S.pet.owner || '').replace(/\s+/g, ' ').trim(); }
+  function reportTitleText() {
+    var nm = S.pet.name || '우리 아이', ow = ownerName();
+    return ow ? '소중한 ' + ow + ' 님의 ' + nm + ' 심장이야기' : nm + '의 심장이야기';
+  }
+  function reportTitleHTML() {
+    var nm = esc(S.pet.name || '우리 아이'), ow = esc(ownerName());
+    return ow
+      ? '소중한 <span class="own">' + ow + '</span> 님의 <span class="nm">' + nm + '</span> 심장이야기'
+      : '<span class="nm">' + nm + '</span>의 심장이야기';
+  }
+
   function renderChrome() {
     var recs = sorted();
+    if (REPORT) { try { document.title = reportTitleText(); } catch (e) {} }
     var m = $('#report-mast');
     if (m) {
       var L = recs.length ? recs[recs.length - 1] : null;
-      m.innerHTML = '<div class="mast"><div class="c"><b>굿모닝펫동물병원</b> · 심장초음파 관리평가</div>' +
+      m.innerHTML = '<div class="mast"><div class="c"><b>굿모닝펫동물병원</b> · 평생주치의 심장 관리</div>' +
         '<div>' + (S.pet.owner ? esc(S.pet.owner) + ' 보호자님 · ' : '') + (L ? kdate4(L.date) : '') + '</div></div>';
     }
     var f = $('#report-foot');
     if (f) {
       f.innerHTML = '<div>이 리포트는 ' + esc(S.pet.name || '아이') + '의 ' + (recs.length ? kdate4(recs[recs.length - 1].date) : '') + ' 심장초음파 기록으로 만들었습니다.</div>' +
+        '<div>' + esc(S.pet.name || '우리 아이') + '의 <b>평생주치의</b>는 굿모닝펫동물병원입니다 — 평생 주치의와 함께 스무 살까지.</div>' +
         '<div class="sl">보호자도, 원장님도, 근무자도, 아이도 행복해지는 굿모닝펫의 G-시리즈</div>' +
         '<div class="cr">굿모닝펫동물병원 유희진 진심경영멘토가 만든 자료입니다.</div>';
     }
@@ -2228,6 +2354,12 @@ body.report-mode .report-only{display:block}
     /* 공유 */
     var cl = $('#copy-link');
     if (cl) cl.addEventListener('click', function () { copyText(reportUrl(), cl, '✓ 링크를 복사했습니다'); });
+    var cpl = $('#copy-pet-link');
+    if (cpl) cpl.addEventListener('click', function () {
+      var v = petPageUrl();
+      if (!v) { cpl.textContent = '아이 이름을 먼저 넣어 주세요'; setTimeout(function () { cpl.textContent = '🏷 아이별 고정 주소 복사'; }, 1800); return; }
+      copyText(v, cpl, '✓ 아이별 주소를 복사했습니다');
+    });
     var op = $('#open-report');
     if (op) op.addEventListener('click', function () { window.open(reportUrl(), '_blank'); });
     var sh = $('#save-html');

@@ -1,0 +1,41 @@
+[
+  {
+    "slug": "siru",
+    "name": "시루",
+    "owner": "강지현",
+    "breed": "",
+    "age": "4세",
+    "sex": "암컷",
+    "diag": "이첨판 폐쇄부전(MMVD) 의심",
+    "og_image": "assets/img/echo/og_heart_echo_siru.png",
+    "recs": [
+      {
+        "date": "2026-12-02",
+        "wt": 2.90,
+        "murmur": "",
+        "la": 1.68,
+        "lv": 0.870,
+        "fs": 54.6,
+        "ep": "",
+        "vhs": "",
+        "nt": "",
+        "mr": "",
+        "eem": "",
+        "flags": 0,
+        "note": "ARIETTA 750 · LVIDd 11.9mm · EF 88.5% · MR flow 0.36m/s"
+      }
+    ],
+    "echo": [
+      {
+        "src": "assets/img/echo/siru_echo1.jpg",
+        "cap": "컬러 도플러 · 좌심방으로 새는 피(역류)",
+        "tag": "좌심방 · 좌심실 · 대동맥"
+      },
+      {
+        "src": "assets/img/echo/siru_echo2.jpg",
+        "cap": "LA/Ao 1.68 · 좌심방 크기 측정",
+        "tag": "좌심방/대동맥 비율"
+      }
+    ]
+  }
+]
