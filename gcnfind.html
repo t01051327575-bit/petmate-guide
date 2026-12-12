@@ -401,6 +401,11 @@ a{color:var(--brand2)}
     render(p, list);
   }
 
+  function evMore(x){
+    var ds = x.evs.map(function(e){return e.d;}).filter(function(v,i,a){return a.indexOf(v)===i;});
+    if (ds.length < 2) return '같은 날 '+x.n+'건 · ' + x.lastMatch.replace(/-/g,'.');
+    return '마지막 '+x.lastMatch.replace(/-/g,'.')+' · 그 이전 '+ds.slice(1,3).map(function(v){return v.replace(/-/g,'.');}).join(' · ');
+  }
   function evLine(e){
     if (!e) return '';
     var d = e.d ? '<span class="d">'+e.d.replace(/-/g,'.')+'</span>' : '';
@@ -441,7 +446,7 @@ a{color:var(--brand2)}
           + '<div class="h"><div class="nm">'+esc(r.p)+'<i>'+esc(r.g)+'</i></div><div class="tags">'+tg+'</div></div>'
           + '<div class="sub">'+(sp? esc(sp)+' · ':'')+'최근 내원 <b>'+(r.lv? r.lv.replace(/-/g,'.')+' ('+agoText(r.lv)+')' : '기록 없음')+'</b></div>'
           + evLine(x.evs[0])
-          + (x.n>1 ? '<div class="ev" style="border-left-color:#dbe5e9;background:#fbfdfd"><div class="k" style="color:#64748b">이 주제 기록 '+x.n+'건</div><div class="m">마지막 '+x.lastMatch.replace(/-/g,'.')+' · 그 이전 '+x.evs.map(function(e){return e.d;}).filter(function(v,i,a){return a.indexOf(v)===i && v!==x.lastMatch;}).slice(0,2).map(function(v){return v.replace(/-/g,'.');}).join(' · ')+'</div></div>' : '')
+          + (x.n>1 ? '<div class="ev" style="border-left-color:#dbe5e9;background:#fbfdfd"><div class="k" style="color:#64748b">이 주제 기록 '+x.n+'건</div><div class="m">'+evMore(x)+'</div></div>' : '')
           + '<div class="acts">'
           + (r.k ? '<a class="ghn" href="https://t01051327575-bit.github.io/petmate-guide/ghn.html#guardian='+encodeURIComponent(r.g)+'&pet='+encodeURIComponent(r.p)+'" target="_blank" rel="noopener">📋 GHN 기록</a>' : '')
           + '<button class="msg" data-act="msg" data-i="'+i+'">💬 맞춤 문구</button>'
