@@ -228,8 +228,12 @@ details.rform[open]>summary{border-bottom:1px dashed var(--line);margin-bottom:1
 
 .hw{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:stretch}
 .hw-panel{position:relative;display:flex;flex-direction:column;border:1px solid var(--g-line);border-radius:15px;padding:7px 5px 6px;background:#fff;overflow:hidden}
-.hw-panel.n{border-color:var(--mint-line);background:linear-gradient(180deg,#f5fdfb,#fff)}
-.hw-panel.p{border-color:var(--coral-line);background:linear-gradient(180deg,#fff8f5,#fff)}
+.hw-panel.n{border:1.5px solid #a9e2d6;background:linear-gradient(180deg,#f1fdfa 0%,#fff 66%)}
+.hw-panel.p{border:2px solid #ff9478;background:linear-gradient(180deg,#fff0ea 0%,#fff7f3 52%,#fff 100%);
+  box-shadow:0 0 0 3px rgba(255,124,92,.10),0 8px 20px rgba(190,70,40,.10);animation:pcard 3.4s ease-in-out infinite}
+.hw-panel.p .hw-cap b{color:#b4321a}
+@keyframes pcard{0%,100%{box-shadow:0 0 0 3px rgba(255,124,92,.10),0 8px 20px rgba(190,70,40,.08)}
+  50%{box-shadow:0 0 0 5px rgba(255,124,92,.18),0 8px 22px rgba(190,70,40,.14)}}
 .hw-cap{display:flex;align-items:center;justify-content:space-between;gap:3px;padding:0 2px 3px}
 .hw-cap b{font-size:10.5px;font-weight:900;color:var(--g-ink);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hw-cap .st{flex:0 0 auto;font-size:9px;font-weight:900;padding:2px 6px;border-radius:999px;
@@ -249,6 +253,15 @@ details.rform[open]>summary{border-bottom:1px dashed var(--line);margin-bottom:1
 .hw-svg .mv,.hw-svg .tv,.hw-svg .av{transform-box:fill-box}
 .hw-svg .glow{filter:url(#glowH);}
 .hw-svg .tag-txt{font-size:7.2px;fill:#fff;letter-spacing:-.02em}
+.hw-svg .co-t{font-size:7px;fill:#b3260c;letter-spacing:-.03em;font-weight:900}
+.hw-svg .co-t2{font-size:6.8px;fill:#d13a10;letter-spacing:-.03em;font-weight:900}
+.hw-svg .co-n{font-size:7px;fill:#0a7a62;letter-spacing:-.03em;font-weight:900}
+.hw-svg .lahalo{transform-box:fill-box;transform-origin:center;animation:lahalo 880ms ease-in-out infinite}
+@keyframes lahalo{0%,100%{transform:scale(.96);opacity:.35}45%{transform:scale(1.05);opacity:.85}}
+.hw-svg .jring{transform-box:fill-box;transform-origin:center;animation:jring 880ms ease-out infinite}
+@keyframes jring{0%{transform:scale(.3);opacity:.9}65%{opacity:.35}100%{transform:scale(1.5);opacity:0}}
+.hw-svg .seal{transform-box:fill-box;transform-origin:center;animation:seal 880ms ease-in-out infinite}
+@keyframes seal{0%,100%{transform:scale(1);opacity:.95}45%{transform:scale(1.35);opacity:.55}}
 .hw-svg .flash{opacity:0}
 .hw.paused .hw-svg *{animation-play-state:paused}
 
@@ -257,8 +270,8 @@ details.rform[open]>summary{border-bottom:1px dashed var(--line);margin-bottom:1
   background:var(--g-tint);border:1px solid var(--g-line);font-size:10.5px;font-weight:900;color:var(--g-ink2);line-height:1.4}
 .hw-phase .pd{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--coral)}
 .hw-phase .pd.dia{background:#3f86b8}
-.hw-key{display:flex;flex-wrap:wrap;gap:3px;margin:auto 1px 0;padding-top:6px;font-size:8.5px;line-height:1.3;font-weight:900}
-.hw-key span{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:999px;border:1px solid;white-space:nowrap;letter-spacing:-.02em}
+.hw-key{display:flex;flex-wrap:wrap;gap:3px;margin:auto 1px 0;padding-top:5px;font-size:8.6px;line-height:1.25;font-weight:900}
+.hw-key span{display:inline-flex;align-items:center;gap:3px;padding:1.5px 5px;border-radius:999px;border:1px solid;white-space:nowrap;letter-spacing:-.02em}
 .hw-key .k-dash{color:var(--mint-d);background:var(--mint-soft);border-color:var(--mint-line);border-style:dashed}
 .hw-key .k-hot{color:#a8104c;background:#ffe9f2;border-color:#ffc9dd}
 .hw-key .k-jet{color:#7a5400;background:#fff7d8;border-color:#f6e2a4}
@@ -267,27 +280,31 @@ p.hw-key{display:block;color:var(--g-muted);font-weight:800;font-size:8.6px;line
 .hw-note{font-size:11px;color:var(--g-muted);line-height:1.6;margin-top:8px;font-weight:700}
 .hw-note b{color:var(--g-ink2)}
 
-/* ================= 4. 수치 변화 ================= */
-.ch-grid{display:grid;grid-template-columns:1fr;gap:9px}
-.ch-card{border:1px solid var(--g-line);border-radius:15px;padding:11px 12px 8px;background:#fff}
-.ch-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.ch-t{font-size:13.5px;font-weight:900;color:var(--g-ink);letter-spacing:-.02em;line-height:1.3}
-.ch-s{font-size:10.5px;font-weight:800;color:var(--g-muted);margin-top:1px}
-.ch-v{font-size:22px;font-weight:900;color:var(--g-ink);letter-spacing:-.04em;line-height:1.05;text-align:right;white-space:nowrap}
-.ch-v small{display:block;font-size:9px;font-weight:800;color:var(--g-muted);letter-spacing:0;margin-top:2px}
+/* ================= 4. 수치 변화 (컴팩트 3줄) ================= */
+.ch-grid{display:grid;grid-template-columns:1fr;border:1px solid var(--g-line);border-radius:13px;overflow:hidden;background:#fff}
+.ch-row{display:grid;grid-template-columns:104px minmax(0,1fr) 58px;align-items:center;gap:8px;
+  padding:5px 10px;border-top:1px solid #eef5f3}
+.ch-row:first-child{border-top:0}
+.ch-l{min-width:0}
+.ch-l b{display:block;font-size:11.5px;font-weight:900;color:var(--g-ink);letter-spacing:-.035em;line-height:1.12;white-space:nowrap}
+.ch-l i{display:block;font-style:normal;font-size:8.6px;font-weight:800;color:var(--g-muted);margin-top:1px;letter-spacing:0;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-r{text-align:right;min-width:0}
+.ch-r b{display:block;font-size:17px;font-weight:900;color:var(--g-ink);letter-spacing:-.045em;line-height:1.02;white-space:nowrap}
+.ch-r b.hot{color:var(--coral-d)}
+.ch-m{position:relative;height:24px;min-width:0}
+.ch-m .mt{position:absolute;left:0;right:0;top:50%;height:5px;margin-top:-2.5px;border-radius:999px;background:#eaf3f2}
+.ch-m .mseg{position:absolute;top:50%;height:5px;margin-top:-2.5px;border-radius:999px;background:#ffd9cd}
+.ch-m .mseg.ok{background:#9fd9cd}
+.ch-m .mref{position:absolute;top:2px;bottom:2px;width:0;border-left:1.4px dashed #0f9d87;opacity:.8}
+.ch-m .mdot{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;
+  background:#5a8d93;box-shadow:0 0 0 1.6px #fff}
+.ch-m .mdot.hot{background:#e9542f}
+.ch-m .mline{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ch-bd{display:inline-block;font-size:10px;font-weight:900;border-radius:999px;padding:3px 8px;margin-top:5px;
   background:var(--g-tint);color:var(--g-muted);border:1px solid var(--g-line)}
 .ch-bd.up{background:var(--coral-soft);color:var(--coral-d);border-color:var(--coral-line)}
 .ch-bd.down{background:var(--mint-soft);color:var(--mint-d);border-color:var(--mint-line)}
 .ch-bd.warn{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line)}
-.ch-svg{display:block;width:100%;height:auto;margin:2px 0 0;overflow:visible}
-.ch-svg .ln{fill:none;stroke:#5a8d93;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
-.ch-svg .ref{stroke:var(--mint);stroke-width:1;stroke-dasharray:3 3;opacity:.85}
-.ch-svg .pt{fill:#5a8d93}
-.ch-svg .pt-last{stroke:#fff;stroke-width:1.4}
-.ch-svg .pt-hot{fill:var(--coral)}
-.ch-x{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:9px;color:var(--g-muted);font-weight:800;margin-top:1px}
-.ch-x .r{color:#a3b5bc}
 .ch-empty{padding:16px 4px;text-align:center;font-size:12px;color:var(--g-muted);font-weight:700}
 
 /* ================= 5. 비교 표 ================= */
@@ -370,7 +387,7 @@ body.report-mode .sec-head h2{font-size:15px;color:var(--mint-d);letter-spacing:
 body.report-mode .sec-head h2 small{display:none}
 body.report-mode #webnav{display:none}
 body.report-mode .sum-foot{display:block}
-body.report-mode .ch-card{border-color:var(--g-line);background:#fff}
+body.report-mode .ch-grid{border-color:var(--g-line);background:#fff}
 body.report-mode .cmp-wrap{border-color:var(--g-line);background:#fff}
 body.report-mode table.cmp th.rowh{background:#fff}
 body.report-mode table.cmp thead th{background:var(--mint-soft);color:var(--mint-d)}
@@ -408,6 +425,24 @@ body.report-mode .report-only{display:block}
 #sec-care .btn.wide{margin-top:11px}
 .care-src{margin:9px 0 0;font-size:10.5px;line-height:1.6;color:var(--muted);font-weight:700}
 .care-src b{color:var(--ink-soft)}
+/* 펫메이트 원본 카드뉴스 */
+.pm-guide{margin:11px 0 12px;border:1px solid #f2d4dc;border-radius:14px;background:linear-gradient(180deg,#fff8fa,#fff);padding:8px 0 7px}
+.pm-head{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;padding:0 11px 7px}
+.pm-head b{font-size:11px;font-weight:900;color:#b13e58;letter-spacing:-.02em}
+.pm-head i{font-style:normal;font-size:8.8px;font-weight:800;color:#b78c96}
+.pm-scroll{display:flex;gap:7px;overflow-x:auto;padding:0 11px 3px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.pm-scroll::-webkit-scrollbar{display:none}
+.pm-card{flex:0 0 auto;width:116px;scroll-snap-align:start;appearance:none;-webkit-appearance:none;font-family:inherit;
+  text-align:left;padding:0;cursor:zoom-in;background:#fff;border:1px solid #f0d7de;border-radius:10px;
+  overflow:hidden;box-shadow:0 3px 10px rgba(150,60,85,.09)}
+.pm-card:active{transform:scale(.985)}
+.pm-card img{display:block;width:100%;aspect-ratio:674/1024;object-fit:cover}
+.pm-card span{display:block;font-size:9px;font-weight:900;color:#8a5560;padding:4px 6px 5px;line-height:1.2;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-credit{padding:4px 12px 0;font-size:8.6px;font-weight:800;color:#b2949b;line-height:1.4}
+@media (min-width:700px){
+  .pm-scroll{display:grid;grid-template-columns:repeat(6,1fr);overflow:visible}
+  .pm-card{width:auto}
+}
 @media (min-width:560px){.care5{grid-template-columns:1fr 1fr}.c5.em{grid-column:1/-1}}
 
 /* ---------- 작은 화면 ---------- */
@@ -419,7 +454,8 @@ body.report-mode .report-only{display:block}
   .sum-lead{font-size:14.5px;padding:10px 11px}
   .kpi .v{font-size:13.5px}
   .sg-l{font-size:9px}
-  .ch-v{font-size:20px}
+  .ch-row{grid-template-columns:94px minmax(0,1fr) 54px;gap:6px;padding:5px 9px}
+  .ch-r b{font-size:16px}
   table.cmp th.rowh{min-width:92px;max-width:102px}
   table.cmp td{min-width:46px;font-size:12px}
   .crit th,.crit td{padding:8px 5px;font-size:12px}
@@ -428,7 +464,10 @@ body.report-mode .report-only{display:block}
   .hw-cap b{font-size:10px}
 }
 @media (min-width:700px){
-  .ch-grid{grid-template-columns:1fr 1fr}
+  .ch-row{grid-template-columns:120px minmax(0,1fr) 74px;gap:12px;padding:8px 14px}
+  .ch-l b{font-size:12.5px}
+  .ch-r b{font-size:19px}
+  .ch-m{height:34px}
   .sum-kpis{grid-template-columns:repeat(4,1fr)}
   .kpi.wide{grid-column:auto}
   .pet-grid{grid-template-columns:repeat(4,1fr)}
@@ -438,7 +477,8 @@ body.report-mode .report-only{display:block}
   .hw-svg{max-width:300px;margin:0 auto}
 }
 @media (prefers-reduced-motion:reduce){
-  .hw-svg .ch,.hw-svg .fl,.hw-svg .jet,.hw-svg .jdot{animation:none}
+  .hw-svg .ch,.hw-svg .fl,.hw-svg .jet,.hw-svg .jdot,.hw-svg .jring,.hw-svg .lahalo,.hw-svg .seal{animation:none}
+  .hw-panel.p{animation:none}
 }
 @media print{
   #g-top,#g-footer,.ed-only,.hw-tools{display:none!important}
@@ -654,7 +694,7 @@ body.report-mode .report-only{display:block}
 
   <!-- ================= 5. 수치 변화 ================= -->
   <section class="card" id="sec-charts">
-    <div class="sec-head"><span class="num">5</span><h2>수치 변화 한눈에 보기<small>점선이 확대 기준입니다 · 마지막 점이 이번 검사</small></h2></div>
+    <div class="sec-head"><span class="num">5</span><h2>수치 변화 한눈에 보기<small>점선이 기준값 · 오른쪽 숫자가 이번 검사</small></h2></div>
     <div class="ch-grid" id="charts"></div>
   </section>
 
@@ -679,6 +719,19 @@ body.report-mode .report-only{display:block}
   <section class="card" id="sec-care">
     <div class="sec-head"><span class="num">8</span><h2>🏠 원장님이 알려주는 심장 관리법<small>펫메이트 〈반려동물 심장병 관리지침〉과 굿모닝펫 진료 코멘트에서, 보호자가 오늘부터 할 수 있는 것만 골랐습니다</small></h2></div>
     <p class="care-lead">굿모닝펫 <b>평생주치의</b>가 검사 결과와 함께 집에서 할 일을 정리했습니다. 심장병은 <b>병원과 약만으로</b> 관리되지 않습니다. <b>집에서 매일 하는 다섯 가지</b>가 진행 속도를 바꿉니다. 위에서부터 오늘 하나씩 시작해 보세요.</p>
+
+    <div class="pm-guide">
+      <div class="pm-head"><b>펫메이트 원본 카드뉴스 《반려동물 심장병 관리지침》</b><i>6장 · 밀어서 보기 / 눌러서 크게</i></div>
+      <div class="pm-scroll">
+        <button class="pm-card" type="button" data-pmzoom="0" aria-label="펫메이트 심장병 관리지침 1장 표지 크게 보기"><img src="assets/img/echo/petmate_heart_1.jpg" alt="반려동물 심장병 관리지침 표지" loading="lazy"><span>표지</span></button>
+        <button class="pm-card" type="button" data-pmzoom="1" aria-label="펫메이트 심장병 관리지침 2장 세 가지 박자 크게 보기"><img src="assets/img/echo/petmate_heart_2.jpg" alt="심장병 관리의 세 가지 박자" loading="lazy"><span>세 가지 박자</span></button>
+        <button class="pm-card" type="button" data-pmzoom="2" aria-label="펫메이트 심장병 관리지침 3장 호흡수 크게 보기"><img src="assets/img/echo/petmate_heart_3.jpg" alt="매일 호흡수 측정" loading="lazy"><span>호흡수 측정</span></button>
+        <button class="pm-card" type="button" data-pmzoom="3" aria-label="펫메이트 심장병 관리지침 4장 운동 크게 보기"><img src="assets/img/echo/petmate_heart_4.jpg" alt="적당한 운동" loading="lazy"><span>적당한 운동</span></button>
+        <button class="pm-card" type="button" data-pmzoom="4" aria-label="펫메이트 심장병 관리지침 5장 수분과 체중 크게 보기"><img src="assets/img/echo/petmate_heart_5.jpg" alt="충분한 수분섭취와 체중관리" loading="lazy"><span>수분 · 체중</span></button>
+        <button class="pm-card" type="button" data-pmzoom="5" aria-label="펫메이트 심장병 관리지침 6장 스트레스와 치주질환 크게 보기"><img src="assets/img/echo/petmate_heart_6.jpg" alt="스트레스 금물과 치주질환 치료" loading="lazy"><span>스트레스 · 치아</span></button>
+      </div>
+      <div class="pm-credit">이미지 원본 — 펫메이트(주) 《반려동물 심장병 관리지침》, 2023 · 굿모닝펫이 그대로 인용합니다.</div>
+    </div>
     <ol class="care5">
       <li class="c5">
         <span class="cn">1</span>
@@ -1155,12 +1208,13 @@ body.report-mode .report-only{display:block}
     sev = sev || 0; o = o || {};
     var k = sev;
     var laR = o.laR || (1 + 0.14 * k), lvR = o.lvR || (1 + 0.1 * k);
-    /* 방 크기 — 기준(정상) 대비 실제 비율만큼 커집니다 */
-    var laRx = 17.5 * laR, laRy = 15 * (1 + (laR - 1) * 0.62);
-    var laCx = 106, laCy = 86 - (laRy - 15) * 0.8;
+    /* 방 크기 — 정상(점선) 대비 보호자 눈에 바로 보이도록 단계별로 뚜렷하게 그립니다 */
+    var laVis = sev >= 3 ? 1.58 : sev >= 2 ? 1.44 : sev >= 1 ? Math.max(1.27, laR) : 1;
+    var laRx = 17.5 * laVis, laRy = 15 * (1 + (laVis - 1) * 0.6);
+    var laCx = 106, laCy = 86 - (laRy - 15) * 1.0;
     var lvRx = 20 * lvR, lvRy = 24 * (1 + (lvR - 1) * 0.7);
     var lvCx = 105, lvCy = 124 + (lvRy - 24) * 0.8;
-    var laGrow = laR >= 1.08, lvGrow = lvR >= 1.08;
+    var laGrow = sev > 0, lvGrow = lvR >= 1.08;
     var jet = sev > 0, lung = sev >= 2;
     var gid = 'e' + (HWN++);
     var f = function (v) { return (Math.round(v * 10) / 10).toFixed(1); };
@@ -1174,7 +1228,10 @@ body.report-mode .report-only{display:block}
       '<feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#1d5250" flood-opacity=".15"/></filter>');
     s.push('<filter id="gl' + gid + '" x="-45%" y="-45%" width="190%" height="190%">' +
       '<feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>');
-    s.push('<linearGradient id="my' + gid + '" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#ffe5dc"/><stop offset="1" stop-color="#f4bcae"/></linearGradient>');
+    s.push('<linearGradient id="my' + gid + '" x1="0" y1="0" x2=".2" y2="1">' +
+      (sev ? '<stop offset="0" stop-color="#ffe2d7"/><stop offset="1" stop-color="#ffb6a0"/>'
+           : '<stop offset="0" stop-color="#f6fffd"/><stop offset="1" stop-color="#c7ebe3"/>') + '</linearGradient>');
+    s.push('<linearGradient id="rdn' + gid + '" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#fbcfc2"/><stop offset="1" stop-color="#e08e79"/></linearGradient>');
     s.push('<linearGradient id="bl' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cbde2"/><stop offset="1" stop-color="#3d84b6"/></linearGradient>');
     s.push('<linearGradient id="rd' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9917f"/><stop offset="1" stop-color="#cc5543"/></linearGradient>');
     s.push('<linearGradient id="ht' + gid + '" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ff9a72"/><stop offset="1" stop-color="#e62a72"/></linearGradient>');
@@ -1204,7 +1261,7 @@ body.report-mode .report-only{display:block}
     s.push('<text x="66" y="186.6" class="lbl-w" style="stroke:none;font-size:7.2px" text-anchor="middle">간</text>');
 
     /* ---------- 심장 본체 (네 방을 감싸는 심근) ---------- */
-    s.push('<path filter="url(#sh' + gid + ')" stroke="' + (sev ? '#ff6a4d' : '#17b39a') + '" stroke-width="1.5" fill="url(#my' + gid + ')" d="' +
+    s.push('<path filter="url(#sh' + gid + ')" stroke="' + (sev ? '#ff5a3c' : '#12a98f') + '" stroke-width="' + (sev ? '2.6' : '2.1') + '" fill="url(#my' + gid + ')" d="' +
       'M84 46 C62 38 34 54 34 86 C34 116 48 146 84 168 C120 146 134 116 134 86 C134 54 106 38 84 46 Z"/>');
 
     /* ---------- 혈관 ---------- */
@@ -1215,39 +1272,53 @@ body.report-mode .report-only{display:block}
     /* 폐정맥 (폐 → 좌심방) */
     s.push('<path class="tube" d="M144 84 C137 83 131 83 126 84" stroke="#cc5543" stroke-width="4.2"/>');
     s.push('<path d="M127 84 L132 80 L132 88 Z" fill="#cc5543"/>');
-    /* 대동맥 (좌심실 → 온몸) */
-    s.push('<path class="tube" d="M96 114 C88 108 82 100 81 90 C80 76 80 64 82 56 C85 44 94 36 105 36 C115 36 123 41 126 48" stroke="#d9705e" stroke-width="5.8"/>');
+    /* 대동맥 (좌심실 → 온몸) — 단계가 오를수록 가늘게 */
+    s.push('<path class="tube" d="M96 114 C88 108 82 100 81 90 C80 76 80 64 82 56 C85 44 94 36 105 36 C115 36 123 41 126 48" stroke="#d9705e" stroke-width="' + f(5.8 - sev * 0.7) + '"/>');
     s.push('<path d="M127 53 L136 45 L126 38 Z" fill="#d9705e"/>');
     s.push('<text x="129" y="34" class="lbl" style="font-size:6.6px;fill:#b04a34">대동맥</text>');
 
     /* ---------- 심방 · 심실 ---------- */
-    s.push('<ellipse class="ch chA" cx="58" cy="86" rx="16.5" ry="15" fill="url(#bl' + gid + ')" stroke="#2b6f9e" stroke-width="1.1"/>');
-    s.push('<ellipse class="ch chV" cx="61" cy="124" rx="16.5" ry="19" fill="url(#bl' + gid + ')" stroke="#2b6f9e" stroke-width="1.1"/>');
-    s.push('<ellipse class="ch chV" cx="' + f(lvCx) + '" cy="' + f(lvCy) + '" rx="' + f(lvRx) + '" ry="' + f(lvRy) + '" fill="url(#' + (lvGrow ? 'ht' : 'rd') + gid + ')" stroke="' +
-      (lvGrow ? '#e62a72' : '#b0412f') + '" stroke-width="' + (lvGrow ? '1.7' : '1.1') + '"' + (lvGrow ? ' filter="url(#gl' + gid + ')"' : '') + '/>');
-    s.push('<ellipse class="ch chA" cx="' + f(laCx) + '" cy="' + f(laCy) + '" rx="' + f(laRx) + '" ry="' + f(laRy) + '" fill="url(#' + (laGrow ? 'ht' : 'rd') + gid + ')" stroke="' +
-      (laGrow ? '#e62a72' : '#b0412f') + '" stroke-width="' + (laGrow ? '1.7' : '1.1') + '"' + (laGrow ? ' filter="url(#gl' + gid + ')"' : '') + '/>');
+    s.push('<ellipse class="ch chA" cx="58" cy="86" rx="16.5" ry="15" fill="url(#bl' + gid + ')" stroke="#357aa4" stroke-width="' + (sev ? '1.1' : '1.4') + '"/>');
+    s.push('<ellipse class="ch chV" cx="61" cy="124" rx="16.5" ry="19" fill="url(#bl' + gid + ')" stroke="#357aa4" stroke-width="' + (sev ? '1.1' : '1.4') + '"/>');
+    s.push('<ellipse class="ch chV" cx="' + f(lvCx) + '" cy="' + f(lvCy) + '" rx="' + f(lvRx) + '" ry="' + f(lvRy) + '" fill="url(#' + (lvGrow ? 'ht' : 'rdn') + gid + ')" stroke="' +
+      (lvGrow ? '#d81b60' : '#b8574a') + '" stroke-width="' + (lvGrow ? '2' : '1.3') + '"' + (lvGrow ? ' filter="url(#gl' + gid + ')"' : '') + '/>');
+    /* 커진 좌심방 뒤로 맥동하는 경고 링 */
+    if (laGrow) s.push('<ellipse class="lahalo" cx="' + f(laCx) + '" cy="' + f(laCy) + '" rx="' + f(laRx + 2.4) + '" ry="' + f(laRy + 2.4) + '" fill="none" stroke="#ff2d78" stroke-width="2" opacity=".4"/>');
+    s.push('<ellipse class="ch chA" cx="' + f(laCx) + '" cy="' + f(laCy) + '" rx="' + f(laRx) + '" ry="' + f(laRy) + '" fill="url(#' + (laGrow ? 'ht' : 'rdn') + gid + ')" stroke="' +
+      (laGrow ? '#d81b60' : '#b8574a') + '" stroke-width="' + (laGrow ? '2.2' : '1.3') + '"' + (laGrow ? ' filter="url(#gl' + gid + ')"' : '') + '/>');
 
     /* ---------- 정상 크기 점선 (커진 방 위에 올려 크기 차이를 보여 줍니다) ---------- */
-    if (laGrow) s.push('<ellipse cx="' + f(laCx) + '" cy="' + f(laCy) + '" rx="17.5" ry="15" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="2.6 2.2" opacity=".92"/>');
-    if (lvGrow) s.push('<ellipse cx="' + f(lvCx) + '" cy="' + f(lvCy) + '" rx="20" ry="24" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="2.6 2.2" opacity=".92"/>');
+    if (laGrow) s.push('<ellipse cx="' + f(laCx) + '" cy="' + f(laCy) + '" rx="17.5" ry="15" fill="rgba(255,255,255,.12)" stroke="#c9f7ea" stroke-width="1.8" stroke-dasharray="3.2 2.4" opacity=".95"/>');
+    if (lvGrow) s.push('<ellipse cx="' + f(lvCx) + '" cy="' + f(lvCy) + '" rx="20" ry="24" fill="none" stroke="#eafffb" stroke-width="1.5" stroke-dasharray="3 2.4" opacity=".95"/>');
 
     /* ---------- 판막 (방실 경계 y=102) ---------- */
-    s.push('<path d="M45 103 L122 103" stroke="#d98d7d" stroke-width="2" stroke-linecap="round" opacity=".45"/>');
+    s.push('<path d="M45 102.5 L122 102.5" stroke="' + (sev ? '#c9705f' : '#c08e83') + '" stroke-width="' + (sev ? '2.4' : '1.5') + '" stroke-linecap="round" opacity=".45"/>');
     s.push('<g class="tv" data-hx="50" data-hy="103" data-dir="1" data-amax="38"><path d="M50 102 Q56 106 62 103.5" fill="none" stroke="#f2fbff" stroke-width="2.4" stroke-linecap="round"/></g>');
     s.push('<g class="tv" data-hx="74" data-hy="103" data-dir="-1" data-amax="38"><path d="M74 102 Q68 106 62 103.5" fill="none" stroke="#f2fbff" stroke-width="2.4" stroke-linecap="round"/></g>');
-    var mvTip = sev ? 2.8 + sev * 0.55 : 0;
-    s.push('<g class="mv" data-hx="98" data-hy="103" data-dir="1" data-amax="' + (sev ? 15 : 42) + '"><path d="M98 102 Q102 106.5 ' + f(106 - mvTip) + ' 104.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></g>');
-    s.push('<g class="mv" data-hx="114" data-hy="103" data-dir="-1" data-amax="' + (sev ? 15 : 42) + '"><path d="M114 102 Q110 106.5 ' + f(106 + mvTip) + ' 104.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></g>');
-    if (sev) s.push('<path d="M' + f(106 - mvTip - 1.4) + ' 103.5 L' + f(106 + mvTip + 1.4) + ' 103.5" stroke="#ffe14d" stroke-width="1.8" stroke-linecap="round"/>');
+    /* 이첨판 — 정상: 두 날개가 가운데서 꼭 맞닿아 닫힘 / 환자: 뚜렷이 벌어진 틈 */
+    var gapW = sev ? (3.6 + sev * 1.5) : 0;
+    if (sev) s.push('<path d="M' + f(106 - gapW) + ' 100.6 L' + f(106 + gapW) + ' 100.6 L106 109 Z" fill="#a8280c" opacity=".5"/>');
+    s.push('<g class="mv" data-hx="96" data-hy="103" data-dir="1" data-amax="' + (sev ? 11 : 40) + '"><path d="M96 101.2 Q101 106.4 ' + f(106 - gapW) + ' 104" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>');
+    s.push('<g class="mv" data-hx="116" data-hy="103" data-dir="-1" data-amax="' + (sev ? 11 : 40) + '"><path d="M116 101.2 Q111 106.4 ' + f(106 + gapW) + ' 104" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>');
+    if (sev) s.push('<path d="M' + f(106 - gapW) + ' 103 L' + f(106 + gapW) + ' 103" stroke="#ffd400" stroke-width="2.8" stroke-linecap="round"/>');
+    else s.push('<circle class="seal" cx="106" cy="103.4" r="2.2" fill="#12a98f" stroke="#fff" stroke-width="1.1"/>');
     s.push('<g class="av" data-hx="79" data-hy="103" data-dir="-1" data-amax="26"><path d="M79 102 Q81.5 106 84 102" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".9"/></g>');
 
-    /* ---------- 역류 (좌심실 → 좌심방, 오른쪽으로 비스듬히) ---------- */
+    /* ---------- 역류 (좌심실 → 좌심방) : 굵고 선명한 제트 + 링 ---------- */
     if (jet) {
-      s.push('<g class="jetg" data-sev="' + sev + '" opacity=".9">');
-      s.push('<path d="M105 105 C108 96 109 85 ' + f(108 + k * .7) + ' 77 L' + f(112 + k * 1.1) + ' 67 L' + f(118 + k * 1.1) + ' 79 C' + f(118 + k * .9) + ' 90 ' + f(113 + k * .5) + ' 100 110 105 Z" fill="url(#je' + gid + ')" stroke="#e89700" stroke-width="1" stroke-opacity=".8"/>');
-      s.push('<path d="M105 102 C108 95 110 87 ' + f(110 + k * .7) + ' 78" stroke="#fffde0" stroke-width="2.6" stroke-linecap="round" opacity=".95" fill="none"/>');
-      s.push('<path d="M' + f(107 + k * .7) + ' 76 L' + f(119 + k * 1.1) + ' 75 L' + f(112 + k * 1.05) + ' 64 Z" fill="#ffd22e" opacity=".98"/>');
+      var jh = 28 + sev * 6;
+      var jTop = 103 - jh;
+      var jb = 4.6 + sev * 0.9;
+      var jt = 5.6 + sev * 1.7;
+      s.push('<g class="jetg" data-sev="' + sev + '" opacity=".95">');
+      s.push('<path d="M' + f(106 - jb) + ' 104 C' + f(106 - jb - 1.6) + ' ' + f(92) + ' ' + f(106 - jt - 1) + ' ' + f(jTop + 12) + ' ' + f(106 - jt) + ' ' + f(jTop + 5) +
+        ' L' + f(106 + jt) + ' ' + f(jTop + 5) + ' C' + f(106 + jt + 1) + ' ' + f(jTop + 12) + ' ' + f(106 + jb + 1.6) + ' 92 ' + f(106 + jb) + ' 104 Z"' +
+        ' fill="url(#je' + gid + ')" stroke="#e8870a" stroke-width="1.1" stroke-opacity=".85" filter="url(#gl' + gid + ')"/>');
+      s.push('<path d="M106 103 C105 96 105 88 106 ' + f(jTop + 7) + '" stroke="#fffde0" stroke-width="2.2" stroke-linecap="round" opacity=".92" fill="none"/>');
+      s.push('<path d="M' + f(106 - jt - 1.6) + ' ' + f(jTop + 8) + ' L' + f(106 + jt + 1.6) + ' ' + f(jTop + 8) + ' L106 ' + f(jTop - 7) + ' Z" fill="#ffd22e" opacity=".98"/>');
+      s.push('</g>');
+      s.push('<g class="jrings">');
+      s.push('<ellipse class="jring" cx="106" cy="85" rx="11" ry="8.4" fill="none" stroke="#ffc61a" stroke-width="1.2" opacity=".5"/>');
       s.push('</g>');
     }
 
@@ -1260,7 +1331,7 @@ body.report-mode .report-only{display:block}
     s.push('<path class="track" data-c="red" data-g="dia" data-n="2" d="M144 84 C137 83 131 83 126 84"/>');
     s.push('<path class="track" data-c="red" data-g="dia" data-n="2" d="M106 104 L105 114"/>');
     s.push('<path class="track" data-c="red" data-g="sys" data-n="4" d="M104 102 C96 96 88 90 84 80 C81 68 83 54 90 46 C98 38 110 38 119 44"/>');
-    if (jet) s.push('<path class="track" data-c="yellow" data-g="sys" data-n="3" d="M105 103 C108 96 110 88 ' + f(112 + k * .7) + ' 79"/>');
+    if (jet) s.push('<path class="track" data-c="yellow" data-g="sys" data-n="4" d="M106 103 L106 ' + f(jTop + 9) + '"/>');
     s.push('</g>');
     s.push('<g class="parts"></g>');
 
@@ -1268,8 +1339,20 @@ body.report-mode .report-only{display:block}
     s.push('<ellipse class="pulse" cx="84" cy="110" rx="' + f(56 + k * 3) + '" ry="' + f(72 + k * 3) + '" fill="none" stroke="#ff8a70" stroke-width="1.3" opacity="0"/>');
     s.push('<text x="57" y="89" class="lbl-w" text-anchor="middle">우심방</text>');
     s.push('<text x="61" y="127" class="lbl-w" text-anchor="middle">우심실</text>');
-    s.push('<text x="' + f(laCx - 8) + '" y="' + f(laCy + 3) + '" class="lbl-w" text-anchor="middle">좌심방</text>');
+    s.push('<text x="' + f(sev ? laCx - 17 : laCx - 8) + '" y="' + f(sev ? laCy - 3 : laCy + 3) + '" class="lbl-w" text-anchor="middle">좌심방</text>');
     s.push('<text x="' + f(lvCx) + '" y="' + f(lvCy + 3.5) + '" class="lbl-w" text-anchor="middle">좌심실</text>');
+
+    /* ---------- 판막 콜아웃 (도해 안, 판막 바로 옆) ---------- */
+    if (sev) {
+      s.push('<path d="M131 110 L121 110 L113 105" stroke="#c2410c" stroke-width="1" stroke-dasharray="2 2" opacity=".9" fill="none"/>');
+      s.push('<rect x="131" y="96.5" width="34" height="27" rx="7" fill="#fff4ef" stroke="#ff7a5c" stroke-width="1.3"/>');
+      s.push('<text x="148" y="106" class="co-t" text-anchor="middle">판막 틈</text>');
+      s.push('<text x="148" y="115" class="co-t2" text-anchor="middle">· 역류!</text>');
+    } else {
+      s.push('<path d="M112 103 L131 103" stroke="#12a98f" stroke-width="1" stroke-dasharray="2 2" opacity=".75"/>');
+      s.push('<rect x="131" y="96" width="33" height="14" rx="7" fill="#e9faf5" stroke="#4fc0a8" stroke-width="1.2"/>');
+      s.push('<text x="147.5" y="105.6" class="co-n" text-anchor="middle">꽉 닫힘</text>');
+    }
     s.push('</svg>');
     return s.join('');
   }
@@ -1293,7 +1376,7 @@ body.report-mode .report-only{display:block}
         var fill = col === 'blue' ? '#eaf8ff' : col === 'red' ? '#ffe6dc' : '#fff2a0';
         for (var i = 0; i < cnt; i++) {
           var c = document.createElementNS(NS, 'circle');
-          c.setAttribute('r', col === 'yellow' ? '2.4' : '2.3');
+          c.setAttribute('r', col === 'yellow' ? '3.1' : '2.3');
           c.setAttribute('fill', fill);
           c.setAttribute('opacity', '0.96');
           host.appendChild(c);
@@ -1357,7 +1440,7 @@ body.report-mode .report-only{display:block}
 
       if (P.jet) {
         var jsev = +P.jet.getAttribute('data-sev');
-        var op = sys ? (0.6 + 0.4 * sSys) * (0.72 + jsev * 0.08) : 0.74;
+        var op = sys ? (0.55 + 0.45 * sSys) : 0.5;
         P.jet.setAttribute('opacity', Math.min(1, op).toFixed(2));
         var sc = sys ? 0.66 + 0.34 * sSys : 0.92;
         P.jet.setAttribute('transform', 'translate(106,103) scale(1,' + sc.toFixed(2) + ') translate(-106,-103)');
@@ -1412,10 +1495,10 @@ body.report-mode .report-only{display:block}
     }
     var grow = laR >= 1.08 || lvR >= 1.08;
     var keys = [];
-    if (grow) keys.push('<span class="k-dash">점선 = 정상 크기</span>');
+    if (grow) keys.push('<span class="k-dash">점선=원래 크기</span>');
     if (laOver) keys.push('<span class="k-hot">좌심방 ' + (laTag || '확대') + '</span>');
     if (lvOver) keys.push('<span class="k-hot">좌심실 ' + (lvTag || '확대') + '</span>');
-    if (sev > 0) keys.push('<span class="k-jet">판막 역류!</span>');
+    if (sev > 0) keys.push('<span class="k-jet">판막 틈 역류</span>');
     if (sev >= 2) keys.push('<span class="k-lung">폐 울혈</span>');
     var patKey = keys.length ? '<div class="hw-key">' + keys.join('') + '</div>' : '';
     var nKey = '<p class="hw-key" style="display:block">판막이 빈틈없이 닫혀 새는 피가 없고, 방 크기도 기준 이내입니다.</p>';
@@ -1437,68 +1520,80 @@ body.report-mode .report-only{display:block}
     return '역류가 많아 <b>폐에 피가 고인 상태</b>입니다. 폐(보라색 울혈)에 물이 차면서 기침·숨참이 나타나고, 약으로 이 부담을 줄입니다.';
   }
 
-  /* ---------------- 4. 수치 변화 (스파크라인) ---------------- */
-  function spLine(vals, ref, fmtv, hot) {
-    var W = 320, H = 78, padX = 10, top = 10, bot = 62;
-    var vs = vals.map(function (x) { return x.v; });
-    var lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs);
-    if (ref != null) { lo = Math.min(lo, ref); hi = Math.max(hi, ref); }
-    var span = hi - lo;
-    if (span < 0.15) { span = 0.15; }
-    lo -= span * 0.22; hi += span * 0.22;
-    var N = vals.length;
-    var X = function (i) { return N === 1 ? W / 2 : padX + i * ((W - padX * 2) / (N - 1)); };
-    var Y = function (v) { return bot - ((v - lo) / (hi - lo)) * (bot - top); };
-    var out = [];
+  /* ---------------- 4. 수치 변화 (미니 스파크라인 · 컴팩트 3줄) ---------------- */
+  function miniDomain(vs, ref) {
+    var lo, hi, vmin = Math.min.apply(null, vs), vmax = Math.max.apply(null, vs);
     if (ref != null) {
-      var yr = Y(ref).toFixed(1);
-      out.push('<line class="ref" x1="' + padX + '" y1="' + yr + '" x2="' + (W - padX) + '" y2="' + yr + '"/>');
+      lo = ref * 0.75; hi = ref * 1.25;
+      if (vmin < lo) lo = vmin - (hi - lo) * 0.06;
+      if (vmax > hi) hi = vmax + (hi - lo) * 0.06;
+    } else {
+      lo = 0; hi = Math.max(vmax * 1.18, 1);
+      if (lo === vmax) hi = lo + 1;
     }
-    var d = '';
-    vals.forEach(function (x, i) { d += (i ? ' L' : 'M') + X(i).toFixed(1) + ' ' + Y(x.v).toFixed(1); });
-    if (N > 1) out.push('<path class="ln" d="' + d + '"/>');
-    vals.forEach(function (x, i) {
-      var last = i === N - 1;
-      out.push('<circle class="pt' + (last ? ' pt-last' : '') + (last && hot ? ' pt-hot' : '') + '" cx="' + X(i).toFixed(1) + '" cy="' + Y(x.v).toFixed(1) + '" r="' + (last ? 4 : 2.6) + '"/>');
-    });
-    return out.join('');
+    if (hi - lo < 1e-9) hi = lo + 1;
+    return [lo, hi];
   }
 
-  function chartCard(o) {
+  function miniChart(vals, ref, hot, full) {
+    var vs = vals.map(function (x) { return x.v; });
+    var dm = miniDomain(vs, ref), lo = dm[0], hi = dm[1];
+    var X = function (v) { return 2 + ((v - lo) / (hi - lo)) * 96; };
+    var out = [];
+    if (ref != null) out.push('<span class="mref" style="left:' + X(ref).toFixed(1) + '%"></span>');
+    if (vs.length > 1) {
+      var pts = vs.map(function (v, i) {
+        var x = X(v);
+        var y = 25 - ((v - lo) / (hi - lo)) * 20;
+        return [x, y];
+      });
+      out.push('<svg class="mline" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">' +
+        '<polyline points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"' +
+        ' fill="none" stroke="#5a8d93" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"' +
+        ' vector-effect="non-scaling-stroke"/></svg>');
+      pts.forEach(function (p, i) {
+        var last = i === pts.length - 1;
+        out.push('<span class="mdot' + (last && hot ? ' hot' : '') + '" style="left:' + p[0].toFixed(1) +
+          '%;width:' + (last ? 10 : 6) + 'px;height:' + (last ? 10 : 6) + 'px;margin:' + (last ? -5 : -3) +
+          'px 0 0 ' + (last ? -5 : -3) + 'px;opacity:' + (last ? 1 : 0.45) + '"></span>');
+      });
+    } else {
+      var xv = X(vs[0]);
+      out.push('<span class="mt"></span>');
+      if (ref != null) {
+        if (hot) out.push('<span class="mseg" style="left:' + X(ref).toFixed(1) + '%;width:' + Math.max(0, xv - X(ref)).toFixed(1) + '%"></span>');
+      } else if (full != null) {
+        out.push('<span class="mseg ok" style="left:2%;width:' + Math.max(2, xv - 2).toFixed(1) + '%"></span>');
+      }
+      out.push('<span class="mdot' + (hot ? ' hot' : '') + '" style="left:' + xv.toFixed(1) + '%"></span>');
+    }
+    return '<div class="ch-m">' + out.join('') + '</div>';
+  }
+
+  function chartRow(o) {
     var all = sorted();
     var vals = all.map(function (r) { return { d: r.date, v: n(r[o.key]) }; }).filter(function (x) { return x.v != null; });
-    var lastV = vals.length ? vals[vals.length - 1] : null;
+    if (!vals.length) return '';
+    var lastV = vals[vals.length - 1];
     var prevV = vals.length > 1 ? vals[vals.length - 2] : null;
-    var bd = badgeFor(lastV ? lastV.v : null, prevV ? prevV.v : null, o.kind);
-    var refTxt = o.ref != null ? '기준 ' + o.refTxt : '';
-    var body;
-    if (!vals.length) {
-      body = '<div class="ch-empty">' + o.empty + '</div>';
-    } else {
-      body = '<svg class="ch-svg" viewBox="0 0 320 78" preserveAspectRatio="xMidYMid meet" aria-label="' + o.title + ' 변화">' + spLine(vals, o.ref, null, o.ref != null && lastV && lastV.v > o.ref) + '</svg>';
-    }
-    var xrow = '';
-    if (vals.length) {
-      xrow = '<div class="ch-x"><span>' + kdate(vals[0].d) + '</span><span class="r">' + (o.ref != null ? '- - - ' + refTxt : '') + '</span><span>' + kdate(vals[vals.length - 1].d) + '</span></div>';
-    }
-    var color = bd.cls === 'up' ? '#b1573f' : bd.cls === 'down' ? '#2b7d5c' : bd.cls === 'warn' ? '#a9761a' : '#7a6a58';
-    return '<div class="ch-card">' +
-      '<div class="ch-top">' +
-        '<div><div class="ch-t">' + o.title + '</div><div class="ch-s">' + o.sub + '</div>' +
-          (vals.length ? '<span class="ch-bd ' + bd.cls + '">' + bd.txt + '</span>' : '') + '</div>' +
-        '<div class="ch-v">' + (lastV ? o.fmt(lastV.v) : '—') + '<small>' + (lastV ? kdate(lastV.d) : '기록 없음') + '</small></div>' +
-      '</div>' + body + xrow + '</div>';
+    var bd = badgeFor(lastV.v, prevV ? prevV.v : null, o.kind);
+    var hot = o.ref != null && lastV.v > o.ref;    return '<div class="ch-row">' +
+      '<div class="ch-l"><b>' + o.title + '</b><i>' + o.sub + (o.ref != null ? ' · 기준 ' + o.refTxt : '') + '</i></div>' +
+      miniChart(vals, o.ref, hot, o.full) +
+      '<div class="ch-r"><b' + (hot ? ' class="hot"' : '') + '>' + o.fmt(lastV.v) + '</b></div>' +
+      '</div>';
   }
 
   function renderCharts() {
     var host = $('#charts');
     if (!host) return;
     var html = '';
-    html += chartCard({ key: 'la', title: '좌심방 크기', sub: 'LA/Ao', ref: REF.la, refTxt: '1.6', fmt: d2, kind: 'la', empty: 'LA/Ao 기록이 없습니다' });
-    html += chartCard({ key: 'lv', title: '좌심실 크기', sub: 'LVIDDn', ref: REF.lv, refTxt: '1.7', fmt: dLv, kind: 'lv', empty: 'LVIDDn 기록이 없습니다' });
-    html += chartCard({ key: 'fs', title: '심장 수축력', sub: 'FS %', ref: null, refTxt: '', fmt: function (v) { return d1(v) + '%'; }, kind: 'fs', empty: 'FS 기록이 없습니다' });
+    html += chartRow({ key: 'la', title: '좌심방', sub: 'LA/Ao', ref: REF.la, refTxt: '1.6', fmt: d2, kind: 'la' });
+    html += chartRow({ key: 'lv', title: '좌심실', sub: 'LVIDDn', ref: REF.lv, refTxt: '1.7', fmt: dLv, kind: 'lv' });
+    html += chartRow({ key: 'fs', title: '수축력', sub: 'FS %', ref: null, refTxt: '', fmt: function (v) { return d1(v) + '%'; }, kind: 'fs', full: 100 });
     var hasVhs = sorted().some(function (r) { return n(r.vhs) != null; });
-    if (hasVhs) html += chartCard({ key: 'vhs', title: '흉부 방사선', sub: 'VHS', ref: REF.vhs, refTxt: '10.5', fmt: d1, kind: 'vhs', empty: 'VHS 기록이 없습니다' });
+    if (hasVhs) html += chartRow({ key: 'vhs', title: '흉부 방사선', sub: 'VHS', ref: REF.vhs, refTxt: '10.5', fmt: d1, kind: 'vhs' });
+    if (!html) html = '<div class="ch-empty">검사 수치를 넣으면 여기에 한 줄씩 표시됩니다.</div>';
     host.innerHTML = html;
   }
 
@@ -1727,6 +1822,26 @@ body.report-mode .report-only{display:block}
     var im = m.querySelector('img'), cap = m.querySelector('figcaption');
     if (im) { im.src = p.src; im.alt = p.cap || '심장초음파 사진'; }
     if (cap) cap.textContent = (p.cap || '심장초음파 사진') + (p.tag ? ' · ' + p.tag : '');
+    m.classList.add('on'); m.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+  }
+
+  /* 펫메이트 원본 카드뉴스 크게 보기 (같은 라이트박스 사용) */
+  var PM_LIST = [
+    { src: 'assets/img/echo/petmate_heart_1.jpg', cap: '표지 — 반려동물 심장병 관리지침' },
+    { src: 'assets/img/echo/petmate_heart_2.jpg', cap: '관리의 세 가지 박자 — 조기 발견 · 약물치료 · 보호자 관리' },
+    { src: 'assets/img/echo/petmate_heart_3.jpg', cap: '매일 호흡수 측정 — 1분에 30회 미만' },
+    { src: 'assets/img/echo/petmate_heart_4.jpg', cap: '적당한 운동 — 기온과 컨디션에 맞춰' },
+    { src: 'assets/img/echo/petmate_heart_5.jpg', cap: '충분한 수분섭취 · 체중관리' },
+    { src: 'assets/img/echo/petmate_heart_6.jpg', cap: '스트레스 금물 · 치주질환 치료' }
+  ];
+  function openPmZoom(i) {
+    var p = PM_LIST[i], m = $('#echo-modal');
+    if (!p || !m) return;
+    var im = m.querySelector('img'), cap = m.querySelector('figcaption');
+    if (im) { im.src = p.src; im.alt = p.cap; }
+    if (cap) cap.textContent = p.cap + ' · 펫메이트 〈반려동물 심장병 관리지침〉 ' + (i + 1) + '/6';
+    m.setAttribute('aria-label', '펫메이트 심장병 관리지침 크게 보기');
     m.classList.add('on'); m.setAttribute('aria-hidden', 'false');
     document.documentElement.style.overflow = 'hidden';
   }
@@ -2406,6 +2521,8 @@ body.report-mode .report-only{display:block}
     document.addEventListener('click', function (e) {
       var z = e.target.closest ? e.target.closest('[data-zoom]') : null;
       if (z) { openZoom(+z.getAttribute('data-zoom')); return; }
+      var pz = e.target.closest ? e.target.closest('[data-pmzoom]') : null;
+      if (pz) { openPmZoom(+pz.getAttribute('data-pmzoom')); return; }
       if (e.target.closest && (e.target.closest('[data-egclose]') || e.target.id === 'echo-modal')) closeZoom();
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeZoom(); });
