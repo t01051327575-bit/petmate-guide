@@ -414,6 +414,88 @@ body.report-mode .report-only{display:block}
   .sum{box-shadow:none}
 }
 
+/* ================= 4. 실제 심장초음파 사진 ================= */
+.eg-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:2px}
+.eg-item{
+  appearance:none;font-family:inherit;text-align:left;padding:0;cursor:zoom-in;overflow:hidden;
+  display:flex;flex-direction:column;height:100%;
+  background:#0a1316;border:1px solid #d9eae6;border-radius:15px;box-shadow:0 4px 14px rgba(15,80,74,.10);
+}
+.eg-item:active{transform:scale(.988)}
+.eg-item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#0a1316}
+.eg-meta{display:block;margin-top:auto;padding:7px 9px 8px;background:#fff;border-top:1px solid #eef5f3}
+.eg-cap{display:block;font-size:11px;font-weight:900;color:var(--brand-d);line-height:1.35;letter-spacing:-.01em}
+.eg-tag{display:block;font-size:9.5px;font-weight:700;color:var(--muted);margin-top:3px}
+.eg-empty{
+  border:1px dashed var(--badge-line);background:var(--soft);border-radius:14px;
+  padding:13px;font-size:12.5px;line-height:1.6;color:var(--ink-soft);font-weight:700;
+}
+.eg-src{display:inline-block;margin-top:10px;font-size:11px;font-weight:800;color:var(--muted)}
+.eg-warn{display:block;margin-top:6px;font-size:11px;font-weight:800;color:var(--amber)}
+.egm{position:fixed;inset:0;z-index:9200;display:none;align-items:center;justify-content:center;padding:18px 14px;background:rgba(6,22,26,.97)}
+.egm.on{display:flex}
+.egm figure{margin:0;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:11px}
+.egm img{max-width:100%;max-height:74vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.55);background:#000}
+.egm figcaption{color:#e9f7f4;font-size:12.5px;font-weight:800;line-height:1.5;text-align:center;max-width:340px}
+.egm .x{
+  position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;cursor:pointer;font-family:inherit;
+  border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:16px;line-height:1;
+}
+.eg-up{margin-top:12px}
+.sr-hide{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.eg-pick{
+  display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+  border:1px dashed var(--badge-line);border-radius:12px;background:var(--g-tint);padding:13px 12px;
+  font-size:12.5px;font-weight:900;color:var(--brand-d);letter-spacing:-.01em;
+}
+.eg-pick:active{background:var(--soft)}
+.eg-pick b{font-size:11px;color:var(--muted);font-weight:900}
+.eg-thumbs{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.eg-th{width:96px;position:relative}
+.eg-th img{display:block;width:96px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#0a1316}
+.eg-th .del{
+  position:absolute;top:-7px;right:-7px;width:21px;height:21px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--danger);color:#fff;font-size:11px;line-height:1;font-family:inherit;box-shadow:0 2px 6px rgba(0,0,0,.2);
+}
+.eg-th input{
+  width:96px;box-sizing:border-box;margin-top:4px;font-size:10px;padding:4px 5px;
+  border-radius:7px;border:1px solid var(--line);font-family:inherit;
+}
+
+/* ================= 보호자 칭찬 · 주치의 편지 ================= */
+.praise{
+  border-radius:18px;padding:14px 15px 13px;
+  background:linear-gradient(165deg,#f0fbf7,#e7f7f2 58%,#fffdf9);border:1px solid var(--mint-line);
+}
+.praise .h{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:900;letter-spacing:.02em;color:var(--mint-d)}
+.praise .t{margin:8px 0 0;font-size:13px;line-height:1.78;font-weight:700;color:#284742;letter-spacing:-.01em}
+.praise .from{margin-top:9px;font-size:10.5px;font-weight:900;color:var(--muted);text-align:right}
+.letter{
+  position:relative;margin-top:12px;border-radius:20px;padding:15px 15px 14px;overflow:hidden;
+  background:linear-gradient(180deg,#fffdf7 0%,#fff9f0 100%);border:1px solid #efe1cb;
+  box-shadow:0 12px 30px rgba(120,95,60,.10);
+}
+.letter::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--mint),#f3c98b,var(--coral))}
+.letter .doc-row{display:flex;align-items:center;gap:11px}
+.letter .doc{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 3px 12px rgba(95,72,40,.25);flex:0 0 auto}
+.letter .who{font-size:10px;font-weight:900;letter-spacing:.06em;color:#b2874d}
+.letter .nm{font-size:14.5px;font-weight:900;color:#3a2f24;margin-top:2px}
+.letter .role{font-size:10.5px;font-weight:800;color:#93765a;margin-top:1px}
+.letter .to{margin:13px 0 0;font-size:11.5px;font-weight:900;color:#8b6a43;letter-spacing:-.01em}
+.letter .body{margin:7px 0 0;font-size:13px;line-height:1.9;font-weight:600;color:#3d352c;letter-spacing:-.01em}
+.letter .sign{margin-top:12px;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.letter .sign img{width:126px;height:auto;opacity:.95}
+.letter .sign .cap{font-size:10px;font-weight:800;color:#a3835a;letter-spacing:.01em}
+#lform textarea{
+  width:100%;box-sizing:border-box;font-family:inherit;font-size:13px;line-height:1.65;padding:10px;
+  border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);resize:vertical;
+}
+#lform .field label{font-size:11.5px}
+@media (max-width:360px){
+  .eg-grid{gap:7px}
+  .eg-cap{font-size:10.5px}
+  .letter .body{font-size:12.5px}
+}
 </style>
 </head>
 <body data-code="ECHO">
@@ -428,7 +510,7 @@ body.report-mode .report-only{display:block}
     </div>
     <h1>심장초음파 <span class="em">관리평가</span></h1>
     <p>심초음파 수치만 넣으면 <b>ACVIM 단계</b>와 <b>B2 기준 충족</b>을 자동으로 정리하고, 정상 심장과 우리 아이 심장의 <b>혈류 애니메이션</b>·수치 그래프·보호자 리포트까지 한 번에 만들어 드립니다.</p>
-    <div class="marks"><span>ACVIM B1·B2·C/D 자동판정</span><span>판막 역류 애니메이션</span><span>보호자 리포트 링크</span><span>카톡 400자</span></div>
+    <div class="marks"><span>ACVIM B1·B2·C/D 자동판정</span><span>판막 역류 애니메이션</span><span>실제 초음파 사진</span><span>주치의 편지·친필 사인</span><span>보호자 리포트 링크</span><span>카톡 400자</span></div>
   </header>
 
   <div class="report-mast" id="report-mast"></div>
@@ -495,6 +577,13 @@ body.report-mode .report-only{display:block}
       </div>
     </details>
 
+    <div class="eg-up">
+      <div class="field" style="margin-bottom:6px"><label>📷 실제 심장초음파 사진 첨부 <span class="hint">최대 4장 · 리포트·저장 파일에 그대로 들어갑니다</span></label></div>
+      <input type="file" id="f-echo" accept="image/*" multiple class="sr-hide">
+      <label class="eg-pick" for="f-echo"><span>＋ 사진 고르기 · 촬영</span><b id="echo-count">0 / 4장</b></label>
+      <div class="eg-thumbs" id="echo-thumbs"></div>
+    </div>
+
     <div class="rlist" id="rlist"></div>
     <div class="save-note" id="save-note"><span class="dot"></span> 이 기기에 자동 저장됩니다.</div>
   </section>
@@ -521,21 +610,28 @@ body.report-mode .report-only{display:block}
     <p class="hw-note" id="hw-note"></p>
   </section>
 
-  <!-- ================= 4. 수치 변화 ================= -->
+  <!-- ================= 4. 실제 심장초음파 사진 ================= -->
+  <section class="card" id="sec-echo">
+    <div class="sec-head"><span class="num">4</span><h2>실제 심장초음파 사진<small>이번 검사에서 찍은 화면 그대로입니다 · 눌러서 크게 보세요</small></h2></div>
+    <div id="echoGallery"></div>
+    <div id="echo-foot"></div>
+  </section>
+
+  <!-- ================= 5. 수치 변화 ================= -->
   <section class="card" id="sec-charts">
-    <div class="sec-head"><span class="num">4</span><h2>수치 변화 한눈에 보기<small>점선이 확대 기준입니다 · 마지막 점이 이번 검사</small></h2></div>
+    <div class="sec-head"><span class="num">5</span><h2>수치 변화 한눈에 보기<small>점선이 확대 기준입니다 · 마지막 점이 이번 검사</small></h2></div>
     <div class="ch-grid" id="charts"></div>
   </section>
 
   <!-- ================= 5. 검사 항목별 비교 ================= -->
   <section class="card" id="sec-table">
-    <div class="sec-head"><span class="num">5</span><h2>검사 항목별 비교<small>회차가 늘어도 날짜가 겹치지 않게 옆으로 넘겨 봅니다</small></h2></div>
+    <div class="sec-head"><span class="num">6</span><h2>검사 항목별 비교<small>회차가 늘어도 날짜가 겹치지 않게 옆으로 넘겨 봅니다</small></h2></div>
     <div id="table"></div>
   </section>
 
   <!-- ================= 6. 판정 기준 ================= -->
   <section class="card" id="sec-crit">
-    <div class="sec-head"><span class="num">6</span><h2>ACVIM B2 · Advanced B2 · MINE score 2<small>충족한 칸은 자동으로 표시됩니다</small></h2></div>
+    <div class="sec-head"><span class="num">7</span><h2>ACVIM B2 · Advanced B2 · MINE score 2<small>충족한 칸은 자동으로 표시됩니다</small></h2></div>
     <div id="crit"></div>
     <p class="note" style="margin-top:12px">
       기준 출처 — ACVIM 2019 MMVD consensus(Keene et al., <i>J Vet Intern Med</i> 33:1127): 심잡음 ≥3/6, LA/Ao ≥1.6, LVIDDn ≥1.7, VHS &gt;10.5.
@@ -546,7 +642,7 @@ body.report-mode .report-only{display:block}
 
   <!-- ================= 7. 보내기 ================= -->
   <section class="card share ed-only" id="sec-share">
-    <div class="sec-head"><span class="num">7</span><h2>보호자에게 보내기<small>링크·파일·카톡 문구 세 가지로 나갑니다</small></h2></div>
+    <div class="sec-head"><span class="num">8</span><h2>보호자에게 보내기<small>링크·파일·카톡 문구 세 가지로 나갑니다</small></h2></div>
     <div class="field"><label>보호자 리포트 링크 <span class="hint">입력창 없이 리포트만 보입니다</span></label>
       <input class="url" id="share-url" type="text" readonly value=""></div>
     <div class="btns">
@@ -554,6 +650,7 @@ body.report-mode .report-only{display:block}
       <button class="btn ghost" id="open-report" type="button">👁 리포트 미리보기</button>
       <button class="btn ghost wide" id="save-html" type="button">💾 HTML 파일로 저장</button>
     </div>
+    <p class="share-tip" id="share-hint" style="display:none;background:#fff7e6;border-color:#f6e2b4"></p>
     <div class="field" style="margin-top:14px"><label>카톡 400자 안내문 <span class="hint">문단마다 빈 줄 · 그대로 복사해 보내세요</span></label>
       <textarea id="kakao" spellcheck="false"></textarea></div>
     <div class="cnt" id="kakao-cnt">0 / 400자</div>
@@ -561,6 +658,23 @@ body.report-mode .report-only{display:block}
       <button class="btn solid wide" id="copy-kakao" type="button">💬 카톡 400자 안내문 복사</button>
     </div>
     <p class="share-tip"><b>링크는 데이터를 담아 보냅니다.</b> 보호자가 열면 입력창 없이 리포트만 보이고, 원장님·직원이 열면 그대로 다시 입력·수정할 수 있습니다. 링크가 길면 짧은 주소로 줄여 보내도 됩니다.</p>
+  </section>
+
+  <!-- ================= 9. 보호자 칭찬 · 주치의 편지 ================= -->
+  <section class="card" id="sec-letter">
+    <div class="sec-head"><span class="num">9</span><h2>보호자님께 드리는 칭찬 · 주치의 편지<small>검사 결과와 함께 전하는 마음입니다 · 문구는 그 자리에서 고칠 수 있습니다</small></h2></div>
+    <div id="praiseCard"></div>
+    <div id="letterCard"></div>
+    <details class="rform ed-only" id="lform">
+      <summary><span>✎ 칭찬·편지 문구 수정</span><span class="ar">▼</span></summary>
+      <div class="inner">
+        <div class="field"><label>보호자님께 드리는 칭찬 <span class="hint">지우면 단계에 맞춰 다시 채워집니다</span></label>
+          <textarea id="t-praise" rows="3" spellcheck="false"></textarea></div>
+        <div class="field"><label>주치의 편지 <span class="hint">인사말과 서명은 자동으로 붙습니다</span></label>
+          <textarea id="t-letter" rows="8" spellcheck="false"></textarea></div>
+        <div class="btnrow"><button class="btn ghost" id="t-reset" type="button">기본 문구로</button></div>
+      </div>
+    </details>
   </section>
 
   <div class="report-foot" id="report-foot"></div>
@@ -585,6 +699,11 @@ body.report-mode .report-only{display:block}
   <div id="g-footer"></div>
 </div>
 
+<div class="egm" id="echo-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="심장초음파 사진 크게 보기">
+  <button class="x" type="button" data-egclose aria-label="닫기">✕</button>
+  <figure><img src="" alt=""><figcaption></figcaption></figure>
+</div>
+
 <script src="assets/g-common.js?v=20261210f"></script>
 <script id="page-js">
 /* ===================================================================
@@ -601,6 +720,15 @@ body.report-mode .report-only{display:block}
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   };
   var p2 = function (v) { return (v < 10 ? '0' : '') + v; };
+  /* 받침에 따라 조사를 고릅니다 — 시루를 / 박희동을 */
+  function hasJong(w) {
+    var t = String(w || '').trim();
+    if (!t) return false;
+    var c = t.charCodeAt(t.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return false;
+    return ((c - 0xAC00) % 28) !== 0;
+  }
+  function josa(w, noJong, withJong) { return hasJong(w) ? withJong : noJong; }
 
   var REF = { la: 1.6, lv: 1.7, vhs: 10.5, mine: 7, nt: 1500 };
   var LS = 'gecho_v1_';
@@ -645,7 +773,11 @@ body.report-mode .report-only{display:block}
         date: '2026-12-02', wt: 2.90, murmur: '', la: 1.68, lv: 0.870, fs: 54.6, ep: '', vhs: '', nt: '', mr: '', eem: '',
         cough: 0, dyspnea: 0, syncope: 0, edema: 0,
         note: 'ARIETTA 750 · LVIDd 11.9mm · EF 88.5% · MR flow 0.36m/s'
-      }]
+      }],
+      echo: [
+        { src: 'assets/img/echo/siru_echo1.jpg', cap: '컬러 도플러 · 좌심방으로 새는 피(역류)', tag: '좌심방 · 좌심실 · 대동맥' },
+        { src: 'assets/img/echo/siru_echo2.jpg', cap: 'LA/Ao 1.68 · 좌심방 크기 측정', tag: '좌심방/대동맥 비율' }
+      ]
     },
     park: {
       label: '박희동 · 실제 26-11-11 심초', virtual: false,
@@ -655,7 +787,11 @@ body.report-mode .report-only{display:block}
         date: '2026-11-11', wt: 3.50, murmur: '', la: 1.51, lv: 1.429, fs: 36.4, ep: 0.66, vhs: '', nt: '', mr: 4.94, eem: 17.18,
         cough: 0, dyspnea: 0, syncope: 0, edema: 0,
         note: 'ARIETTA 750 · EF 68.9% · E/A 0.71 · TR 1.48m/s · PA/Ao 1.021'
-      }]
+      }],
+      echo: [
+        { src: 'assets/img/echo/heedong_echo1.jpg', cap: 'LA/Ao 1.51 · 좌심방 크기 측정 (B2 기준 이내)', tag: '좌심방/대동맥 비율' },
+        { src: 'assets/img/echo/heedong_echo2.jpg', cap: 'MR flow 4.94 m/s · 승모판 역류 속도', tag: '연속파 도플러' }
+      ]
     },
     b2: {
       label: 'MMVD B2 다회차 예시 · 7회', virtual: true,
@@ -673,7 +809,7 @@ body.report-mode .report-only{display:block}
     }
   };
 
-  var S = { slot: 'siru', virtual: false, pet: {}, recs: [] };
+  var S = { slot: 'siru', virtual: false, pet: {}, recs: [], echo: [], praise: '', letter: '', echoTrimmed: false };
   var editIdx = -1;      /* -1 = 새 회차 추가 모드 */
   var REPORT = false;    /* 보호자 리포트 뷰 */
 
@@ -1393,6 +1529,223 @@ body.report-mode .report-only{display:block}
     host.innerHTML = t1 + t2 + t3;
   }
 
+  /* ---------------- 4. 실제 초음파 사진 ---------------- */
+  var ECHO_MAX = 4;
+  function echoList() { if (!S.echo) S.echo = []; return S.echo; }
+  function setHTML(el, html) { if (el && el.innerHTML !== html) el.innerHTML = html; }
+
+  function echoSrcNote() {
+    var recs = sorted(), L = recs.length ? clinicalLast(recs) : null;
+    var bits = [];
+    if (L && L.date) bits.push(kdate4(L.date));
+    bits.push('실제 촬영 화면 원본');
+    if (L && /ARIETTA/i.test(L.note || '')) bits.push('ARIETTA 750');
+    bits.push('굿모닝펫동물병원');
+    return bits.join(' · ');
+  }
+
+  function renderEcho() {
+    var host = $('#echoGallery');
+    if (!host) return;
+    var sec = $('#sec-echo'), foot = $('#echo-foot');
+    var list = echoList();
+    if (!list.length) {
+      if (REPORT) {
+        if (S.echoTrimmed) {
+          if (sec) sec.style.display = '';
+          setHTML(host, '<div class="eg-empty">초음파 사진은 링크에 담기에는 커서, 병원에서 <b>파일(HTML)로 따로</b> 전해 드렸습니다.</div>');
+        } else {
+          if (sec) sec.style.display = 'none';
+          setHTML(host, '');
+        }
+        if (foot) setHTML(foot, '');
+        return;
+      }
+      if (sec) sec.style.display = '';
+      setHTML(host, '<div class="eg-empty">아직 사진이 없습니다. <b>1번 입력</b>의 <b>📷 실제 심장초음파 사진 첨부</b>에서 이번 검사 화면을 올리면, 보호자 리포트에 이 순서대로 나옵니다.</div>');
+      if (foot) setHTML(foot, '');
+      return;
+    }
+    if (sec) sec.style.display = '';
+    setHTML(host, '<div class="eg-grid">' + list.map(function (p, i) {
+      return '<button class="eg-item" type="button" data-zoom="' + i + '">' +
+        '<img src="' + esc(p.src) + '" alt="' + esc(p.cap || '심장초음파 사진') + '" loading="lazy">' +
+        '<span class="eg-meta"><span class="eg-cap">' + esc(p.cap || '심장초음파 사진') + '</span>' +
+        '<span class="eg-tag">' + esc(p.tag || '실제 촬영 원본') + ' · 눌러서 크게</span></span></button>';
+    }).join('') + '</div>');
+    if (foot) setHTML(foot, '<span class="eg-src">' + esc(echoSrcNote()) + '</span>' +
+      (S.echoTrimmed ? '<span class="eg-warn">사진을 링크에 담으면 너무 길어져서 이 링크에는 넣지 않았습니다. 파일로 저장한 리포트에는 그대로 들어 있습니다.</span>' : ''));
+  }
+
+  function renderEchoEditor() {
+    var host = $('#echo-thumbs');
+    if (!host) return;
+    var list = echoList();
+    setHTML(host, list.map(function (p, i) {
+      return '<div class="eg-th"><button class="del" type="button" data-egdel="' + i + '" aria-label="사진 빼기">✕</button>' +
+        '<img src="' + esc(p.src) + '" alt="">' +
+        '<input type="text" data-egcap="' + i + '" value="' + esc(p.cap || '') + '" placeholder="사진 설명">' +
+        '</div>';
+    }).join(''));
+    var cnt = $('#echo-count');
+    if (cnt) cnt.textContent = list.length + ' / ' + ECHO_MAX + '장';
+  }
+
+  function readImageFile(f) {
+    return new Promise(function (res) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        var im = new Image();
+        im.onload = function () {
+          var w = im.width || 1, h = im.height || 1, MAXW = 1100;
+          var k = Math.min(1, MAXW / w);
+          var c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+          var g = c.getContext('2d');
+          g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height);
+          g.drawImage(im, 0, 0, c.width, c.height);
+          try { res(c.toDataURL('image/jpeg', 0.78)); } catch (e) { res(null); }
+        };
+        im.onerror = function () { res(null); };
+        im.src = String(fr.result);
+      };
+      fr.onerror = function () { res(null); };
+      fr.readAsDataURL(f);
+    });
+  }
+
+  function addEchoFiles(files) {
+    var room = ECHO_MAX - echoList().length;
+    if (room <= 0) { alert('사진은 최대 ' + ECHO_MAX + '장까지 넣을 수 있습니다.'); return; }
+    var picked = Array.prototype.slice.call(files || []).filter(function (f) {
+      return f && /^image\//.test(f.type || '');
+    });
+    if (!picked.length) return;
+    if (picked.length > room) {
+      alert('사진은 최대 ' + ECHO_MAX + '장까지라서 앞의 ' + room + '장만 넣었습니다.');
+      picked = picked.slice(0, room);
+    }
+    Promise.all(picked.map(readImageFile)).then(function (outs) {
+      outs.forEach(function (d) {
+        if (!d || echoList().length >= ECHO_MAX) return;
+        echoList().push({ src: d, cap: '', tag: '이번 검사 촬영' });
+      });
+      S.virtual = false;
+      renderAll(); persist();
+      var th = $('#echo-thumbs');
+      if (th && th.scrollIntoView) th.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  function openZoom(i) {
+    var p = echoList()[i];
+    var m = $('#echo-modal');
+    if (!p || !m) return;
+    var im = m.querySelector('img'), cap = m.querySelector('figcaption');
+    if (im) { im.src = p.src; im.alt = p.cap || '심장초음파 사진'; }
+    if (cap) cap.textContent = (p.cap || '심장초음파 사진') + (p.tag ? ' · ' + p.tag : '');
+    m.classList.add('on'); m.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+  }
+
+  function closeZoom() {
+    var m = $('#echo-modal');
+    if (!m) return;
+    m.classList.remove('on'); m.setAttribute('aria-hidden', 'true');
+    var im = m.querySelector('img');
+    if (im) im.removeAttribute('src');
+    document.documentElement.style.overflow = '';
+  }
+
+  /* ---------------- 9. 보호자 칭찬 · 주치의 편지 ---------------- */
+  function autoPraise() {
+    var recs = sorted();
+    if (!recs.length) return '';
+    var L = clinicalLast(recs), b2 = b2Of(L), key = stageOf(L, b2);
+    var nm = S.pet.name || '아이';
+    var who = (S.pet.owner ? S.pet.owner + ' 보호자님' : '보호자님');
+    var mid = {
+      N: '지금처럼 한 해에 한 번, 같은 기준으로 크기를 비교하는 것만으로 충분합니다.',
+      B1: '약을 쓰지 않는 동안 6개월마다 크기를 비교해 온 기록이 ' + nm + josa(nm, '를', '을') + ' 지키는 가장 좋은 기준이 됩니다.',
+      B1t: '아직 확정 전이지만, 검사를 미루지 않고 와 주신 것만으로도 충분히 잘하고 계십니다.',
+      B2t: '남은 기준을 채우기 전에 먼저 데려와 주신 판단이 ' + nm + '의 시간을 앞당겨 지켜 주었습니다.',
+      B2: '증상이 생기기 전에 데려와 주신 판단이 ' + nm + '의 시간을 앞당겨 지켜 주었습니다.',
+      CD: '힘든 날에도 약 시간을 지키고 잠잘 때 숨을 세어 주신 것이 지금 치료의 기준이 되었습니다.',
+      X: '검사를 미루지 않고 와 주신 것부터가 좋은 시작입니다.'
+    }[key] || '';
+    return who + ', ' + nm + '의 작은 신호를 놓치지 않고 정기검진을 지켜 주셔서 고맙습니다. ' + mid +
+      ' 오늘 남긴 이 기록은 보호자님이 ' + nm + josa(nm, '와', '과') + ' 함께 지켜 온 시간입니다.';
+  }
+
+  function autoLetter() {
+    var recs = sorted();
+    if (!recs.length) return '';
+    var L = clinicalLast(recs), b2 = b2Of(L), key = stageOf(L, b2);
+    var nm = S.pet.name || '아이';
+    var p1 = nm + '의 심장을 오늘 다시 들여다보았습니다. 숫자는 지난 검사와 견주어 조용히 말해 주었고, ' +
+      '그 숫자보다 먼저 보인 것은 ' + nm + josa(nm, '를', '을') + ' 안고 이 자리에 앉아 계신 보호자님의 마음이었습니다.';
+    var p2 = {
+      N: '오늘은 심장 크기와 수축력이 모두 정상 범위였습니다. 지금처럼 한 해에 한 번 같은 자리에서 크기를 비교해 주시면 충분합니다.',
+      B1: '아직 심장이 커지지 않은 B1 단계입니다. 약보다 중요한 것은 6개월마다 같은 자리에서 크기를 재어 두는 일입니다.',
+      B1t: 'B2 기준을 일부 넘어선 값이 있어 다음 검사에서 한 번 더 확인하려 합니다. 서두르지 않되, 놓치지도 않겠습니다.',
+      B2t: 'B2 기준에 가까워지고 있습니다. 남은 기준을 함께 확인하고, 약을 시작할 시기를 그때 정하겠습니다.',
+      B2: '심장이 조금 커진 B2 단계입니다. 증상이 나타나기 전에 약과 생활 관리를 시작하면 그 시기를 늦출 수 있습니다.',
+      CD: '증상이 나타난 단계입니다. 약 시간과 잠잘 때 호흡수가 가장 중요한 지표이니, 호흡수가 늘면 바로 연락해 주세요.',
+      X: '아직 판정할 수치가 모자랍니다. 다음 검사에서 남은 항목을 채우면 함께 방향을 정하겠습니다.'
+    }[key] || '';
+    var p3 = '심장은 한 번의 검사보다 같은 기준으로 계속 재는 일이 더 중요합니다. 다음 검사 날짜를 적어 두시고, ' +
+      '그 사이에 작은 변화가 보이면 언제든 병원 문을 두드려 주세요. 저는 ' + nm + '의 평생 주치의로 그 시간을 함께 지키겠습니다.';
+    return p1 + '\n\n' + p2 + '\n\n' + p3;
+  }
+
+  function praiseHTML() {
+    var t = String(S.praise && S.praise.trim() ? S.praise : autoPraise()).trim();
+    if (!t) return '';
+    return '<div class="praise"><div class="h">🌿 보호자님께 드리는 칭찬</div>' +
+      '<p class="t">' + esc(t).replace(/\n/g, '<br>') + '</p>' +
+      '<div class="from">굿모닝펫동물병원 · ' + esc(S.pet.name || '우리 아이') + '의 주치의팀</div></div>';
+  }
+
+  function letterHTML() {
+    var body = String(S.letter && S.letter.trim() ? S.letter : autoLetter()).trim();
+    if (!body) return '';
+    var dimg = (S.assets && S.assets.doc) || 'assets/img/echo/doctor_jang.jpg';
+    var simg = (S.assets && S.assets.sig) || 'assets/img/echo/sig_jang.png';
+    var to = (S.pet.owner ? esc(S.pet.owner) + ' 보호자님' : '보호자님') + '께';
+    return '<div class="letter">' +
+      '<div class="doc-row">' +
+        '<img class="doc" src="' + dimg + '" alt="장봉환 원장님">' +
+        '<div><div class="who">주치의 편지</div><div class="nm">장봉환 원장님</div>' +
+        '<div class="role">굿모닝펫동물병원 대표원장 · 평생 주치의</div></div>' +
+      '</div>' +
+      '<p class="to">' + to + '</p>' +
+      '<div class="body">' + esc(body).replace(/\n/g, '<br>') + '</div>' +
+      '<div class="sign"><img src="' + simg + '" alt="장봉환 원장님 친필 사인">' +
+        '<span class="cap">평생 주치의 · 함께 스무 살까지 · 장봉환</span></div>' +
+      '</div>';
+  }
+
+  function renderPraiseLetter() {
+    var ph = praiseHTML(), lh = letterHTML();
+    var sec = $('#sec-letter');
+    if (!ph && !lh) {
+      if (REPORT) { if (sec) sec.style.display = 'none'; }
+      setHTML($('#praiseCard'), REPORT ? '' : '<div class="eg-empty">검사 기록을 넣으면 단계에 맞는 칭찬과 주치의 편지가 자동으로 채워집니다.</div>');
+      setHTML($('#letterCard'), '');
+      return;
+    }
+    if (sec) sec.style.display = '';
+    setHTML($('#praiseCard'), ph);
+    setHTML($('#letterCard'), lh);
+  }
+
+  function fillLetterInputs() {
+    var tp = $('#t-praise');
+    if (tp) tp.value = (S.praise && S.praise.trim() ? S.praise : autoPraise());
+    var tl = $('#t-letter');
+    if (tl) tl.value = (S.letter && S.letter.trim() ? S.letter : autoLetter());
+  }
+
   /* ---------------- 1. 입력 · 목록 ---------------- */
   function fillPetInputs() {
     var m = { 'pet-name': 'name', 'pet-owner': 'owner', 'pet-breed': 'breed', 'pet-age': 'age', 'pet-diag': 'diag' };
@@ -1471,10 +1824,18 @@ body.report-mode .report-only{display:block}
   }
 
   /* ---------------- 7. 보내기 ---------------- */
-  function packState() {
+  function packState(noEmbed) {
+    var ech = echoList().map(function (p) { return [p.src, p.cap || '', p.tag || '']; });
+    var trimmed = false;
+    if (noEmbed) {
+      var before = ech.length;
+      ech = ech.filter(function (a) { return String(a[0]).indexOf('data:') !== 0; });
+      trimmed = ech.length < before;
+    }
     return {
       n: S.pet.name || '', o: S.pet.owner || '', b: S.pet.breed || '', a: S.pet.age || '', x: S.pet.sex || '',
       d: S.pet.diag || '', v: S.virtual ? 1 : 0,
+      e: ech, p: S.praise || '', l: S.letter || '', t: trimmed ? 1 : 0,
       r: sorted().map(function (r) {
         return [r.date, r.wt, r.murmur, r.la, r.lv, r.fs, r.ep, r.vhs, r.nt, r.mr, r.eem,
           (r.cough || 0) + (r.dyspnea ? 2 : 0) + (r.syncope ? 4 : 0) + (r.edema ? 8 : 0), r.note || ''];
@@ -1495,7 +1856,7 @@ body.report-mode .report-only{display:block}
     return new TextDecoder().decode(bytes);
   }
 
-  function encodeState() { return b64u(JSON.stringify(packState())); }
+  function encodeState(noEmbed) { return b64u(JSON.stringify(packState(noEmbed))); }
 
   function decodeState(code) {
     try {
@@ -1506,6 +1867,10 @@ body.report-mode .report-only{display:block}
       return {
         slot: 'link', virtual: !!o.v,
         pet: { name: o.n || '', owner: o.o || '', breed: o.b || '', age: o.a || '', sex: o.x || '', diag: o.d || '' },
+        echo: (o.e || []).map(function (a) {
+          return { src: a[0] || '', cap: a[1] || '', tag: a[2] || '' };
+        }).filter(function (p) { return p.src; }),
+        praise: o.p || '', letter: o.l || '', echoTrimmed: !!o.t,
         recs: (o.r || []).map(function (a) {
           var f = flags(+a[11] || 0);
           return {
@@ -1519,7 +1884,14 @@ body.report-mode .report-only{display:block}
 
   function baseUrl() { return location.href.split('#')[0].split('?')[0]; }
 
-  function reportUrl() { return baseUrl() + '#r=' + encodeState(); }
+  var URL_CUT = false;
+  function reportUrl() {
+    URL_CUT = false;
+    var hasData = echoList().some(function (p) { return String(p.src).indexOf('data:') === 0; });
+    var full = baseUrl() + '#r=' + encodeState(false);
+    if (hasData && full.length > 16000) { URL_CUT = true; return baseUrl() + '#r=' + encodeState(true); }
+    return full;
+  }
 
   function kakaoText() {
     var recs = sorted();
@@ -1588,6 +1960,13 @@ body.report-mode .report-only{display:block}
     var u = reportUrl();
     var linkEl = $('#share-url');
     if (linkEl) linkEl.value = u;
+    var hint = $('#share-hint');
+    if (hint) {
+      if (URL_CUT) {
+        hint.innerHTML = '사진 ' + echoList().length + '장이 커서 링크에는 담지 않았습니다. <b>💾 HTML 파일로 저장</b>해서 보내면 사진까지 그대로 들어갑니다.';
+        hint.style.display = '';
+      } else hint.style.display = 'none';
+    }
     var k = $('#kakao');
     if (k) {
       var txt = kakaoText();
@@ -1605,6 +1984,54 @@ body.report-mode .report-only{display:block}
     a.download = name;
     document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  function inlineImages(doc) {
+    var imgs = Array.prototype.slice.call(doc.querySelectorAll('img[src]'));
+    return Promise.all(imgs.map(function (im) {
+      var src = im.getAttribute('src') || '';
+      if (!src || /^data:/i.test(src) || /^blob:/i.test(src) || /^https?:/i.test(src)) return Promise.resolve();
+      return fetch(src, { cache: 'force-cache' })
+        .then(function (r) { return r.ok ? r.blob() : null; })
+        .then(function (b) {
+          if (!b) return;
+          return new Promise(function (res) {
+            var fr = new FileReader();
+            fr.onload = function () { im.setAttribute('src', String(fr.result)); res(); };
+            fr.onerror = function () { res(); };
+            fr.readAsDataURL(b);
+          });
+        }).catch(function () {});
+    }));
+  }
+
+  function toDataUrl(src) {
+    return fetch(src, { cache: 'force-cache' })
+      .then(function (r) { return r.ok ? r.blob() : null; })
+      .then(function (b) {
+        if (!b) return src;
+        return new Promise(function (res) {
+          var fr = new FileReader();
+          fr.onload = function () { res(String(fr.result)); };
+          fr.onerror = function () { res(src); };
+          fr.readAsDataURL(b);
+        });
+      }).catch(function () { return src; });
+  }
+
+  /* 저장 파일 안에 사진·초상·사인을 데이터로 박아 넣기 */
+  function exportPayload() {
+    var echo = echoList().map(function (p) { return { src: p.src, cap: p.cap || '', tag: p.tag || '' }; });
+    return Promise.all([
+      toDataUrl('assets/img/echo/doctor_jang.jpg'),
+      toDataUrl('assets/img/echo/sig_jang.png'),
+      Promise.all(echo.map(function (p) {
+        if (/^data:/i.test(p.src)) return p.src;
+        return toDataUrl(p.src).then(function (d) { p.src = d; return d; });
+      }))
+    ]).then(function (r) {
+      return { assets: { doc: r[0], sig: r[1] }, echo: echo };
+    });
   }
 
   function exportHtml() {
@@ -1627,14 +2054,24 @@ body.report-mode .report-only{display:block}
       Array.prototype.forEach.call(doc.querySelectorAll('script'), function (s) { s.remove(); });
       var body = doc.querySelector('body');
       body.classList.add('report-mode');
-      var boot = document.createElement('script');
-      boot.textContent = 'window.__GE_STATE__=' + JSON.stringify({ state: { pet: S.pet, recs: sorted(), virtual: S.virtual } }) + ';\n' +
-        ($('#page-js') ? $('#page-js').textContent : '');
-      body.appendChild(boot);
-      var html = '<!DOCTYPE html>\n' + doc.outerHTML;
-      var nm = '심장초음파_관리평가_' + (S.pet.name || '아이') + '_' + (latest() ? latest().date : '') + '.html';
-      download(nm, html);
-      if (btn) { btn.disabled = false; btn.textContent = '✓ 저장했습니다'; setTimeout(function () { btn.textContent = label; }, 2000); }
+      return exportPayload().then(function (BD) {
+        var boot = document.createElement('script');
+        boot.textContent = 'window.__GE_STATE__=' + JSON.stringify({
+          state: {
+            pet: S.pet, recs: sorted(), virtual: S.virtual,
+            echo: BD.echo, praise: S.praise || '', letter: S.letter || '', echoTrimmed: false,
+            assets: BD.assets
+          }
+        }) + ';\n' +
+          ($('#page-js') ? $('#page-js').textContent : '');
+        body.appendChild(boot);
+        return inlineImages(doc).then(function () {
+          var html = '<!DOCTYPE html>\n' + doc.outerHTML;
+          var nm = '심장초음파_관리평가_' + (S.pet.name || '아이') + '_' + (latest() ? latest().date : '') + '.html';
+          download(nm, html);
+          if (btn) { btn.disabled = false; btn.textContent = '✓ 저장했습니다'; setTimeout(function () { btn.textContent = label; }, 2000); }
+        });
+      });
     }).catch(function (err) {
       if (window.console) console.error('export failed', err);
       if (btn) { btn.disabled = false; btn.textContent = label; }
@@ -1668,19 +2105,25 @@ body.report-mode .report-only{display:block}
     if (saved) {
       try {
         var o = JSON.parse(saved);
-        S = { slot: id, virtual: !!o.virtual, pet: o.pet || {}, recs: o.recs || [] };
+        S = {
+          slot: id, virtual: !!o.virtual, pet: o.pet || {}, recs: o.recs || [],
+          echo: o.echo || [], praise: o.praise || '', letter: o.letter || '', echoTrimmed: false
+        };
       } catch (e) { saved = null; }
     }
     if (!saved) {
       var base = SAMPLES[id];
-      if (base) S = { slot: id, virtual: !!base.virtual, pet: clone(base.pet), recs: clone(base.recs) };
-      else S = { slot: 'blank', virtual: false, pet: { name: '', owner: '', breed: '', age: '', sex: '', diag: '이첨판 폐쇄부전(MMVD)' }, recs: [] };
+      if (base) S = {
+        slot: id, virtual: !!base.virtual, pet: clone(base.pet), recs: clone(base.recs),
+        echo: clone(base.echo || []), praise: '', letter: '', echoTrimmed: false
+      };
+      else S = { slot: 'blank', virtual: false, pet: { name: '', owner: '', breed: '', age: '', sex: '', diag: '이첨판 폐쇄부전(MMVD)' }, recs: [], echo: [], praise: '', letter: '', echoTrimmed: false };
     }
   }
 
   function persist() {
     if (REPORT) return;
-    try { localStorage.setItem(LS + S.slot, JSON.stringify({ virtual: S.virtual, pet: S.pet, recs: S.recs })); } catch (e) {}
+    try { localStorage.setItem(LS + S.slot, JSON.stringify({ virtual: S.virtual, pet: S.pet, recs: S.recs, echo: S.echo || [], praise: S.praise || '', letter: S.letter || '' })); } catch (e) {}
   }
 
   function renderAll() {
@@ -1688,6 +2131,7 @@ body.report-mode .report-only{display:block}
     var hw = $('#hw'); if (hw) { hw.innerHTML = animHTML(); buildHW(); }
     var note = $('#hw-note'); if (note) note.innerHTML = animNote();
     renderCharts(); renderTable(); renderCrit(); renderList(); renderShare(); renderChrome();
+    renderEcho(); renderEchoEditor(); renderPraiseLetter();
     var sn = $('#sample-note');
     if (sn) {
       if (S.slot === 'blank' || S.slot === 'link') sn.innerHTML = S.slot === 'link' ? '링크로 받은 기록입니다. 수정하면 이 기기에만 저장됩니다.' : '새 아이 기록입니다. 이름과 검사일·수치를 넣어 주세요. 빈 칸은 그대로 두어도 됩니다.';
@@ -1706,7 +2150,7 @@ body.report-mode .report-only{display:block}
       var id = b.getAttribute('data-s');
       loadSlot(id);
       editIdx = -1;
-      fillPetInputs(); fillForm(null); setEditUI(false);
+      fillPetInputs(); fillForm(null); setEditUI(false); fillLetterInputs();
       $$('#sample-seg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       renderAll(); persist();
     });
@@ -1792,6 +2236,45 @@ body.report-mode .report-only{display:block}
       var k = $('#kakao');
       copyText(k ? k.value : kakaoText(), ck, '✓ 복사했습니다');
     });
+
+    /* 실제 초음파 사진 */
+    var fe = $('#f-echo');
+    if (fe) fe.addEventListener('change', function () { addEchoFiles(fe.files); fe.value = ''; });
+    var th = $('#echo-thumbs');
+    if (th) {
+      th.addEventListener('click', function (e) {
+        var d = e.target.closest('button[data-egdel]');
+        if (!d) return;
+        echoList().splice(+d.getAttribute('data-egdel'), 1);
+        S.virtual = false;
+        renderAll(); persist();
+      });
+      th.addEventListener('input', function (e) {
+        var i = e.target.getAttribute ? e.target.getAttribute('data-egcap') : null;
+        if (i == null) return;
+        var p = echoList()[+i];
+        if (!p) return;
+        p.cap = e.target.value;
+        renderEcho(); persist();
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var z = e.target.closest ? e.target.closest('[data-zoom]') : null;
+      if (z) { openZoom(+z.getAttribute('data-zoom')); return; }
+      if (e.target.closest && (e.target.closest('[data-egclose]') || e.target.id === 'echo-modal')) closeZoom();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeZoom(); });
+
+    /* 보호자 칭찬 · 주치의 편지 문구 */
+    var tp = $('#t-praise');
+    if (tp) tp.addEventListener('input', function () { S.praise = tp.value; renderPraiseLetter(); persist(); });
+    var tl = $('#t-letter');
+    if (tl) tl.addEventListener('input', function () { S.letter = tl.value; renderPraiseLetter(); persist(); });
+    var tr = $('#t-reset');
+    if (tr) tr.addEventListener('click', function () {
+      S.praise = ''; S.letter = '';
+      fillLetterInputs(); renderPraiseLetter(); persist();
+    });
   }
 
   function setEditUI(on) {
@@ -1809,7 +2292,12 @@ body.report-mode .report-only{display:block}
     var code = mm ? decodeURIComponent(mm[1]) : (q.get('d') || '');
 
     if (window.__GE_STATE__ && window.__GE_STATE__.state) {
-      S = { slot: 'link', virtual: !!window.__GE_STATE__.state.virtual, pet: window.__GE_STATE__.state.pet || {}, recs: window.__GE_STATE__.state.recs || [] };
+      var BS = window.__GE_STATE__.state;
+      S = {
+        slot: 'link', virtual: !!BS.virtual, pet: BS.pet || {}, recs: BS.recs || [],
+        echo: BS.echo || [], praise: BS.praise || '', letter: BS.letter || '',
+        echoTrimmed: !!BS.echoTrimmed, assets: BS.assets || null
+      };
       REPORT = true;
     } else if (code) {
       var st = decodeState(code);
@@ -1822,7 +2310,7 @@ body.report-mode .report-only{display:block}
 
     if (REPORT) document.body.classList.add('report-mode');
 
-    if (!REPORT) { fillPetInputs(); fillForm(null); }
+    if (!REPORT) { fillPetInputs(); fillForm(null); fillLetterInputs(); }
     bind();
     renderAll();
     if (!REPORT) persist();
