@@ -670,8 +670,10 @@ body.report-mode .report-only{display:block}
   };
 
   function trendLine(recs) {
-    if (recs.length < 2) return '';
-    var a = recs[recs.length - 2], b = recs[recs.length - 1];
+    /* 수치가 있는 회차끼리만 비교합니다 (빈 회차가 끼어도 추이가 뒤집히지 않게) */
+    var v = recs.filter(function (r) { return n(r.la) != null || n(r.lv) != null; });
+    if (v.length < 2) return '';
+    var a = v[v.length - 2], b = v[v.length - 1];
     var ma = b2Of(a).met, mb = b2Of(b).met;
     var laA = n(a.la), laB = n(b.la), lvA = n(a.lv), lvB = n(b.lv);
     var worse = 0, better = 0;
