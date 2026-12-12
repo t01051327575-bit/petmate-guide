@@ -45,7 +45,7 @@ a{color:var(--brand2)}
 .search button{border:0;border-radius:13px;padding:0 18px;font-size:15px;font-weight:900;color:#fff;background:linear-gradient(135deg,#0f766e,#0e7490);cursor:pointer;white-space:nowrap}
 .search button:active{transform:translateY(1px)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.chip{border:1px solid var(--line);background:#f8fbfb;border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:800;color:var(--ink2);cursor:pointer;line-height:1.35;text-align:left}
+.chip{border:1px solid var(--line);background:#f8fbfb;border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:800;color:var(--ink2);cursor:pointer;line-height:1.35;text-align:left;max-width:100%;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 .chip:hover{border-color:#8ed3cb;background:var(--soft)}
 .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .chip .ic{margin-right:3px}
@@ -122,6 +122,13 @@ a{color:var(--brand2)}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;font-size:12.5px;font-weight:800;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:90}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(max-width:430px){
+  .top .in{gap:5px;padding:8px 10px}
+  .back{padding:5px 9px;font-size:12px}
+  .top .ttl{font-size:13px}
+  .top .ai{display:none}
+  .listbtn{padding:5px 9px;font-size:12px}
+  .listbtn .w{display:none}
+  .sortline span:last-child{display:none}
   .hero h1{font-size:20.5px}
   .search input{font-size:14.5px;padding:12px}
   .search button{padding:0 14px;font-size:14px}
@@ -136,7 +143,7 @@ a{color:var(--brand2)}
   <div class="ttl">💬 말로 환자 찾기</div>
   <span class="ai">AI</span>
   <span class="sp"></span>
-  <button class="listbtn" id="openList">🌅 아침 명단 <b id="listN">0</b></button>
+  <button class="listbtn" id="openList">🌅<span class="w"> 아침 명단</span> <b id="listN">0</b></button>
 </div></div>
 
 <div class="wrap">
@@ -276,8 +283,8 @@ a{color:var(--brand2)}
   ];
 
   var EXAMPLES = [
-    { ic:'🫘', t:'신장 수치(크레아티닌·SDMA) 검사했는데 최근 6개월 재검 없는 아이', q:'신장 수치 검사했는데 최근 6개월 재검 없는 아이' },
-    { ic:'🧴', t:'피부 치료(아포퀠·사이토포인트·샴푸) 6개월 넘은 아이', q:'피부 치료 6개월 지난 아이' },
+    { ic:'🫘', t:'신장 수치(크레아·SDMA) 6개월 재검 없는 아이', q:'신장 수치 검사했는데 최근 6개월 재검 없는 아이' },
+    { ic:'🧴', t:'피부 치료(아포퀠·샴푸) 6개월 넘은 아이', q:'피부 치료 6개월 지난 아이' },
     { ic:'🦷', t:'치과·스케일링 후 1년 지난 아이', q:'치과 스케일링 후 1년 지난 아이' },
     { ic:'💉', t:'항체·혈액검사 후 최근 미내원 아이', q:'항체 혈액검사 후 최근 미내원 아이' },
     { ic:'💊', t:'최근 3개월 처방 후 재방문 없는 아이', q:'최근 3개월 처방 후 재방문 없는 아이' },
@@ -489,7 +496,12 @@ a{color:var(--brand2)}
     t = t.replace(/^(코멘트|검사결과지|구매|처방제|기능제|처방식|간식|껌|처방|백신|약용샴푸\(처방제\))\s*·\s*/,'');
     t = t.split(' — ')[0];
     t = t.replace(/\s+/g,' ').trim();
-    return t.slice(0, 28);
+    if (t.length > 24){
+      var cut = t.slice(0,24);
+      var bar = cut.lastIndexOf('·');
+      t = (bar > 8 ? cut.slice(0,bar) : cut).replace(/[\s·]+$/,'');
+    }
+    return t;
   }
   function buildMsg(row){
     var r=row.r, e=row.evs[0]||null;
