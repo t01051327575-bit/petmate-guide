@@ -606,7 +606,7 @@ a{color:var(--brand2)}
   // ── 시작 ────────────────────────────────────────────────────
   bind();
   saveList(); paintList();
-  fetch('assets/gcn_ai_index.json?v=20261212b', {cache:'no-store'})
+  fetch('assets/gcn_ai_index.json?v=20261212c', {cache:'no-store'})
     .then(function(r){ if(!r.ok) throw new Error('자료 '+r.status); return r.json(); })
     .then(function(j){
       DATA=j; META=j.meta; TODAY=META.today||TODAY;
