@@ -91,13 +91,13 @@
   /* ================= 자료 찾기 ================= */
   function findRecord() {
     return keyOf(GUARD, PET).then(function (key) {
-      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261213b')
+      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261213c')
         .then(function (m) { return m[key] || null; })
         .catch(function () { return null; })
         .then(function (slug) {
           if (!slug && GUARD) {          /* 보호자 없이 아이 이름만 보낸 경우 */
             return keyOf('*', PET).then(function (k2) {
-              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261213b')
+              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261213c')
                 .then(function (m) { return m[k2] || null; }).catch(function () { return null; });
             });
           }
@@ -106,7 +106,7 @@
         .then(function (slug) {
           if (!slug) return null;
           SLUG = slug;
-          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261213b');
+          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261213c');
         });
     });
   }
@@ -298,6 +298,21 @@
       (sub ? '<div class="qsub">' + sub + '</div>' : '') + '<div class="qbody"></div></div>';
   }
 
+  /* ================= 서명·안내 말풍선 ================= */
+  function doctorLine() {
+    var d = el('div', 'docrow');
+    d.innerHTML = '<img class="face" src="' + BASE + 'assets/img/echo/doctor_jang.jpg" alt="장봉환 대표원장">' +
+      '<div class="who"><b>장봉환</b><span>굿모닝펫동물병원 대표원장</span></div>' +
+      '<img class="sig" src="' + BASE + 'assets/img/echo/sig_jang.png" alt="장봉환 원장 친필 사인">';
+    return d;
+  }
+  function mentorLine(head, sub) {
+    var d = el('div', 'mentor');
+    d.innerHTML = '<img class="face" src="' + BASE + 'assets/img/heejin.jpg" alt="유희진 경영부원장">' +
+      '<div class="bub"><b>' + esc(head) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</div>';
+    return d;
+  }
+
   function renderQuestions(rec, plan) {
     var body = $('#ghBody');
     body.innerHTML = '';
@@ -339,8 +354,7 @@
       o1.appendChild(lb);
     }
     b1.appendChild(o1);
-    [].forEach.call(g1.querySelectorAll('button'), function (b) {
-      b.addEventListener('click', function () {
+    [].forEach.call(g1.querySelectorAll('button'), function (b) {      b.addEventListener('click', function () {
         ANS.q1 = b.dataset.v;
         [].forEach.call(g1.querySelectorAll('button'), function (x) {
           x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
@@ -361,6 +375,7 @@
     var g2 = el('div', 'big2');
     g2.innerHTML = '<button type="button" data-v="no">없어요</button><button type="button" data-v="yes">있어요</button>';
     b2.appendChild(g2);
+    b2.insertBefore(mentorLine('곧 필요해요', '지난 구매로 보면 이번에 떨어질 때가 됐어요 · 아래에서 골라주세요'), g2);
     var o2 = el('div', 'open'); o2.hidden = true;
 
     if (plan.now.length) {
@@ -511,6 +526,9 @@
     });
     if (due.length) inner += '<div class="duerow">' + due.join('') + '</div>';
     d4.innerHTML = h4 + inner;
+    var dv = doctorLine();
+    var firstCm = d4.querySelector('.cmitem');
+    if (firstCm) d4.insertBefore(dv, firstCm); else d4.appendChild(dv);
     var cmMore = d4.querySelector('.cm-more');
     if (cmMore) {
       cmMore.addEventListener('click', function () {
@@ -586,6 +604,7 @@
     d5.id = 'buy';
     d5.innerHTML = '<div class="qh"><span class="qn">🧾</span><h2>구매내역</h2></div>' +
       '<div class="qsub">' + (rec.pu && rec.pu.length ? '올해 병원에서 사가신 것 · 최근 순' : '올해 구매 기록이 없습니다') + '</div>';
+    d5.appendChild(mentorLine('구입 필요하세요?', '지난번에 사가신 물품이에요 · 필요하시면 그대로 알려주세요'));
     if (rec.pu && rec.pu.length) {
       var tb = el('table', 'buys');
       var rowsHtml = rec.pu.map(function (x, i) {
