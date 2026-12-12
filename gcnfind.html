@@ -398,6 +398,7 @@ a{color:var(--brand2)}
   function renderScope(){
     var p=LAST.p;
     var list = LAST.scope==='active' ? LAST.active : LAST.rows;
+    LAST.view = list;
     render(p, list);
   }
 
@@ -461,7 +462,7 @@ a{color:var(--brand2)}
       box.querySelectorAll('button[data-act]').forEach(function(b){
         if (b._b) return; b._b=1;
         b.addEventListener('click', function(){
-          var i=+b.getAttribute('data-i'); var row=LAST.rows[i];
+          var i=+b.getAttribute('data-i'); var row=(LAST.view||LAST.rows)[i];
           if (b.getAttribute('data-act')==='msg') openMsg(row);
           else toggleAdd(b, row);
         });
@@ -477,16 +478,29 @@ a{color:var(--brand2)}
 
   // ── 맞춤 문구 ───────────────────────────────────────────────
   var MSG_ROW=null;
+  function hasBatchim(w){
+    var c = String(w||'').trim().charCodeAt(String(w||'').trim().length-1);
+    if (c < 0xAC00 || c > 0xD7A3) return false;
+    return (c - 0xAC00) % 28 !== 0;
+  }
+  function josa(w, a, b){ return hasBatchim(w) ? a : b; }   // a=받침있음, b=없음
+  function evHead(l){
+    var t = String(l||'');
+    t = t.replace(/^(코멘트|검사결과지|구매|처방제|기능제|처방식|간식|껌|처방|백신|약용샴푸\(처방제\))\s*·\s*/,'');
+    t = t.split(' — ')[0];
+    t = t.replace(/\s+/g,' ').trim();
+    return t.slice(0, 28);
+  }
   function buildMsg(row){
     var r=row.r, e=row.evs[0]||null;
     var T = LAST.p.topics[0] || TOPICS[0];
     var date = e ? e.d.replace(/-/g,'.') : (r.lv||'').replace(/-/g,'.');
-    var gap = e ? agoText(e.d) : (r.lv? agoText(r.lv) : '한동안');
-    var what = e ? e.l.replace(/^코멘트 · /,'').replace(/^검사결과지 · /,'검사 결과지 ').replace(/^처방제 · /,'') : T.name;
-    what = what.replace(/\s+/g,' ').slice(0,42);
+    var gap = e ? agoText(e.d).replace(/\s*전$/,'') : (r.lv? agoText(r.lv).replace(/\s*전$/,'') : '한동안');
+    var what = e ? evHead(e.l) : T.name;
+    var who = r.p;
     var lines = [];
-    lines.push(r.p + ' 보호자님, 안녕하세요. 굿모닝펫입니다.');
-    lines.push(r.p + '가 ' + date + '에 ' + what + ' 기록이 있는데, 그 뒤로 ' + gap + ' 지났습니다.');
+    lines.push(who + ' 보호자님, 안녕하세요. 굿모닝펫입니다.');
+    lines.push(who + josa(who,'은','는') + ' ' + date + '에 ' + what + ' 기록이 있는데, 그 뒤로 ' + gap + ' 동안 재검 기록이 없습니다.');
     lines.push(T.nudge);
     var next = (r.na && r.na >= TODAY) ? ('다음 예약은 ' + r.na.replace(/-/g,'.') + '입니다. 그날 함께 확인해도 좋습니다.') : T.ask;
     lines.push(next);
@@ -494,8 +508,8 @@ a{color:var(--brand2)}
     lines.push('평생 주치의와 함께 스무 살까지');
     var s = lines.join('\n\n');
     if (s.length > 400){
-      var cut = lines.slice(0,5).join('\n\n') + '\n\n평생 주치의와 함께 스무 살까지';
-      s = cut.length <= 400 ? cut : s.slice(0, 380).replace(/\s+$/,'') + '\n\n평생 주치의와 함께 스무 살까지';
+      s = [lines[0], lines[1], lines[3], lines[5]].join('\n\n');
+      if (s.length > 400) s = s.slice(0, 380).replace(/\s+$/,'') + '\n\n평생 주치의와 함께 스무 살까지';
     }
     return s;
   }
