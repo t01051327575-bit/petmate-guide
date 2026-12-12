@@ -726,7 +726,7 @@ body.report-mode .report-only{display:block}
       <input class="url" id="share-url" type="text" readonly value=""></div>
     <div class="field"><label>아이별 고정 주소 <span class="hint">아이 이름이 주소·카톡 제목에 고정으로 들어갑니다</span></label>
       <input class="url" id="share-pet-url" type="text" readonly value=""></div>
-    <p class="share-tip" id="pet-url-tip"><b>아이별 주소는 이름이 고정입니다.</b> 예 — 보호자 <b>강지현</b> · 아이 <b>시루</b> → <code>echo/siru.html</code>, 카톡 제목 <b>“소중한 강지현 님의 시루 심장이야기”</b>. 주소가 비어 있으면 아직 만들지 않은 아이이니 <code>generate_echo_page.py</code>로 페이지를 만들면 그대로 열립니다. 바로 보낼 때는 위의 <b>#r=</b> 링크를 쓰세요.</p>
+    <p class="share-tip" id="pet-url-tip"><b>아이별 주소는 이름이 고정입니다.</b> 보호자·아이 이름을 넣으면 주소(예: <code>echo/siru.html</code>)와 카톡 제목이 그 아이로 정해집니다. 주소가 비어 있으면 <code>generate_echo_page.py</code>로 그 아이 페이지를 만들면 그대로 열립니다. 바로 보낼 때는 위의 <b>#r=</b> 링크를 쓰세요.</p>
     <div class="btns"><button class="btn ghost wide" id="copy-pet-link" type="button">🏷 아이별 고정 주소 복사</button></div>
     <div class="btns">
       <button class="btn primary" id="copy-link" type="button">🔗 리포트 링크 복사</button>
@@ -2074,7 +2074,16 @@ body.report-mode .report-only{display:block}
     var petEl = $('#share-pet-url');
     if (petEl) petEl.value = petPageUrl();
     var tip = $('#pet-url-tip');
-    if (tip && S.slot === 'link') tip.style.display = 'none';
+    if (tip) {
+      if (S.slot === 'link') tip.style.display = 'none';
+      else {
+        tip.style.display = '';
+        var sg = petSlug(S.pet.name);
+        tip.innerHTML = sg
+          ? '<b>이 아이 주소는 고정입니다.</b> <code>echo/' + esc(sg) + '.html</code> · 카톡 제목 <b>“' + esc(reportTitleText()) + '”</b>. 만들어 두지 않은 주소면 <code>generate_echo_page.py</code>로 그 아이 페이지를 만들면 그대로 열립니다.'
+          : '<b>아이 이름을 넣으면 주소가 정해집니다.</b> 이름은 주소·카톡 제목에 그대로 들어갑니다(예: 시루 → <code>echo/siru.html</code>).';
+      }
+    }
     var hint = $('#share-hint');
     if (hint) {
       if (URL_CUT) {
