@@ -958,7 +958,7 @@ body.report-mode .report-only{display:block}
     s.push('<linearGradient id="my' + gid + '" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#ffe5dc"/><stop offset="1" stop-color="#f4bcae"/></linearGradient>');
     s.push('<linearGradient id="bl' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cbde2"/><stop offset="1" stop-color="#3d84b6"/></linearGradient>');
     s.push('<linearGradient id="rd' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9917f"/><stop offset="1" stop-color="#cc5543"/></linearGradient>');
-    s.push('<linearGradient id="ht' + gid + '" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffb08a"/><stop offset="1" stop-color="#f2603c"/></linearGradient>');
+    s.push('<linearGradient id="ht' + gid + '" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ff9a72"/><stop offset="1" stop-color="#e62a72"/></linearGradient>');
     s.push('<radialGradient id="je' + gid + '" cx=".45" cy=".95" r=".95"><stop offset="0" stop-color="#fffbb4" stop-opacity=".99"/><stop offset=".45" stop-color="#ffd22e" stop-opacity=".95"/><stop offset="1" stop-color="#f7a70b" stop-opacity=".3"/></radialGradient>');
     s.push('<linearGradient id="lu' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8eefc"/><stop offset="1" stop-color="#ead9f3"/></linearGradient>');
     s.push('</defs>');
@@ -1001,17 +1001,17 @@ body.report-mode .report-only{display:block}
     s.push('<path d="M127 53 L136 45 L126 38 Z" fill="#d9705e"/>');
     s.push('<text x="129" y="34" class="lbl" style="font-size:6.6px;fill:#b04a34">대동맥</text>');
 
-    /* ---------- 정상 크기 점선 ---------- */
-    if (laGrow) s.push('<ellipse cx="' + f(laCx) + '" cy="' + f(laCy) + '" rx="17.5" ry="15" fill="none" stroke="#08917d" stroke-width="1" stroke-dasharray="2.3 2" opacity=".78"/>');
-    if (lvGrow) s.push('<ellipse cx="' + f(lvCx) + '" cy="' + f(lvCy) + '" rx="20" ry="24" fill="none" stroke="#08917d" stroke-width="1" stroke-dasharray="2.3 2" opacity=".78"/>');
-
     /* ---------- 심방 · 심실 ---------- */
     s.push('<ellipse class="ch chA" cx="58" cy="86" rx="16.5" ry="15" fill="url(#bl' + gid + ')" stroke="#2b6f9e" stroke-width="1.1"/>');
     s.push('<ellipse class="ch chV" cx="61" cy="124" rx="16.5" ry="19" fill="url(#bl' + gid + ')" stroke="#2b6f9e" stroke-width="1.1"/>');
-    s.push('<ellipse class="ch chV" cx="' + f(lvCx) + '" cy="' + f(lvCy) + '" rx="' + f(lvRx) + '" ry="' + f(lvRy) + '" fill="url(#' + ((lvGrow || sev) ? 'ht' : 'rd') + gid + ')" stroke="' +
+    s.push('<ellipse class="ch chV" cx="' + f(lvCx) + '" cy="' + f(lvCy) + '" rx="' + f(lvRx) + '" ry="' + f(lvRy) + '" fill="url(#' + (lvGrow ? 'ht' : 'rd') + gid + ')" stroke="' +
       (lvGrow ? '#e62a72' : '#b0412f') + '" stroke-width="' + (lvGrow ? '1.7' : '1.1') + '"' + (lvGrow ? ' filter="url(#gl' + gid + ')"' : '') + '/>');
-    s.push('<ellipse class="ch chA" cx="' + f(laCx) + '" cy="' + f(laCy) + '" rx="' + f(laRx) + '" ry="' + f(laRy) + '" fill="url(#' + ((laGrow || sev) ? 'ht' : 'rd') + gid + ')" stroke="' +
+    s.push('<ellipse class="ch chA" cx="' + f(laCx) + '" cy="' + f(laCy) + '" rx="' + f(laRx) + '" ry="' + f(laRy) + '" fill="url(#' + (laGrow ? 'ht' : 'rd') + gid + ')" stroke="' +
       (laGrow ? '#e62a72' : '#b0412f') + '" stroke-width="' + (laGrow ? '1.7' : '1.1') + '"' + (laGrow ? ' filter="url(#gl' + gid + ')"' : '') + '/>');
+
+    /* ---------- 정상 크기 점선 (커진 방 위에 올려 크기 차이를 보여 줍니다) ---------- */
+    if (laGrow) s.push('<ellipse cx="' + f(laCx) + '" cy="' + f(laCy) + '" rx="17.5" ry="15" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="2.6 2.2" opacity=".92"/>');
+    if (lvGrow) s.push('<ellipse cx="' + f(lvCx) + '" cy="' + f(lvCy) + '" rx="20" ry="24" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="2.6 2.2" opacity=".92"/>');
 
     /* ---------- 판막 (방실 경계 y=102) ---------- */
     s.push('<path d="M45 103 L122 103" stroke="#d98d7d" stroke-width="2" stroke-linecap="round" opacity=".45"/>');
@@ -1026,7 +1026,7 @@ body.report-mode .report-only{display:block}
     /* ---------- 역류 (좌심실 → 좌심방, 오른쪽으로 비스듬히) ---------- */
     if (jet) {
       s.push('<g class="jetg" data-sev="' + sev + '" opacity=".9">');
-      s.push('<path d="M105 105 C108 96 109 85 ' + f(108 + k * .7) + ' 77 L' + f(112 + k * 1.1) + ' 67 L' + f(118 + k * 1.1) + ' 79 C' + f(118 + k * .9) + ' 90 ' + f(113 + k * .5) + ' 100 110 105 Z" fill="url(#je' + gid + ')" stroke="#f0a007" stroke-width=".7" stroke-opacity=".55"/>');
+      s.push('<path d="M105 105 C108 96 109 85 ' + f(108 + k * .7) + ' 77 L' + f(112 + k * 1.1) + ' 67 L' + f(118 + k * 1.1) + ' 79 C' + f(118 + k * .9) + ' 90 ' + f(113 + k * .5) + ' 100 110 105 Z" fill="url(#je' + gid + ')" stroke="#e89700" stroke-width="1" stroke-opacity=".8"/>');
       s.push('<path d="M105 102 C108 95 110 87 ' + f(110 + k * .7) + ' 78" stroke="#fffde0" stroke-width="2.6" stroke-linecap="round" opacity=".95" fill="none"/>');
       s.push('<path d="M' + f(107 + k * .7) + ' 76 L' + f(119 + k * 1.1) + ' 75 L' + f(112 + k * 1.05) + ' 64 Z" fill="#ffd22e" opacity=".98"/>');
       s.push('</g>');
@@ -1182,19 +1182,20 @@ body.report-mode .report-only{display:block}
     var st = ST[key];
     var la = n(L.la), lv = n(L.lv);
     var laR = 1, lvR = 1, laTag = '', lvTag = '';
-    if (la != null && la > 1.6) {
+    var laOver = la != null && la > 1.6, lvOver = lv != null && lv > 1.7;
+    if (laOver) {
       laR = Math.min(1.32, la / 1.6);
-      if (laR >= 1.08) laTag = '+' + Math.round((la / 1.6 - 1) * 100) + '%';
+      laTag = '+' + Math.round((la / 1.6 - 1) * 100) + '%';
     }
-    if (lv != null && lv > 1.7) {
+    if (lvOver) {
       lvR = Math.min(1.28, lv / 1.7);
-      if (lvR >= 1.08) lvTag = '+' + Math.round((lv / 1.7 - 1) * 100) + '%';
+      lvTag = '+' + Math.round((lv / 1.7 - 1) * 100) + '%';
     }
     var grow = laR >= 1.08 || lvR >= 1.08;
     var keys = [];
     if (grow) keys.push('<span class="k-dash">점선 = 정상 크기</span>');
-    if (laR >= 1.08) keys.push('<span class="k-hot">좌심방 ' + (laTag || '확대') + '</span>');
-    if (lvR >= 1.08) keys.push('<span class="k-hot">좌심실 ' + (lvTag || '확대') + '</span>');
+    if (laOver) keys.push('<span class="k-hot">좌심방 ' + (laTag || '확대') + '</span>');
+    if (lvOver) keys.push('<span class="k-hot">좌심실 ' + (lvTag || '확대') + '</span>');
     if (sev > 0) keys.push('<span class="k-jet">판막 역류!</span>');
     if (sev >= 2) keys.push('<span class="k-lung">폐 울혈</span>');
     var patKey = keys.length ? '<div class="hw-key">' + keys.join('') + '</div>' : '';
