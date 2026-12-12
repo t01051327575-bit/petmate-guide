@@ -518,6 +518,7 @@ body.report-mode .report-only{display:block}
     </div>
     <div class="hw" id="hw"></div>
     <div class="hw-phase"><span class="pd"></span><span id="hw-phase-txt"></span></div>
+    <div class="hw-phase"><span class="pd"></span><span id="hw-phase-txt"></span></div>
     <p class="hw-note" id="hw-note"></p>
   </section>
 
@@ -781,6 +782,41 @@ body.report-mode .report-only{display:block}
     if (kind === 'wt') return { cls: '', txt: (up ? '▲ 증가' : '▼ 감소') };
     if (kind === 'mine') return { cls: up ? 'up' : 'down', txt: (up ? '▲ 상승' : '▼ 하락') };
     return { cls: up ? 'up' : 'down', txt: (up ? '▲ 커짐' : '▼ 작아짐') };
+  }
+
+  function gaugeRow(o) {
+    var v = o.v;
+    if (v == null) return '';
+    var span = o.max - o.min;
+    var pct = Math.max(2, Math.min(97, ((v - o.min) / span) * 100));
+    var z1 = ((o.ref - o.min) / span) * 100, z2 = ((o.ref2 - o.min) / span) * 100;
+    var zone = v >= o.ref2 ? 'hi' : v >= o.ref ? 'mid' : '';
+    var word = zone === 'hi' ? '기준 넘음' : zone === 'mid' ? '주의' : '기준 이내';
+    return '<div class="gg-row">' +
+      '<div class="gg-top"><span class="gg-n">' + o.name + ' <small>' + o.sub + ' · 기준 ' + o.refTxt + '</small></span>' +
+      '<span class="gg-v ' + zone + '">' + o.fmt(v) + '<small>' + word + '</small></span></div>' +
+      '<div class="gg-track" style="--z1:' + z1.toFixed(1) + '%;--z2:' + z2.toFixed(1) + '%">' +
+      '<div class="gg-ref" style="left:' + z1.toFixed(1) + '%"></div>' +
+      '<div class="gg-knob ' + zone + '" style="left:' + pct.toFixed(1) + '%"></div>' +
+      '</div></div>';
+  }
+
+  function stageGauge(key) {
+    var idx = key === 'N' ? 0 : (key === 'B1' || key === 'B1t') ? 1 : (key === 'B2' || key === 'B2t') ? 2 : key === 'CD' ? 3 : -1;
+    var cls = ['', '', 'hot', 'cd'];
+    var names = ['정상', 'B1', 'B2', 'C·D'];
+    var items = '';
+    for (var i = 0; i < 4; i++) {
+      var c = 'sg-i';
+      if (idx === i) c += ' on ' + cls[i];
+      else if (idx > i) c += ' done';
+      items += '<div class="' + c + '"><span class="sg-dot">' + (idx > i ? '✓' : (i + 1)) + '</span>' +
+        '<span class="sg-l">' + names[i] + '</span></div>';
+    }
+    var fillW = idx > 0 ? (idx * 25) : 0;
+    return '<div class="sg-wrap"><div class="sg-h"><b>ACVIM 단계</b><span>' +
+      (idx < 0 ? '아직 판정 전' : '지금 <em>' + names[idx] + '</em> 단계') + '</span></div>' +
+      '<div class="sg"><div class="sg-fill" style="width:' + fillW + '%"></div>' + items + '</div></div>';
   }
 
   function gaugeRow(o) {
@@ -1138,7 +1174,7 @@ body.report-mode .report-only{display:block}
 
       if (P.jet) {
         var jsev = +P.jet.getAttribute('data-sev');
-        var op = sys ? (0.6 + 0.4 * sSys) * (0.72 + jsev * 0.08) : 0.66;
+        var op = sys ? (0.6 + 0.4 * sSys) * (0.72 + jsev * 0.08) : 0.74;
         P.jet.setAttribute('opacity', Math.min(1, op).toFixed(2));
         var sc = sys ? 0.66 + 0.34 * sSys : 0.92;
         P.jet.setAttribute('transform', 'translate(106,103) scale(1,' + sc.toFixed(2) + ') translate(-106,-103)');
