@@ -50,6 +50,8 @@
 .fform .grid2{gap:8px}
 .fform input,.fform select{padding:9px 10px;font-size:15px;border-radius:10px}
 .fform .field label{font-size:11.5px}
+.fform .btnrow{display:flex;gap:8px}
+.fform .btnrow .btn{flex:0 1 auto;min-width:132px;padding:11px 16px}
 .sym{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}
 .sym label{
   display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--ink-soft);
@@ -609,6 +611,15 @@ body.report-mode .report-only{display:block}
     return S.recs.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
   }
   function latest() { var r = sorted(); return r.length ? r[r.length - 1] : null; }
+  /* 수치·증상이 하나라도 있는 마지막 회차 — 빈 회차가 끼어도 판정이 흔들리지 않게 */
+  function clinicalLast(recs) {
+    for (var i = recs.length - 1; i >= 0; i--) {
+      var r = recs[i];
+      if (n(r.la) != null || n(r.lv) != null || n(r.fs) != null || n(r.ep) != null ||
+        n(r.vhs) != null || n(r.murmur) != null || r.cough || r.dyspnea || r.syncope || r.edema) return r;
+    }
+    return recs.length ? recs[recs.length - 1] : null;
+  }
   function prevOf(k) { var r = sorted(); return r.length > k ? r[r.length - 1 - k] : null; }
 
   function mineOf(rec) {
@@ -637,6 +648,7 @@ body.report-mode .report-only{display:block}
   function stageOf(rec, b2) {
     var mur = n(rec.murmur), la = n(rec.la), lv = n(rec.lv);
     if (rec.dyspnea || rec.edema) return 'CD';
+    if (la == null && lv == null && mur == null && n(rec.vhs) == null && n(rec.fs) == null && n(rec.ep) == null && !rec.cough && !rec.syncope) return 'X';
     if (mur != null && mur >= 3 && b2.met === 4) return 'B2';
     if (mur != null && mur >= 3 && b2.met >= 1) return 'B2t';
     if (mur == null && b2.met >= 1) return 'B1t';
@@ -650,7 +662,8 @@ body.report-mode .report-only{display:block}
     B1t: { label: 'ACVIM B1 (잠정)', chip: 's-b1', short: 'B1 잠정', months: 6, head: 'B2 확대 기준을 일부 넘어 확인이 필요합니다.', head2: 'B2 확대 기준을 일부 넘었습니다.', next: '6개월 안에 심잡음 등급과 함께 다시 확인합니다.' },
     B2t: { label: 'ACVIM B2 (잠정)', chip: 's-b2', short: 'B2 잠정', months: 3, head: 'B2 기준을 일부 채워 B2에 가깝습니다.', head2: 'B2에 가깝습니다.', next: '3개월 뒤 다시 심장 검사를 합니다.' },
     B2:  { label: 'ACVIM B2',      chip: 's-b2', short: 'B2', months: 3,  head: '심장이 커져 B2 단계로 판정되었습니다.', head2: 'B2 단계로 판정되었습니다.', next: '3개월 뒤 다시 심장 검사를 합니다.' },
-    CD:  { label: 'ACVIM C·D 의심', chip: 's-cd', short: 'C·D', months: 1, head: '숨참·기침 등 증상이 나타난 단계입니다.', head2: 'C·D 단계가 의심됩니다.', next: '1개월 안에 약 조절을 확인합니다.' }
+    CD:  { label: 'ACVIM C·D 의심', chip: 's-cd', short: 'C·D', months: 1, head: '숨참·기침 등 증상이 나타난 단계입니다.', head2: 'C·D 단계가 의심됩니다.', next: '1개월 안에 약 조절을 확인합니다.' },
+    X:   { label: '판정 보류',      chip: 's-b1', short: '판정 보류', months: 6, head: '아직 판정할 수치가 없습니다.', head2: '판정할 수치가 없습니다.', next: '수치를 넣으면 바로 계산됩니다.' }
   };
   var MEAN = {
     N: '지금은 약보다 1년마다 크기를 같은 기준으로 비교하는 것이 중심입니다.',
@@ -658,7 +671,8 @@ body.report-mode .report-only{display:block}
     B1t: 'B1은 약을 시작하는 단계는 아니지만, 6개월마다 크기를 비교해 B2로 넘어가는 순간을 놓치지 않는 것이 목표입니다.',
     B2t: 'ACVIM은 네 가지를 모두 충족할 때 B2로 봅니다. 남은 기준을 채우면 그때 약을 시작합니다.',
     B2: '증상이 생기기 전에 약을 시작하면 증상이 나타나는 시기를 늦출 수 있습니다. 지금부터 약과 생활관리를 함께 합니다.',
-    CD: '약 시간과 잠잘 때 호흡수가 가장 중요한 지표입니다. 호흡수가 늘면 바로 연락해 주세요.'
+    CD: '약 시간과 잠잘 때 호흡수가 가장 중요한 지표입니다. 호흡수가 늘면 바로 연락해 주세요.',
+    X: 'LA/Ao · LVIDDn · FS · E peak 중 하나만 넣어도 단계 판정이 시작됩니다.'
   };
   var TODO = {
     N: ['1년 뒤 심장초음파 재검', '체중을 한 달에 한 번 재기', '짠 간식·사람 음식 주지 않기'],
@@ -666,7 +680,8 @@ body.report-mode .report-only{display:block}
     B1t: ['심잡음 등급 확인 (다음 진료)', '6개월 뒤 심장초음파 재검', '잠잘 때 1분 호흡수 기록', '짠 음식·과격한 운동 피하기'],
     B2t: ['3개월 뒤 심장초음파 재검', '남은 B2 기준 확인 (심잡음·VHS)', '잠잘 때 1분 호흡수 기록', '짠 음식·과격한 운동 피하기'],
     B2: ['3개월 뒤 심장초음파 재검', '잠잘 때 1분 호흡수 재기 (30회 넘으면 연락)', '약은 정한 시간에 (식전 1시간)', '짠 음식·과격한 운동 피하기'],
-    CD: ['안정 때 호흡수 하루 두 번 기록', '기절·쓰러짐은 바로 연락', '약 시간·처방식 지키기', '계단·목욕·흥분 피하기']
+    CD: ['안정 때 호흡수 하루 두 번 기록', '기절·쓰러짐은 바로 연락', '약 시간·처방식 지키기', '계단·목욕·흥분 피하기'],
+    X: ['검사 수치 넣기 (LA/Ao · LVIDDn · FS · E peak)']
   };
 
   function trendLine(recs) {
@@ -703,7 +718,7 @@ body.report-mode .report-only{display:block}
     if (!recs.length) {
       return '<div class="paper"><p style="margin:0">검사 기록이 없습니다. 위에서 <b>검사 회차</b>를 먼저 넣어 주세요.</p></div>';
     }
-    var L = recs[recs.length - 1], b2 = b2Of(L), key = stageOf(L, b2), st = ST[key];
+    var L = clinicalLast(recs), b2 = b2Of(L), key = stageOf(L, b2), st = ST[key];
     var mine = mineOf(L);
     var pet = S.pet;
     var first = recs[0], last = L;
@@ -1033,7 +1048,7 @@ body.report-mode .report-only{display:block}
   function animHTML() {
     var recs = sorted();
     if (!recs.length) return '<div class="ch-empty">검사 기록을 넣으면 심장 그림이 나타납니다.</div>';
-    var L = recs[recs.length - 1], b2 = b2Of(L), key = stageOf(L, b2);
+    var L = clinicalLast(recs), b2 = b2Of(L), key = stageOf(L, b2);
     var sev = key === 'CD' ? 3 : key === 'B2' || key === 'B2t' ? 2 : key === 'B1' || key === 'B1t' ? 1 : 0;
     var st = ST[key];
     return '<div class="hw-panel"><div class="hw-cap"><span>정상 심장</span><span class="st n">정상</span></div>' + heartArt(0) + '</div>' +
@@ -1043,7 +1058,7 @@ body.report-mode .report-only{display:block}
   function animNote() {
     var recs = sorted();
     if (!recs.length) return '';
-    var L = recs[recs.length - 1], b2 = b2Of(L), key = stageOf(L, b2);
+    var L = clinicalLast(recs), b2 = b2Of(L), key = stageOf(L, b2);
     var sev = key === 'CD' ? 3 : key === 'B2' || key === 'B2t' ? 2 : key === 'B1' || key === 'B1t' ? 1 : 0;
     if (sev === 0) return '이번 수치로는 판막 역류가 두드러지지 않습니다. 파란 혈액은 몸 → 심장 → 폐로, 빨간 혈액은 폐 → 심장 → 몸으로 같은 방향으로 돕니다.';
     if (sev === 1) return '이첨판이 완전히 닫히지 않아 수축할 때마다 <b>좌심실 → 좌심방</b>으로 노란 혈액이 조금 거꾸로 새어 나옵니다(역류). 아직 심장 크기는 기준 이내입니다.';
@@ -1122,7 +1137,7 @@ body.report-mode .report-only{display:block}
     if (!host) return;
     var recs = sorted();
     if (!recs.length) { host.innerHTML = '<div class="ch-empty">검사 기록이 없습니다.</div>'; return; }
-    var L = recs[recs.length - 1];
+    var L = clinicalLast(recs);
     var rows = [
       { n: '좌심방', u: 'LA/Ao', k: 'la', fmt: d2, kind: 'la', hiAbove: 1.6 },
       { n: '좌심실', u: 'LVIDDn', k: 'lv', fmt: dLv, kind: 'lv', hiAbove: 1.7 },
@@ -1181,7 +1196,7 @@ body.report-mode .report-only{display:block}
     if (!host) return;
     var recs = sorted();
     if (!recs.length) { host.innerHTML = '<div class="ch-empty">검사 기록이 없습니다.</div>'; return; }
-    var L = recs[recs.length - 1], b2 = b2Of(L), mine = mineOf(L);
+    var L = clinicalLast(recs), b2 = b2Of(L), mine = mineOf(L);
     var nt = n(L.nt);
 
     /* ACVIM B2 */
@@ -1357,7 +1372,7 @@ body.report-mode .report-only{display:block}
   function kakaoText() {
     var recs = sorted();
     if (!recs.length) return '';
-    var L = recs[recs.length - 1], b2 = b2Of(L), key = stageOf(L, b2), st = ST[key];
+    var L = clinicalLast(recs), b2 = b2Of(L), key = stageOf(L, b2), st = ST[key];
     var name = S.pet.name || '아이';
     var P = [];
     P.push(name + ' 심장초음파 ' + (recs.length > 1 ? recs.length + '회차 ' : '') + '결과입니다. (' + kdate4(L.date) + (n(L.wt) != null ? ' · ' + d2(n(L.wt)) + 'kg' : '') + ')');
