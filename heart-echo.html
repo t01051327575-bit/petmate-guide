@@ -1336,7 +1336,12 @@ body.report-mode .report-only{display:block}
     s.push('<ellipse class="pulse" cx="84" cy="110" rx="' + f(56 + k * 3) + '" ry="' + f(72 + k * 3) + '" fill="none" stroke="#ff8a70" stroke-width="1.3" opacity="0"/>');
     s.push('<text x="57" y="89" class="lbl-w" text-anchor="middle">우심방</text>');
     s.push('<text x="61" y="127" class="lbl-w" text-anchor="middle">우심실</text>');
-    s.push('<text x="' + f(sev ? laCx - 15 : laCx - 8) + '" y="' + f(laCy + 3) + '" class="lbl-w"' + (sev ? ' style="font-size:7px"' : '') + ' text-anchor="middle">좌심방</text>');
+    if (sev) {
+      s.push('<rect x="' + f(laCx - 25) + '" y="' + f(laCy - 3.6) + '" width="21" height="8.6" rx="4.3" fill="rgba(146,16,64,.6)"/>');
+      s.push('<text x="' + f(laCx - 14.5) + '" y="' + f(laCy + 2.5) + '" class="lbl-w" style="font-size:6.6px;stroke:none;fill:#fff" text-anchor="middle">좌심방</text>');
+    } else {
+      s.push('<text x="' + f(laCx - 8) + '" y="' + f(laCy + 3) + '" class="lbl-w" text-anchor="middle">좌심방</text>');
+    }
     s.push('<text x="' + f(lvCx) + '" y="' + f(lvCy + 3.5) + '" class="lbl-w" text-anchor="middle">좌심실</text>');
 
     /* ---------- 판막 콜아웃 (도해 안, 판막 바로 옆) ---------- */
