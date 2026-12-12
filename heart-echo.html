@@ -2290,7 +2290,7 @@ body.report-mode .report-only{display:block}
     try { q = new URLSearchParams(location.search); } catch (e) {}
     var hash = location.hash || '';
     var mm = hash.match(/[#&]r=([^&]+)/);
-    var code = mm ? decodeURIComponent(mm[1]) : (q.get('d') || '');
+    var code = mm ? decodeURIComponent(mm[1]) : (q.get('r') || q.get('d') || '');
 
     if (window.__GE_STATE__ && window.__GE_STATE__.state) {
       var BS = window.__GE_STATE__.state;
