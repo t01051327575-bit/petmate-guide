@@ -800,7 +800,7 @@
       if (!out || out.ok === false) throw new Error((out && out.error) || '접수되지 않았어요');
       var when = new Date();
       var hh = ('0' + when.getHours()).slice(-2), mi = ('0' + when.getMinutes()).slice(-2);
-      try { localStorage.setItem(SENTK + SLUG, G.today() + ' ' + hh + ':' + mi); } catch (e) {}
+      try { if (!TEST) localStorage.setItem(SENTK + SLUG, G.today() + ' ' + hh + ':' + mi); } catch (e) {}
       stat.className = 'ghstat okst';
       stat.textContent = TEST
         ? '연동 시험 전송이 끝났어요(시트에는 기록하지 않음).'
