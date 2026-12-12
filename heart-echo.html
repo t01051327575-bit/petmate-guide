@@ -1285,7 +1285,7 @@ body.report-mode .report-only{display:block}
       (laGrow ? '#d81b60' : '#b8574a') + '" stroke-width="' + (laGrow ? '2.2' : '1.3') + '"' + (laGrow ? ' filter="url(#gl' + gid + ')"' : '') + '/>');
 
     /* ---------- 정상 크기 점선 (커진 방 위에 올려 크기 차이를 보여 줍니다) ---------- */
-    if (laGrow) s.push('<ellipse cx="' + f(laCx) + '" cy="' + f(laCy) + '" rx="17.5" ry="15" fill="rgba(255,255,255,.12)" stroke="#c9f7ea" stroke-width="1.8" stroke-dasharray="3.2 2.4" opacity=".95"/>');
+    if (laGrow) s.push('<ellipse cx="' + f(laCx) + '" cy="' + f(laCy) + '" rx="17.5" ry="15" fill="none" stroke="#c9f7ea" stroke-width="1.8" stroke-dasharray="3.2 2.4" opacity=".95"/>');
     if (lvGrow) s.push('<ellipse cx="' + f(lvCx) + '" cy="' + f(lvCy) + '" rx="20" ry="24" fill="none" stroke="#eafffb" stroke-width="1.5" stroke-dasharray="3 2.4" opacity=".95"/>');
 
     /* ---------- 판막 (방실 경계 y=102) ---------- */
@@ -1310,12 +1310,12 @@ body.report-mode .report-only{display:block}
       s.push('<g class="jetg" data-sev="' + sev + '" opacity=".95">');
       s.push('<path d="M' + f(106 - jb) + ' 104 C' + f(106 - jb - 1.6) + ' ' + f(92) + ' ' + f(106 - jt - 1) + ' ' + f(jTop + 12) + ' ' + f(106 - jt) + ' ' + f(jTop + 5) +
         ' L' + f(106 + jt) + ' ' + f(jTop + 5) + ' C' + f(106 + jt + 1) + ' ' + f(jTop + 12) + ' ' + f(106 + jb + 1.6) + ' 92 ' + f(106 + jb) + ' 104 Z"' +
-        ' fill="url(#je' + gid + ')" stroke="#e8870a" stroke-width="1.1" stroke-opacity=".85" filter="url(#gl' + gid + ')"/>');
+        ' fill="url(#je' + gid + ')" stroke="#e8870a" stroke-width="1.1" stroke-opacity=".85" opacity=".88" filter="url(#gl' + gid + ')"/>');
       s.push('<path d="M106 103 C105 96 105 88 106 ' + f(jTop + 7) + '" stroke="#fffde0" stroke-width="2.2" stroke-linecap="round" opacity=".92" fill="none"/>');
       s.push('<path d="M' + f(106 - jt - 1.6) + ' ' + f(jTop + 8) + ' L' + f(106 + jt + 1.6) + ' ' + f(jTop + 8) + ' L106 ' + f(jTop - 7) + ' Z" fill="#ffd22e" opacity=".98"/>');
       s.push('</g>');
       s.push('<g class="jrings">');
-      s.push('<ellipse class="jring" cx="106" cy="85" rx="11" ry="8.4" fill="none" stroke="#ffc61a" stroke-width="1.2" opacity=".5"/>');
+      s.push('<ellipse class="jring" cx="106" cy="95" rx="10" ry="4.6" fill="none" stroke="#ffc61a" stroke-width="1.3" opacity=".65"/>');
       s.push('</g>');
     }
 
@@ -1336,7 +1336,7 @@ body.report-mode .report-only{display:block}
     s.push('<ellipse class="pulse" cx="84" cy="110" rx="' + f(56 + k * 3) + '" ry="' + f(72 + k * 3) + '" fill="none" stroke="#ff8a70" stroke-width="1.3" opacity="0"/>');
     s.push('<text x="57" y="89" class="lbl-w" text-anchor="middle">우심방</text>');
     s.push('<text x="61" y="127" class="lbl-w" text-anchor="middle">우심실</text>');
-    s.push('<text x="' + f(sev ? laCx - 17 : laCx - 8) + '" y="' + f(sev ? laCy - 3 : laCy + 3) + '" class="lbl-w" text-anchor="middle">좌심방</text>');
+    s.push('<text x="' + f(sev ? laCx - 15 : laCx - 8) + '" y="' + f(laCy + 3) + '" class="lbl-w"' + (sev ? ' style="font-size:7px"' : '') + ' text-anchor="middle">좌심방</text>');
     s.push('<text x="' + f(lvCx) + '" y="' + f(lvCy + 3.5) + '" class="lbl-w" text-anchor="middle">좌심실</text>');
 
     /* ---------- 판막 콜아웃 (도해 안, 판막 바로 옆) ---------- */
