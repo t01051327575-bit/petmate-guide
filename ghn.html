@@ -68,9 +68,9 @@
   .phbtns .phbtn { flex: 1 1 0; min-height: 46px; font-size: 13.8px; font-weight: 900; border-radius: 13px;
     border: 1px dashed var(--badge-line); background: #f6fbfd; color: var(--brand-d); }
   .phbtns .phbtn:active { background: var(--soft); border-color: var(--brand); }
-  .phgrid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+  .phgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 9px; }
   .phgrid:empty { display: none; }
-  .phcell { position: relative; width: 84px; height: 84px; border-radius: 12px; overflow: hidden;
+  .phcell { position: relative; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden;
     border: 1px solid var(--line); background: var(--bg); }
   .phcell img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .phcell .phdel { position: absolute; top: 3px; right: 3px; width: 24px; height: 24px; border-radius: 50%;
@@ -425,7 +425,7 @@
   try { G.prefill(); } catch (e) {}
 })();
 </script>
-<script src="assets/ghn-pet.js?v=20261213h"></script>
+<script src="assets/ghn-pet.js?v=20261213i"></script>
 <script src="assets/g-practice.js?v=20261128c"></script>
 <script src="assets/pwa.js?v=20261128a"></script>
 <script src="assets/g-counter.js?v=20261208c" data-page="ghn"></script>
