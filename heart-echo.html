@@ -795,9 +795,9 @@ body.report-mode .report-only{display:block}
 
   function heartArt(sev) {
     sev = sev || 0;
-    var k = 1 + sev * 0.045;
-    var raRx = 24 * k, raRy = 20 * k, laRx = 24 * k, laRy = 20 * k;
-    var rvRx = 24 * k, rvRy = 30 * k, lvRx = 26 * k, lvRy = 32 * k;
+    var kR = 1 + sev * 0.03, kL = 1 + sev * 0.07;
+    var raRx = 24 * kR, raRy = 20 * kR, laRx = 26 * kL, laRy = 20 * kL;
+    var rvRx = 24 * kR, rvRy = 30 * kR, lvRx = 28 * (1 + sev * 0.05), lvRy = 34 * (1 + sev * 0.05);
     var jet = sev > 0;
     var jw = 1 + sev * 0.22;
     var jo = 0.72 + sev * 0.09;
@@ -805,7 +805,7 @@ body.report-mode .report-only{display:block}
     var gid = 'g' + sev;
     var f = function (v) { return (Math.round(v * 10) / 10).toFixed(1); };
     var s = [];
-    s.push('<svg class="hw-svg" viewBox="0 0 340 400" role="img" aria-label="' + (sev ? '우리 아이 심장' : '정상 심장') + '의 혈류 도해">');
+    s.push('<svg class="hw-svg" viewBox="0 0 340 380" role="img" aria-label="' + (sev ? '우리 아이 심장' : '정상 심장') + '의 혈류 도해">');
 
     /* ---------- 재질 (그라데이션·그림자) ---------- */
     s.push('<defs>');
@@ -814,7 +814,7 @@ body.report-mode .report-only{display:block}
     s.push('<linearGradient id="bl' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f97c8"/><stop offset="1" stop-color="#336f9c"/></linearGradient>');
     s.push('<linearGradient id="rd' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cc6151"/><stop offset="1" stop-color="#a83b2d"/></linearGradient>');
     s.push('<linearGradient id="lu' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fadad8"/><stop offset="1" stop-color="#f2beba"/></linearGradient>');
-    s.push('<radialGradient id="je' + gid + '" cx="0.5" cy="1" r="0.9"><stop offset="0" stop-color="#ffd94a" stop-opacity=".95"/><stop offset=".6" stop-color="#f7c22e" stop-opacity=".55"/><stop offset="1" stop-color="#f7c22e" stop-opacity="0"/></radialGradient>');
+    s.push('<radialGradient id="je' + gid + '" cx="0.5" cy="1" r="0.9"><stop offset="0" stop-color="#ffe066" stop-opacity=".98"/><stop offset=".5" stop-color="#f9c62b" stop-opacity=".85"/><stop offset="1" stop-color="#f9c62b" stop-opacity=".30"/></radialGradient>');
     s.push('</defs>');
 
     /* ---------- 폐 ---------- */
@@ -835,15 +835,15 @@ body.report-mode .report-only{display:block}
     if (sev >= 2) s.push('<text x="294" y="266" class="lbl" style="fill:#7b5f9c" text-anchor="middle">폐 울혈</text>');
 
     /* ---------- 간 ---------- */
-    s.push('<ellipse cx="170" cy="378" rx="72" ry="19" fill="#8a5a44" filter="url(#sh' + gid + ')"/>');
-    s.push('<text x="170" y="383" class="lbl-w" text-anchor="middle">간</text>');
+    s.push('<ellipse cx="170" cy="348" rx="72" ry="19" fill="#8a5a44" filter="url(#sh' + gid + ')"/>');
+    s.push('<text x="170" y="353" class="lbl-w" text-anchor="middle">간</text>');
 
     /* ---------- 심근 ---------- */
     s.push('<path filter="url(#sh' + gid + ')" d="M170 96 C196 78 240 96 240 132 C240 162 231 192 216 218 C203 240 186 258 170 268 C154 258 137 240 124 218 C109 192 100 162 100 132 C100 96 144 78 170 96 Z" fill="url(#mu' + gid + ')" stroke="#dc9487" stroke-width="1.5"/>');
 
     /* ---------- 심장 표면 혈관 ---------- */
     /* 후대정맥 (몸·간 → 우심방) */
-    s.push('<path class="tube" d="M104 352 C106 300 108 250 110 220 C112 190 118 166 126 152" stroke="#3d7fae" stroke-width="6"/>');
+    s.push('<path class="tube" d="M104 330 C106 288 108 246 110 218 C112 190 118 166 126 152" stroke="#3d7fae" stroke-width="6"/>');
     /* 심장 박동 고리 */
     s.push('<ellipse class="pulse" cx="170" cy="178" rx="74" ry="84" fill="none" stroke="#e08b7c" stroke-width="1.6" opacity="0"/>');
     /* 폐동맥 (우심실 → 폐) */
@@ -873,7 +873,7 @@ body.report-mode .report-only{display:block}
 
     /* ---------- 역류 (이첨판 → 좌심방) ---------- */
     if (jet) {
-      s.push('<ellipse cx="204" cy="132" rx="' + f(laRx + 2) + '" ry="' + f(laRy + 2) + '" fill="#f6c945" opacity="' + (0.05 + sev * 0.03).toFixed(2) + '"/>');
+      s.push('<ellipse cx="204" cy="132" rx="' + f(laRx + 2) + '" ry="' + f(laRy + 2) + '" fill="#f6c945" opacity="' + (0.03 + sev * 0.02).toFixed(2) + '"/>');
       var q = jw;
       s.push('<g class="jetg" data-sev="' + sev + '" opacity="' + jo.toFixed(2) + '">');
       s.push('<path d="M204 154 C' + f(204 - 5 * q) + ' 144 ' + f(204 - 9 * q) + ' 134 ' + f(204 - 13 * q) + ' 124 C' + f(204 - 8 * q) + ' 118 ' + f(204 + 8 * q) + ' 118 ' + f(204 + 13 * q) + ' 124 C' + f(204 + 9 * q) + ' 134 ' + f(204 + 5 * q) + ' 144 204 154 Z" fill="url(#je' + gid + ')"/>');
@@ -885,7 +885,7 @@ body.report-mode .report-only{display:block}
 
     /* ---------- 혈류 길 ---------- */
     s.push('<g class="tracks" fill="none" stroke="none">');
-    s.push('<path class="track" data-c="blue" data-g="all" data-n="6" d="M104 352 C106 300 108 250 110 220 C112 190 118 166 126 152"/>');
+    s.push('<path class="track" data-c="blue" data-g="all" data-n="6" d="M104 330 C106 288 108 246 110 218 C112 190 118 166 126 152"/>');
     s.push('<path class="track" data-c="blue" data-g="dia" data-n="2" d="M138 156 L138 186"/>');
     s.push('<path class="track" data-c="blue" data-g="sys" data-n="3" d="M120 178 C104 170 96 152 96 134 L96 110"/>');
     s.push('<path class="track" data-c="blue" data-g="sys" data-n="2" d="M96 110 L82 107"/>');
@@ -996,7 +996,7 @@ body.report-mode .report-only{display:block}
 
       if (P.jet) {
         var jsev = +P.jet.getAttribute('data-sev');
-        var op = sys ? (0.62 + 0.38 * sSys) * (0.62 + jsev * 0.10) : 0.30;
+        var op = sys ? (0.62 + 0.38 * sSys) * (0.62 + jsev * 0.10) : 0.42;
         P.jet.setAttribute('opacity', Math.min(1, op).toFixed(2));
         var sc = sys ? 0.62 + 0.38 * sSys : 0.9;
         P.jet.setAttribute('transform', 'translate(204,154) scale(1,' + sc.toFixed(2) + ') translate(-204,-154)');
