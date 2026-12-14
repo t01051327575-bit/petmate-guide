@@ -44,10 +44,55 @@ a{color:var(--brand2)}
 .search input:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(15,118,110,.12)}
 .search button{border:0;border-radius:13px;padding:0 18px;font-size:15px;font-weight:900;color:#fff;background:linear-gradient(135deg,#0f766e,#0e7490);cursor:pointer;white-space:nowrap}
 .search button:active{transform:translateY(1px)}
+.search .mic{flex:0 0 auto;width:46px;min-width:46px;padding:0;border:1.5px solid var(--line);background:#f8fbfb;color:#0f766e;font-size:19px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:13px}
+.search .mic:active{transform:translateY(1px)}
+.search .mic.on{background:#fff1f2;border-color:#fca5a5;color:#b91c1c;animation:micpulse 1.2s ease-out infinite}
+.search .mic.off{opacity:.5}
+@keyframes micpulse{0%{box-shadow:0 0 0 0 rgba(220,38,38,.42)}70%{box-shadow:0 0 0 13px rgba(220,38,38,0)}100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}}
+.vhint{display:none;align-items:center;gap:7px;margin-top:9px;border:1px solid #fecaca;background:#fff5f5;border-radius:12px;padding:8px 10px;font-size:12.5px;font-weight:800;color:#b91c1c;line-height:1.45}
+.vhint.on{display:flex}
+.vhint .dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#dc2626;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.vhint .vq{color:#7f1d1d;font-weight:900;word-break:keep-all}
+.vhint .x{margin-left:auto;flex:0 0 auto;border:1px solid #fecaca;background:#fff;border-radius:8px;padding:3px 8px;font-size:11px;font-weight:900;color:#b91c1c;cursor:pointer;font-family:inherit}
+.vnote{margin-top:8px;font-size:11.5px;font-weight:800;color:var(--mut);line-height:1.55}
+.vnote:empty{display:none}
+.vnote b{color:var(--brand-d)}
+.hero .michint{margin:7px 0 0;font-size:12.5px;font-weight:800;color:var(--brand-d);line-height:1.5}
+.hero .michint b{color:#0f766e}
+/* history (이름으로 찾기) */
+.hist{margin-top:10px;border-top:1px dashed #e2e8f0;padding-top:9px}
+.hload{font-size:12px;font-weight:800;color:var(--mut);padding:6px 0;line-height:1.5}
+.hsec{margin-top:9px}
+.hsec:first-child{margin-top:0}
+.hh{font-size:11.5px;font-weight:900;color:var(--brand-d);letter-spacing:.02em;line-height:1.4}
+.hh b{color:#b45309;font-size:12.5px}
+.pfi{border:1px solid var(--line);background:#fbfdfd;border-radius:11px;padding:7px 9px;margin-top:6px}
+.pfi.hid{display:none}
+.pfi a{display:flex;align-items:center;gap:5px;text-decoration:none;color:var(--ink);font-size:12.4px;font-weight:900;line-height:1.4;flex-wrap:wrap}
+.pfi a .go{margin-left:auto;color:var(--brand2);font-size:11.5px;font-weight:900;white-space:nowrap}
+.pfi .sz{color:var(--mut);font-weight:800;font-size:11px}
+.pfi .rel{font-size:10.5px;font-weight:900;color:#fff;background:var(--brand);border-radius:999px;padding:2px 6px}
+.pfi .cmt{margin-top:6px;border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;border-radius:8px;padding:4px 9px;font-size:11.5px;font-weight:900;cursor:pointer;font-family:inherit}
+.pfi .cmb{display:none;margin-top:6px;font-size:11.8px;font-weight:700;color:var(--ink2);line-height:1.6;background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 9px;white-space:pre-wrap}
+.pfi.open .cmb{display:block}
+.pmore{margin-top:6px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:5px 10px;font-size:11.5px;font-weight:900;color:var(--ink2);cursor:pointer;font-family:inherit}
+details.cmi{margin-top:6px;border:1px solid var(--line);border-radius:11px;background:#f8fbfb}
+details.cmi summary{list-style:none;cursor:pointer;padding:8px 10px;font-size:12.4px;font-weight:900;color:var(--ink);line-height:1.45;display:flex;gap:6px;align-items:baseline}
+details.cmi summary::-webkit-details-marker{display:none}
+details.cmi[open] summary{border-bottom:1px dashed #e2e8f0}
+details.cmi .cd{color:var(--brand2);font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+details.cmi .ct{padding:7px 10px 9px;font-size:12.2px;font-weight:700;color:var(--ink2);line-height:1.7;white-space:pre-wrap}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .chip{display:inline-block;border:1px solid var(--line);background:#f8fbfb;border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:800;color:var(--ink2);cursor:pointer;line-height:1.35;text-align:left;max-width:100%;white-space:normal!important;word-break:keep-all;overflow-wrap:anywhere}
 .chip:hover{border-color:#8ed3cb;background:var(--soft)}
 .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+/* .search button(찾기) 규칙이 칩까지 덮어쓰지 않도록 칩 스타일을 한 단계 높여 고정 */
+.chips .chip{border:1px solid var(--line);background:#f8fbfb;border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:800;color:var(--ink2);line-height:1.35;white-space:normal;height:auto}
+.chips .chip:hover{border-color:#8ed3cb;background:var(--soft)}
+.chips .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.chips .chip.vc{background:#ecfdf5;border-color:#a7f3d0;color:#0f766e}
+.chips .chip.vc:hover{background:#d8f8ee;border-color:#5eead4}
 .chip .ic{margin-right:3px}
 /* banner */
 .banner{margin-top:14px;border-radius:16px;padding:13px 15px;background:linear-gradient(135deg,#0f766e,#0e7490);color:#fff;box-shadow:var(--shadow)}
@@ -131,7 +176,8 @@ a{color:var(--brand2)}
   .sortline span:last-child{display:none}
   .hero h1{font-size:20.5px}
   .search input{font-size:14.5px;padding:12px}
-  .search button{padding:0 14px;font-size:14px}
+  .search button{padding:0 13px;font-size:14px}
+  .search .mic{width:42px;min-width:42px;padding:0;font-size:17px}
   .card .nm{font-size:15.5px}
   .acts a,.acts button{font-size:12px;padding:8px 8px}
 }
@@ -327,14 +373,18 @@ if(allowed(t)){ unlock(t); } else { showGate(); }
   <div class="hero">
     <h1>찾고 싶은 아이를 <span>말로</span> 적어 보세요</h1>
     <p>신장 수치, 피부 치료, 치과, 항체·혈액검사, 재검 없는 아이 — 우리 병원 기록에서 바로 찾아 드립니다.</p>
+    <p class="michint">🎤 마이크를 누르고 <b>“두부 이전 검사 코멘트”</b>처럼 말하면, 이전 검사 결과지와 그날 원장님 코멘트까지 바로 찾아 드립니다.</p>
     <div class="who"><span>코멘트 탭</span><span>처방·처치·검사</span><span>검사결과지</span><span>혹 기록</span><span>최근 내원·다음 예약</span></div>
   </div>
 
   <div class="search">
     <div class="box">
-      <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="예: 신장 수치 검사했는데 6개월 넘게 재검 안 한 아이" aria-label="말로 환자 찾기 검색어">
+      <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="예: 두부 이전 검사 코멘트 / 신장 수치 6개월 재검 없는 아이" aria-label="말로 환자 찾기 검색어">
+      <button id="mic" class="mic" type="button" aria-label="음성으로 찾기" aria-pressed="false" title="음성으로 찾기">🎤</button>
       <button id="go">찾기</button>
     </div>
+    <div class="vhint" id="vhint" role="status" aria-live="polite"></div>
+    <div class="vnote" id="srnote"></div>
     <div class="chips" id="chips"></div>
   </div>
 
@@ -461,6 +511,8 @@ if(allowed(t)){ unlock(t); } else { showGate(); }
   ];
 
   var EXAMPLES = [
+    { ic:'🎤', t:'두부 이전 검사 코멘트', q:'두부 이전 검사 코멘트', vc:1 },
+    { ic:'🎤', t:'로이 지난 검사 결과', q:'로이 지난 검사 결과', vc:1 },
     { ic:'🫘', t:'신장 수치(크레아·SDMA) 6개월 재검 없는 아이', q:'신장 수치 검사했는데 최근 6개월 재검 없는 아이' },
     { ic:'🧴', t:'피부 치료(아포퀠·샴푸) 6개월 넘은 아이', q:'피부 치료 6개월 지난 아이' },
     { ic:'🦷', t:'치과·스케일링 후 1년 지난 아이', q:'치과 스케일링 후 1년 지난 아이' },
@@ -525,29 +577,33 @@ if(allowed(t)){ unlock(t); } else { showGate(); }
     }
     return out;
   }
-  function freeMatch(r, tokens){
+  function freeMatchScore(r, tokens){
+    if (!tokens.length) return 0;
     var hay = (r.p+' '+r.g+' '+r.ev.map(function(e){return e.l;}).join(' ')).toLowerCase();
-    for (var i=0;i<tokens.length;i++){ if (hay.indexOf(tokens[i])>=0) return true; }
-    return false;
+    var n = 0;
+    for (var i=0;i<tokens.length;i++){ if (hay.indexOf(tokens[i])>=0) n++; }
+    return n;
   }
 
   function search(q){
     var p = parseQuery(q);
     if (!q) { LAST=null; $('#out').innerHTML=''; return; }
     if (!DATA) return;
+    var hit = detectNames(q);
+    if (hit.recs.length) { searchByName(p, hit); return; }
     var tags = [];
     p.topics.forEach(function(t){ tags = tags.concat(t.tags); });
     tags = tags.filter(function(v,i,a){ return a.indexOf(v)===i; });
     var tokens = q.toLowerCase().replace(/[^가-힣a-z0-9\s]/g,' ').split(/\s+/).filter(function(s){return s.length>=2;});
     var cut = minusMonths(p.M);
-    var rows = [];
+    var rows = [], freeAll = [];
 
     DATA.p.forEach(function(r){
       var evs = tags.length ? matchEvents(r, tags) : [];
       if (tags.length && !evs.length) return;
       if (!tags.length){
-        if (!freeMatch(r, tokens)) return;
-        rows.push({r:r, evs:[], lastMatch:'', n:0, lv:r.lv||''});
+        var s = freeMatchScore(r, tokens);
+        if (s > 0) freeAll.push({r:r, s:s});
         return;
       }
       evs.sort(function(a,b){ return a.d<b.d?1:(a.d>b.d?-1:0); });
@@ -569,15 +625,259 @@ if(allowed(t)){ unlock(t); } else { showGate(); }
       rows.push({r:r, evs:evs, lastMatch:lastMatch, n:evs.length, lv:r.lv||''});
     });
 
+    // 이름·주제가 없는 자유 검색 — 모든 단어가 걸린 아이 → 없으면 겹친 단어 많은 순
+    if (!tags.length){
+      var full = freeAll.filter(function(x){ return x.s === tokens.length; });
+      var use = full.length ? full : freeAll;
+      use.sort(function(a,b){ return (b.s-a.s) || ((b.r.lv||'')>(a.r.lv||'')?1:-1); });
+      rows = use.map(function(x){ return {r:x.r, evs:[], lastMatch:x.r.lv||'', n:0, lv:x.r.lv||'', score:x.s}; });
+    }
+
     // 정렬
-    if (p.mode==='overdue') rows.sort(function(a,b){ return a.lastMatch<b.lastMatch?-1:(a.lastMatch>b.lastMatch?1:0); });
-    else if (p.mode==='novisit') rows.sort(function(a,b){ return a.lv<b.lv?-1:(a.lv>b.lv?1:0); });
-    else rows.sort(function(a,b){ return a.lastMatch>b.lastMatch?-1:(a.lastMatch<b.lastMatch?1:0); });
+    if (tags.length){
+      if (p.mode==='overdue') rows.sort(function(a,b){ return a.lastMatch<b.lastMatch?-1:(a.lastMatch>b.lastMatch?1:0); });
+      else if (p.mode==='novisit') rows.sort(function(a,b){ return a.lv<b.lv?-1:(a.lv>b.lv?1:0); });
+      else rows.sort(function(a,b){ return a.lastMatch>b.lastMatch?-1:(a.lastMatch<b.lastMatch?1:0); });
+    }
 
     var cut12 = minusMonths(12);
     var active = rows.filter(function(x){ return x.lv && x.lv >= cut12; });
     LAST = {p:p, rows:rows, active:active, scope:(p.mode==='novisit' ? 'all' : 'active')};
     renderScope();
+  }
+
+  // ── 이름으로 찾기 (아이 이름·보호자 이름) + 이전 검사·코멘트 ───────────────
+  var PETIDX = {}, GURDIX = {}, VCACHE = {};
+  var STOPW = { '이전':1,'지난':1,'과거':1,'예전':1,'최근':1,'작년':1,'재검':1,'검사':1,'검사지':1,'검사결과':1,'결과':1,'결과지':1,'코멘트':1,'소견':1,'기록':1,'기록지':1,'내역':1,'자료':1,'아이':1,'아이의':1,'환자':1,'보호자':1,'찾아':1,'보여':1,'알려':1,'리포트':1,'레포트':1,'언제':1,'마지막':1,'다시':1,'전체':1,'이번':1,'그날':1,'그때':1,'해당':1,'pdf':1,'데이터':1,'수치':1,'사진':1,'영상':1 };
+  function nkey(s){ return String(s==null?'':s).toLowerCase().replace(/[\s()\[\]{}·.,\/\\'"’“”~!?;:+]/g,''); }
+  function nameStems(tok){
+    var out=[tok];
+    var P=['으로','에서는','에서','에게','한테','이랑','이라는','라고','의','은','는','이','가','을','를','에','도','만','과','와','랑','로','씨','님','아','야'];
+    for (var i=0;i<P.length;i++){ var s=P[i]; if (tok.length>s.length+1 && tok.slice(-s.length)===s) out.push(tok.slice(0,-s.length)); }
+    return out;
+  }
+  function idxPush(map,key,rec){ if(!key) return; (map[key]||(map[key]=[])).push(rec); }
+  function buildNameIdx(){
+    PETIDX={}; GURDIX={};
+    (DATA.p||[]).forEach(function(r){
+      var np=nkey(r.p); idxPush(PETIDX,np,r);
+      var m=String(r.p||'').match(/^([^(（\[]+)/);
+      if (m){ var base=nkey(m[1]); if (base && base!==np) idxPush(PETIDX,base,r); }
+      String(r.g||'').split(/[\s,·\/]+/).forEach(function(g){ idxPush(GURDIX,nkey(g),r); });
+    });
+  }
+  function detectNames(q){
+    var words=String(q||'').replace(/[?!.,"'“”]/g,' ').split(/\s+/).filter(Boolean);
+    var pet=[], gu=[], petWords=[], guWords=[];
+    words.forEach(function(w0){
+      var toks=nameStems(nkey(w0));
+      for (var i=0;i<toks.length;i++){
+        var t=toks[i];
+        if (!t || t.length<2 || STOPW[t] || /^[0-9]+$/.test(t)) continue;
+        if (PETIDX[t]){ pet=pet.concat(PETIDX[t]); petWords.push(w0); break; }
+        if (GURDIX[t]){ gu=gu.concat(GURDIX[t]); guWords.push(w0); break; }
+      }
+    });
+    function uniq(a){
+      var s=[], seen={};
+      a.forEach(function(r){ var k=r.k||(r.g+'|'+r.p); if (!seen[k]){ seen[k]=1; s.push(r); } });
+      return s;
+    }
+    pet=uniq(pet); gu=uniq(gu);
+    var use = pet.length ? pet : gu;
+    var by = pet.length ? 'pet' : (gu.length ? 'guardian' : '');
+    if (pet.length && gu.length){
+      var gk={}; gu.forEach(function(r){ gk[r.k||(r.g+'|'+r.p)]=1; });
+      var inter=pet.filter(function(r){ return gk[r.k||(r.g+'|'+r.p)]; });
+      if (inter.length){ use=inter; by='pet'; }
+    }
+    return { recs:use, by:by, petWords:petWords, guWords:guWords };
+  }
+  function nameText(p, hit){
+    var w = hit.by==='pet' ? (hit.petWords[0]||'') : (hit.guWords[0]||'');
+    var s = '“'+w+'” ' + (hit.by==='pet' ? '아이 이름' : '보호자 이름') + '으로 찾았습니다';
+    if (p.topics.length) s += ' · ' + p.topics.map(function(t){ return t.name; }).join(' · ');
+    if (/(검사|결과|결과지|검사지|pdf|리포트|레포트)/i.test(p.q)) s += ' · 이전 검사 결과지';
+    if (/(코멘트|소견|설명|의견)/.test(p.q)) s += ' · 그날 원장님 코멘트';
+    return s;
+  }
+  function searchByName(p, hit){
+    var recs = hit.recs.slice();
+    recs.sort(function(a,b){
+      var A=a.lv||'', B=b.lv||'';
+      if (!A && B) return 1; if (!B && A) return -1;
+      return A<B?1:(A>B?-1:0);
+    });
+    var tags=[]; p.topics.forEach(function(t){ tags=tags.concat(t.tags); });
+    var rows = recs.map(function(r){
+      var evs = tags.length ? matchEvents(r, tags) : r.ev.slice();
+      evs.sort(function(a,b){ return a.d<b.d?1:(a.d>b.d?-1:0); });
+      return {r:r, evs:evs, lastMatch:(evs[0]||{}).d||'', n:evs.length, lv:r.lv||''};
+    });
+    LAST = {p:p, rows:rows, active:rows, scope:'all', nameHit:hit};
+    renderNames(p, rows, hit);
+  }
+  function topicRes(p){
+    var rs=[]; p.topics.forEach(function(t){ rs.push(t.re); });
+    return rs;
+  }
+  function hitTopic(txt, res){
+    var s=String(txt||'');
+    for (var i=0;i<res.length;i++){ if (res[i].test(s)) return true; }
+    return false;
+  }
+  function ghnRec(r, cb){
+    var k=r.k;
+    if (!k){ cb(null); return; }
+    if (Object.prototype.hasOwnProperty.call(VCACHE,k)){ cb(VCACHE[k]); return; }
+    fetch('assets/ghn/p/'+encodeURIComponent(k)+'.json',{cache:'force-cache'})
+      .then(function(res){ if(!res.ok) throw new Error('기록 '+res.status); return res.json(); })
+      .then(function(j){ VCACHE[k]=j; cb(j); })
+      .catch(function(){ VCACHE[k]=null; cb(null); });
+  }
+  function fmtSz(sz){
+    if (!sz) return '';
+    return sz>=1 ? sz+'MB' : Math.round(sz*1024)+'KB';
+  }
+  function pdfComment(x, clist){
+    if (x.ci!=null && clist[x.ci]) return clist[x.ci];
+    var dd=parseD(x.d); if (!dd || isNaN(dd.getTime())) return null;
+    var best=null, bestGap=99;
+    clist.forEach(function(c){
+      var cd=parseD(c.d); if (!cd || isNaN(cd.getTime())) return;
+      var gap=Math.abs((cd.getTime()-dd.getTime())/86400000);
+      if (gap<=3 && gap<bestGap){ bestGap=gap; best=c; }
+    });
+    return best;
+  }
+  function histHTML(row, g, p){
+    var trs=topicRes(p), h='';
+    var pdfs=(g.pdf||[]).filter(function(x){ return x && x.d && x.i; }).slice();
+    pdfs.sort(function(a,b){ return a.d<b.d?1:(a.d>b.d?-1:0); });
+    var clist=((g.cmList && g.cmList.length) ? g.cmList : ((g.cm && g.cm.t) ? [g.cm] : [])).slice();
+    clist.sort(function(a,b){ var A=String(a.d||''), B=String(b.d||''); return A<B?1:(A>B?-1:0); });
+    if (pdfs.length){
+      var rel=pdfs.filter(function(x){ return hitTopic(x.x||x.t||'', trs); });
+      var list=(trs.length && rel.length) ? rel.concat(pdfs.filter(function(x){ return rel.indexOf(x)<0; })) : pdfs;
+      h += '<div class="hsec"><div class="hh">📄 이전 검사 결과지 <b>'+pdfs.length+'</b>건'
+        + (rel.length ? ' · <span style="color:#0f766e">'+esc(p.topics[0].name)+' 관련 '+rel.length+'</span>' : '')
+        + '</div>';
+      list.slice(0,6).forEach(function(x,i){
+        var c=pdfComment(x, clist);
+        var sameDay = c && String(c.d||'').slice(0,10)===String(x.d||'').slice(0,10);
+        var sz=fmtSz(x.sz);
+        var rg=(x.d0 && x.d0!==x.d) ? ' <span class="sz">('+shortD(x.d0)+'~)</span>' : '';
+        h += '<div class="pfi'+(i>=3?' hid':'')+'">'
+          + '<a href="https://drive.google.com/file/d/'+encodeURIComponent(x.i)+'/view" target="_blank" rel="noopener noreferrer">'
+          + '<span>'+esc(String(x.d).replace(/-/g,'.'))+'</span>'+rg
+          + '<span>· '+esc(x.x||x.t||'검사')+'</span>'
+          + (sz ? '<span class="sz">'+sz+'</span>' : '')
+          + (hitTopic(x.x||x.t||'', trs) ? '<span class="rel">관련</span>' : '')
+          + '<span class="go">열기 ›</span></a>';
+        if (c){
+          h += '<button class="cmt" type="button">💬 '+(sameDay ? '그날 원장님 코멘트' : '그 무렵 원장님 코멘트 ('+shortD(c.d)+')')+'</button>'
+            + '<div class="cmb">'+esc((c.d ? String(c.d).replace(/-/g,'.')+' · ' : '')+(c.h ? c.h+' — ' : '')+(c.t||''))+'</div>';
+        }
+        h += '</div>';
+      });
+      if (list.length>3) h += '<button class="pmore" type="button">결과지 더 보기 ('+list.length+'건)</button>';
+      h += '</div>';
+    }
+    if (clist.length){
+      var crel=clist.filter(function(c){ return hitTopic((c.h||'')+' '+(c.t||''), trs); });
+      var c2=(trs.length && crel.length) ? crel.concat(clist.filter(function(c){ return crel.indexOf(c)<0; })) : clist;
+      h += '<div class="hsec"><div class="hh">🩺 원장님 코멘트 <b>'+clist.length+'</b>건'
+        + (crel.length ? ' · <span style="color:#0f766e">'+esc(p.topics[0].name)+' 관련 '+crel.length+'</span>' : '')
+        + '</div>';
+      c2.slice(0,4).forEach(function(c,i){
+        var t=String(c.t||'');
+        var shortT=t.length>48 ? t.slice(0,48)+'…' : t;
+        h += '<details class="cmi"'+(i===0 && t.length<=160 ? ' open':'')+'><summary><span class="cd">'+esc(String(c.d||'').replace(/-/g,'.'))+'</span>'
+          + '<span>'+esc(c.h ? c.h+' — ' : '')+esc(shortT)+'</span></summary><div class="ct">'+esc(t)+'</div></details>';
+      });
+      if (c2.length>4) h += '<div class="vnote">코멘트는 최근 4건만 보여 드립니다 · 전체는 <b>📋 GHN 기록</b>에서 확인해 주세요.</div>';
+      h += '</div>';
+    }
+    if (row.evs.length){
+      h += '<div class="hsec"><div class="hh">🧾 최근 검사·처방·기록</div>'
+        + row.evs.slice(0,3).map(function(e){ return evLine(e); }).join('') + '</div>';
+    }
+    if (!h) h = '<div class="hload">아직 결과지·코멘트 기록이 없습니다. <b>📋 GHN 기록</b>에서 확인해 주세요.</div>';
+    return h;
+  }
+  function paintHist(card, row, p){
+    var box=card.querySelector('.hist'); if (!box) return;
+    box.innerHTML='<div class="hload">이전 검사 결과지·원장님 코멘트 불러오는 중…</div>';
+    ghnRec(row.r, function(g){
+      if (!g){
+        box.innerHTML='<div class="hload">이전 기록 파일을 열지 못했습니다. <b>📋 GHN 기록</b>에서 확인해 주세요.</div>';
+        return;
+      }
+      box.innerHTML=histHTML(row, g, p);
+      box.querySelectorAll('.pfi .cmt').forEach(function(b){
+        b.addEventListener('click', function(){
+          var it=b.parentNode; it.classList.toggle('open');
+          b.textContent = it.classList.contains('open') ? '💬 코멘트 접기' : b.getAttribute('data-lb');
+        });
+        b.setAttribute('data-lb', b.textContent);
+      });
+      box.querySelectorAll('.pmore').forEach(function(b){
+        b.addEventListener('click', function(){
+          box.querySelectorAll('.pfi.hid').forEach(function(x){ x.classList.remove('hid'); });
+          b.remove();
+        });
+      });
+    });
+  }
+  function renderNames(p, rows, hit){
+    var out=$('#out');
+    var w = hit.by==='pet' ? (hit.petWords[0]||'') : (hit.guWords[0]||'');
+    var h='<div class="banner"><div><b>'+esc(w)+' — 아이 <span class="n">'+rows.length+'</span>마리</b></div>'
+      + '<div class="how"><em>이렇게 읽었습니다</em> ' + esc(nameText(p,hit))+'</div>';
+    if (rows.length>1 && hit.by==='pet') h+='<div class="how">같은 이름이 '+rows.length+'마리입니다 — 보호자 이름을 함께 말하면 더 정확합니다.</div>';
+    h+='</div><div class="res" id="res"></div>';
+    out.innerHTML=h;
+    var PAGE=5, shown=0;
+    function paint(){
+      var box=$('#res'), end=Math.min(rows.length, shown+PAGE);
+      for (var i=shown;i<end;i++){
+        var row=rows[i], r=row.r;
+        var sp=[r.sp, r.br].filter(Boolean).join(' · ');
+        var due=r.due && r.due['재검'] ? r.due['재검'] : '';
+        var tg='';
+        if (r.na && r.na>=TODAY) tg += '<span class="tg next">다음 '+shortD(r.na)+'</span>';
+        if (due && due<TODAY) tg += '<span class="tg due">재검일 지남</span>';
+        var art=document.createElement('article');
+        art.className='card';
+        art.innerHTML='<div class="h"><div class="nm">'+esc(r.p)+'<i>'+esc(r.g)+'</i></div><div class="tags">'+tg+'</div></div>'
+          + '<div class="sub">'+(sp ? esc(sp)+' · ' : '')+'최근 내원 <b>'+(r.lv ? r.lv.replace(/-/g,'.')+' ('+agoText(r.lv)+')' : '기록 없음')+'</b>'
+          + ((r.v && r.v.length) ? ' · 내원 '+r.v.length+'회' : '')+'</div>'
+          + '<div class="hist"></div>'
+          + '<div class="acts">'
+          + (r.k ? '<a class="ghn" href="https://t01051327575-bit.github.io/petmate-guide/ghn.html#guardian='+encodeURIComponent(r.g)+'&pet='+encodeURIComponent(r.p)+'" target="_blank" rel="noopener">📋 GHN 기록</a>' : '')
+          + '<button class="msg" type="button">💬 맞춤 문구</button>'
+          + '<button class="add" type="button">＋ 아침 명단</button>'
+          + '</div>';
+        box.appendChild(art);
+        (function(row2, art2){
+          art2.querySelector('button.msg').addEventListener('click', function(){ openMsg(row2); });
+          var ab=art2.querySelector('button.add');
+          if (inList(row2.r)){ ab.textContent='✓ 명단에 있음'; ab.className='add added'; }
+          ab.addEventListener('click', function(){ toggleAdd(ab, row2); });
+          paintHist(art2, row2, p);
+        })(row, art);
+      }
+      shown=end;
+      var old=$('#nmorewrap'); if (old) old.remove();
+      if (shown<rows.length){
+        var wrap=document.createElement('div');
+        wrap.id='nmorewrap'; wrap.style.textAlign='center'; wrap.style.marginTop='12px';
+        wrap.innerHTML='<button id="nmore" class="chip" style="margin:0 auto">▼ 같은 이름 더 보기 ('+shown+'/'+rows.length+')</button>';
+        box.parentNode.appendChild(wrap);
+        $('#nmore').addEventListener('click', function(){ paint(); window.scrollTo({top:window.scrollY,behavior:'instant'}); });
+      }
+    }
+    paint();
   }
 
   function renderScope(){
@@ -611,7 +911,7 @@ if(allowed(t)){ unlock(t); } else { showGate(); }
     var A = LAST ? LAST.active.length : rows.length, ALL = LAST ? LAST.rows.length : rows.length;
     var scopeOn = LAST && LAST.scope==='active';
     h += '<div class="banner"><div><b>조건에 맞는 아이 <span class="n">'+rows.length+'</span>마리를 찾았습니다.</b></div>'
-      + '<div class="how"><em>이렇게 읽었습니다</em>' + esc(modeText(p)) + '</div>'
+      + '<div class="how"><em>이렇게 읽었습니다</em> ' + esc(modeText(p)) + '</div>'
       + '<div class="scopebar"><button class="sc'+(scopeOn?' on':'')+'" data-scope="active">최근 1년 내원 '+A+'</button>'
       + '<button class="sc'+(!scopeOn?' on':'')+'" data-scope="all">전체(오래된 아이 포함) '+ALL+'</button></div></div>';
     h += '<div class="sortline">'+(p.mode==='overdue'||p.mode==='novisit' ? '오래된 순 — 오래될수록 위' : '최근 기록 순')+'<span style="margin-left:auto;color:#94a3b8">'+esc(p.q)+'</span></div>';
@@ -681,15 +981,33 @@ if(allowed(t)){ unlock(t); } else { showGate(); }
     }
     return t;
   }
+  function topicForRow(row){
+    if (LAST && LAST.p && LAST.p.topics && LAST.p.topics.length) return LAST.p.topics[0];
+    var tags=(row.evs[0]||{}).t||[];
+    for (var i=0;i<tags.length;i++){
+      for (var j=0;j<TOPICS.length;j++){ if (TOPICS[j].tags.indexOf(tags[i])>=0) return TOPICS[j]; }
+    }
+    return null;
+  }
   function buildMsg(row){
     var r=row.r, e=row.evs[0]||null;
-    var T = LAST.p.topics[0] || TOPICS[0];
+    var T = topicForRow(row);
     var date = e ? e.d.replace(/-/g,'.') : (r.lv||'').replace(/-/g,'.');
     var gap = e ? agoText(e.d).replace(/\s*전$/,'') : (r.lv? agoText(r.lv).replace(/\s*전$/,'') : '한동안');
-    var what = e ? evHead(e.l) : T.name;
+    var what = e ? evHead(e.l) : (T ? T.name : '진료');
     var who = r.p;
     var lines = [];
     lines.push(who + ' 보호자님, 안녕하세요. 굿모닝펫입니다.');
+    if (!T){
+      lines.push(who + josa(who,'은','는') + ' ' + (e ? date + '에 ' + what + ' 기록이 있습니다.' : (r.lv ? r.lv.replace(/-/g,'.') + '에 마지막으로 뵀습니다.' : '오랜만에 인사드립니다.')));
+      lines.push('지난 기록에서 함께 확인해 보시면 좋을 부분이 있어 연락드립니다.');
+      lines.push((r.na && r.na >= TODAY) ? ('다음 예약은 ' + r.na.replace(/-/g,'.') + '입니다. 그날 함께 확인해도 좋습니다.') : '편하실 때 아이와 함께 들러 주세요. 궁금한 점은 언제든 연락 주세요.');
+      lines.push('편하실 때 아이와 함께 들러 주세요. 궁금한 점은 언제든 연락 주세요.');
+      lines.push('평생 주치의와 함께 스무 살까지');
+      var s0 = lines.join('\n\n');
+      if (s0.length > 400) s0 = [lines[0], lines[1], lines[3], lines[5]].join('\n\n');
+      return s0;
+    }
     lines.push(who + josa(who,'은','는') + ' ' + date + '에 ' + what + ' 기록이 있는데, 그 뒤로 ' + gap + ' 동안 재검 기록이 없습니다.');
     lines.push(T.nudge);
     var next = (r.na && r.na >= TODAY) ? ('다음 예약은 ' + r.na.replace(/-/g,'.') + '입니다. 그날 함께 확인해도 좋습니다.') : T.ask;
@@ -746,7 +1064,8 @@ if(allowed(t)){ unlock(t); } else { showGate(); }
   }
   function refreshBtns(){
     document.querySelectorAll('.card').forEach(function(c){
-      var i=+c.getAttribute('data-i'); if (!LAST || !LAST.rows[i]) return;
+      var di=c.getAttribute('data-i'); if (di==null) return;
+      var i=+di; if (!LAST || !LAST.rows[i]) return;
       var r=LAST.rows[i].r, b=c.querySelector('button.add'); if(!b) return;
       var on=inList(r); b.textContent=on?'✓ 명단에 있음':'＋ 아침 명단'; b.className='add'+(on?' added':'');
     });
@@ -773,11 +1092,101 @@ if(allowed(t)){ unlock(t); } else { showGate(); }
     return Promise.resolve();
   }
 
+  // ── 음성 검색(마이크) ─────────────────────────────────────────
+  var SRCLS = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  var REC=null, LISTENING=false, VFINAL=false, VHEARD='', VORIG='', VSTOP=false, VERR=false, VTIMER=null;
+  function vhint(txt, live, stopBtn){
+    var el=$('#vhint'); if(!el) return;
+    if(!txt){ el.classList.remove('on'); el.innerHTML=''; return; }
+    el.classList.add('on');
+    el.innerHTML='<span class="dot"></span><span>'+esc(txt)+'</span>'
+      + (live ? '<span class="vq">'+esc(live)+'</span>' : '')
+      + (stopBtn ? '<button class="x" id="vstop" type="button">그만</button>' : '');
+    var b=$('#vstop'); if(b) b.addEventListener('click', function(){ stopMic(true); });
+  }
+  function setListening(on){
+    LISTENING=!!on;
+    var m=$('#mic'); if(!m) return;
+    m.classList.toggle('on', LISTENING);
+    m.setAttribute('aria-pressed', LISTENING?'true':'false');
+    m.textContent = LISTENING ? '⏹' : '🎤';
+    m.title = LISTENING ? '듣는 중 — 누르면 멈춥니다' : '음성으로 찾기';
+  }
+  function setupMic(){
+    var m=$('#mic'); if(!m) return;
+    if(!SRCLS){
+      m.classList.add('off'); m.title='이 브라우저는 음성 검색을 지원하지 않습니다';
+      m.addEventListener('click', function(){ toast('음성 검색은 크롬·삼성 인터넷(안드로이드)·사파리(iOS)에서 됩니다'); });
+      var note=$('#srnote');
+      if(note) note.innerHTML='🎤 이 브라우저는 음성 검색을 지원하지 않습니다 — 안드로이드는 <b>크롬·삼성 인터넷</b>, 아이폰은 <b>사파리</b>에서 열어 주세요. 키보드로 적어도 같은 검색이 됩니다.';
+      return;
+    }
+    m.addEventListener('click', function(){ if(LISTENING) stopMic(true); else startMic(); });
+  }
+  function startMic(){
+    if(REC){ try{REC.abort();}catch(e){} REC=null; }
+    try{ $('#q').blur(); }catch(e){}
+    try{ REC=new SRCLS(); }catch(e){ toast('마이크를 열지 못했습니다 — 잠시 뒤 다시 눌러 주세요'); return; }
+    VFINAL=false; VHEARD=''; VSTOP=false; VERR=false; VORIG=$('#q').value;
+    REC.lang='ko-KR'; REC.interimResults=true; REC.continuous=false; REC.maxAlternatives=1;
+    REC.onstart=function(){ setListening(true); vhint('듣고 있어요… 말씀해 주세요', '', true); };
+    REC.onresult=function(ev){
+      var fin='', itm='';
+      for (var i=ev.resultIndex;i<ev.results.length;i++){
+        var rr=ev.results[i], t=(rr[0] && rr[0].transcript) ? rr[0].transcript : '';
+        if (rr.isFinal) fin+=t; else itm+=t;
+      }
+      if (fin) VHEARD=(VHEARD+' '+fin).replace(/\s+/g,' ').trim();
+      var live=(VHEARD+' '+(itm||'')).replace(/\s+/g,' ').trim();
+      if (live) $('#q').value=live;
+      if (fin){ VFINAL=true; vhint('들었습니다', VHEARD, false); try{REC.stop();}catch(e){} }
+      else if (itm) vhint('듣고 있어요…', '', true);
+    };
+    REC.onerror=function(ev){
+      var code=(ev && ev.error) || '';
+      var msg='음성을 듣지 못했습니다. 마이크를 누르고 다시 말씀해 주세요.';
+      if (code==='not-allowed'||code==='service-not-allowed') msg='마이크 사용이 막혀 있습니다 — 주소창 옆 자물쇠(사이트 설정)에서 마이크를 허용해 주세요.';
+      else if (code==='no-speech') msg='소리가 들리지 않았습니다. 마이크에 조금 가까이 대고 다시 말씀해 주세요.';
+      else if (code==='audio-capture') msg='이 기기에서 마이크를 찾지 못했습니다.';
+      else if (code==='network') msg='인터넷이 불안정해 음성을 알아듣지 못했습니다.';
+      VERR=true;
+      vhint(msg, '', false);
+      setListening(false);
+      if (code!=='aborted') toast('음성 검색이 멈췄습니다 — 다시 눌러 주세요');
+    };
+    REC.onend=function(){
+      if (VTIMER){ clearTimeout(VTIMER); VTIMER=null; }
+      setListening(false);
+      if (VSTOP || VERR) return;
+      var q=$('#q').value.trim();
+      if (VFINAL && q){ vhint('','',false); runVoiceSearch(q); return; }
+      if (!VFINAL && q && q!==String(VORIG||'').trim()){ vhint('','',false); runVoiceSearch(q); return; }
+      vhint('못 들었습니다 — 마이크를 다시 누르고 말씀해 주세요', '', false);
+    };
+    try{ REC.start(); }catch(e){ setListening(false); toast('마이크를 열지 못했습니다 — 잠시 뒤 다시 눌러 주세요'); return; }
+    VTIMER=setTimeout(function(){ if (LISTENING && !VFINAL) stopMic(false); }, 20000);
+  }
+  function runVoiceSearch(q){
+    if (!DATA){ toast('자료를 아직 불러오고 있습니다 — 잠시 뒤 다시 해 주세요'); return; }
+    search(q);
+    toast('음성으로 찾았습니다 — ' + q);
+    var y=$('#out') ? $('#out').getBoundingClientRect().top + window.scrollY - 70 : 0;
+    window.scrollTo({top:Math.max(0,y), behavior:'smooth'});
+  }
+  function stopMic(silent){
+    VSTOP=true;
+    if (VTIMER){ clearTimeout(VTIMER); VTIMER=null; }
+    if (REC){ try{REC.abort();}catch(e){} }
+    setListening(false); vhint('','',false);
+    if (silent) toast('음성 검색을 멈췄습니다');
+  }
+
   // ── 이벤트 묶기 ─────────────────────────────────────────────
   function bind(){
-    $('#go').addEventListener('click', function(){ search($('#q').value); });
-    $('#q').addEventListener('keydown', function(e){ if (e.key==='Enter'){ e.preventDefault(); search($('#q').value); } });
-    $('#chips').innerHTML = EXAMPLES.map(function(x,i){ return '<button class="chip" data-i="'+i+'"><span class="ic">'+x.ic+'</span>'+esc(x.t)+'</button>'; }).join('');
+    setupMic();
+    $('#go').addEventListener('click', function(){ if(LISTENING) stopMic(false); search($('#q').value); });
+    $('#q').addEventListener('keydown', function(e){ if (e.key==='Enter'){ e.preventDefault(); if(LISTENING) stopMic(false); search($('#q').value); } });
+    $('#chips').innerHTML = EXAMPLES.map(function(x,i){ return '<button class="chip'+(x.vc?' vc':'')+'" data-i="'+i+'"><span class="ic">'+x.ic+'</span>'+esc(x.t)+'</button>'; }).join('');
     $('#chips').querySelectorAll('.chip').forEach(function(b){
       b.addEventListener('click', function(){
         var x=EXAMPLES[+b.getAttribute('data-i')];
@@ -817,6 +1226,7 @@ if(allowed(t)){ unlock(t); } else { showGate(); }
       .then(function(r){ if(!r.ok) throw new Error('자료 '+r.status); return r.json(); })
       .then(function(j){
         DATA=j; META=j.meta; TODAY=META.today||TODAY;
+        buildNameIdx();
         var c=META.coverage||{};
         $('#cover').textContent = '아이 '+META.patients+'마리 · 기록 '+META.events.toLocaleString()+'건 · 코멘트 '+(c.commentsSince||'')+'~ · 검사지 '+String(c.pdfSince||'').slice(0,7)+'~ · 매출 '+(c.salesRange||[]).join('~');
         var q=(new URLSearchParams(location.search)).get('q');
