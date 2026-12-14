@@ -69,7 +69,7 @@ var G = (function () {
      주소에 없으면 굿모닝펫 기본값이고, 이 기기 저장값은 보지 않습니다. */
   var BRAND_KEYS = ['hospital', 'slogan', 'sloganOwn', 'kakao', 'vet', 'addr', 'vetLic'];
   /* 굿모닝펫 병원 카톡 채널(1:1 채팅) 주소 — 비어 있으면 누아 카드는 'goodpet 검색' 안내만 */
-  var GOODPET_KAKAO = '';
+  var GOODPET_KAKAO = 'https://qr.kakao.com/talk/tnuityRjiEmc4cKmYpckF60vx_A-';
   var ASSET_BASE = (function () { try { var sc = document.currentScript && document.currentScript.src; return sc ? sc.replace(/g-common\.js.*$/, '') : 'assets/'; } catch (e) { return 'assets/'; } })();
   /* 이 페이지가 처음 열릴 때의 검색어 — G-30N처럼 페이지 스크립트가 주소를 자기
      파라미터만 남기고 다시 쓰는 경우가 있어, 병원 브랜딩은 처음 주소를 기준으로 삼습니다. */
