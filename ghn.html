@@ -36,6 +36,14 @@
   .gh-head .who { font-size: 13.5px; font-weight: 800; opacity: .92; }
   .gh-head h1 { margin: 5px 0 4px; font-size: 27px; line-height: 1.2; letter-spacing: -.03em; font-weight: 900; }
   .gh-head .sub { font-size: 13px; opacity: .95; line-height: 1.55; }
+  /* 다음 일정 안내 — 이번 예약 내용 + 그다음 예정 */
+  .gh-next { margin-top: 9px; display: flex; flex-direction: column; gap: 4px; }
+  .gh-next:empty { display: none; }
+  .gh-next .nxrow { display: flex; gap: 7px; font-size: 12px; line-height: 1.5; align-items: flex-start; }
+  .gh-next .nxk { flex: 0 0 auto; font-weight: 900; padding: 1px 7px; border-radius: 999px;
+    background: rgba(255, 255, 255, .22); color: #fff; font-size: 11px; letter-spacing: -.01em; margin-top: 1px; }
+  .gh-next .nxv { flex: 1 1 auto; min-width: 0; color: #fff; opacity: .96; font-weight: 700;
+    word-break: keep-all; line-height: 1.5; }
   .gh-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
   .gh-chips span { font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 999px;
     background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.35); }
@@ -318,6 +326,7 @@
     <h1 id="ghPet">우리 아이</h1>
     <div class="sub" id="ghSub"></div>
     <div class="gh-chips" id="ghChips"></div>
+    <div class="gh-next" id="ghNext"></div>
   </div>
 
   <div id="ghBody"></div>
@@ -478,7 +487,7 @@
   try { G.prefill(); } catch (e) {}
 })();
 </script>
-<script src="assets/ghn-pet.js?v=20261214e"></script>
+<script src="assets/ghn-pet.js?v=20261214f"></script>
 <script src="assets/g-practice.js?v=20261128c"></script>
 <script src="assets/pwa.js?v=20261128a"></script>
 <script src="assets/g-counter.js?v=20261208c" data-page="ghn"></script>

@@ -345,9 +345,11 @@
     return c[c.length - 1];
   }
 
+  /* 예정일 이름 — 재검·초음파 등 */
+  var DUE_LABEL = { '재검': '재검', '초음파': '초음파', '뚜아': '뚜아검사', '항체': '항체검사', '약 소진': '약 소진' };
+
   function renderHead(rec) {
-    $('#ghWho').textContent = (rec.g || GUARD) + ' 보호자님';
-    $('#ghPet').textContent = rec.p;
+    $('#ghWho').textContent = (rec.g || GUARD) + ' 보호자님';    $('#ghPet').textContent = rec.p;
     var sub = [];
     if (rec.br) sub.push(rec.br);
     var lv = lastVisitOf(rec);
@@ -360,6 +362,27 @@
     }
     if (rec.pc) { /* 올해 구매 횟수 칩은 보호자 요청으로 표시하지 않음(2026-12-14) */ }
     $('#ghChips').innerHTML = chips.join('');
+
+    /* 다음 일정 안내 — 예약 내용(수술·검사 준비)과 그다음 예정(재검·초음파·뚜아·항체·약 소진) */
+    var nx = [], w = String((rec.na && rec.na.w) || '').replace(/\s+/g, ' ').trim();
+    if (w) {
+      nx.push('<div class="nxrow"><span class="nxk">예약 내용</span><span class="nxv">' + esc(w) + '</span></div>');
+    }
+    var t0 = G.today ? G.today() : '';
+    var later = [];
+    Object.keys(rec.due || {}).forEach(function (k) {
+      var d = String(rec.due[k] || '').slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < t0) return;
+      later.push({ k: k, d: d });
+    });
+    later.sort(function (a, b) { return a.d < b.d ? -1 : (a.d > b.d ? 1 : 0); });
+    if (later.length) {
+      nx.push('<div class="nxrow"><span class="nxk">다음 예정</span><span class="nxv">' +
+        later.slice(0, 4).map(function (x) { return esc(DUE_LABEL[x.k] || x.k) + ' ' + mdy(x.d); }).join(' · ') +
+        '</span></div>');
+    }
+    var nxBox = document.getElementById('ghNext');
+    if (nxBox) nxBox.innerHTML = nx.join('');
   }
 
   function qBlock(num, title, sub) {
@@ -692,11 +715,10 @@
       inner += '<div class="empty" style="margin-top:10px">최근 코멘트 기록이 없습니다. 진료 때 원장님이 직접 안내드립니다.</div>';
     }
     var due = [];
-    var dueLabel = { '재검': '재검', '초음파': '초음파', '뚜아': '뚜아검사', '항체': '항체검사' };
     var today = G.today ? G.today() : '';
     Object.keys(rec.due || {}).forEach(function (k) {
       if (!rec.due[k] || String(rec.due[k]) < today) return;      /* 지난 날짜는 보여주지 않음 */
-      due.push('<span>' + esc(dueLabel[k] || k) + ' <b>' + mdy(rec.due[k]) + '</b></span>');
+      due.push('<span>' + esc(DUE_LABEL[k] || k) + ' <b>' + mdy(rec.due[k]) + '</b></span>');
     });
     if (due.length) inner += '<div class="duerow">' + due.join('') + '</div>';
     d4.innerHTML = h4 + inner;
