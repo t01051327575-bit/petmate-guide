@@ -703,7 +703,7 @@ body.report-mode .report-only{display:block}
 
   <!-- ================= 6. 판정 기준 ================= -->
   <section class="card" id="sec-crit">
-    <div class="sec-head"><span class="num">7</span><h2>ACVIM B2 · Advanced B2 · MINE score 2<small>충족한 칸은 자동으로 표시됩니다</small></h2></div>
+    <div class="sec-head"><span class="num">7</span><h2>ACVIM B2 · Advanced B2 · MINE score 2<small>기준을 넘은 칸은 자동으로 표시됩니다</small></h2></div>
     <div id="crit"></div>
     <p class="note" style="margin-top:12px">
       기준 출처 — ACVIM 2019 MMVD consensus(Keene et al., <i>J Vet Intern Med</i> 33:1127): 심잡음 ≥3/6, LA/Ao ≥1.6, LVIDDn ≥1.7, VHS &gt;10.5.
@@ -1143,9 +1143,9 @@ body.report-mode .report-only{display:block}
     } else if (lv != null) {
       ps.push('좌심실은 <b>' + dLv(lv) + '</b>로 기준 1.7 ' + (lv >= 1.7 ? '을 넘었습니다.' : ' 이내입니다.'));
     }
-    var metTxt = b2.met === 0 ? 'B2 기준 네 가지는 아직 충족하지 못했습니다.' :
-      b2.met === 4 ? 'B2 기준 네 가지를 모두 충족했습니다.' :
-        'B2 기준 네 가지 가운데 <b>' + b2.met + '가지</b>를 충족했습니다.';
+    var metTxt = b2.met === 0 ? 'B2 확대 기준은 모두 안정 범위(기준 이내)입니다.' :
+      b2.met === 4 ? 'B2 확대 기준 네 가지를 모두 넘어 약물 치료 대상입니다.' :
+        'B2 확대 기준 가운데 <b>' + b2.met + '가지</b>만 기준을 넘었고, 아직 B2 단계는 아닙니다.';
     ps.push((n(L.murmur) != null ? '심잡음 <b>' + (+L.murmur === 0 ? '없음' : L.murmur + '/6') + '</b>, ' : '') + metTxt);
     if (fsV != null && epV != null) {
       ps.push('수축력(FS <b>' + String(+(fsV.toFixed(1))) + '%</b>)은 ' + (fsV < 33 ? '조금 떨어졌고' : '충분하고') +
@@ -1175,7 +1175,7 @@ body.report-mode .report-only{display:block}
     kpis += '<div class="kpi"><div class="k">심초음파</div><div class="v">' + recs.length + '회 <small>' + kdate4(L.date) + '</small></div></div>';
     kpis += '<div class="kpi"><div class="k">체중</div><div class="v">' + (wtB != null ? d2(wtB) + 'kg' : '—') +
       (wtA != null && wtB != null && recs.length > 1 ? ' <small>' + (wtB - wtA >= 0 ? '+' : '') + d2(wtB - wtA) + '</small>' : '') + '</div></div>';
-    kpis += '<div class="kpi"><div class="k">B2 기준</div><div class="v">' + b2.met + '/4 <small>충족</small></div></div>';
+    kpis += '<div class="kpi"><div class="k">B2 확대 기준</div><div class="v">' + b2.met + '/' + b2.known + ' <small>기준 넘음</small></div></div>';
     kpis += '<div class="kpi"><div class="k">MINE score 2</div><div class="v">' + (mine ? mine.total + '점 <small>' + mine.cls + '</small>' : '—') + '</div></div>';
 
     var todo = TODO[key] || TODO.B1;
@@ -1668,7 +1668,7 @@ body.report-mode .report-only{display:block}
   /* ---------------- 6. 판정 기준 ---------------- */
   function jcell(known, met) {
     if (!known) return '<td class="j m">—</td>';
-    return '<td class="j ' + (met ? 'y' : 'n') + '">' + (met ? '충족' : '미충족') + '</td>';
+    return '<td class="j ' + (met ? 'y' : 'n') + '">' + (met ? '기준 넘음' : '기준 이내') + '</td>';
   }
 
   function renderCrit() {
@@ -1687,8 +1687,8 @@ body.report-mode .report-only{display:block}
     b2Show.forEach(function (i) {
       t1 += '<tr class="' + (i.met ? 'hit' : '') + '"><th>' + i.label + '</th><td>' + i.ref + '</td><td class="v">' + i.val + '</td>' + jcell(i.known, i.met) + '</tr>';
     });
-    t1 += '</tbody></table><div class="sumline">입력된 기준 ' + b2Show.length + '가지 중 <b>' + b2.met + '가지</b> 충족 — ' +
-      (b2.met === 4 ? 'ACVIM B2(치료 시작 대상)' : b2.met >= 1 ? '일부 충족' : '아직 B2 기준 미만') + '</div></div>';
+    t1 += '</tbody></table><div class="sumline">입력된 기준 ' + b2Show.length + '가지 중 <b>' + b2.met + '가지</b> 기준 넘음 — ' +
+      (b2.met === 4 ? 'ACVIM B2(치료 시작 대상)' : b2.met >= 1 ? '아직 약물 시작(B2) 전 단계입니다' : '아직 B2 기준 이내(안정)') + '</div></div>';
 
     /* Advanced B2 참고 */
     var advMet = (mine && mine.total >= REF.mine) ? 1 : 0;
@@ -2160,7 +2160,7 @@ body.report-mode .report-only{display:block}
     if (n(L.lv) != null) nums.push('LVIDDn ' + dLv(n(L.lv)));
     if (n(L.murmur) != null) nums.push('심잡음 ' + (n(L.murmur) === 0 ? '없음' : L.murmur + '/6'));
     if (n(L.fs) != null) nums.push('FS ' + d1(n(L.fs)) + '%');
-    P.push((nums.length ? nums.join(' · ') + ' · ' : '') + 'B2 기준 ' + b2.met + '/4 충족');
+    P.push((nums.length ? nums.join(' · ') + ' · ' : '') + (b2.met === 0 ? 'B2 확대 기준 모두 이내' : 'B2 확대 기준 ' + b2.met + '/' + b2.known + ' 해당'));
 
     var s4 = [];
     if (n(L.mr) != null) s4.push('승모판 역류 ' + d2(n(L.mr)) + 'm/s');
