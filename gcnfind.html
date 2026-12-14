@@ -93,6 +93,8 @@ details.cmi .ct{padding:7px 10px 9px;font-size:12.2px;font-weight:700;color:var(
 .chips .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .chips .chip.vc{background:#ecfdf5;border-color:#a7f3d0;color:#0f766e}
 .chips .chip.vc:hover{background:#d8f8ee;border-color:#5eead4}
+.kwrel{color:#0f766e}
+details.cmi summary .rel{font-size:10px;font-weight:900;color:#fff;background:var(--brand);border-radius:999px;padding:1px 6px;white-space:nowrap}
 .chip .ic{margin-right:3px}
 /* banner */
 .banner{margin-top:14px;border-radius:16px;padding:13px 15px;background:linear-gradient(135deg,#0f766e,#0e7490);color:#fff;box-shadow:var(--shadow)}
@@ -590,6 +592,10 @@ if(allowed(t)){ unlock(t); } else { showGate(); }
     if (!q) { LAST=null; $('#out').innerHTML=''; return; }
     if (!DATA) return;
     var hit = detectNames(q);
+    // 주제 이름에 이미 들어 있는 말(피부 등)은 키워드에서 빼고, 알러지처럼 따로 짚은 말만 남긴다
+    p.kws = (hit.kws || []).filter(function(k){
+      return !p.topics.some(function(t){ return t.name.indexOf(k.label)>=0; });
+    });
     if (hit.recs.length) { searchByName(p, hit); return; }
     var tags = [];
     p.topics.forEach(function(t){ tags = tags.concat(t.tags); });
@@ -648,7 +654,7 @@ if(allowed(t)){ unlock(t); } else { showGate(); }
 
   // ── 이름으로 찾기 (아이 이름·보호자 이름) + 이전 검사·코멘트 ───────────────
   var PETIDX = {}, GURDIX = {}, VCACHE = {};
-  var STOPW = { '이전':1,'지난':1,'과거':1,'예전':1,'최근':1,'작년':1,'재검':1,'검사':1,'검사지':1,'검사결과':1,'결과':1,'결과지':1,'코멘트':1,'소견':1,'기록':1,'기록지':1,'내역':1,'자료':1,'아이':1,'아이의':1,'환자':1,'보호자':1,'찾아':1,'보여':1,'알려':1,'리포트':1,'레포트':1,'언제':1,'마지막':1,'다시':1,'전체':1,'이번':1,'그날':1,'그때':1,'해당':1,'pdf':1,'데이터':1,'수치':1,'사진':1,'영상':1 };
+  var STOPW = { '이전':1,'지난':1,'과거':1,'예전':1,'최근':1,'작년':1,'재검':1,'검사':1,'검사지':1,'검사결과':1,'결과':1,'결과지':1,'코멘트':1,'소견':1,'기록':1,'기록지':1,'내역':1,'자료':1,'아이':1,'아이의':1,'환자':1,'보호자':1,'찾아':1,'보여':1,'알려':1,'리포트':1,'레포트':1,'언제':1,'마지막':1,'다시':1,'전체':1,'이번':1,'그날':1,'그때':1,'해당':1,'pdf':1,'데이터':1,'수치':1,'사진':1,'영상':1,'파일':1,'검사파일':1,'보여줘':1,'알려줘':1,'좀':1 };
   function nkey(s){ return String(s==null?'':s).toLowerCase().replace(/[\s()\[\]{}·.,\/\\'"’“”~!?;:+]/g,''); }
   function nameStems(tok){
     var out=[tok];
@@ -666,44 +672,129 @@ if(allowed(t)){ unlock(t); } else { showGate(); }
       String(r.g||'').split(/[\s,·\/]+/).forEach(function(g){ idxPush(GURDIX,nkey(g),r); });
     });
   }
+  // 검색어에 함께 들어온 주제 낱말(알러지·알레르기 등) — 결과지·코멘트에서 이 낱말이 든 것을 맨 위로
+  var KWSYN = {
+    '알러지': /알러지|알레르기|아토피|ig\s*e|하이포|가수분해|(^|[^이])식이/i,
+    '알레르기': /알러지|알레르기|아토피|ig\s*e|하이포|가수분해|(^|[^이])식이/i
+  };
+  function buildKws(words){
+    var out=[];
+    (words||[]).forEach(function(w){
+      w=String(w||'').trim();
+      if (!w || w.length<2 || STOPW[w]) return;
+      var re=KWSYN[w];
+      if (!re) re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
+      if (out.some(function(x){ return x.label===w; })) return;
+      out.push({label:w, re:re});
+    });
+    return out;
+  }
+  function petKey(r){ return r.k||(r.g+'|'+r.p); }
+  function clueHit(name, clues){
+    var n=nkey(name);
+    for (var i=0;i<clues.length;i++){ var c=clues[i]; if (c && c.length>=2 && n.indexOf(c)>=0) return c; }
+    return '';
+  }
+  function guardianSurnames(recs){
+    var out=[];
+    recs.forEach(function(r){
+      String(r.g||'').split(/[\s,·\/]+/).forEach(function(x){ if (x && out.indexOf(x)<0) out.push(x); });
+    });
+    return out;
+  }
   function detectNames(q){
     var words=String(q||'').replace(/[?!.,"'“”]/g,' ').split(/\s+/).filter(Boolean);
-    var pet=[], gu=[], petWords=[], guWords=[];
+    var pet=[], gu=[], petWords=[], guWords=[], cluePool=[], kwWords=[];
     words.forEach(function(w0){
       var toks=nameStems(nkey(w0));
+      var got='';
       for (var i=0;i<toks.length;i++){
         var t=toks[i];
         if (!t || t.length<2 || STOPW[t] || /^[0-9]+$/.test(t)) continue;
-        if (PETIDX[t]){ pet=pet.concat(PETIDX[t]); petWords.push(w0); break; }
-        if (GURDIX[t]){ gu=gu.concat(GURDIX[t]); guWords.push(w0); break; }
+        if (PETIDX[t]){ pet=pet.concat(PETIDX[t]); petWords.push(w0); got='pet'; break; }
+        if (GURDIX[t]){ gu=gu.concat(GURDIX[t]); guWords.push(w0); got='gu'; break; }
+      }
+      var base=nkey(w0);
+      if (got==='pet'){
+        // 아이 이름으로 잡힌 말도 보호자 아이 이름의 단서가 된다 (정은혜 + 하늘 → 정하늘)
+        toks.forEach(function(t){ if (t && t.length>=2 && cluePool.indexOf(t)<0) cluePool.push(t); });
+      } else if (!got && base && base.length>=2 && !STOPW[base] && !/^[0-9]+$/.test(base)){
+        if (cluePool.indexOf(base)<0) cluePool.push(base);
+        if (kwWords.indexOf(base)<0) kwWords.push(base);
+        toks.forEach(function(t){ if (t && t.length>=2 && cluePool.indexOf(t)<0) cluePool.push(t); });
       }
     });
     function uniq(a){
       var s=[], seen={};
-      a.forEach(function(r){ var k=r.k||(r.g+'|'+r.p); if (!seen[k]){ seen[k]=1; s.push(r); } });
+      a.forEach(function(r){ var k=petKey(r); if (!seen[k]){ seen[k]=1; s.push(r); } });
       return s;
     }
     pet=uniq(pet); gu=uniq(gu);
-    var use = pet.length ? pet : gu;
-    var by = pet.length ? 'pet' : (gu.length ? 'guardian' : '');
-    if (pet.length && gu.length){
-      var gk={}; gu.forEach(function(r){ gk[r.k||(r.g+'|'+r.p)]=1; });
-      var inter=pet.filter(function(r){ return gk[r.k||(r.g+'|'+r.p)]; });
-      if (inter.length){ use=inter; by='pet'; }
+    var kws=buildKws(kwWords), rank={};
+    function zero(recs){ recs.forEach(function(r){ rank[petKey(r)]=0; }); }
+
+    // 1) 보호자 이름이 있으면 그 보호자가 키우는 아이를 먼저 본다
+    if (gu.length){
+      var gPets=[], gWords=[];
+      gu.forEach(function(r){
+        var c=clueHit(r.p, cluePool);
+        if (c){ gPets.push(r); if (gWords.indexOf(c)<0) gWords.push(c); }
+      });
+      if (gPets.length){
+        zero(gPets);
+        return { recs:gPets, by:'guardianPet', petWords:gWords, guWords:guWords, kws:kws, rank:rank };
+      }
+      zero(gu);
+      var note='';
+      if (pet.length){
+        var others=guardianSurnames(pet).slice(0,2).join(', ');
+        var pw=petWords[0]||'';
+        note='“'+pw+'”'+josa(pw,'은','는')+' 다른 보호자('+others+') 아이 이름입니다. '
+          + (guWords[0]||'')+' 보호자님 아이만 먼저 보여 드립니다.';
+      }
+      return { recs:gu, by:'guardian', petWords:[], guWords:guWords, kws:kws, rank:rank, note:note };
     }
-    return { recs:use, by:by, petWords:petWords, guWords:guWords };
+
+    // 2) 보호자 없이 아이 이름만 — 정확히 같은 이름을 먼저, 보호자 성이 붙은 이름(정+하늘)은 뒤에
+    if (pet.length){
+      var seen={}, near=[];
+      zero(pet); pet.forEach(function(r){ seen[petKey(r)]=1; });
+      petWords.forEach(function(w){
+        nameStems(nkey(w)).forEach(function(t){
+          if (!t || t.length<2) return;
+          (DATA.p||[]).forEach(function(r){
+            var k=petKey(r); if (seen[k]) return;
+            var n=nkey(r.p);
+            if (n.length===t.length+1 && n.slice(1)===t){
+              var lead=n.charAt(0), gs=String(r.g||'').charAt(0);
+              if (lead && lead===gs){ seen[k]=1; rank[k]=1; near.push(r); }
+            }
+          });
+        });
+      });
+      return { recs:pet.concat(near), by:'pet', petWords:petWords, guWords:[], kws:kws, rank:rank };
+    }
+    return { recs:[], by:'', petWords:petWords, guWords:guWords, kws:kws, rank:rank };
   }
   function nameText(p, hit){
-    var w = hit.by==='pet' ? (hit.petWords[0]||'') : (hit.guWords[0]||'');
-    var s = '“'+w+'” ' + (hit.by==='pet' ? '아이 이름' : '보호자 이름') + '으로 찾았습니다';
+    var s;
+    if (hit.by==='guardianPet'){
+      s = '“'+(hit.guWords[0]||'')+'” 보호자 · “'+(hit.petWords[0]||'')+'” 아이 이름으로 찾았습니다';
+    } else {
+      var w = hit.by==='pet' ? (hit.petWords[0]||'') : (hit.guWords[0]||'');
+      s = '“'+w+'” ' + (hit.by==='pet' ? '아이 이름' : '보호자 이름') + '으로 찾았습니다';
+    }
     if (p.topics.length) s += ' · ' + p.topics.map(function(t){ return t.name; }).join(' · ');
+    if (p.kws && p.kws.length) s += ' · ' + p.kws.map(function(k){ return k.label; }).join(' · ') + ' 관련';
     if (/(검사|결과|결과지|검사지|pdf|리포트|레포트)/i.test(p.q)) s += ' · 이전 검사 결과지';
     if (/(코멘트|소견|설명|의견)/.test(p.q)) s += ' · 그날 원장님 코멘트';
     return s;
   }
   function searchByName(p, hit){
-    var recs = hit.recs.slice();
+    var recs = hit.recs.slice(), RANK=hit.rank||{};
     recs.sort(function(a,b){
+      var ra=RANK[petKey(a)]||0, rb=RANK[petKey(b)]||0;
+      if (ra!==rb) return ra-rb;               // 정확히 같은 이름 먼저, 이름이 겹치는 아이는 뒤에
       var A=a.lv||'', B=b.lv||'';
       if (!A && B) return 1; if (!B && A) return -1;
       return A<B?1:(A>B?-1:0);
@@ -752,16 +843,23 @@ if(allowed(t)){ unlock(t); } else { showGate(); }
   }
   function histHTML(row, g, p){
     var trs=topicRes(p), pdfSec='', cmtSec='', evSec='';
+    // 검색어에 함께 들어온 주제 낱말(알러지 등)이 든 결과지·코멘트를 1순위로
+    var kws=(p.kws||[]).filter(function(k){ return k && k.re && k.label; });
+    var kwName=kws.map(function(k){ return k.label; }).join(' · ');
+    function kwHit(t){ var s=String(t||''); for (var i=0;i<kws.length;i++){ if (kws[i].re.test(s)) return true; } return false; }
+    function pdfRank(x){ var nm=String((x && (x.x||x.t))||''); if (kwHit(nm)) return 2; if (hitTopic(nm, trs)) return 1; return 0; }
+    function cmtRank(c){ var s=String((c && ((c.h||'')+' '+(c.t||'')))||''); if (kwHit(s)) return 2; if (hitTopic(s, trs)) return 1; return 0; }
     var pdfs=(g.pdf||[]).filter(function(x){ return x && x.d && x.i; }).slice();
-    pdfs.sort(function(a,b){ return a.d<b.d?1:(a.d>b.d?-1:0); });
+    pdfs.sort(function(a,b){ var d=pdfRank(b)-pdfRank(a); if (d) return d; return a.d<b.d?1:(a.d>b.d?-1:0); });
     var clist=((g.cmList && g.cmList.length) ? g.cmList : ((g.cm && g.cm.t) ? [g.cm] : [])).slice();
-    clist.sort(function(a,b){ var A=String(a.d||''), B=String(b.d||''); return A<B?1:(A>B?-1:0); });
+    clist.sort(function(a,b){ var d=cmtRank(b)-cmtRank(a); if (d) return d; var A=String(a.d||''), B=String(b.d||''); return A<B?1:(A>B?-1:0); });
     if (pdfs.length){
-      var rel=pdfs.filter(function(x){ return hitTopic(x.x||x.t||'', trs); });
-      var list=(trs.length && rel.length) ? rel.concat(pdfs.filter(function(x){ return rel.indexOf(x)<0; })) : pdfs;
-      pdfSec += '<div class="hsec"><div class="hh">📄 이전 검사 결과지 <b>'+pdfs.length+'</b>건'
-        + (rel.length ? ' · <span style="color:#0f766e">'+esc(p.topics[0].name)+' 관련 '+rel.length+'</span>' : '')
-        + '</div>';
+      var kwN=pdfs.filter(function(x){ return pdfRank(x)===2; }).length;
+      var rel=pdfs.filter(function(x){ return pdfRank(x)===1; });
+      var list=pdfs, relHead='';
+      if (kwN) relHead=' · <span class="kwrel">'+esc(kwName)+' 관련 '+kwN+'</span>';
+      else if (rel.length && p.topics.length) relHead=' · <span class="kwrel">'+esc(p.topics[0].name)+' 관련 '+rel.length+'</span>';
+      pdfSec += '<div class="hsec"><div class="hh">📄 이전 검사 결과지 <b>'+pdfs.length+'</b>건' + relHead + '</div>';
       list.slice(0,6).forEach(function(x,i){
         var c=pdfComment(x, clist);
         var sameDay = c && String(c.d||'').slice(0,10)===String(x.d||'').slice(0,10);
@@ -772,7 +870,7 @@ if(allowed(t)){ unlock(t); } else { showGate(); }
           + '<span>'+esc(String(x.d).replace(/-/g,'.'))+'</span>'+rg
           + '<span>· '+esc(x.x||x.t||'검사')+'</span>'
           + (sz ? '<span class="sz">'+sz+'</span>' : '')
-          + (hitTopic(x.x||x.t||'', trs) ? '<span class="rel">관련</span>' : '')
+          + (pdfRank(x) ? '<span class="rel">관련</span>' : '')
           + '<span class="go">열기 ›</span></a>';
         if (c){
           pdfSec += '<button class="cmt" type="button">💬 '+(sameDay ? '그날 원장님 코멘트' : '그 무렵 원장님 코멘트 ('+shortD(c.d)+')')+'</button>'
@@ -784,15 +882,17 @@ if(allowed(t)){ unlock(t); } else { showGate(); }
       pdfSec += '</div>';
     }
     if (clist.length){
-      var crel=clist.filter(function(c){ return hitTopic((c.h||'')+' '+(c.t||''), trs); });
-      var c2=(trs.length && crel.length) ? crel.concat(clist.filter(function(c){ return crel.indexOf(c)<0; })) : clist;
-      cmtSec += '<div class="hsec"><div class="hh">🩺 원장님 코멘트 <b>'+clist.length+'</b>건'
-        + (crel.length ? ' · <span style="color:#0f766e">'+esc(p.topics[0].name)+' 관련 '+crel.length+'</span>' : '')
-        + '</div>';
+      var ckw=clist.filter(function(c){ return cmtRank(c)===2; }).length;
+      var crel=clist.filter(function(c){ return cmtRank(c)===1; });
+      var c2=clist, cRelHead='';
+      if (ckw) cRelHead=' · <span class="kwrel">'+esc(kwName)+' 관련 '+ckw+'</span>';
+      else if (crel.length && p.topics.length) cRelHead=' · <span class="kwrel">'+esc(p.topics[0].name)+' 관련 '+crel.length+'</span>';
+      cmtSec += '<div class="hsec"><div class="hh">🩺 원장님 코멘트 <b>'+clist.length+'</b>건' + cRelHead + '</div>';
       c2.slice(0,4).forEach(function(c,i){
         var t=String(c.t||'');
         var shortT=t.length>48 ? t.slice(0,48)+'…' : t;
         cmtSec += '<details class="cmi"'+(i===0 && t.length<=160 ? ' open':'')+'><summary><span class="cd">'+esc(String(c.d||'').replace(/-/g,'.'))+'</span>'
+          + (cmtRank(c)===2 ? '<span class="rel">관련</span>' : '')
           + '<span>'+esc(c.h ? c.h+' — ' : '')+esc(shortT)+'</span></summary><div class="ct">'+esc(t)+'</div></details>';
       });
       if (c2.length>4) cmtSec += '<div class="vnote">코멘트는 최근 4건만 보여 드립니다 · 전체는 <b>📋 GHN 기록</b>에서 확인해 주세요.</div>';
@@ -834,8 +934,12 @@ if(allowed(t)){ unlock(t); } else { showGate(); }
   function renderNames(p, rows, hit){
     var out=$('#out');
     var w = hit.by==='pet' ? (hit.petWords[0]||'') : (hit.guWords[0]||'');
-    var h='<div class="banner"><div><b>'+esc(w)+' — 아이 <span class="n">'+rows.length+'</span>마리</b></div>'
+    var head = (hit.by==='guardianPet')
+      ? esc(hit.guWords[0]||'') + ' · ' + esc(hit.petWords[0]||'')
+      : esc(w);
+    var h='<div class="banner"><div><b>'+head+' — 아이 <span class="n">'+rows.length+'</span>마리</b></div>'
       + '<div class="how"><em>이렇게 읽었습니다</em> ' + esc(nameText(p,hit))+'</div>';
+    if (hit.note) h+='<div class="how">'+esc(hit.note)+'</div>';
     if (rows.length>1 && hit.by==='pet') h+='<div class="how">같은 이름이 '+rows.length+'마리입니다 — 보호자 이름을 함께 말하면 더 정확합니다.</div>';
     h+='</div><div class="res" id="res"></div>';
     out.innerHTML=h;
