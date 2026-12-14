@@ -1166,8 +1166,9 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     window.print();
   });
 
+  /* 두부 전용 페이지 — 주소 하나로 끝납니다. 카톡·캘린더에는 짧은 주소를 씁니다 */
+  var SHORT_URL = 'https://is.gd/nVEsvb';
   function linkFor() {
-    /* 두부 전용 페이지 — 주소 하나로 끝납니다 */
     return G.baseUrl();
   }
 
@@ -1283,7 +1284,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       ev = ev.concat(icsEvent('dubu-' + state.date + '-alarm', d1, t, 15,
         alarmTitle(),
         '한 번에 챙길 약·홈케어\n' + list.join('\n') +
-        '\n빠뜨린 날은 두 배로 먹이지 말고 카톡 goodpet에 먼저 물어 주세요.\n체크표: ' + link,
+        '\n빠뜨린 날은 두 배로 먹이지 말고 카톡 goodpet에 먼저 물어 주세요.\n체크표: ' + SHORT_URL,
         ['PT0M'], stamp, 'FREQ=DAILY;COUNT=30'));
     }
     /* 🏥 다음 예약 — 1일 전 + 2시간 전 알림 */
@@ -1344,7 +1345,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     return 'https://calendar.google.com/calendar/render?' + q.join('&');
   }
   function gcalTail() {
-    return '빠뜨린 날은 두 배로 먹이지 말고 카톡 goodpet에 먼저 물어 주세요.\n체크표: ' + linkFor();
+    return '빠뜨린 날은 두 배로 먹이지 말고 카톡 goodpet에 먼저 물어 주세요.\n체크표: ' + SHORT_URL;
   }
   /* 한 번에 챙길 약·홈케어 — 먹는 약·바르는 약을 한 목록에 모읍니다 */
   function alarmItems() {
@@ -1438,7 +1439,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     var body = lines.join('\n');
     var nxLine = state.nx ? '* 다음 예약: ' + state.nx.text : '';
     var tail = '체크표에 ✓ 하면 기록됩니다.\n빠뜨린 날은 두 배로 먹이지 말고 카톡 goodpet에 물어 주세요.';
-    var url = linkFor();
+    var url = SHORT_URL;
     var sign = '굿모닝펫동물병원';
     var headBlock = head + '\n\n' + (first ? first + '\n\n' : '');
 
