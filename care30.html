@@ -1485,6 +1485,12 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       head + '\n\n' + body + '\n' + tail + (nxLine ? '\n' + nxLine : '') + '\n' + url + '\n' + sign,
       head + '\n\n' + body + (nxLine ? '\n' + nxLine : '') + '\n' + url + '\n' + sign
     ];
+    /* 📍 바르는 곳(site)이 들어가 주소가 길어지면, 주소가 잘리지 않게 site 없는 짧은 주소로 한 번 더 맞춰 봅니다 — 바르는 곳은 문구 본문에 이미 있습니다 */
+    if (state.site) {
+      var sv = state.site; state.site = ''; var url2 = linkFor(); state.site = sv;
+      cands.push(head + '\n\n' + body + (nxLine ? '\n' + nxLine : '') + '\n' + url2 + '\n' + sign);
+      cands.push(head + '\n\n' + body + '\n' + url2);
+    }
     for (var i = 0; i < cands.length; i++) { if (G.count(cands[i]) <= 400) return cands[i]; }
     return G.cut(cands[cands.length - 1], 400);
   }
