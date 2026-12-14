@@ -80,6 +80,11 @@
     #g-top,.webnav,.btns,.philo,#g-footer,#g-toast,.seg,.no-print{display:none !important}
   }
 </style>
+  <style>
+    body:not(.staff-mode) .staff-only { display: none !important; }
+    .staff-toggle-wrap { text-align: center; margin: 14px 0 6px; }
+    .staff-toggle-btn { background: none; border: 1px solid #d7e3ea; color: #7a8c99; font-size: 12px; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+  </style>
 </head>
 <body data-code="CKD">
 <div id="g-top"></div>
@@ -92,8 +97,8 @@
       <span class="eng-chip">Kidney · IRIS 1~4</span>
     </div>
     <h1>신장 <span class="em">건강관리법</span></h1>
-    <p>Creatinine·SDMA만 넣으면 단계가 나오고, 그 단계에 맞는 <b>원장님 관리포인트</b>와 <b>보호자 안내 문구</b>까지 한 번에 정리됩니다. 원장님 건강관리법 7종 중 <b>신장</b> 칸입니다.</p>
-    <div class="marks"><span>IRIS 단계 판정</span><span>■ 항목 &lt;&lt; 권장 조치</span><span>카톡 400자</span></div>
+    <p>굿모닝펫 장봉환 원장님의 <b>신장 건강관리 핵심 포인트</b>와 <b>단계별 관리 방법</b>을 보호자분이 보시기 쉽게 정리했습니다. 원장님 건강관리법 7종 중 <b>신장</b> 칸입니다.</p>
+    <div class="marks"><span>원장님 핵심 관리포인트 14</span><span>단계별 맞춤 관리</span><span>평생 주치의 안내</span></div>
   </header>
 
 
@@ -109,7 +114,7 @@
   </nav>
 
   <!-- ============ 1. IRIS 단계 판정 ============ -->
-  <section class="card" id="stage">
+  <section class="card staff-only" id="stage">
     <div class="sec-head"><span class="num">1</span><h2>IRIS CKD 단계 판정<small>검사지 수치를 그대로 옮겨 적으세요 · 개/고양이 기준이 다릅니다</small></h2></div>
 
     <div class="field"><label>환자 구분</label>
@@ -175,8 +180,8 @@
 
   <!-- ============ 2. 원장님 관리포인트 ============ -->
   <section class="card" id="points">
-    <div class="sec-head"><span class="num">2</span><h2>원장님 코멘트로 만든 핵심 관리포인트<small>■ 항목 &lt;&lt; 권장 조치 · 판정한 단계에 맞는 항목이 먼저 보입니다</small></h2></div>
-    <p>공지방·조제방·진료실 카톡에 쌓인 원장님 코멘트에서 <b>신장 관련 관리 지시</b>만 뽑아 14가지로 묶었습니다. 인용문은 실제 코멘트 문장이고, 아이·보호자 이름은 모두 뺐습니다.</p>
+    <div class="sec-head"><span class="num">1</span><h2>원장님 핵심 관리포인트<small>신장 건강을 지키기 위한 14가지 핵심 안내입니다</small></h2></div>
+    <p>굿모닝펫 장봉환 대표원장님의 진료 지침에서 <b>신장 관리에 꼭 필요한 14가지 핵심 포인트</b>를 모았습니다.</p>
     <div class="seg" id="pseg">
       <button type="button" data-f="on" aria-pressed="true">지금 단계만</button>
       <button type="button" data-f="all" aria-pressed="false">전체 14개</button>
@@ -187,7 +192,7 @@
   </section>
 
   <!-- ============ 3. 보호자 정보 ============ -->
-  <section class="card" id="msgcard">
+  <section class="card staff-only" id="msgcard">
     <div class="sec-head"><span class="num">3</span><h2>보호자 안내 정보<small>이름만 넣으면 아래 카톡 문구가 바로 완성됩니다</small></h2></div>
     <div class="grid2">
       <div class="field"><label>보호자</label><input id="guardian" type="text" placeholder="예: 김민지" autocomplete="off"></div>
@@ -198,11 +203,11 @@
     <p class="note">수치는 그대로 나열하지 않고 <b>“지금 몇 단계이고, 오늘 무엇을 하면 되는지”</b>만 남깁니다. 문구를 고친 뒤 복사해도 됩니다.</p>
   </section>
 
-  <div id="out"></div>
+  <div id="out" class="staff-only"></div>
 
   <!-- ============ 5. 단계별 치료 권고 ============ -->
   <section class="card">
-    <div class="sec-head"><span class="num">5</span><h2>단계별로 더해지는 치료<small>IRIS Step 3 · Treat CKD 요약</small></h2></div>
+    <div class="sec-head"><span class="num">2</span><h2>단계별로 더해지는 치료<small>IRIS Step 3 · Treat CKD 요약</small></h2></div>
     <div class="tbl-wrap">
       <table class="tbl">
         <thead><tr><th>단계</th><th>여기에 더합니다</th></tr></thead>
@@ -218,7 +223,7 @@
   </section>
 
   <!-- ============ 6. 연결 ============ -->
-  <section class="card flat">
+  <section class="card flat staff-only" id="staff-links">
     <div class="sec-head"><span class="num">6</span><h2>이어서 쓰는 칸<small>신부전은 한 번 보고 끝나지 않습니다</small></h2></div>
     <div class="btns">
       <a class="btn ghost" href="care.html">건강관리법 7종</a>
@@ -233,17 +238,20 @@
     <div class="callout"><b>그물망 연결:</b> 검사 결과는 <b>GDN</b>에서 보호자 말로 바꾸고, 오늘 할 일은 이 칸에서 <b>카톡 400자</b>로 보내고, 다음 재검은 <b>GHN</b>으로 날짜를 잡습니다. 이 세 칸이 이어져야 “2달 뒤 재검”이 실제로 지켜집니다.</div>
   </section>
 
-  <nav class="webnav" aria-label="그물망 이웃 칸">
+  <nav class="webnav staff-only" aria-label="그물망 이웃 칸">
     <a class="prev" href="gcn.html"><span class="k">◀ 진료로 돌아가기 · GCN</span><span class="v">진료보드</span></a>
     <a class="next" href="ghn.html"><span class="k">다음 · GHN ▶</span><span class="v">건강관리표</span></a>
   </nav>
 
-  <div class="philo">
+  <div class="philo staff-only">
     <div class="q">굿모닝펫 G-시리즈 · 신부전 관리포인트</div>
     <div class="d" style="font-weight:800;color:#2f6f7e;margin-top:-2px">굿모닝펫동물병원 유희진 진심경영멘토</div>
     <div class="d">신부전은 한 번의 처방으로 끝나지 않습니다. 매번 같은 말을 다시 하지 않아도 되도록, 단계와 할 일을 한 장에 모았습니다.</div>
     <div class="three"><span>보호자가 덜 헷갈리고</span><span>원장님 설명이 짧아지고</span><span>근무자는 그대로 안내</span></div>
   </div>
+  <script>
+    if (location.search.indexOf('staff=1') !== -1) document.body.classList.add('staff-mode');
+  </script>
 
   <div id="g-footer"></div>
 </div>
