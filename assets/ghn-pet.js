@@ -439,6 +439,10 @@
 
     /* 다음 일정 안내 — 예약 내용(수술·검사 준비)과 그다음 예정(재검·초음파·뚜아·항체·약 소진) */
     var nx = [], w = String((rec.na && rec.na.w) || '').replace(/\s+/g, ' ').trim();
+    /* '비' = 비예약 대기 — 보호자는 '비'만 보면 모르므로 풀어서 표기 (2026-12-14) */
+    w = w.replace(/(^|[\s·,\/])비(?:\s+(?=\S)|(?=[·,\/]|$))/g, function (m, p1) {
+      return p1 + '비예약 대기 · ';
+    }).replace(/·\s*·/g, '·').replace(/·\s*,/g, ',').replace(/\s+,/g, ',').replace(/[\s·]+$/, '').trim();
     if (w) {
       nx.push('<div class="nxrow"><span class="nxk">예약 내용</span><span class="nxv">' + esc(w) + '</span></div>');
     }
