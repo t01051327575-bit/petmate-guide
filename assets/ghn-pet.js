@@ -94,13 +94,13 @@
   /* ================= 자료 찾기 ================= */
   function findRecord() {
     return keyOf(GUARD, PET).then(function (key) {
-      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261214c')
+      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261214d')
         .then(function (m) { return m[key] || null; })
         .catch(function () { return null; })
         .then(function (slug) {
           if (!slug && GUARD) {          /* 보호자 없이 아이 이름만 보낸 경우 */
             return keyOf('*', PET).then(function (k2) {
-              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261214c')
+              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261214d')
                 .then(function (m) { return m[k2] || null; }).catch(function () { return null; });
             });
           }
@@ -109,7 +109,7 @@
         .then(function (slug) {
           if (!slug) return null;
           SLUG = slug;
-          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261214c');
+          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261214d');
         });
     });
   }
@@ -453,8 +453,8 @@
       if (/관절|리브렐라|콘드로|글루코사민|조인트|카르프로펜/.test(s)) return 'joint';
       if (/샴푸|귀\s*세정|이어|목욕|농피증|마보클린/.test(s)) return 'ear';
       if (/영양제|비타민|유산균|프로바이오|오메가|프로멕스|콤플리|엑티베이트|레날|실리마린|FMT|췌장|효소|파우더|분말|면역/.test(s)) return 'supplement';
-      if (/사료|화식|습식|건식|키블|파우치|캔|지디|닥터마스터|GI\/A|시그니처바이|로얄캐닌|힐스|오리젠|아카나|USF/.test(s)) return 'food';
       if (kind === 'sup') return 'supplement';   /* ■ 함께 드리면 좋은 것 */
+      if (/사료|화식|습식|건식|키블|파우치|캔|지디|닥터마스터|GI\/A|시그니처바이|로얄캐닌|힐스|오리젠|아카나|USF/.test(s)) return 'food';
       if (kind === 'again') return 'care';       /* ■ 지난번에 사가신 것 */
       return 'food';                             /* ■ 식단 추천 순위 */
     }
