@@ -19,17 +19,52 @@ if site: q['site'] = site
 if next_: q['next'] = next_
 target = '../care30.html?' + up.urlencode(q, quote_via=up.quote)
 name = pet.split(' (')[0]
-title = f'🐾 {pet} · {TAG} 30일 복약·홈케어 체크표'
+_ow = pet.split(' (')[1].rstrip(')') if ' (' in pet else ''
+title = f'🐾 {name}({_ow} 님)를 위한 한 달 건강관리 플랜' if _ow else f'🐾 {name}를 위한 한 달 건강관리 플랜'
 m, d = int(date[5:7]), int(date[8:10])
-desc = f'🎉 {name}, 잘 이겨냈어요! 보호자님도 수고 많으셨어요. 처치일 {m}/{d}부터 30일 약·홈케어 체크표와 수술 후 안내사항 — 굿모닝펫동물병원'
-# 미리보기 그림 1200×630 — 아이 이름 크게
-F = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'; FB = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
-im = Image.new('RGB', (1200, 630), (255, 248, 236)); g = ImageDraw.Draw(im)
-g.rounded_rectangle([40, 40, 1160, 590], 36, fill=(255, 255, 255), outline=(244, 197, 120), width=6)
-g.text((90, 90), '굿모닝펫동물병원 · CARE 30', font=ImageFont.truetype(FB, 40), fill=(200, 120, 40))
-g.text((90, 170), f'{name}', font=ImageFont.truetype(F, 150), fill=(40, 40, 40))
-g.text((90, 370), f'{TAG} 30일 복약·홈케어', font=ImageFont.truetype(FB, 62), fill=(60, 60, 60))
-g.text((90, 470), f'잘 이겨냈어요! 보호자님도 수고 많으셨어요', font=ImageFont.truetype(FB, 44), fill=(120, 120, 120))
+desc = f'{TAG} 30일 복약·홈케어 체크표 | 잘 이겨냈어요! 보호자님도 수고 많으셨어요 — 평생주치의 굿모닝펫'
+# 미리보기 그림 1200×630 — 'G-CARE 30 · 소중한 ○○ 님의 ○○ 한 달 건강관리' (12/14 희진 선택 디자인)
+F = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'; FB = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'; FM = '/usr/share/fonts/opentype/noto/NotoSansCJK-Medium.ttc'
+if not os.path.exists(FM): FM = FB
+owner = pet.split(' (')[1].rstrip(')') if ' (' in pet else ''
+TEAL = (24, 128, 122); DARK = (20, 52, 58); MUTE = (90, 110, 112)
+im = Image.new('RGB', (1200, 630), (236, 247, 244)); g = ImageDraw.Draw(im)
+g.ellipse([760, 60, 1180, 480], fill=(222, 241, 236))
+g.rounded_rectangle([60, 52, 260, 96], 22, fill=TEAL)
+g.text((82, 54), 'G-CARE 30', font=ImageFont.truetype(F, 30), fill=(255, 255, 255))
+g.text((280, 58), '평생주치의 · 굿모닝펫 동물병원', font=ImageFont.truetype(FM, 28), fill=MUTE)
+g.text((64, 140), f'소중한 {owner} 님의' if owner else '소중한 우리 아이의', font=ImageFont.truetype(FB, 46), fill=TEAL)
+sz = 96
+while sz > 56:
+    fbig = ImageFont.truetype(F, sz)
+    if g.textlength(name + ' 한 달 건강관리', font=fbig) <= 690: break
+    sz -= 4
+x = 64; y = 205 + (96 - sz) // 2
+for part, col in ((name + ' ', DARK), ('한 달', TEAL), (' 건강관리', DARK)):
+    g.text((x, y), part, font=fbig, fill=col)
+    x += g.textlength(part, font=fbig)
+WHAT = {'dental': '치과 처치', 'neuter': '중성화 수술', 'mass': '혹 제거', 'gut': '장내 처치', 'endo': '내시경 검사', 'joint': '관절 처치', 'stone': '결석 처치'}
+g.text((64, 350), f'{date} {" · ".join(WHAT[k] for k in parts)} 후', font=ImageFont.truetype(FB, 36), fill=DARK)
+g.text((64, 402), '약 먹은 날 ✓ 체크 · 수술 후 안내사항 함께', font=ImageFont.truetype(FM, 32), fill=MUTE)
+g.line([64, 470, 700, 470], fill=(200, 226, 220), width=3)
+g.text((64, 500), '잘 이겨냈어요! 보호자님도 수고 많으셨어요', font=ImageFont.truetype(FB, 34), fill=TEAL)
+g.text((64, 556), '평생주치의 굿모닝펫', font=ImageFont.truetype(F, 30), fill=DARK)
+# 오른쪽 아이콘 — 치과면 치아, 아니면 하트
+cx, cy = 970, 270
+if 'dental' in parts:
+    g.rounded_rectangle([cx - 120, cy - 130, cx + 120, cy + 20], 70, fill=(255, 255, 255), outline=TEAL, width=10)
+    g.polygon([(cx - 115, cy - 10), (cx - 90, cy + 150), (cx - 40, cy + 150), (cx, cy + 40), (cx + 40, cy + 150), (cx + 90, cy + 150), (cx + 115, cy - 10)], fill=(255, 255, 255), outline=TEAL)
+    g.line([(cx - 115, cy - 10), (cx - 90, cy + 150), (cx - 40, cy + 150), (cx, cy + 40), (cx + 40, cy + 150), (cx + 90, cy + 150), (cx + 115, cy - 10)], fill=TEAL, width=10, joint='curve')
+    g.rectangle([cx - 108, cy - 20, cx + 108, cy + 8], fill=(255, 255, 255))
+else:
+    g.ellipse([cx - 130, cy - 120, cx + 10, cy + 20], fill=(255, 255, 255), outline=TEAL, width=10)
+    g.ellipse([cx - 10, cy - 120, cx + 130, cy + 20], fill=(255, 255, 255), outline=TEAL, width=10)
+    g.polygon([(cx - 124, cy - 20), (cx, cy + 140), (cx + 124, cy - 20)], fill=(255, 255, 255))
+    g.line([(cx - 124, cy - 20), (cx, cy + 140), (cx + 124, cy - 20)], fill=TEAL, width=10)
+g.ellipse([cx - 45, cy - 95, cx + 45, cy - 5], fill=(255, 255, 255), outline=(230, 90, 90), width=8)
+g.line([(cx - 22, cy - 50), (cx - 5, cy - 32), (cx + 25, cy - 68)], fill=(230, 90, 90), width=9, joint='curve')
+g.rounded_rectangle([cx - 150, cy + 190, cx + 150, cy + 240], 25, fill=TEAL)
+g.text((cx - 128, cy + 193), '30일 · 하루 한 번 ✓', font=ImageFont.truetype(FB, 30), fill=(255, 255, 255))
 im.save(os.path.join(root, 'c30', slug + '.png'))
 base = 'https://t01051327575-bit.github.io/petmate-guide/c30/'
 e = html.escape
