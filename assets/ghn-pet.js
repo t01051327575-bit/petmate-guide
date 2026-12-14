@@ -206,7 +206,7 @@
           });
           cats.push({ icon: ct.icon || '', title: ct.title || '', items: items });
         });
-        return { crit: cur.crit, diet: cflat, sup: [], now: nowList, cats: cats, nowNote: nowNote };
+        return { crit: cur.crit, critLabel: cur.critLabel || '', diet: cflat, sup: [], now: nowList, cats: cats, nowNote: nowNote };
       }
       /* (옛 형식) 1·2·3순위 묶음이 적혀 있으면 그 순서 그대로 그립니다 */
       if (cur.steps && cur.steps.length) {
@@ -421,12 +421,18 @@
     s = s.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
     return s;
   }
+  /* 보호자 화면에 나가는 소견 이름 — '종양·암' 낱말은 지운다 (2026-12-14 희진 님 지시) */
+  function plainKo(s) {
+    return String(s || '').replace(/면역\s*[·,]\s*종양/g, '면역 관리')
+      .replace(/\s*[·,]\s*종양/g, '').replace(/종양/g, '')
+      .replace(/(^|[\s·,(])암(?=[\s·,)]|$)/g, '$1').trim();
+  }
   function reasonOf(plan) {
     var t = (window.G_PRODUCTS && plan.tags && plan.tags[0]) ? G_PRODUCTS.tag(plan.tags[0]) : null;
-    if (t && t.ko) return String(t.ko);
+    if (t && t.ko) return plainKo(t.ko);
     var c = String(plan.crit || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
     c = c.replace(/^[■\s]+/, '').replace(/식단\s*기준/g, '').replace(/^[\s·—]+/, '');
-    return c.split(/[·—]/)[0].trim().slice(0, 24);
+    return plainKo(c.split(/[·—]/)[0].trim().slice(0, 24));
   }
   function recLine(rec, plan) {
     var items = [];
@@ -450,7 +456,8 @@
     if (!names.length) return '지난 구매로 보면 이번에 떨어질 때가 됐어요 · 아래에서 골라주세요';
     var reason = reasonOf(plan);
     var who = String(rec.p || '아이') + josa(rec.p, '을', '를');
-    return who + ' 위해 ' + (reason ? reason + ' 관리에 필요한 ' : '지금 챙기면 좋은 ') +
+    var why = reason ? (/(관리|케어)$/.test(reason) ? reason + '에 필요한 ' : reason + ' 관리에 필요한 ') : '';
+    return who + ' 위해 ' + (why || '지금 챙기면 좋은 ') +
       '「' + names.join(' · ') + '」를 추천해 두었어요. 아래 [있어요]를 누르면 바로 고르실 수 있어요.';
   }
 
@@ -624,7 +631,7 @@
       items.forEach(function (it) { o2.appendChild(makeOpt(it, kind)); });
     }
     if (plan.crit) {
-      var cr = el('div', 'crit'); cr.innerHTML = '■ 식단 기준 · ' + plan.crit;
+      var cr = el('div', 'crit'); cr.innerHTML = '■ ' + (plan.critLabel || '식단 기준') + ' · ' + plan.crit;
       o2.appendChild(cr);
     }
     if (plan.cats && plan.cats.length) {
