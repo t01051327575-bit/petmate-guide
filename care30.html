@@ -34,7 +34,7 @@
 .c30-days .btn{flex:0 0 auto;min-height:44px;padding:0 13px;font-size:12.5px}
 
 /* 처치 종류 선택 */
-.c30-typebar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 4px}
+.c30-typebar{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:2px 0 4px}
 .c30-tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:76px;padding:9px 6px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s,box-shadow .12s,transform .08s}
 .c30-tb .ic{font-size:19px;line-height:1.15}
 .c30-tb .lb{font-size:12.5px;font-weight:900;letter-spacing:-.03em;line-height:1.25;white-space:nowrap}
@@ -396,6 +396,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       <button type="button" class="c30-tb is-on" data-type="dental" role="tab" aria-selected="true"><span class="ic">🦷</span><span class="lb">치과</span><span class="ds">스케일링·발치</span></button>
       <button type="button" class="c30-tb" data-type="neuter" role="tab" aria-selected="false"><span class="ic">✂️</span><span class="lb">중성화수술</span><span class="ds">중성화 후 회복</span></button>
       <button type="button" class="c30-tb" data-type="mass" role="tab" aria-selected="false"><span class="ic">🩺</span><span class="lb">혹제거</span><span class="ds">종괴 제거 후</span></button>
+      <button type="button" class="c30-tb" data-type="dentalmass" role="tab" aria-selected="false"><span class="ic">🦷🩺</span><span class="lb">치과+혹제거</span><span class="ds">같은 날 함께</span></button>
       <button type="button" class="c30-tb" data-type="joint" role="tab" aria-selected="false"><span class="ic">🦴</span><span class="lb">관절·결석</span><span class="ds">관절·결석 처치 후</span></button>
     </div>
     <p class="c30-typenote" id="typeNote">🦷 <b>치과</b> 처방으로 맞춰 놓았습니다 · 진통소염제·오랄리스·밸런스·파로돈겔·인터페론·덴탈필름</p>
@@ -601,6 +602,9 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     { id: 'mass', ko: '혹제거', icon: '🩺', chip: '혹 제거 후', tag: '혹 제거 후', ds: '종괴 제거 후',
       items: ['med', 'balance', 'povigel'],
       lead: '아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>진통소염제는 정한 일수만, 밸런스·포비겔은 30일 표에 함께 들어갑니다.' },
+    { id: 'dentalmass', ko: '치과+혹제거', icon: '🦷🩺', chip: '치과·혹 제거 후', tag: '치과·혹 제거 후', ds: '같은 날 함께',
+      items: ['med', 'oralis', 'balance', 'paste', 'ifn', 'film', 'povigel'],
+      lead: '치과와 혹 제거를 같은 날 했을 때 쓰는 표입니다.<br>치과 약·홈케어에 혹 제거 부위 포비겔까지 30일 표에 함께 들어갑니다.' },
     { id: 'joint', ko: '관절·결석', icon: '🦴', chip: '관절·결석 처치 후', tag: '관절·결석 처치 후', ds: '관절·결석 처치',
       items: ['med', 'balance'],
       lead: '아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>진통소염제는 정한 일수만, 밸런스는 30일 내내 체크합니다.' }
@@ -1509,6 +1513,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       dental: 'dental', teeth: 'dental', '치과': 'dental', '스케일링': 'dental',
       neuter: 'neuter', '중성화': 'neuter', '중성화수술': 'neuter',
       mass: 'mass', lump: 'mass', '혹제거': 'mass', '혹': 'mass',
+      dentalmass: 'dentalmass', 'dental+mass': 'dentalmass', '치과+혹제거': 'dentalmass', '치과혹제거': 'dentalmass', '치과·혹제거': 'dentalmass',
       joint: 'joint', stone: 'joint', '관절': 'joint', '결석': 'joint', '관절·결석': 'joint', '관절결석': 'joint'
     };
     return map[s] || '';
