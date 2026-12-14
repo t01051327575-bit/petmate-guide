@@ -6,10 +6,10 @@ from PIL import Image, ImageDraw, ImageFont
 slug, pet, typ, date = sys.argv[1:5]
 site = sys.argv[5] if len(sys.argv) > 5 else ''
 days = sys.argv[6] if len(sys.argv) > 6 else '5'
-T1 = {'dental': '치과', 'neuter': '중성화수술', 'mass': '혹 제거', 'gut': '장내', 'endo': '내시경', 'joint': '관절·결석'}
-ORDER = ['dental', 'neuter', 'mass', 'gut', 'endo', 'joint']
+T1 = {'dental': '치과', 'neuter': '중성화수술', 'mass': '혹 제거', 'gut': '장내', 'endo': '내시경', 'joint': '관절', 'stone': '결석'}
+ORDER = ['dental', 'neuter', 'mass', 'gut', 'endo', 'joint', 'stone']
 parts = [x for x in ORDER if x in typ.replace('dentalmass', 'dental_mass').split('_')]
-TAG = '·'.join(T1[x] for x in parts) + (' 처치 후' if parts in (['dental'], ['gut'], ['joint']) else ' 후')
+TAG = '·'.join(T1[x] for x in parts) + (' 처치 후' if parts in (['dental'], ['gut'], ['joint'], ['stone']) else ' 후')
 typ = '_'.join(parts)
 next_ = sys.argv[7] if len(sys.argv) > 7 else ''
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

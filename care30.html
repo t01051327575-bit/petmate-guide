@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="굿모닝펫동물병원">
 <meta property="og:title" content="30일 복약·홈케어 체크표 | 굿모닝펫 G-시리즈">
-<meta property="og:description" content="치과·중성화수술·혹제거·관절·결석 4가지 중 하나를 고르면 진통소염제·오랄리스·밸런스·파로돈겔·인터페론·덴탈필름·프론토산이 그 처방에 맞게 한 표에. 오랄리스·밸런스는 하루 1캡슐, 인터페론 3회와 덴탈필름 3일은 색으로 표시됩니다.">
+<meta property="og:description" content="치과·중성화수술·혹제거·장내처치·내시경·관절·결석 중 한 가지 또는 여러 가지를 고르면 진통소염제·오랄리스·밸런스·파로돈겔·인터페론·덴탈필름·프론토산이 그 처방에 맞게 한 표에. 오랄리스·밸런스는 하루 1캡슐, 인터페론 3회와 덴탈필름 3일은 색으로 표시됩니다.">
 <meta property="og:url" content="https://t01051327575-bit.github.io/petmate-guide/care30.html">
 <meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
 <meta property="og:image:width" content="1200">
@@ -34,7 +34,7 @@
 .c30-days .btn{flex:0 0 auto;min-height:44px;padding:0 13px;font-size:12.5px}
 
 /* 처치 종류 선택 */
-.c30-typebar{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:2px 0 4px}
+.c30-typebar{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:2px 0 4px}
 .c30-tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:76px;padding:9px 6px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s,box-shadow .12s,transform .08s}
 .c30-tb .ic{font-size:19px;line-height:1.15}
 .c30-tb .lb{font-size:12.5px;font-weight:900;letter-spacing:-.03em;line-height:1.25;white-space:nowrap}
@@ -398,7 +398,8 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       <button type="button" class="c30-tb" data-type="mass" role="tab" aria-selected="false"><span class="ic">🩺</span><span class="lb">혹제거</span><span class="ds">종괴 제거 후</span></button>
       <button type="button" class="c30-tb" data-type="gut" role="tab" aria-selected="false"><span class="ic">🦠</span><span class="lb">장내처치</span><span class="ds">장내 FMT 후</span></button>
       <button type="button" class="c30-tb" data-type="endo" role="tab" aria-selected="false"><span class="ic">🔬</span><span class="lb">내시경</span><span class="ds">내시경 검사 후</span></button>
-      <button type="button" class="c30-tb" data-type="joint" role="tab" aria-selected="false"><span class="ic">🦴</span><span class="lb">관절·결석</span><span class="ds">관절·결석 처치 후</span></button>
+      <button type="button" class="c30-tb" data-type="joint" role="tab" aria-selected="false"><span class="ic">🦴</span><span class="lb">관절</span><span class="ds">관절 처치 후</span></button>
+      <button type="button" class="c30-tb" data-type="stone" role="tab" aria-selected="false"><span class="ic">🪨</span><span class="lb">결석</span><span class="ds">결석 처치 후</span></button>
     </div>
     <p class="c30-typenote" id="typeNote">🦷 <b>치과</b> 처방으로 맞춰 놓았습니다 · 진통소염제·오랄리스·밸런스·파로돈겔·인터페론·덴탈필름</p>
   </section>
@@ -609,7 +610,10 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     { id: 'endo', ko: '내시경', icon: '🔬', chip: '내시경 검사 후', tag: '내시경 검사 후', ds: '내시경 검사 후',
       items: ['balance'],
       lead: '아이 이름과 검사일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>마취 후 회복을 위해 밸런스를 30일 동안 하루 1캡슐 체크합니다.' },
-    { id: 'joint', ko: '관절·결석', icon: '🦴', chip: '관절·결석 처치 후', tag: '관절·결석 처치 후', ds: '관절·결석 처치',
+    { id: 'joint', ko: '관절', icon: '🦴', chip: '관절 처치 후', tag: '관절 처치 후', ds: '관절 처치 후',
+      items: ['med', 'balance'],
+      lead: '아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>진통소염제는 정한 일수만, 밸런스는 30일 내내 체크합니다.' },
+    { id: 'stone', ko: '결석', icon: '🪨', chip: '결석 처치 후', tag: '결석 처치 후', ds: '결석 처치 후',
       items: ['med', 'balance'],
       lead: '아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>진통소염제는 정한 일수만, 밸런스는 30일 내내 체크합니다.' }
   ];
@@ -1572,7 +1576,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       endo: 'endo', '내시경': 'endo',
       gut: 'gut', fmt: 'gut', '장내': 'gut', '장내처치': 'gut', '장내fmt': 'gut',
       dentalmass: 'dentalmass', 'dental+mass': 'dentalmass', '치과+혹제거': 'dentalmass', '치과혹제거': 'dentalmass', '치과·혹제거': 'dentalmass',
-      joint: 'joint', stone: 'joint', '관절': 'joint', '결석': 'joint', '관절·결석': 'joint', '관절결석': 'joint'
+      joint: 'joint', '관절': 'joint', stone: 'stone', '결석': 'stone', '관절·결석': 'joint_stone', '관절결석': 'joint_stone'
     };
     return map[s] || '';
   }
