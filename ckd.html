@@ -81,9 +81,10 @@
   }
 </style>
   <style>
-    body:not(.staff-mode) .staff-only { display: none !important; }
-    .staff-toggle-wrap { text-align: center; margin: 14px 0 6px; }
-    .staff-toggle-btn { background: none; border: 1px solid #d7e3ea; color: #7a8c99; font-size: 12px; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+    body:not(.staff-mode) .staff-only,
+    body:not(.staff-mode) .g-top-r,
+    body:not(.staff-mode) .g-top-sub,
+    body:not(.staff-mode) .g-foot { display: none !important; }
   </style>
 </head>
 <body data-code="CKD">
@@ -182,13 +183,13 @@
   <section class="card" id="points">
     <div class="sec-head"><span class="num">1</span><h2>원장님 핵심 관리포인트<small>신장 건강을 지키기 위한 14가지 핵심 안내입니다</small></h2></div>
     <p>굿모닝펫 장봉환 대표원장님의 진료 지침에서 <b>신장 관리에 꼭 필요한 14가지 핵심 포인트</b>를 모았습니다.</p>
-    <div class="seg" id="pseg">
+    <div class="seg staff-only" id="pseg">
       <button type="button" data-f="on" aria-pressed="true">지금 단계만</button>
       <button type="button" data-f="all" aria-pressed="false">전체 14개</button>
     </div>
     <div id="plist"></div>
-    <div class="btns"><button class="btn ghost wide" id="pcopy" type="button">📋 ■ 관리포인트 전체 복사 (직원 교육·시트용)</button></div>
-    <div class="callout"><b>쓰는 법:</b> 판정한 단계에서 <b>‘지금 단계만’</b>을 보면 오늘 보호자에게 말할 것만 남습니다. 체크한 순서대로 3번 카톡 문구가 자동으로 만들어집니다.</div>
+    <div class="btns staff-only"><button class="btn ghost wide" id="pcopy" type="button">📋 ■ 관리포인트 전체 복사 (직원 교육·시트용)</button></div>
+    <div class="callout staff-only"><b>쓰는 법:</b> 판정한 단계에서 <b>‘지금 단계만’</b>을 보면 오늘 보호자에게 말할 것만 남습니다. 체크한 순서대로 3번 카톡 문구가 자동으로 만들어집니다.</div>
   </section>
 
   <!-- ============ 3. 보호자 정보 ============ -->
@@ -219,7 +220,7 @@
         </tbody>
       </table>
     </div>
-    <div class="callout warn"><b>주의:</b> 이 표는 원장님이 진료실에서 쓰는 기준표 그대로입니다. 실제 처방·용량·중단은 <b>원장님 판단</b>이 우선이고, 보호자에게는 표를 그대로 보여주지 않습니다.</div>
+    <div class="callout warn staff-only"><b>주의:</b> 이 표는 원장님이 진료실에서 쓰는 기준표 그대로입니다. 실제 처방·용량·중단은 <b>원장님 판단</b>이 우선이고, 보호자에게는 표를 그대로 보여주지 않습니다.</div>
   </section>
 
   <!-- ============ 6. 연결 ============ -->
@@ -548,7 +549,7 @@
     var list = POINTS.slice();
     if (filter === 'on' && state.stage > 0) list = list.filter(isOn);
     if (filter === 'on' && state.stage === 0) {
-      host.innerHTML = '<div class="callout warn">위에서 <b>수치를 먼저 넣으면</b> 지금 단계에 필요한 항목만 남습니다. 지금은 전체를 보여드립니다.</div>' +
+      host.innerHTML = '<div class="callout warn staff-only">위에서 <b>수치를 먼저 넣으면</b> 지금 단계에 필요한 항목만 남습니다. 지금은 전체를 보여드립니다.</div>' +
         render(POINTS);
       return;
     }
