@@ -1013,8 +1013,8 @@ body.report-mode .report-only{display:block}
   var ST = {
     N:   { label: '정상 범위',      chip: 's-n',  short: '정상 범위', months: 12, head: '심장 크기와 수축력이 정상 범위입니다.', head2: '정상 범위입니다.', next: '1년 뒤 다시 심장 검사를 합니다.' },
     B1:  { label: 'ACVIM B1',      chip: 's-b1', short: 'B1', months: 6,  head: '아직 심장이 커지지 않은 B1 단계입니다.', head2: 'B1 단계입니다.', next: '6개월 뒤 다시 심장 검사를 합니다.' },
-    B1t: { label: 'ACVIM B1 (잠정)', chip: 's-b1', short: 'B1 잠정', months: 6, head: 'B2 확대 기준을 일부 넘어 확인이 필요합니다.', head2: 'B2 확대 기준을 일부 넘었습니다.', next: '6개월 안에 심잡음 등급과 함께 다시 확인합니다.' },
-    B2t: { label: 'ACVIM B2 (잠정)', chip: 's-b2', short: 'B2 잠정', months: 3, head: 'B2 기준을 일부 채워 B2에 가깝습니다.', head2: 'B2에 가깝습니다.', next: '3개월 뒤 다시 심장 검사를 합니다.' },
+    B1t: { label: 'ACVIM B1',      chip: 's-b1', short: 'B1', months: 6, head: 'B2 확대 기준을 일부 넘어 확인이 필요합니다.', head2: 'B2 확대 기준을 일부 넘었습니다.', next: '6개월 뒤 다시 심장 검사를 합니다.' },
+    B2t: { label: 'ACVIM B2',      chip: 's-b2', short: 'B2', months: 3, head: 'B2 기준을 일부 채워 B2에 가깝습니다.', head2: 'B2에 가깝습니다.', next: '3개월 뒤 다시 심장 검사를 합니다.' },
     B2:  { label: 'ACVIM B2',      chip: 's-b2', short: 'B2', months: 3,  head: '심장이 커져 B2 단계로 판정되었습니다.', head2: 'B2 단계로 판정되었습니다.', next: '3개월 뒤 다시 심장 검사를 합니다.' },
     CD:  { label: 'ACVIM C·D 의심', chip: 's-cd', short: 'C·D', months: 1, head: '숨참·기침 등 증상이 나타난 단계입니다.', head2: 'C·D 단계가 의심됩니다.', next: '1개월 안에 약 조절을 확인합니다.' },
     X:   { label: '판정 보류',      chip: 's-b1', short: '판정 보류', months: 6, head: '아직 판정할 수치가 없습니다.', head2: '판정할 수치가 없습니다.', next: '수치를 넣으면 바로 계산됩니다.' }
@@ -1031,8 +1031,8 @@ body.report-mode .report-only{display:block}
   var TODO = {
     N: ['1년 뒤 심장초음파 재검', '체중을 한 달에 한 번 재기', '짠 간식·사람 음식 주지 않기'],
     B1: ['6개월 뒤 심장초음파 재검', '잠잘 때 1분 호흡수 재서 기록', '짠 음식·과격한 운동 피하기', '체중 변화 기록'],
-    B1t: ['심잡음 등급 확인 (다음 진료)', '6개월 뒤 심장초음파 재검', '잠잘 때 1분 호흡수 기록', '짠 음식·과격한 운동 피하기'],
-    B2t: ['3개월 뒤 심장초음파 재검', '남은 B2 기준 확인 (심잡음·VHS)', '잠잘 때 1분 호흡수 기록', '짠 음식·과격한 운동 피하기'],
+    B1t: ['6개월 뒤 심장초음파 재검', '잠잘 때 1분 호흡수 재서 기록', '짠 음식·과격한 운동 피하기', '체중 변화 기록'],
+    B2t: ['3개월 뒤 심장초음파 재검', '잠잘 때 1분 호흡수 기록', '짠 음식·과격한 운동 피하기'],
     B2: ['3개월 뒤 심장초음파 재검', '잠잘 때 1분 호흡수 재기 (30회 넘으면 연락)', '약은 정한 시간에 (식전 1시간)', '짠 음식·과격한 운동 피하기'],
     CD: ['안정 때 호흡수 하루 두 번 기록', '기절·쓰러짐은 바로 연락', '약 시간·처방식 지키기', '계단·목욕·흥분 피하기'],
     X: ['검사 수치 넣기 (LA/Ao · LVIDDn · FS · E peak)']
@@ -1182,8 +1182,6 @@ body.report-mode .report-only{display:block}
     var todoHtml = todo.slice(0, 3).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
 
     var warn = '';
-    if (n(L.murmur) == null && b2.met >= 1) warn = '심잡음 등급이 기록에 없어 단계를 <b>잠정</b>으로 표시했습니다. 청진 등급을 넣으면 B1·B2가 바로 확정됩니다.';
-    else if (b2.known < 4) warn = '비어 있는 기준(' + b2.items.filter(function (i) { return !i.known; }).map(function (i) { return i.label; }).join('·') + ')이 있어 충족 수는 입력된 값 기준입니다.';
 
     return '<div class="sum">' +
       '<div class="sum-top"><span class="sum-brand"><span class="dot"></span>G-ECHO<span class="bar"></span>' +
@@ -1689,8 +1687,8 @@ body.report-mode .report-only{display:block}
     b2Show.forEach(function (i) {
       t1 += '<tr class="' + (i.met ? 'hit' : '') + '"><th>' + i.label + '</th><td>' + i.ref + '</td><td class="v">' + i.val + '</td>' + jcell(i.known, i.met) + '</tr>';
     });
-    t1 += '</tbody></table><div class="sumline">네 가지 중 <b>' + b2.met + '가지</b> 충족 — ' +
-      (b2.met === 4 ? 'ACVIM B2(치료 시작 대상)' : b2.met >= 1 ? '일부 충족, 나머지 확인 필요' : '아직 B2 기준 미만') + '</div></div>';
+    t1 += '</tbody></table><div class="sumline">입력된 기준 ' + b2Show.length + '가지 중 <b>' + b2.met + '가지</b> 충족 — ' +
+      (b2.met === 4 ? 'ACVIM B2(치료 시작 대상)' : b2.met >= 1 ? '일부 충족' : '아직 B2 기준 미만') + '</div></div>';
 
     /* Advanced B2 참고 */
     var advMet = (mine && mine.total >= REF.mine) ? 1 : 0;
