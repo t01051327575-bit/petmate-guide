@@ -1228,7 +1228,7 @@ body.report-mode .report-only{display:block}
     var gid = 'e' + (HWN++);
     var f = function (v) { return (Math.round(v * 10) / 10).toFixed(1); };
     var s = [];
-    s.push('<svg class="hw-svg' + (sev ? ' pat' : '') + '" viewBox="2 30 164 166" role="img" aria-label="' +
+    s.push('<svg class="hw-svg' + (sev ? ' pat' : '') + '" viewBox="2 8 164 202" role="img" aria-label="' +
       (sev ? '우리 아이 심장' : '정상 심장') + '의 혈류 도해">');
 
     /* ---------- 재질 ---------- */
@@ -1248,43 +1248,59 @@ body.report-mode .report-only{display:block}
     s.push('<linearGradient id="lu' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8eefc"/><stop offset="1" stop-color="#ead9f3"/></linearGradient>');
     s.push('</defs>');
 
-    /* ---------- 폐 (작은 노드) ---------- */
+    /* ---------- 폐 (상단 중앙 · 좌우 폐엽 + 기관지) ---------- */
     s.push('<g filter="url(#sh' + gid + ')">');
-    s.push('<ellipse cx="16" cy="64" rx="9" ry="20" fill="url(#lu' + gid + ')" stroke="#d3bfe6" stroke-width=".9"/>');
-    s.push('<ellipse cx="152" cy="64" rx="9" ry="20" fill="url(#lu' + gid + ')" stroke="#d3bfe6" stroke-width=".9"/>');
+    s.push('<path d="M84 10 L84 21 M84 21 L75 26 M84 21 L93 26" stroke="#e4a2b3" stroke-width="2.6" stroke-linecap="round" fill="none"/>');
+    s.push('<path d="M80 18 C70 15 60 22 60 32 C60 39 67 41 76 40 C80 39 81 35 81 26 Z" fill="url(#lu' + gid + ')" stroke="#d99eb0" stroke-width=".9"/>');
+    s.push('<path d="M88 18 C98 15 108 22 108 32 C108 39 101 41 92 40 C88 39 87 35 87 26 Z" fill="url(#lu' + gid + ')" stroke="#d99eb0" stroke-width=".9"/>');
     s.push('</g>');
     if (lung) {
       var co = Math.min(.46, .14 + sev * .1);
-      s.push('<ellipse cx="16" cy="64" rx="9" ry="20" fill="#8d70b8" opacity="' + co.toFixed(2) + '"/>');
-      s.push('<ellipse cx="152" cy="64" rx="9" ry="20" fill="#8d70b8" opacity="' + co.toFixed(2) + '"/>');
+      s.push('<path d="M80 18 C70 15 60 22 60 32 C60 39 67 41 76 40 C80 39 81 35 81 26 Z" fill="#8d70b8" opacity="' + co.toFixed(2) + '"/>');
+      s.push('<path d="M88 18 C98 15 108 22 108 32 C108 39 101 41 92 40 C88 39 87 35 87 26 Z" fill="#8d70b8" opacity="' + co.toFixed(2) + '"/>');
     }
-    s.push('<text x="16" y="61" class="lbl" style="font-size:6.4px;fill:#6f4f96" text-anchor="middle">폐</text>');
-    s.push('<text x="152" y="61" class="lbl" style="font-size:6.4px;fill:#6f4f96" text-anchor="middle">폐</text>');
+    s.push('<text x="48" y="30" class="lbl" style="font-size:7.6px;fill:#6f4f96;font-weight:800" text-anchor="middle">폐</text>');
     if (lung) {
-      s.push('<text x="16" y="70" class="lbl" style="font-size:6px;fill:#543a78" text-anchor="middle">울혈</text>');
-      s.push('<text x="152" y="70" class="lbl" style="font-size:6px;fill:#543a78" text-anchor="middle">울혈</text>');
+      s.push('<text x="48" y="39" class="lbl" style="font-size:6px;fill:#543a78" text-anchor="middle">울혈</text>');
     }
 
-    /* ---------- 간 (콤팩트 노드) ---------- */
-    s.push('<rect x="40" y="178" width="52" height="12" rx="5" fill="#d1997a" stroke="#b87a56" stroke-width=".8" filter="url(#sh' + gid + ')"/>');
-    s.push('<text x="66" y="186.6" class="lbl-w" style="stroke:none;font-size:7.2px" text-anchor="middle">간</text>');
+    /* ---------- 하단 모세혈관 + 간(좌) + 몸 속 장(우) ---------- */
+    /* 간 (좌측 · 이엽성 간 이미지) */
+    s.push('<g filter="url(#sh' + gid + ')">');
+    s.push('<path d="M18 182 C16 175 26 172 36 174 C43 175 49 178 48 183 C47 187 40 189 35 186 C31 189 20 190 18 182 Z" fill="#b86b52" stroke="#8f4a35" stroke-width=".8"/>');
+    s.push('</g>');
+    s.push('<text x="33" y="201" class="lbl" style="font-size:7.4px;fill:#7b3f2c;font-weight:800" text-anchor="middle">간</text>');
+
+    /* 몸 속 (우측 · 구불구불한 장 이미지) */
+    s.push('<g filter="url(#sh' + gid + ')">');
+    s.push('<rect x="118" y="172" width="32" height="20" rx="7" fill="#fde9e4" stroke="#eab9ae" stroke-width=".8"/>');
+    s.push('<path d="M123 177 C127 174 133 174 136 177 C139 180 145 174 145 179 C145 182 123 181 123 184 C123 187 145 185 145 188 C145 190 130 190 125 189" fill="none" stroke="#d98272" stroke-width="2.6" stroke-linecap="round"/>');
+    s.push('</g>');
+    s.push('<text x="134" y="201" class="lbl" style="font-size:7.4px;fill:#a44b3c;font-weight:800" text-anchor="middle">몸 속</text>');
+
+    /* 모세혈관 망 (파랑 ← 모세혈관 → 빨강) */
+    s.push('<defs><linearGradient id="cap' + gid + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d84b6"/><stop offset=".5" stop-color="#8b6b8d"/><stop offset="1" stop-color="#cc5543"/></linearGradient></defs>');
+    s.push('<path d="M62 175 L62 191" stroke="#3d84b6" stroke-width="3.4" stroke-linecap="round"/>');
+    s.push('<path d="M106 175 L106 191" stroke="#cc5543" stroke-width="3.4" stroke-linecap="round"/>');
+    s.push('<path d="M62 176 L106 176 M62 183 L106 183 M62 190 L106 190" stroke="url(#cap' + gid + ')" stroke-width="2.3" stroke-linecap="round"/>');
 
     /* ---------- 심장 본체 (네 방을 감싸는 심근) ---------- */
     s.push('<path filter="url(#sh' + gid + ')" stroke="' + (sev ? '#ff5a3c' : '#12a98f') + '" stroke-width="' + (sev ? '2.6' : '2.1') + '" fill="url(#my' + gid + ')" d="' +
       'M84 46 C62 38 34 54 34 86 C34 116 48 146 84 168 C120 146 134 116 134 86 C134 54 106 38 84 46 Z"/>');
 
     /* ---------- 혈관 ---------- */
-    /* 후대정맥 (몸·간 → 심장) */
-    s.push('<path class="tube" d="M60 178 C58 168 57 156 57 145" stroke="#3d84b6" stroke-width="4.8"/>');
-    /* 폐동맥 (우심실 → 폐) */
-    s.push('<path class="tube" d="M47 105 C40 96 34 82 30 68 L22 64" stroke="#3d84b6" stroke-width="5"/>');
-    /* 폐정맥 (폐 → 좌심방) */
-    s.push('<path class="tube" d="M144 84 C137 83 131 83 126 84" stroke="#cc5543" stroke-width="4.2"/>');
-    s.push('<path d="M127 84 L132 80 L132 88 Z" fill="#cc5543"/>');
-    /* 대동맥 (좌심실 → 온몸) — 단계가 오를수록 가늘게 */
-    s.push('<path class="tube" d="M96 114 C88 108 82 100 81 90 C80 76 80 64 82 56 C85 44 94 36 105 36 C115 36 123 41 126 48" stroke="#d9705e" stroke-width="' + f(5.8 - sev * 0.7) + '"/>');
-    s.push('<path d="M127 53 L136 45 L126 38 Z" fill="#d9705e"/>');
-    s.push('<text x="129" y="34" class="lbl" style="font-size:6.6px;fill:#b04a34">대동맥</text>');
+    /* 후대정맥 (간·모세혈관 → 우심방/심장) */
+    s.push('<path class="tube" d="M62 176 C59 166 57 156 57 145" stroke="#3d84b6" stroke-width="4.5"/>');
+    s.push('<path class="tube" d="M48 182 L62 182" stroke="#3d84b6" stroke-width="2.6"/>');
+    /* 폐동맥 (우심실 → 상단 폐) */
+    s.push('<path class="tube" d="M47 105 C36 86 38 44 62 32" stroke="#3d84b6" stroke-width="4.8"/>');
+    /* 폐정맥 (상단 폐 → 좌심방) */
+    s.push('<path class="tube" d="M107 32 C122 40 124 62 120 82" stroke="#cc5543" stroke-width="4.2"/>');
+    s.push('<path d="M119 84 L124 79 L115 79 Z" fill="#cc5543"/>');
+    /* 대동맥 (좌심실 → 하단 몸 속·모세혈관) */
+    s.push('<path class="tube" d="M96 114 C88 108 82 100 81 90 C80 76 80 64 82 56 C85 44 94 38 106 38 C124 38 138 56 138 96 C138 140 128 168 106 176" stroke="#d9705e" stroke-width="' + f(5.2 - sev * 0.6) + '"/>');
+    s.push('<path d="M104 176 L111 171 L111 180 Z" fill="#d9705e"/>');
+    s.push('<text x="142" y="54" class="lbl" style="font-size:6.6px;fill:#b04a34">대동맥</text>');
 
     /* ---------- 심방 · 심실 ---------- */
     s.push('<ellipse class="ch chA" cx="58" cy="86" rx="16.5" ry="15" fill="url(#bl' + gid + ')" stroke="#357aa4" stroke-width="' + (sev ? '1.1' : '1.4') + '"/>');
