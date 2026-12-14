@@ -1682,9 +1682,11 @@ body.report-mode .report-only{display:block}
     var nt = n(L.nt);
 
     /* ACVIM B2 */
+    var b2Known = b2.items.filter(function (i) { return i.known; });
+    var b2Show = b2Known.length ? b2Known : b2.items;
     var t1 = '<div class="crit"><h3>ACVIM B2 기준 <small>' + kdate(L.date) + ' 검사</small></h3>' +
       '<table><thead><tr><th>항목</th><th>기준</th><th>이번 검사</th><th>판정</th></tr></thead><tbody>';
-    b2.items.forEach(function (i) {
+    b2Show.forEach(function (i) {
       t1 += '<tr class="' + (i.met ? 'hit' : '') + '"><th>' + i.label + '</th><td>' + i.ref + '</td><td class="v">' + i.val + '</td>' + jcell(i.known, i.met) + '</tr>';
     });
     t1 += '</tbody></table><div class="sumline">네 가지 중 <b>' + b2.met + '가지</b> 충족 — ' +
@@ -1692,10 +1694,16 @@ body.report-mode .report-only{display:block}
 
     /* Advanced B2 참고 */
     var advMet = (mine && mine.total >= REF.mine) ? 1 : 0;
+    var advRows = '';
+    if (mine || nt == null) {
+      advRows += '<tr class="' + (advMet ? 'hit' : '') + '"><th>MINE score 2</th><td>7점 이상</td><td class="v">' + (mine ? mine.total + '점' : '—') + '</td>' + jcell(!!mine, advMet) + '</tr>';
+    }
+    if (nt != null || !mine) {
+      advRows += '<tr class="' + (nt != null && nt > REF.nt ? 'hit' : '') + '"><th>NT-proBNP <small>pmol/L</small></th><td>&gt;1,500</td><td class="v">' + (nt != null ? String(nt) : '미입력') + '</td>' + jcell(nt != null, nt != null && nt > REF.nt) + '</tr>';
+    }
     var t2 = '<div class="crit"><h3>Advanced B2 참고 기준 <small>심부전 위험이 더 높은 B2를 가려내는 지표</small></h3>' +
       '<table><thead><tr><th>항목</th><th>기준</th><th>이번 검사</th><th>판정</th></tr></thead><tbody>' +
-      '<tr class="' + (advMet ? 'hit' : '') + '"><th>MINE score 2</th><td>7점 이상</td><td class="v">' + (mine ? mine.total + '점' : '—') + '</td>' + jcell(!!mine, advMet) + '</tr>' +
-      '<tr class="' + (nt != null && nt > REF.nt ? 'hit' : '') + '"><th>NT-proBNP <small>pmol/L</small></th><td>&gt;1,500</td><td class="v">' + (nt != null ? String(nt) : '미입력') + '</td>' + jcell(nt != null, nt != null && nt > REF.nt) + '</tr>' +
+      advRows +
       '</tbody></table><div class="sumline">' +
       (advMet || (nt != null && nt > REF.nt) ? '<b>Advanced B2 범위</b>에 들어갑니다. 재검 간격을 짧게 잡습니다.' : '아직 Advanced B2 기준보다 낮습니다.') + '</div></div>';
 
