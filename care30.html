@@ -1567,6 +1567,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     if (qt) state.type = typeById(matchType(qt) || 'dental').id;
 
     $('#pet').value = state.pet;
+    try { if (linked && state.pet) document.title = '🐾 ' + state.pet + ' · ' + curType().tag + ' 30일 체크표 | 굿모닝펫'; } catch (e) {}
     $('#date').value = state.date;
     $('#days').value = String(state.days);
     $('#next').value = state.next;
