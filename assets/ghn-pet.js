@@ -429,23 +429,25 @@
     var lv = lastVisitOf(rec);
     if (lv) sub.push('마지막 내원 ' + mdy(lv));
     $('#ghSub').textContent = sub.join(' · ');
+    var rawW = String((rec.na && rec.na.w) || '').replace(/\s+/g, ' ').trim();
+    /* '비' = 비예약 대기 — 보호자는 '비'만 보면 모르므로 풀어서 표기 (2026-12-14) */
+    var w = rawW.replace(/비대기/g, '비').replace(/(^|[\s·,\/(\[])비(?:\)\s*|\s+(?=\S)|(?=[·,\/\])]|$))/g, function (m, p1) {
+      return p1 + '비예약 대기 · ';
+    }).replace(/·\s*·/g, '·').replace(/·\s*,/g, ',').replace(/\s+,/g, ',').replace(/[\s·]+$/, '').trim();
+    var isWaitlist = /비예약 대기/.test(w);
     var chips = [];
     if (rec.na && rec.na.d) {
       chips.push('<span>다음 예약 <b>' + mdy(rec.na.d) + '(' + wd(rec.na.d) + ')' +
-        (rec.na.t ? ' ' + esc(rec.na.t) : '') + '</b></span>');
+        (isWaitlist ? ' · 비예약 대기(08:30~10:30 현장접수)' : (rec.na.t ? ' ' + esc(rec.na.t) : '')) + '</b></span>');
     }
     if (rec.pc) { /* 올해 구매 횟수 칩은 보호자 요청으로 표시하지 않음(2026-12-14) */ }
     $('#ghChips').innerHTML = chips.join('');
 
     /* 다음 일정 안내 — 예약 내용(수술·검사 준비)과 그다음 예정(재검·초음파·뚜아·항체·약 소진) */
-    var nx = [], w = String((rec.na && rec.na.w) || '').replace(/\s+/g, ' ').trim();
-    /* '비' = 비예약 대기 — 보호자는 '비'만 보면 모르므로 풀어서 표기 (2026-12-14) */
-    w = w.replace(/비대기/g, '비').replace(/(^|[\s·,\/(\[])비(?:\)\s*|\s+(?=\S)|(?=[·,\/\])]|$))/g, function (m, p1) {
-      return p1 + '비예약 대기 · ';
-    }).replace(/·\s*·/g, '·').replace(/·\s*,/g, ',').replace(/\s+,/g, ',').replace(/[\s·]+$/, '').trim();
+    var nx = [];
     if (w) {
       nx.push('<div class="nxrow"><span class="nxk">예약 내용</span><span class="nxv">' + esc(w) + '</span></div>');
-      if (/비예약 대기/.test(w)) {
+      if (isWaitlist) {
         nx.push('<div class="nxrow nxnote" style="margin-top:-2px"><span class="nxk" style="visibility:hidden">예약 내용</span>' +
           '<span class="nxv" style="font-weight:600;opacity:.92">(아쉽게도 자리가 나지 않아, 원내 대기접수가 필요합니다).</span></div>');
       }
