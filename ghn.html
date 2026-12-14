@@ -78,6 +78,39 @@
     display: flex; align-items: center; justify-content: center; padding: 0; }
   .phnote { font-size: 12px; font-weight: 800; color: var(--brand-d); line-height: 1.5; margin-top: 7px; }
   .phnote:empty { display: none; }
+  .phcell.vid video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+  .phcell .phvplay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 20px; text-shadow: 0 1px 5px rgba(0, 0, 0, .7); pointer-events: none; }
+  .phcell .phvcap { position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 4px;
+    background: rgba(9, 25, 35, .66); color: #fff; font-size: 9.5px; font-weight: 800; line-height: 1.3;
+    text-align: center; }
+
+  /* 1번 '있어요' 안 부위 그림 체크 */
+  .bodymap { margin-top: 2px; }
+  .bmhint { font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.5; margin: -2px 0 7px;
+    word-break: keep-all; }
+  .bmcols { display: flex; }
+  .bmcols span { flex: 1 1 0; text-align: center; font-size: 12px; font-weight: 900; color: var(--brand-d); }
+  .bmstage { position: relative; margin-top: 2px; border: 1px solid var(--line); border-radius: 14px;
+    background: #fff; overflow: hidden; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .bmimg { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-select: none;
+    user-select: none; -webkit-touch-callout: none; }
+  .bmpin { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; padding: 0; border-radius: 50%;
+    border: 2.5px solid #fff; background: #dc2626; color: #fff; font-size: 15px; font-weight: 900; line-height: 1;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 7px rgba(153, 27, 27, .45);
+    z-index: 2; }
+  .bmpin:active { transform: scale(.92); }
+  .bmlist { margin-top: 9px; }
+  .bmempty { font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.5; }
+  .bmrow { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+  .bmrow .bmmark { flex: 0 0 auto; width: 21px; height: 21px; border-radius: 50%; background: #dc2626; color: #fff;
+    font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .bmrow .bmwhere { flex: 1 1 auto; min-width: 0; font-size: 13px; font-weight: 800; color: var(--ink-soft);
+    word-break: keep-all; }
+  .bmrow .bmx { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--line);
+    background: #fff; color: var(--muted); font-size: 13px; font-weight: 900; padding: 0; }
+  .bmclear { margin-top: 3px; font-size: 12px; font-weight: 800; color: var(--brand-d); background: none;
+    border: 0; padding: 5px 2px; text-decoration: underline; }
 
   /* 추천 제품 카드 */
   .nowfood { border-radius: 14px; background: #fffaf0; border: 1px solid #f0e0bd; padding: 11px 12px;
@@ -109,6 +142,13 @@
   .opt .why b { color: var(--brand-d); font-weight: 900; }
   .opt .why .fig { color: #a3560f; font-weight: 900; }
   .opt .meta { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 4px; }
+  /* 보조제 — 왜 권하는지 */
+  .opt .supwhy { display: block; margin-top: 6px; font-size: 12.4px; font-weight: 800; color: #7a4a12;
+    background: #fff8ec; border: 1px solid #f0dfbe; border-radius: 9px; padding: 5px 8px; line-height: 1.5;
+    word-break: keep-all; }
+  .opt .supwhy b { color: #8a5a0c; }
+  .opt .supwhy .rtag { display: inline-block; margin-right: 5px; padding: 1px 6px; border-radius: 6px;
+    background: #f0dfbe; color: #6a4a12; font-size: 10.5px; font-weight: 900; vertical-align: 1px; }
   .opt .nm .tag { display: inline-block; font-size: 11px; font-weight: 900; color: #8a6c2f; background: #fdf3dc;
     border: 1px solid #f0e0bd; border-radius: 6px; padding: 1px 6px; margin-right: 5px; vertical-align: 2px; }
   /* 제품 행 — 썸네일(44px) + 사진 보기 링크 */
@@ -218,13 +258,14 @@
   .warn { font-size: 12.5px; line-height: 1.6; color: #7d3b33; background: #fff5f4; border: 1px solid #f6d9d5;
     border-radius: 12px; padding: 10px 11px; }
   /* 혹·피부병변 기록 */
-  .lhist { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
-  .lrow { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 14px;
-    background: #fff; padding: 9px; }
-  .lrow .ph { flex: 0 0 88px; width: 88px; height: 88px; border-radius: 11px; overflow: hidden;
-    background: var(--bg); border: 1px solid var(--line); display: block; }
-  .lrow .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .lrow .tx { flex: 1 1 auto; min-width: 0; }
+  .lhist { display: flex; flex-direction: column; gap: 11px; margin-top: 12px; }
+  .lrow { display: block; border: 1px solid var(--line); border-radius: 14px;
+    background: #fff; padding: 10px; }
+  /* 병변 위치 표시도 — 잘리지 않는 '이미지 센터' */
+  .lrow .ph { display: block; width: 100%; max-width: 340px; margin: 0 auto 10px;
+    border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid var(--line); }
+  .lrow .ph img { display: block; width: 100%; height: auto; object-fit: contain; background: #fff; }
+  .lrow .tx { min-width: 0; }
   .lhist .lrow[hidden] { display: none; }
   .lrow .dt { font-size: 11.5px; font-weight: 900; color: var(--brand-d); letter-spacing: .01em; }
   .lrow .loc { font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.5; margin-top: 3px;
@@ -437,7 +478,7 @@
   try { G.prefill(); } catch (e) {}
 })();
 </script>
-<script src="assets/ghn-pet.js?v=20261214d"></script>
+<script src="assets/ghn-pet.js?v=20261214e"></script>
 <script src="assets/g-practice.js?v=20261128c"></script>
 <script src="assets/pwa.js?v=20261128a"></script>
 <script src="assets/g-counter.js?v=20261208c" data-page="ghn"></script>

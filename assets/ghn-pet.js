@@ -80,9 +80,14 @@
   if (staff) staff.hidden = true;
   host.hidden = false;
 
-  var REC = null, SLUG = '', ANS = { q1: '', q1c: [], q1t: '', q2: '', q2sel: [], q3: '', q3t: '', lump: '', memo: '' };
+  var REC = null, SLUG = '', ANS = { q1: '', q1c: [], q1t: '', q1m: [], q2: '', q2sel: [], q3: '', q3t: '', lump: '', memo: '' };
   var PHOTOS = [];            /* 1번 '있어요' 안에서 고른 혹·피부 사진 (최대 4장) */
   var PHOTO_MAX = 4;
+  var VIDEOS = [];            /* 1번 '있어요' 안에서 고른 혹·피부 영상 (1개, 8MB까지) */
+  var VIDEO_MAX = 1;
+  var VIDEO_LIMIT = 8 * 1024 * 1024;
+  var MARK_MAX = 5;           /* 부위 그림에 찍는 번호 핀 */
+  var MARKIMG = '';           /* 번호 핀을 그림에 합성한 JPEG(base64) — 보낼 때 함께 */
   var PHOTOK = 'ghn_ph_v1::';
   var K = 'ghn_ans_v1::';
   var SENTK = 'ghn_sent_v1::';
@@ -224,6 +229,8 @@
     var tags = (window.G_PRODUCTS && G_PRODUCTS.detect) ? G_PRODUCTS.detect(rec.tagsrc || '', 3) : [];
     var diet = [], sup = [];
     if (tags.length) {
+      var t0 = window.G_PRODUCTS ? G_PRODUCTS.tag(tags[0]) : null;
+      var t0ko = (t0 && t0.ko) ? t0.ko : '';
       diet = tagPicks(tags[0], 'food', 3);
       if (tags[1] && diet.length < 3) {
         var extraFood = tagPicks(tags[1], 'food', 1);
@@ -233,8 +240,14 @@
       sup = tagPicks(tags[0], 'sup', 2);
       if (tags[1]) {
         var s2 = tagPicks(tags[1], 'sup', 1);
-        if (s2.length && !sup.some(function (s) { return s.n === s2[0].n; })) sup.push(s2[0]);
+        var t1 = window.G_PRODUCTS ? G_PRODUCTS.tag(tags[1]) : null;
+        if (s2.length && !sup.some(function (s) { return s.n === s2[0].n; })) {
+          s2[0].tagKo = (t1 && t1.ko) ? t1.ko : '';
+          sup.push(s2[0]);
+        }
       }
+      /* 보조제는 '왜 이걸 권하는지'를 소견 이름으로 함께 달아 둔다 */
+      sup.forEach(function (x) { if (!x.tagKo) x.tagKo = t0ko; });
       /* 숫자가 확인된 제품을 앞으로 */
       diet.sort(function (a, b) { return (numOf(b.n) ? 1 : 0) - (numOf(a.n) ? 1 : 0); });
       diet.forEach(function (d, i) { d.rank = i + 1; });
@@ -274,21 +287,31 @@
     try { localStorage.setItem(K + SLUG, JSON.stringify(ANS)); } catch (e) {}
   }
   function savePhotos() {
+    var imgs = PHOTOS.map(function (p) { return { name: p.name, b64: p.b64 }; });
+    var vids = VIDEOS.map(function (v) {
+      return { name: v.name, type: v.type, size: v.size, b64: v.b64 || '' };
+    });
     try {
-      sessionStorage.setItem(PHOTOK + SLUG, JSON.stringify(PHOTOS.map(function (p) {
-        return { name: p.name, b64: p.b64 };
-      })));
-    } catch (e) {}
+      sessionStorage.setItem(PHOTOK + SLUG, JSON.stringify({ img: imgs, vid: vids }));
+    } catch (e) {
+      /* 영상까지 담으면 용량이 넘칠 때 — 사진만 남긴다 */
+      try { sessionStorage.setItem(PHOTOK + SLUG, JSON.stringify({ img: imgs, vid: [] })); } catch (e2) {}
+    }
   }
   function restorePhotos() {
     try {
-      var v = JSON.parse(sessionStorage.getItem(PHOTOK + SLUG) || '[]');
-      if (Array.isArray(v)) {
-        PHOTOS = v.filter(function (p) { return p && p.b64; }).slice(0, PHOTO_MAX).map(function (p) {
-          return { name: p.name || '혹사진.jpg', b64: p.b64, url: 'data:image/jpeg;base64,' + p.b64 };
-        });
-      }
-    } catch (e) { PHOTOS = []; }
+      var raw = JSON.parse(sessionStorage.getItem(PHOTOK + SLUG) || 'null');
+      var imgs = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.img) ? raw.img : []);
+      var vids = (raw && Array.isArray(raw.vid)) ? raw.vid : [];
+      PHOTOS = imgs.filter(function (p) { return p && p.b64; }).slice(0, PHOTO_MAX).map(function (p) {
+        return { name: p.name || '혹사진.jpg', b64: p.b64, url: 'data:image/jpeg;base64,' + p.b64 };
+      });
+      VIDEOS = vids.filter(function (v) { return v && v.b64; }).slice(0, VIDEO_MAX).map(function (v) {
+        var t = v.type || 'video/mp4';
+        return { name: v.name || '혹영상.mp4', type: t, size: v.size || 0, b64: v.b64,
+          url: 'data:' + t + ';base64,' + v.b64 };
+      });
+    } catch (e) { PHOTOS = []; VIDEOS = []; }
   }
   function restore() {
     try {
@@ -335,7 +358,7 @@
       chips.push('<span>다음 예약 <b>' + mdy(rec.na.d) + '(' + wd(rec.na.d) + ')' +
         (rec.na.t ? ' ' + esc(rec.na.t) : '') + '</b></span>');
     }
-    if (rec.pc) chips.push('<span>올해 구매 <b>' + rec.pc + '회</b></span>');
+    if (rec.pc) { /* 올해 구매 횟수 칩은 보호자 요청으로 표시하지 않음(2026-12-14) */ }
     $('#ghChips').innerHTML = chips.join('');
   }
 
@@ -359,6 +382,55 @@
     return d;
   }
 
+  /* ===== '곧 필요해요' 말풍선 — 이 아이에게 실제로 뜨는 추천 품목과 그 이유 ===== */
+  /* 받침에 맞춰 조사 고르기 — 별이를 / 칸을, 별이가 / 칸이 */
+  function josa(word, withJong, noJong) {
+    var s = String(word || '').trim();
+    if (!s) return noJong;
+    var c = s.charCodeAt(s.length - 1);
+    if (c < 0xac00 || c > 0xd7a3) return noJong;      /* 한글 음절이 아니면 뒤에 붙는 꼴 */
+    return ((c - 0xac00) % 28) ? withJong : noJong;
+  }
+  function shortName(n) {
+    var s = String(n || '');
+    var nm = numOf(s), form = formOf(s, nm);
+    s = s.replace(new RegExp('^' + form + '\\s*·\\s*'), '');
+    s = s.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+    return s;
+  }
+  function reasonOf(plan) {
+    var t = (window.G_PRODUCTS && plan.tags && plan.tags[0]) ? G_PRODUCTS.tag(plan.tags[0]) : null;
+    if (t && t.ko) return String(t.ko);
+    var c = String(plan.crit || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    c = c.replace(/^[■\s]+/, '').replace(/식단\s*기준/g, '').replace(/^[\s·—]+/, '');
+    return c.split(/[·—]/)[0].trim().slice(0, 24);
+  }
+  function recLine(rec, plan) {
+    var items = [];
+    if (plan.cats && plan.cats.length) {
+      items = (plan.cats[0].items || []).slice(0, 3);
+    } else if (plan.steps && plan.steps.length) {
+      items = (plan.steps[0].items || []).slice(0, 3);
+    } else {
+      items = (plan.diet || []).slice(0, 1).concat((plan.sup || []).slice(0, 2));
+      if (!items.length) items = againList(rec, plan).slice(0, 3);
+    }
+    var names = [], len = 0;
+    items.forEach(function (x) {
+      if (names.length >= 3) return;
+      var nm = x && x.n ? shortName(x.n) : '';
+      if (!nm || nm.length > 26) return;
+      if (names.length >= 2 && len + nm.length > 34) return;
+      names.push(nm);
+      len += nm.length;
+    });
+    if (!names.length) return '지난 구매로 보면 이번에 떨어질 때가 됐어요 · 아래에서 골라주세요';
+    var reason = reasonOf(plan);
+    var who = String(rec.p || '아이') + josa(rec.p, '을', '를');
+    return who + ' 위해 ' + (reason ? reason + ' 관리에 필요한 ' : '지금 챙기면 좋은 ') +
+      '「' + names.join(' · ') + '」를 추천해 두었어요. 아래 [있어요]를 누르면 바로 고르실 수 있어요.';
+  }
+
   function renderQuestions(rec, plan) {
     var body = $('#ghBody');
     body.innerHTML = '';
@@ -366,13 +438,15 @@
     /* ---------- 1. 자세히 보고 싶은 곳 ---------- */
     var d1 = el('div', 'anchor');
     d1.id = 'q1';
-    d1.innerHTML = qBlock(1, '자세히 보고 싶은 곳 있나요?', '피부병변·혹·불편한 곳을 알려주세요');
+    d1.innerHTML = qBlock(1, '자세히 보고 싶은 곳 있나요?', '이미지에 위치를 체크하고 사진·영상을 첨부해 주세요');
     var b1 = $('.qbody', d1);
     var g1 = el('div', 'big2');
     g1.innerHTML = '<button type="button" data-v="no">없어요</button><button type="button" data-v="yes">있어요</button>';
     b1.appendChild(g1);
     var o1 = el('div', 'open'); o1.hidden = true;
     var ph = photoBlock(g1, o1);
+    var bm = bodyBlock(g1, o1);
+    o1.appendChild(bm);
     var chips = ['피부·털', '귀', '눈', '치아·입', '관절·다리', '배변·소변', '기침·호흡', '기타'];
     var ch = el('div', 'chips');
     chips.forEach(function (c) {
@@ -418,12 +492,13 @@
     /* ---------- 2. 미리 준비 ---------- */
     var d2 = el('div', 'anchor');
     d2.id = 'q2';
-    d2.innerHTML = qBlock(2, '미리 준비해드릴 것이 있나요?', '지난 구매내역과 이번 추천을 보고 골라주세요');
+    d2.innerHTML = qBlock(2, '미리 준비해드릴 것이 있나요?',
+      String(rec.p || '아이') + josa(rec.p, '을', '를') + ' 위해 미리 준비할 것과 추천을 함께 안내드려요');
     var b2 = $('.qbody', d2);
     var g2 = el('div', 'big2');
     g2.innerHTML = '<button type="button" data-v="no">없어요</button><button type="button" data-v="yes">있어요</button>';
     b2.appendChild(g2);
-    b2.insertBefore(mentorLine('곧 필요해요', '지난 구매로 보면 이번에 떨어질 때가 됐어요 · 아래에서 골라주세요'), g2);
+    b2.insertBefore(mentorLine('곧 필요해요', recLine(rec, plan)), g2);
     var o2 = el('div', 'open'); o2.hidden = true;
 
     if (plan.now.length) {
@@ -478,7 +553,17 @@
       var whyNum = numLine(it.n, plan.now);
       var whyBits = [];
       if (whyNum) whyBits.push(whyNum);
-      if (it.why) whyBits.push(esc(it.why));
+      if (it.why && kind !== 'sup') whyBits.push(esc(it.why));
+      /* 보조제는 어떤 이유로 권하는지 한 줄로 분명하게 */
+      var reasonLine = '';
+      if (kind === 'sup') {
+        var rr = [];
+        var rk = it.tagKo || it.tag || '';
+        if (rk) rr.push('<b>' + esc(rk) + '</b>');
+        if (it.why) rr.push(esc(it.why));
+        if (!rr.length) rr.push('이번 진료 기록에 맞춰 고른 보조제예요');
+        reasonLine = '<span class="supwhy"><span class="rtag">추천 이유</span>' + rr.join(' · ') + '</span>';
+      }
       var meta = '';
       if (kind === 'again') meta = md(it.d) + ' 구매' + (it.c && it.c > 1 ? ' · ' + it.c + '회' : '') + (it.q && it.q <= 30 ? ' · ' + it.q + '개' : '');
       var pkey = prodKey(it.n, kind);
@@ -487,6 +572,7 @@
       btn.innerHTML = '<span class="bx">✓</span>' + thumb + '<span class="tx">' +
         '<span class="nm">' + rank + tag + '<span class="form">' + esc(form) + '</span>' + esc(disp) + '</span>' +
         (whyBits.length ? '<span class="why">: ' + whyBits.join(' · ') + '</span>' : '') +
+        reasonLine +
         (it.note ? '<span class="meta">' + esc(it.note) + '</span>' : '') +
         (meta ? '<span class="meta">' + meta + '</span>' : '') + '</span>';
       btn.addEventListener('click', function () {
@@ -538,7 +624,7 @@
       });
     } else {
       cardWrap('■ 식단 추천 순위', plan.diet, 'rec');
-      cardWrap('■ 함께 드리면 좋은 것', plan.sup, 'sup');
+      cardWrap('■ ' + (rec.p || '아이') + josa(rec.p, '이', '가') + ' 함께 먹으면 좋은 것', plan.sup, 'sup');
     }
     cardWrap('■ 지난번에 사가신 것 (다시 필요하면 체크)', againList(rec, plan), 'again');
     if (!plan.diet.length && !plan.sup.length && !againList(rec, plan).length) {
@@ -619,11 +705,13 @@
     if (firstCm) d4.insertBefore(dv, firstCm); else d4.appendChild(dv);
     var cmMore = d4.querySelector('.cm-more');
     if (cmMore) {
+      var cmRest = [].slice.call(d4.querySelectorAll('.cmitem')).slice(1);
+      var cmMoreText = cmMore.textContent;
       cmMore.addEventListener('click', function () {
-        [].forEach.call(d4.querySelectorAll('.cmitem.hid'), function (b) {
-          b.hidden = false; b.classList.remove('hid');
-        });
-        cmMore.remove();
+        var collapsed = cmRest.every(function (b) { return b.hidden; });
+        cmRest.forEach(function (b) { b.hidden = !collapsed; });
+        cmMore.textContent = collapsed ? '이전 코멘트 접기' : cmMoreText;
+        cmMore.setAttribute('aria-expanded', collapsed ? 'true' : 'false');
       });
     }
     body.appendChild(d4);
@@ -678,8 +766,11 @@
         var pm = el('button', 'pdfmore', '결과지 더 보기 (' + rec.pdf.length + '건)');
         pm.type = 'button';
         pm.addEventListener('click', function () {
-          [].forEach.call(dP.querySelectorAll('.pdfitem.hid'), function (r) { r.hidden = false; });
-          pm.remove();
+          var extras = [].slice.call(dP.querySelectorAll('.pdfitem')).slice(5);
+          var collapsed = extras.every(function (r) { return r.hidden; });
+          extras.forEach(function (r) { r.hidden = !collapsed; });
+          pm.textContent = collapsed ? '결과지 접기' : '결과지 더 보기 (' + rec.pdf.length + '건)';
+          pm.setAttribute('aria-expanded', collapsed ? 'true' : 'false');
         });
         dP.appendChild(pm);
       }
@@ -705,8 +796,11 @@
         var mb = el('button', 'morebtn', '구매내역 더 보기 (' + rec.pu.length + '건)');
         mb.type = 'button';
         mb.addEventListener('click', function () {
-          [].forEach.call(tb.querySelectorAll('tr.hid'), function (r) { r.hidden = false; });
-          mb.remove();
+          var extras = [].slice.call(tb.querySelectorAll('tr')).slice(8);
+          var collapsed = extras.every(function (r) { return r.hidden; });
+          extras.forEach(function (r) { r.hidden = !collapsed; });
+          mb.textContent = collapsed ? '구매내역 접기' : '구매내역 더 보기 (' + rec.pu.length + '건)';
+          mb.setAttribute('aria-expanded', collapsed ? 'true' : 'false');
         });
         d5.appendChild(mb);
       }
@@ -761,7 +855,8 @@
     });
     restorePhotos();
     renderPhotoGrid();
-    o1.hidden = ANS.q1 !== 'yes' && !PHOTOS.length;
+    renderMarks();
+    o1.hidden = ANS.q1 !== 'yes' && !PHOTOS.length && !VIDEOS.length && !(ANS.q1m || []).length;
     ta1.value = ANS.q1t || '';
     [].forEach.call(ch.querySelectorAll('button'), function (b) {
       b.setAttribute('aria-pressed', (ANS.q1c || []).indexOf(b.dataset.c) >= 0 ? 'true' : 'false');
@@ -800,34 +895,211 @@
     }
   }
 
+  /* ================= 1번 '있어요' 안의 부위 그림 체크 ================= */
+  var BODY_SRC = 'assets/ghn/body-ghn.png';
+  var NUMC = ['①', '②', '③', '④', '⑤'];
+  /* 그림 위 세로 위치 → 부위 이름 (등쪽·배쪽 따로) */
+  var ZONE_D = [[13, '머리'], [22, '귀·목'], [32, '어깨'], [50, '등'], [66, '허리'], [80, '엉덩이'], [101, '뒷다리·꼬리']];
+  var ZONE_V = [[13, '머리'], [22, '얼굴·목'], [32, '앞가슴'], [50, '배'], [66, '옆구리'], [80, '사타구니·골반'], [101, '뒷다리·꼬리']];
+
+  /* 그림 좌표(0~100%)를 병원에서 읽을 수 있는 말로 — 그림 방향 그대로 왼쪽/오른쪽 */
+  function markParts(m) {
+    var dorsal = m.x < 50;
+    var lx = dorsal ? (m.x / 48.5) * 100 : ((m.x - 51.5) / 48.5) * 100;
+    var side = lx < 36 ? '왼쪽' : lx > 64 ? '오른쪽' : '가운데';
+    var bands = dorsal ? ZONE_D : ZONE_V, zone = '몸통';
+    for (var i = 0; i < bands.length; i++) { if (m.y <= bands[i][0]) { zone = bands[i][1]; break; } }
+    return { panel: dorsal ? '등쪽' : '배쪽', side: side, zone: zone };
+  }
+  function markText(m) {
+    var p = markParts(m);
+    return p.panel + ' ' + (p.side === '가운데' ? p.zone : p.side + ' ' + p.zone);
+  }
+
+  function bodyBlock(g1, o1) {
+    var wrap = el('div', 'bodymap');
+    var lbl = el('div', 'sec-lbl', '부위 그림에 번호로 표시');
+    lbl.style.marginTop = '10px';
+    wrap.appendChild(lbl);
+    wrap.appendChild(el('div', 'bmhint', '아이 몸 그림을 누르면 ①②③ 번호가 찍혀요 · 다시 누르면 지워져요 · ' +
+      MARK_MAX + '곳까지'));
+    var cols = el('div', 'bmcols');
+    cols.innerHTML = '<span>등쪽</span><span>배쪽</span>';
+    wrap.appendChild(cols);
+    var stage = el('div', 'bmstage'); stage.id = 'q1bmstage';
+    var img = el('img', 'bmimg');
+    img.src = BASE + BODY_SRC;
+    img.alt = '아이 몸 그림 — 등쪽과 배쪽';
+    img.draggable = false;
+    stage.appendChild(img);
+    stage.addEventListener('click', function (ev) {
+      if (ev.target && ev.target.classList && ev.target.classList.contains('bmpin')) return;
+      var r = img.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var x = (ev.clientX - r.left) / r.width * 100;
+      var y = (ev.clientY - r.top) / r.height * 100;
+      if (x < 0 || x > 100 || y < 0 || y > 100) return;
+      if (x > 47.5 && x < 52.5) return;         /* 가운데 점선은 빈 자리 */
+      addMark(x, y, g1, o1);
+    });
+    wrap.appendChild(stage);
+    var list = el('div', 'bmlist'); list.id = 'q1bmlist';
+    wrap.appendChild(list);
+    return wrap;
+  }
+
+  /* 그림을 누르면 '있어요'도 함께 켜 둔다 — 번호만 있고 1번이 '없어요'로 남는 일이 없게 */
+  function markYes(g1, o1) {
+    if (ANS.q1 === 'yes') return;
+    ANS.q1 = 'yes';
+    [].forEach.call(g1.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', b.dataset.v === 'yes' ? 'true' : 'false');
+    });
+    if (o1) o1.hidden = false;
+  }
+
+  function addMark(x, y, g1, o1) {
+    ANS.q1m = ANS.q1m || [];
+    if (ANS.q1m.length >= MARK_MAX) { G.toast('표시는 ' + MARK_MAX + '곳까지 할 수 있어요'); return; }
+    ANS.q1m.push({ x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 });
+    MARKIMG = '';
+    markYes(g1, o1);
+    save();
+    renderMarks();
+  }
+
+  function removeMark(i) {
+    if (!(ANS.q1m || [])[i]) return;
+    ANS.q1m.splice(i, 1);
+    MARKIMG = '';
+    save();
+    renderMarks();
+  }
+
+  function renderMarks() {
+    var stage = document.getElementById('q1bmstage');
+    var list = document.getElementById('q1bmlist');
+    if (!stage || !list) return;
+    [].forEach.call(stage.querySelectorAll('.bmpin'), function (p) { p.parentNode.removeChild(p); });
+    var marks = ANS.q1m || [];
+    marks.forEach(function (m, i) {
+      var pin = el('button', 'bmpin', NUMC[i] || String(i + 1));
+      pin.type = 'button';
+      pin.style.left = m.x + '%';
+      pin.style.top = m.y + '%';
+      pin.setAttribute('aria-label', markText(m) + ' — 지우기');
+      pin.addEventListener('click', function (ev) { ev.stopPropagation(); removeMark(i); });
+      stage.appendChild(pin);
+    });
+    list.innerHTML = '';
+    if (!marks.length) {
+      list.innerHTML = '<div class="bmempty">그림을 누르면 그 자리에 번호가 찍혀요.</div>';
+      return;
+    }
+    marks.forEach(function (m, i) {
+      var row = el('div', 'bmrow');
+      row.innerHTML = '<span class="bmmark">' + NUMC[i] + '</span>' +
+        '<span class="bmwhere">' + esc(markText(m)) + '</span>';
+      var x = el('button', 'bmx', '✕');
+      x.type = 'button';
+      x.setAttribute('aria-label', markText(m) + ' 지우기');
+      x.addEventListener('click', function () { removeMark(i); });
+      row.appendChild(x);
+      list.appendChild(row);
+    });
+    var cl = el('button', 'bmclear', '표시 전체 지우기');
+    cl.type = 'button';
+    cl.addEventListener('click', function () {
+      ANS.q1m = []; MARKIMG = ''; save(); renderMarks();
+    });
+    list.appendChild(cl);
+  }
+
+  /* 번호 핀을 그림에 합성한 한 장 — 병원이 그림째로 볼 수 있게 payload에 함께 넣는다 */
+  function drawPin(ctx, x, y, i, r) {
+    r = Math.max(14, Math.round(r));
+    ctx.beginPath(); ctx.arc(x, y, r + 5, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff'; ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = '#dc2626'; ctx.fill();
+    ctx.lineWidth = Math.max(2, r / 6); ctx.strokeStyle = '#991b1b'; ctx.stroke();
+    ctx.fillStyle = '#fff';
+    ctx.font = '900 ' + Math.round(r * 1.25) + 'px system-ui, -apple-system, "Malgun Gothic", sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(i + 1), x, y + r * 0.06);
+  }
+  function ensureMarkImage() {
+    var marks = ANS.q1m || [];
+    if (!marks.length) return Promise.resolve('');
+    if (MARKIMG) return Promise.resolve(MARKIMG);
+    return new Promise(function (res) {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var W = img.naturalWidth, H = img.naturalHeight;
+          var cv = document.createElement('canvas');
+          cv.width = W; cv.height = H;
+          var ctx = cv.getContext('2d');
+          ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+          ctx.drawImage(img, 0, 0, W, H);
+          marks.forEach(function (m, i) { drawPin(ctx, m.x / 100 * W, m.y / 100 * H, i, W / 494 * 13); });
+          MARKIMG = cv.toDataURL('image/jpeg', 0.85).split(',')[1];
+          res(MARKIMG);
+        } catch (e) { res(''); }
+      };
+      img.onerror = function () { res(''); };
+      img.src = BASE + BODY_SRC;
+    });
+  }
+
   /* ================= 1번 '있어요' 안의 혹·피부 사진 ================= */
   function photoBlock(g1, o1) {
     var wrap = el('div', 'phup');
     wrap.id = 'q1ph';
-    var lbl = el('div', 'sec-lbl', '혹·피부 사진');
+    var lbl = el('div', 'sec-lbl', '혹·피부 사진 · 영상');
     lbl.style.marginTop = '14px';
     wrap.appendChild(lbl);
-    var hint = el('div', 'phhint', '병변 부위가 잘 보이게 찍어 주세요 · ' + PHOTO_MAX + '장까지');
+    var hint = el('div', 'phhint', '병변 부위가 잘 보이게 찍어 주세요 · 사진 ' + PHOTO_MAX + '장, 영상 ' +
+      Math.round(VIDEO_LIMIT / 1048576) + 'MB까지 ' + VIDEO_MAX + '개');
     wrap.appendChild(hint);
     var row = el('div', 'phbtns');
     var camBtn = el('button', 'phbtn', '📷 사진 찍기'); camBtn.type = 'button';
-    var galBtn = el('button', 'phbtn', '🖼 사진 고르기'); galBtn.type = 'button';
+    var vidBtn = el('button', 'phbtn', '🎥 영상 찍기'); vidBtn.type = 'button';
+    row.appendChild(camBtn); row.appendChild(vidBtn);
+    var row2 = el('div', 'phbtns'); row2.style.marginTop = '8px';
+    var galBtn = el('button', 'phbtn', '🖼 사진·영상 고르기'); galBtn.type = 'button';
+    galBtn.style.flex = '1 1 100%';
+    row2.appendChild(galBtn);
     var cam = el('input'); cam.type = 'file'; cam.accept = 'image/*'; cam.id = 'q1cam';
     cam.setAttribute('capture', 'environment'); cam.hidden = true;
-    var gal = el('input'); gal.type = 'file'; gal.accept = 'image/*'; gal.multiple = true; gal.id = 'q1gal'; gal.hidden = true;
-    row.appendChild(camBtn); row.appendChild(galBtn);
-    wrap.appendChild(row); wrap.appendChild(cam); wrap.appendChild(gal);
+    var vid = el('input'); vid.type = 'file'; vid.accept = 'video/*'; vid.id = 'q1vid';
+    vid.setAttribute('capture', 'environment'); vid.hidden = true;
+    var gal = el('input'); gal.type = 'file'; gal.accept = 'image/*,video/*'; gal.multiple = true; gal.id = 'q1gal'; gal.hidden = true;
+    wrap.appendChild(row); wrap.appendChild(row2);
+    wrap.appendChild(cam); wrap.appendChild(vid); wrap.appendChild(gal);
     var grid = el('div', 'phgrid'); grid.id = 'q1phgrid';
     wrap.appendChild(grid);
     var note = el('div', 'phnote'); note.id = 'q1phnote';
     wrap.appendChild(note);
     camBtn.addEventListener('click', function () { cam.click(); });
+    vidBtn.addEventListener('click', function () { vid.click(); });
     galBtn.addEventListener('click', function () { gal.click(); });
-    [cam, gal].forEach(function (inp) {
-      inp.addEventListener('change', function () {
-        addPhotos(inp.files, g1, o1);
-        inp.value = '';
-      });
+    cam.addEventListener('change', function () {
+      addPhotos(cam.files, g1, o1);
+      cam.value = '';
+    });
+    vid.addEventListener('change', function () {
+      addVideos(vid.files, g1, o1);
+      vid.value = '';
+    });
+    gal.addEventListener('change', function () {
+      var fs = Array.prototype.slice.call(gal.files || []);
+      var imgs = fs.filter(function (f) { return f && /^image\//.test(f.type || ''); });
+      var vids = fs.filter(function (f) { return f && /^video\//.test(f.type || ''); });
+      if (imgs.length) addPhotos(imgs, g1, o1);
+      if (vids.length) addVideos(vids, g1, o1);
+      if (!imgs.length && !vids.length && fs.length) G.toast('사진이나 영상 파일만 올릴 수 있어요');
+      gal.value = '';
     });
     return wrap;
   }
@@ -879,16 +1151,54 @@
       });
     });
     chain.then(function () {
-      if (PHOTOS.length && ANS.q1 !== 'yes') {
-        ANS.q1 = 'yes';
-        [].forEach.call(g1.querySelectorAll('button'), function (b) {
-          b.setAttribute('aria-pressed', b.dataset.v === 'yes' ? 'true' : 'false');
-        });
-        o1.hidden = false;
-        save();
-      }
+      if (PHOTOS.length) { markYes(g1, o1); save(); }
       savePhotos();
       renderPhotoGrid();
+    });
+  }
+
+  function mbSz(n) {
+    n = Number(n) || 0;
+    return n >= 1048576 ? (Math.round(n / 104857.6) / 10) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB';
+  }
+  function fileB64(file) {
+    return new Promise(function (res, rej) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        var s = String(fr.result || '');
+        res(s.slice(s.indexOf(',') + 1));
+      };
+      fr.onerror = function () { rej(new Error('영상을 읽지 못했어요. 다른 영상으로 해봐 주세요.')); };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  function addVideos(files, g1, o1) {
+    var list = Array.prototype.slice.call(files || []).filter(function (f) {
+      return f && /^video\//.test(f.type || '');
+    });
+    if (!list.length) return;
+    var room = VIDEO_MAX - VIDEOS.length;
+    if (room <= 0) { G.toast('영상은 ' + VIDEO_MAX + '개까지 올릴 수 있어요'); return; }
+    list = list.slice(0, room);
+    var note = document.getElementById('q1phnote');
+    list.forEach(function (f) {
+      if (f.size > VIDEO_LIMIT) {
+        G.toast('영상은 ' + Math.round(VIDEO_LIMIT / 1048576) + 'MB까지 보낼 수 있어요 · 짧게 찍어 주세요');
+        return;
+      }
+      if (note) note.textContent = '영상을 준비하고 있어요…(' + mbSz(f.size) + ')';
+      fileB64(f).then(function (b64) {
+        VIDEOS.push({ name: f.name || '혹영상.mp4', type: f.type || 'video/mp4', size: f.size,
+          b64: b64, url: URL.createObjectURL(f) });
+        markYes(g1, o1);
+        save();
+        savePhotos();
+        renderPhotoGrid();
+      }).catch(function (e) {
+        G.toast(e.message || '영상을 읽지 못했어요');
+        renderPhotoGrid();
+      });
     });
   }
 
@@ -910,10 +1220,36 @@
       cell.appendChild(im); cell.appendChild(del);
       grid.appendChild(cell);
     });
+    VIDEOS.forEach(function (v, i) {
+      var cell = el('div', 'phcell vid');
+      var vd = document.createElement('video');
+      vd.src = v.url;
+      vd.muted = true;
+      vd.playsInline = true;
+      vd.setAttribute('playsinline', '');
+      vd.setAttribute('muted', '');
+      vd.preload = 'metadata';
+      vd.addEventListener('click', function () {
+        if (vd.paused) { var pr = vd.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        else vd.pause();
+      });
+      var play = el('span', 'phvplay', '▶');
+      var cap = el('span', 'phvcap', '영상 ' + mbSz(v.size));
+      var del = el('button', 'phdel', '✕'); del.type = 'button';
+      del.setAttribute('aria-label', '영상 ' + (i + 1) + ' 지우기');
+      del.addEventListener('click', function () {
+        VIDEOS.splice(i, 1);
+        savePhotos();
+        renderPhotoGrid();
+      });
+      cell.appendChild(vd); cell.appendChild(play); cell.appendChild(cap); cell.appendChild(del);
+      grid.appendChild(cell);
+    });
     if (note) {
-      note.textContent = PHOTOS.length
-        ? PHOTOS.length + '장 · 병원에 접수와 함께 보내드려요'
-        : '';
+      var bits = [];
+      if (PHOTOS.length) bits.push('사진 ' + PHOTOS.length + '장');
+      if (VIDEOS.length) bits.push('영상 ' + VIDEOS.length + '개');
+      note.textContent = bits.length ? bits.join(' · ') + ' · 병원에 접수와 함께 보내드려요' : '';
     }
   }
 
@@ -965,10 +1301,11 @@
       var lall = el('button', 'morebtn lump-more', '이전 기록 더 보기 (' + (L.recs.length - 1) + '건)');
       lall.type = 'button';
       lall.addEventListener('click', function () {
-        [].forEach.call(box.querySelectorAll('.lrow.hid'), function (r) {
-          r.hidden = false; r.classList.remove('hid');
-        });
-        lall.remove();
+        var extras = [].slice.call(box.querySelectorAll('.lrow')).slice(1);
+        var collapsed = extras.every(function (r) { return r.hidden; });
+        extras.forEach(function (r) { r.hidden = !collapsed; });
+        lall.textContent = collapsed ? '이전 기록 접기' : '이전 기록 더 보기 (' + (L.recs.length - 1) + '건)';
+        lall.setAttribute('aria-expanded', collapsed ? 'true' : 'false');
       });
       d.appendChild(lall);
     }
@@ -1025,6 +1362,9 @@
       if (bits.length) q1line += ' — ' + bits.join(' · ');
     }
     notes.push(q1line);
+    if ((ANS.q1m || []).length) {
+      notes.push('부위 표시: ' + ANS.q1m.map(function (m, i) { return NUMC[i] + ' ' + markText(m); }).join(' · '));
+    }
     var q2 = ANS.q2 === 'yes' ? '있어요' : ANS.q2 === 'no' ? '없어요' : '미선택';
     var q2line = '2. 미리 준비: ' + q2;
     if (ANS.q2 === 'yes' && ANS.q2sel.length) q2line += ' — ' + ANS.q2sel.join(', ');
@@ -1033,6 +1373,7 @@
       : ANS.q3 === 'no' ? '변경 없어요' : '미선택'));
     if ((ANS.memo || '').trim()) notes.push('추가 메모: ' + ANS.memo.trim());
     if (PHOTOS.length) notes.push('혹·피부 사진 ' + PHOTOS.length + '장 첨부(보호자 화면)');
+    if (VIDEOS.length) notes.push('혹·피부 영상 ' + VIDEOS.length + '개 첨부(보호자 화면)');
 
     var L = rec.lumps;
     var hasLump = !!(L && L.recs && L.recs.length) || ANS.q1 === 'yes';
@@ -1061,13 +1402,28 @@
         return { name: '혹사진' + (i + 1) + '.jpg', type: 'image/jpeg', data: p.b64 };
       });
     }
+    if (VIDEOS.length) {
+      body.videoN = VIDEOS.length;
+      body.videos = VIDEOS.map(function (v, i) {
+        return { name: v.name || ('혹영상' + (i + 1) + '.mp4'), type: v.type || 'video/mp4',
+          size: v.size || 0, data: v.b64 || '' };
+      });
+    }
+    if ((ANS.q1m || []).length) {
+      body.marks = ANS.q1m.map(function (m, i) {
+        var p = markParts(m);
+        return { no: i + 1, panel: p.panel, side: p.side, zone: p.zone, x: m.x, y: m.y, label: markText(m) };
+      });
+      if (MARKIMG) body.markImage = MARKIMG;
+    }
     if (TEST) body.dryRun = true;
     return body;
   }
 
   function submitAll(rec, btn, stat) {
-    var body = buildPayload(rec);
-    if (!ANS.q1 && !ANS.q2 && !ANS.q3 && !(ANS.memo || '').trim() && !ANS.lump && !PHOTOS.length) {
+    var any = ANS.q1 || ANS.q2 || ANS.q3 || (ANS.memo || '').trim() || ANS.lump ||
+      PHOTOS.length || VIDEOS.length || (ANS.q1m || []).length;
+    if (!any) {
       stat.hidden = false;
       stat.className = 'ghstat warnst';
       stat.textContent = '1·2·3번 중 하나만 골라도 접수됩니다. 아무것도 고르지 않으셨어요.';
@@ -1078,10 +1434,14 @@
     stat.hidden = false;
     stat.className = 'ghstat';
     stat.textContent = '병원으로 보내는 중이에요… 20초쯤 걸릴 수 있어요.';
-    fetch(WEBHOOK, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(body)
+    /* 부위 번호를 그림에 합성해 한 장으로 — 합성 전에는 보내지 않는다 */
+    ensureMarkImage().then(function () {
+      var body = buildPayload(rec);
+      return fetch(WEBHOOK, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body)
+      });
     }).then(function (r) { return r.json(); }).then(function (out) {
       if (!out || out.ok === false) throw new Error((out && out.error) || '접수되지 않았어요');
       var when = new Date();
@@ -1109,8 +1469,10 @@
     L.push('1. 자세히 보고 싶은 곳: ' + (ANS.q1 === 'yes' ? '있어요' : ANS.q1 === 'no' ? '없어요' : '—'));
     if (ANS.q1 === 'yes') {
       if ((ANS.q1c || []).length) L.push('   · ' + ANS.q1c.join(', '));
+      if ((ANS.q1m || []).length) L.push('   · 부위 ' + ANS.q1m.map(function (m, i) { return NUMC[i] + ' ' + markText(m); }).join(' / '));
       if (ANS.q1t) L.push('   · ' + ANS.q1t.trim());
       if (PHOTOS.length) L.push('   · 혹·피부 사진 ' + PHOTOS.length + '장(화면에서 첨부)');
+      if (VIDEOS.length) L.push('   · 혹·피부 영상 ' + VIDEOS.length + '개(화면에서 첨부)');
     }
     L.push('2. 미리 준비해드릴 것: ' + (ANS.q2 === 'yes' ? '있어요' : ANS.q2 === 'no' ? '없어요' : '—'));
     if (ANS.q2 === 'yes' && ANS.q2sel.length) ANS.q2sel.forEach(function (n) { L.push('   · ' + n); });
