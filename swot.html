@@ -221,6 +221,47 @@
       </div>
     </div>
 
+        <div class="card" id="style-card">
+      <div class="card-title">🧩 나의 업무 스타일 & 성향 (상황별 선택)</div>
+      <div class="card-sub">실제 병원에서 이런 상황을 만났을 때, 나는 어떻게 행동하는 편인가요? (각 1개씩)</div>
+
+      <div class="form-group" style="margin-top:14px;">
+        <label class="form-label">1. 일이 한꺼번에 몰릴 때 나는?</label>
+        <div class="role-options" id="style-q1">
+          <div class="role-btn style-btn" data-q="q1" data-val="순서 정해 하나씩">순서를 정해 하나씩 해요</div>
+          <div class="role-btn style-btn" data-q="q1" data-val="손 빠른 일부터 해치움">손 빠른 일부터 먼저 쳐내요</div>
+          <div class="role-btn style-btn" data-q="q1" data-val="주변에 나눠서 부탁">동료·주변에 나눠서 부탁해요</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">2. 오더나 업무 기준이 애매할 때 나는?</label>
+        <div class="role-options" id="style-q2">
+          <div class="role-btn style-btn" data-q="q2" data-val="바로 다시 여쭤봄">바로 다시 여쭤봐요 (확인 우선)</div>
+          <div class="role-btn style-btn" data-q="q2" data-val="혼자 판단해 진행">일단 내 판단으로 진행해요 (실행 우선)</div>
+          <div class="role-btn style-btn" data-q="q2" data-val="과거 차트·선례 확인">과거 차트나 선례부터 찾아봐요</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">3. 보호자나 상대방이 언짢아할 때 나는?</label>
+        <div class="role-options" id="style-q3">
+          <div class="role-btn style-btn" data-q="q3" data-val="끝까지 경청">먼저 끝까지 들어 드려요 (경청형)</div>
+          <div class="role-btn style-btn" data-q="q3" data-val="상황·이유 설명">바로 상황과 이유를 설명해요 (해결형)</div>
+          <div class="role-btn style-btn" data-q="q3" data-val="상급자·원장 연결">상황을 정리해 상급자께 바로 넘겨요</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">4. 새로운 업무나 진료 시스템을 배울 때 나는?</label>
+        <div class="role-options" id="style-q4">
+          <div class="role-btn style-btn" data-q="q4" data-val="매뉴얼·기록 정독">매뉴얼과 기록부터 정독해요</div>
+          <div class="role-btn style-btn" data-q="q4" data-val="일단 부딪히며 체득">일단 직접 해보면서 몸으로 익혀요</div>
+          <div class="role-btn style-btn" data-q="q4" data-val="선배에게 바로 물어봄">선배가 하는 걸 보고 질문해요</div>
+        </div>
+      </div>
+    </div>
+
     <div class="card">
       <div class="card-title">🎯 내가 진짜 원하는 것</div>
       <div class="card-sub">참관에서 가장 얻고 싶은 것을 골라 주세요. <b>여러 개</b> 가능합니다.</div>
@@ -520,6 +561,7 @@ const SEL = { hs:new Set(), hw:new Set(), ho:new Set(), ht:new Set(),
 let step = 1;
 let role = "원장 (개원의)";
 let submitted = false;
+const STYLE_ANS = {q1:'', q2:'', q3:'', q4:''};
 
 /* ── render ───────────────────────────────────────────── */
 function optRow(item, key, cls){
@@ -546,6 +588,15 @@ function paintToggles(){
   renderTags("tag-want",w,"want"); renderTags("tag-good",g,"good");
 }
 document.addEventListener("click", e=>{
+    const styleBtn = e.target.closest(".style-btn");
+  if(styleBtn){
+    const q = styleBtn.dataset.q;
+    const group = document.getElementById("style-" + q);
+    group.querySelectorAll(".style-btn").forEach(b=>b.classList.remove("selected"));
+    styleBtn.classList.add("selected");
+    STYLE_ANS[q] = styleBtn.dataset.val;
+    return;
+  }
   const roleBtn = e.target.closest(".role-btn");
   if(roleBtn){
     const prevGroup = getRoleGroup(role);
@@ -651,7 +702,8 @@ function collect(){
     p: { s:textsOf(activePOpts().s,SEL.ps), w:textsOf(activePOpts().w,SEL.pw), o:textsOf(activePOpts().o,SEL.po), t:textsOf(activePOpts().t,SEL.pt),
          memo: document.getElementById("f-pmemo").value.trim() },
     want: { sel:textsOf(activeWantOpts(),SEL.want), memo: document.getElementById("f-wantmemo").value.trim() },
-    good: { sel:textsOf(activeGoodOpts(),SEL.good), memo: document.getElementById("f-goodmemo").value.trim() }
+    good: { sel:textsOf(activeGoodOpts(),SEL.good), memo: document.getElementById("f-goodmemo").value.trim() },
+    style: { ...STYLE_ANS }
   };
 }
 function b64url(str){
