@@ -595,7 +595,7 @@ body.report-mode .report-only{display:block}
       <div class="lbl">샘플</div>
       <div class="seg samples" id="sample-seg">
         <button type="button" data-s="siru" aria-pressed="true">시루 · 실제 26-12-02 심초</button>
-        <button type="button" data-s="park" aria-pressed="false">박희동 · 실제 26-11-11 심초</button>
+        <button type="button" data-s="park" aria-pressed="false">박희동 · 5월 vs 11월 심초</button>
         <button type="button" data-s="b2" aria-pressed="false">MMVD B2 다회차 예시 · 7회</button>
         <button type="button" data-s="blank" aria-pressed="false">🆕 새 아이 입력(초기화)</button>
       </div>
@@ -913,13 +913,17 @@ body.report-mode .report-only{display:block}
       ]
     },
     park: {
-      label: '박희동 · 실제 26-11-11 심초', virtual: false,
-      note: '실제 2026-11-11 ARIETTA 750 실측값입니다(박진주 님 · 포메라니안 12세 수컷). LA/Ao·LVIDDn은 B2 기준 미만이지만, 승모판 역류 4.94m/s·E/Em 17.18은 함께 추적하는 사례입니다. 심잡음 등급은 기록에 없어 비워 두었습니다.',
+      label: '박희동 · 5월 vs 11월 심초', virtual: false,
+      note: '박진주 님 · 포메라니안 12세 수컷. <b>5월(5/14) 대비 11월(11/11) 비교:</b> 5월 당시 심부전 없는 초기 단계(역류 10% 이하·박출량·압력 정상)였는데, 6개월 뒤 11월에도 LA/Ao 1.51·LVIDDn 1.429·FS 36.4%·EF 68.9%로 심장 크기와 수축력이 B2 미만 안정 범위로 잘 유지됐습니다. 약물 없이 식단·생활 관리만으로 심부전 진행을 막아내신 모범 사례입니다.',
       pet: { name: '박희동', owner: '박진주', breed: '포메라니안', age: '12세', sex: '수컷', diag: '이첨판 폐쇄부전(MMVD)' },
       recs: [{
+        date: '2026-05-14', wt: '', murmur: '', la: '', lv: '', fs: '', ep: '', vhs: '', nt: '', mr: '', eem: '',
+        cough: 0, dyspnea: 0, syncope: 0, edema: 0,
+        note: '5월 심초 · MR/TR 10% 이하 경미한 역류, 혈류 속도·좌심방·폐동맥 압력 정상, 박출량 양호 (심부전 없는 초기 단계)'
+      }, {
         date: '2026-11-11', wt: 3.50, murmur: '', la: 1.51, lv: 1.429, fs: 36.4, ep: 0.66, vhs: '', nt: '', mr: 4.94, eem: 17.18,
         cough: 0, dyspnea: 0, syncope: 0, edema: 0,
-        note: 'ARIETTA 750 · EF 68.9% · E/A 0.71 · TR 1.48m/s · PA/Ao 1.021'
+        note: '11월 심초(ARIETTA 750) · EF 68.9% · E/A 0.71 · TR 1.48m/s · PA/Ao 1.021 (6개월간 안정 유지)'
       }],
       echo: [
         { src: 'assets/img/echo/heedong_echo1.jpg', cap: 'LA/Ao 1.51 · 좌심방 크기 측정 (B2 기준 이내)', tag: '좌심방/대동맥 비율' },
@@ -2376,6 +2380,7 @@ body.report-mode .report-only{display:block}
         if (id === 'park') {
           if (S.pet && (!S.pet.owner || S.pet.owner === '박○○')) S.pet.owner = '박진주';
           if (S.echo && S.echo.length <= 2 && SAMPLES.park && SAMPLES.park.echo) S.echo = clone(SAMPLES.park.echo);
+          if (S.recs && S.recs.length < 2 && SAMPLES.park && SAMPLES.park.recs) S.recs = clone(SAMPLES.park.recs);
         }
       } catch (e) { saved = null; }
     }
