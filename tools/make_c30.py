@@ -21,7 +21,7 @@ target = '../care30.html?' + up.urlencode(q, quote_via=up.quote)
 name = pet.split(' (')[0]
 title = f'🐾 {pet} · {TAG} 30일 복약·홈케어 체크표'
 m, d = int(date[5:7]), int(date[8:10])
-desc = f'{name} 맞춤 체크표 — 처치일 {m}/{d}부터 30일, 약 먹은 날 ✓ 하면 기록됩니다. 굿모닝펫동물병원'
+desc = f'🎉 {name}, 잘 이겨냈어요! 보호자님도 수고 많으셨어요. 처치일 {m}/{d}부터 30일 약·홈케어 체크표와 수술 후 안내사항 — 굿모닝펫동물병원'
 # 미리보기 그림 1200×630 — 아이 이름 크게
 F = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'; FB = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
 im = Image.new('RGB', (1200, 630), (255, 248, 236)); g = ImageDraw.Draw(im)
@@ -29,7 +29,7 @@ g.rounded_rectangle([40, 40, 1160, 590], 36, fill=(255, 255, 255), outline=(244,
 g.text((90, 90), '굿모닝펫동물병원 · CARE 30', font=ImageFont.truetype(FB, 40), fill=(200, 120, 40))
 g.text((90, 170), f'{name}', font=ImageFont.truetype(F, 150), fill=(40, 40, 40))
 g.text((90, 370), f'{TAG} 30일 복약·홈케어', font=ImageFont.truetype(FB, 62), fill=(60, 60, 60))
-g.text((90, 470), f'{m}/{d}부터 30일 · 약 먹은 날 ✓ 체크', font=ImageFont.truetype(FB, 44), fill=(120, 120, 120))
+g.text((90, 470), f'잘 이겨냈어요! 보호자님도 수고 많으셨어요', font=ImageFont.truetype(FB, 44), fill=(120, 120, 120))
 im.save(os.path.join(root, 'c30', slug + '.png'))
 base = 'https://t01051327575-bit.github.io/petmate-guide/c30/'
 e = html.escape

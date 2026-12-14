@@ -43,6 +43,15 @@
 .c30-tb.is-on{background:var(--brand);border-color:var(--brand);box-shadow:0 3px 10px rgba(31,111,150,.24);color:#fff}
 .c30-tb.is-on .ds{color:rgba(255,255,255,.88)}
 .c30-tb:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.c30-cheer{margin:0 0 12px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#fff6e6,#ffeef3);border:2px solid #f4c578;text-align:center}
+.c30-cheer .big{font-size:22px;font-weight:900;color:#3a2a10;line-height:1.4;word-break:keep-all}
+.c30-cheer .sub{margin-top:6px;font-size:15px;font-weight:700;color:#7a5a2a;line-height:1.55;word-break:keep-all}
+.c30-guide{margin:0 0 12px}
+.c30-guide .strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px}
+.c30-guide .strip a{flex:0 0 72%;max-width:300px;scroll-snap-align:start}
+.c30-guide .strip img{width:100%;height:auto;border-radius:12px;border:1px solid var(--badge-line);display:block}
+.c30-guide .more{display:block;text-align:center;font-weight:800;font-size:14px;padding:10px;border-radius:12px;background:var(--soft2);border:1px solid var(--badge-line);color:var(--ink);text-decoration:none}
+@media print{.c30-cheer,.c30-guide{display:none!important}}
 .c30-typenote{margin:8px 0 0;padding:8px 11px;border-radius:11px;background:var(--soft2);border:1px solid var(--badge-line);font-size:11.5px;font-weight:700;color:var(--ink-soft);line-height:1.5}
 .c30-typenote b{color:var(--brand-d);font-weight:900}
 .is-hid{display:none!important}
@@ -389,6 +398,14 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     <p id="heroLead">아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>인터페론 3회와 덴탈필름 3일은 표에 색으로 표시됩니다.</p>
     <div class="marks" id="heroMarks"><span>진통소염제</span><span>오랄리스</span><span>밸런스</span><span>파로돈겔</span><span>인터페론</span><span>덴탈필름</span></div>
   </header>
+
+  <!-- 🎉 수고했어요 + 📖 수술 후 안내 (12/14 지시: 수술자에게 가는 안내라 안내 그림과 수고 인사를 함께) -->
+  <div class="c30-cheer" id="cheer" hidden><div class="big" id="cheerBig"></div><div class="sub" id="cheerSub"></div></div>
+  <section class="card c30-guide" id="postopGuide">
+    <div class="sec-head"><span class="num">📖</span><h2>수술 후 안내사항<small>옆으로 넘겨 보세요 · 누르면 크게 보입니다</small></h2></div>
+    <div class="strip" id="guideStrip"></div>
+    <a class="more" href="https://m.pet-mate.net/g8uofgk7" target="_blank" rel="noopener">📖 수술 후 안내사항 전체 보기</a>
+  </section>
 
   <section class="card c30-type-card c30-noprint" id="typeCard">
     <div class="sec-head"><span class="num">1</span><h2>수술·처치 종류<small>고르면 약 사진·체크표·인쇄·카톡 문구가 한 번에 바뀝니다</small></h2></div>
@@ -1112,6 +1129,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       el.classList.toggle('is-hid', !typeIds(t.id).some(function (x) { return ids.indexOf(x) >= 0; }));
     });
     document.body.setAttribute('data-type', t.id);
+    try { if ($('#cheer') && !$('#cheer').hidden) renderCheer(true); } catch (e) {}
   }
 
   function writeTypeToUrl() {
@@ -1515,7 +1533,10 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     var tail = '체크표에 ✓ 하면 기록됩니다.\n빠뜨린 날은 두 배로 먹이지 말고 카톡 goodpet에 물어 주세요.';
     var url = linkFor();
     var sign = '굿모닝펫동물병원';
-    var headBlock = head + '\n\n' + (first ? first + '\n\n' : '');
+    var cl = cheerLine();
+    var guide = '📖 수술 후 안내: m.pet-mate.net/g8uofgk7';
+    var headBlock = head + '\n' + (cl ? cl + '\n' : '') + '\n' + (first ? first + '\n\n' : '');
+    body = body + '\n' + guide;
 
     var cands = [
       headBlock + body + '\n\n' + tail + (nxLine ? '\n\n' + nxLine : '') + '\n' + url + '\n' + sign,
@@ -1582,6 +1603,30 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   }
 
   /* ---------- 시작 ---------- */
+  /* 📖 수술 후 안내 그림 (펫메이트 '반려동물 수술 후 안내사항' 8장) */
+  var GUIDE_IMGS = ['https://s3.ap-northeast-2.amazonaws.com/assets.pet-mate.net/2026/2609/2609%20(405)/2609405acchg01.jpg'];
+  for (var gi = 2; gi <= 8; gi++) GUIDE_IMGS.push('https://s3.ap-northeast-2.amazonaws.com/assets.pet-mate.net/2022/2202/2202%20(2)/22022acchg0' + gi + '.jpg');
+  function renderGuide() {
+    var h = $('#guideStrip'); if (!h || h.childNodes.length) return;
+    h.innerHTML = GUIDE_IMGS.map(function (u, i) {
+      return '<a href="' + u + '" target="_blank" rel="noopener"><img src="' + u + '" alt="수술 후 안내사항 ' + (i + 1) + '/8" loading="lazy" decoding="async"></a>';
+    }).join('');
+  }
+  /* 🎉 수고 인사 — 링크로 연 아이(이름이 있을 때)만 */
+  function renderCheer(linked) {
+    var c = $('#cheer'); if (!c) return;
+    var name = String(state.pet || '').split(' (')[0].trim();
+    if (!linked || !name || state.pet === DEFAULT_PET) { c.hidden = true; return; }
+    var what = curType().ko.replace(/\+/g, '·');
+    $('#cheerBig').textContent = '🎉 ' + name + ', ' + what + ' 정말 잘 이겨냈어요!';
+    $('#cheerSub').textContent = '보호자님도 오늘 함께 기다려 주시느라 정말 수고 많으셨어요. 앞으로 30일, 굿모닝펫이 함께 챙길게요 💛';
+    c.hidden = false;
+  }
+  function cheerLine() {
+    var name = String(state.pet || '').split(' (')[0].trim();
+    if (!name || state.pet === DEFAULT_PET) return '';
+    return '🎉 ' + name + ', ' + curType().ko.replace(/\+/g, '·') + ' 정말 잘 이겨냈어요! 보호자님도 수고 많으셨어요.';
+  }
   function boot() {
     loadCfg();
     /* 카톡 인앱 브라우저 — .ics 내려받기가 막히므로 구글 캘린더 버튼을 먼저 권합니다 */
@@ -1615,6 +1660,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     if (qt) state.type = typeById(matchType(qt) || 'dental').id;
 
     $('#pet').value = state.pet;
+    try { renderGuide(); renderCheer(linked); } catch (e) {}
     try { if (linked && state.pet) document.title = '🐾 ' + state.pet + ' · ' + curType().tag + ' 30일 체크표 | 굿모닝펫'; } catch (e) {}
     $('#date').value = state.date;
     $('#days').value = String(state.days);
