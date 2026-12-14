@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="굿모닝펫동물병원">
 <meta property="og:title" content="30일 복약·홈케어 체크표 | 굿모닝펫 G-시리즈">
-<meta property="og:description" content="치과·중성화수술·혹제거·관절·결석 4가지 중 하나를 고르면 진통소염제·오랄리스·밸런스·파로돈겔·인터페론·덴탈필름·포비겔이 그 처방에 맞게 한 표에. 오랄리스·밸런스는 하루 1캡슐, 인터페론 3회와 덴탈필름 3일은 색으로 표시됩니다.">
+<meta property="og:description" content="치과·중성화수술·혹제거·관절·결석 4가지 중 하나를 고르면 진통소염제·오랄리스·밸런스·파로돈겔·인터페론·덴탈필름·프론토산겔이 그 처방에 맞게 한 표에. 오랄리스·밸런스는 하루 1캡슐, 인터페론 3회와 덴탈필름 3일은 색으로 표시됩니다.">
 <meta property="og:url" content="https://t01051327575-bit.github.io/petmate-guide/care30.html">
 <meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
 <meta property="og:image:width" content="1200">
@@ -541,7 +541,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       <li data-need="paste"><b>파로돈겔은 하루 1회</b> — 치약(덴탈벡스)으로 닦은 뒤 구강겔을 얇게 발라 줍니다. 발치·발치 부위는 특히 부드럽게 닿게 해 주세요.</li>
       <li data-need="ifn"><b>인터페론은 총 3회</b> — 3일에 1번씩 <b>Day 1·4·7</b> 세 번만 합니다. 표에 심홍색으로 표시됩니다. 실온보관이며 치아에 도포하거나 급여합니다.</li>
       <li data-need="film"><b>덴탈필름은 1주 뒤 3일분</b> — Day 8·9·10에만 합니다. 그 전에 미리 붙이지 않습니다.</li>
-      <li data-need="povigel"><b>포비겔은 수술 부위에만</b> — 처방받은 횟수대로 얇게 도포합니다. 발라 준 뒤에는 아이가 핥지 않도록 잠시 살펴 주세요.</li>
+      <li data-need="povigel"><b>프론토산겔은 수술 부위에만</b> — 처방받은 횟수대로 얇게 도포합니다. 발라 준 뒤에는 아이가 핥지 않도록 잠시 살펴 주세요.</li>
       <li><b>진통소염제는 식후 30분</b> — 정한 일수(Day 1~5 등)만 활성 칸이 남고, 끝나면 표에서 빠집니다.</li>
       <li><b>수술 후 3일은 식사·대소변도</b> — 1주차 표 왼쪽 두 칸에 Day 1~3만 체크 칸이 있습니다. 잘 먹고 잘 보는지 한눈에 남겨 두세요.</li>
     </ul>
@@ -585,8 +585,8 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       photo: 'med-interferon.webp', alt: '인터페론 조제 봉투 3포 사진' },
     { id: 'film',     ko: '덴탈필름',       short: '덴탈필름', role: '1주 뒤 총 3일분',                 sched: 'film',   tone: 'film',
       photo: 'med-dental-film.webp', alt: '프리미엄 덴탈필름 포장 사진' },
-    { id: 'povigel',  ko: '포비겔',         short: '포비겔',   role: '수술 부위 도포 · 항생·소독',       sched: 'daily', dose: '처방 횟수대로',
-      photo: 'med-povigel.webp', alt: '포비겔 20g 튜브와 상자 — 수술 부위 도포 겔' }
+    { id: 'povigel',  ko: '프론토산겔',     short: '프론토산겔', role: '수술 부위 도포 · 상처 세정·보호',   sched: 'daily', dose: '처방 횟수대로',
+      phLabel: '수술 부위 도포 겔' }
   ];
 
   /* ---------- 수술·처치 종류 ----------
@@ -601,10 +601,10 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       lead: '아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>진통소염제는 정한 일수만, 밸런스는 30일 내내 체크합니다.' },
     { id: 'mass', ko: '혹제거', icon: '🩺', chip: '혹 제거 후', tag: '혹 제거 후', ds: '종괴 제거 후',
       items: ['med', 'balance', 'povigel'],
-      lead: '아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>진통소염제는 정한 일수만, 밸런스·포비겔은 30일 표에 함께 들어갑니다.' },
+      lead: '아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>진통소염제는 정한 일수만, 밸런스·프론토산겔은 30일 표에 함께 들어갑니다.' },
     { id: 'dentalmass', ko: '치과+혹제거', icon: '🦷🩺', chip: '치과·혹 제거 후', tag: '치과·혹 제거 후', ds: '같은 날 함께',
       items: ['med', 'oralis', 'balance', 'paste', 'ifn', 'film', 'povigel'],
-      lead: '치과와 혹 제거를 같은 날 했을 때 쓰는 표입니다.<br>치과 약·홈케어에 혹 제거 부위 포비겔까지 30일 표에 함께 들어갑니다.' },
+      lead: '치과와 혹 제거를 같은 날 했을 때 쓰는 표입니다.<br>치과 약·홈케어에 혹 제거 부위 프론토산겔까지 30일 표에 함께 들어갑니다.' },
     { id: 'joint', ko: '관절·결석', icon: '🦴', chip: '관절·결석 처치 후', tag: '관절·결석 처치 후', ds: '관절·결석 처치',
       items: ['med', 'balance'],
       lead: '아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>진통소염제는 정한 일수만, 밸런스는 30일 내내 체크합니다.' }
@@ -867,7 +867,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   }
 
   /* ---------- 그리기 ---------- */
-  /* 📍 바르는 곳 — 링크 ?site= 로 받은 혹 제거 부위(수술 기록지 혹 표시)를 포비겔 설명에 붙입니다 (12/14) */
+  /* 📍 바르는 곳 — 링크 ?site= 로 받은 혹 제거 부위(수술 기록지 혹 표시)를 프론토산겔 설명에 붙입니다 (12/14) */
   function roleOf(it) {
     var r = it.role || '';
     if (it.id === 'povigel' && state.site) r += ' · 📍 바르는 곳: ' + esc30(state.site);
@@ -973,7 +973,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     if (state.on.balance) caps.push('밸런스');
     if (caps.length) out.push(caps.join('·') + ' 하루 1캡슐');
     if (withPaste && state.on.paste) out.push('파로돈겔 하루 1회');
-    if (withPaste && state.on.povigel) out.push('포비겔 처방 횟수대로');
+    if (withPaste && state.on.povigel) out.push('프론토산겔 처방 횟수대로');
     return out.join(' · ');
   }
 
@@ -1393,7 +1393,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     if (state.on.paste) p.push('· 파로돈겔(덴탈벡스 치약) — 하루 1회 · Day 1~30');
     if (state.on.ifn) p.push('· 인터페론 — Day 1·4·7 총 3회');
     if (state.on.film) p.push('· 덴탈필름 — Day 8·9·10 · 1주 뒤 3일');
-    if (state.on.povigel) p.push('· 포비겔 — 수술 부위에 처방 횟수대로 도포');
+    if (state.on.povigel) p.push('· 프론토산겔 — 수술 부위에 처방 횟수대로 도포');
     return p;
   }
   function alarmTitle() {
@@ -1470,7 +1470,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     if (state.on.paste) lines.push('· 파로돈겔(치약) — 하루 1회');
     if (state.on.ifn) lines.push('· 인터페론 — 총 3회: Day 1·4·7');
     if (state.on.film) lines.push('· 덴탈필름 — 1주 뒤 8·9·10일');
-    if (state.on.povigel) lines.push('· 포비겔 — ' + (state.site ? state.site + '(수술 부위)' : '수술 부위') + '에 처방 횟수대로');
+    if (state.on.povigel) lines.push('· 프론토산겔 — ' + (state.site ? state.site + '(수술 부위)' : '수술 부위') + '에 처방 횟수대로');
 
     var body = lines.join('\n');
     var nxLine = state.nx ? '* 다음 예약: ' + state.nx.text : '';
