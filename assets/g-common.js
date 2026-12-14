@@ -68,6 +68,9 @@ var G = (function () {
   /* 병원 브랜딩 — 주소(?hospital=·?slogan=·?kakao=·?vet=·?addr=·?vetLic=)로만 정해집니다.
      주소에 없으면 굿모닝펫 기본값이고, 이 기기 저장값은 보지 않습니다. */
   var BRAND_KEYS = ['hospital', 'slogan', 'sloganOwn', 'kakao', 'vet', 'addr', 'vetLic'];
+  /* 굿모닝펫 병원 카톡 채널(1:1 채팅) 주소 — 비어 있으면 누아 카드는 'goodpet 검색' 안내만 */
+  var GOODPET_KAKAO = '';
+  var ASSET_BASE = (function () { try { var sc = document.currentScript && document.currentScript.src; return sc ? sc.replace(/g-common\.js.*$/, '') : 'assets/'; } catch (e) { return 'assets/'; } })();
   /* 이 페이지가 처음 열릴 때의 검색어 — G-30N처럼 페이지 스크립트가 주소를 자기
      파라미터만 남기고 다시 쓰는 경우가 있어, 병원 브랜딩은 처음 주소를 기준으로 삼습니다. */
   var SEARCH0 = (function () { try { return String(window.location.search || ''); } catch (e) { return ''; } })();
@@ -832,6 +835,20 @@ var G = (function () {
     var host = q('#g-footer');
     if (!host) return;
     var s = settings();
+    /* 🐾 마스코트 누아 — 병원에서 나가는 모든 안내 화면 공통, 누르면 병원 카톡으로 (12/14 지시) */
+    try {
+      if (isGoodMorning(s.hospital) && !q('#nuaCard') && !q('#gNua')) {
+        var kk = s.kakao || GOODPET_KAKAO;
+        var nua = document.createElement(kk ? 'a' : 'div');
+        nua.id = 'gNua'; nua.className = 'g-nua';
+        if (kk) { nua.href = kk; nua.target = '_blank'; nua.rel = 'noopener'; nua.setAttribute('aria-label', '굿모닝펫 카카오톡으로 문의하기'); }
+        nua.innerHTML = '<span class="g-nua-av"><video autoplay loop muted playsinline webkit-playsinline preload="metadata" poster="' + ASSET_BASE + 'img/ghn/nua_mascot.jpg" aria-hidden="true"><source src="' + ASSET_BASE + 'img/ghn/nua_mascot.mp4" type="video/mp4"></video></span>' +
+          '<span class="g-nua-tx"><span class="g-nua-badge">굿모닝펫 마스코트 누아 🐾</span>' +
+          '<span class="g-nua-line">아이와 보호자님의 편안하고 따뜻한 진료를 응원해요</span>' +
+          (kk ? '<span class="g-nua-go">💬 궁금한 점은 병원 카톡으로 →</span>' : '<span class="g-nua-go">💬 궁금한 점은 카톡 goodpet으로 물어 주세요</span>') + '</span>';
+        host.parentNode.insertBefore(nua, host);
+      }
+    } catch (e) {}
     var onPortal = String(document.body.getAttribute('data-code') || '').toUpperCase() === 'NET';
     host.innerHTML =
       '<div class="b">' + esc(s.hospital) + ' · G-시리즈 A부터 Z까지 그물망</div>' +

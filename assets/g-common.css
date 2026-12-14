@@ -528,3 +528,14 @@ body.cardmode .wrap{padding:0 12px 28px;max-width:560px}
 .pill{font-size:11.5px;font-weight:800;color:var(--brand-d);background:var(--soft);border:1px solid var(--badge-line);border-radius:999px;padding:5px 10px}
 .pill.bad{color:var(--danger);background:#fff5f4;border-color:#f6d9d5}
 .pill.ok{color:var(--ok);background:#f1fbf6;border-color:#d5eddf}
+
+/* 🐾 마스코트 누아 카드 — 모든 안내 화면 공통 (12/14) */
+.g-nua{display:flex;align-items:center;gap:12px;margin:20px auto 8px;max-width:720px;padding:11px 14px 11px 11px;border-radius:20px;background:linear-gradient(135deg,#f7fcfe,#eaf6fb 58%,#f6fbf4);border:1px solid #d9ecf5;box-shadow:0 6px 16px rgba(47,134,181,.08);text-decoration:none;color:inherit}
+a.g-nua:active{transform:scale(.99)}
+.g-nua-av{flex:0 0 auto;width:72px;height:72px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 0 0 3px #fff,0 6px 14px rgba(10,45,62,.18)}
+.g-nua-av video{display:block;width:100%;height:100%;object-fit:cover}
+.g-nua-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
+.g-nua-badge{align-self:flex-start;font-size:11.5px;font-weight:900;color:#1f6f95;background:#fff;border:1px solid #cfe8f3;border-radius:999px;padding:3px 9px;line-height:1.35}
+.g-nua-line{font-size:12.8px;font-weight:700;color:#3d6572;line-height:1.5;word-break:keep-all}
+.g-nua-go{font-size:12.5px;font-weight:900;color:#1f6f95;word-break:keep-all}
+@media print{.g-nua{display:none!important}}
