@@ -111,20 +111,31 @@
   .opt .meta { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 4px; }
   .opt .nm .tag { display: inline-block; font-size: 11px; font-weight: 900; color: #8a6c2f; background: #fdf3dc;
     border: 1px solid #f0e0bd; border-radius: 6px; padding: 1px 6px; margin-right: 5px; vertical-align: 2px; }
+  /* 제품 행 — 썸네일(44px) + 사진 보기 링크 */
+  .optrow { margin: 8px 0; }
+  .optrow .opt { margin: 0; }
+  .optrow .pfoot { display: flex; justify-content: flex-end; align-items: center; padding: 0 6px; margin-top: 2px; }
+  .pphoto { font-size: 11.5px; font-weight: 800; color: var(--brand-d); text-decoration: none;
+    padding: 3px 7px; border-radius: 8px; letter-spacing: -.01em; }
+  .pphoto:active { opacity: .55; }
+  .opt .pthumb { position: relative; flex: 0 0 auto; width: 44px; height: 44px; border-radius: 11px; overflow: hidden;
+    background: #f4f8f8; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
+  .opt .pthumb img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; background: #f4f8f8; }
+  .opt .pthumb .pfb { position: absolute; font-size: 20px; line-height: 1; opacity: .45; }
   /* 카테고리별 순위 제목 (밥 1·2·3 / 보조제 1·2 / 간식 1) */
   .cat-lbl { display: flex; align-items: center; gap: 7px; margin: 17px 0 8px; padding: 7px 10px 7px 9px;
     border-radius: 11px; background: var(--soft); border: 1px solid var(--badge-line); border-left: 3px solid var(--brand);
     font-size: 14px; font-weight: 900; color: var(--brand-d); letter-spacing: -.01em; line-height: 1.35; }
   .cat-lbl .cico { flex: 0 0 auto; font-size: 16px; line-height: 1; }
   .cat-lbl .ctx { word-break: keep-all; }
-  .cat-lbl + .opt { margin-top: 0; }
+  .cat-lbl + .optrow { margin-top: 0; }
   /* 1·2·3순위 묶음 제목 (옛 형식) */
   .step-lbl { display: flex; align-items: center; gap: 8px; margin: 15px 0 6px; font-size: 13.5px;
     font-weight: 900; color: var(--ink); letter-spacing: -.01em; line-height: 1.4; }
   .step-lbl .snum { flex: 0 0 auto; font-size: 11.5px; font-weight: 900; color: #fff; background: var(--brand);
     border-radius: 7px; padding: 3px 8px; }
   .step-lbl .stx { color: var(--brand-d); word-break: keep-all; }
-  .step-lbl + .opt { margin-top: 0; }
+  .step-lbl + .optrow { margin-top: 0; }
   .nowfood .nn { display: block; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #e8d5ae; font-weight: 800; }
 
   /* 지난 기록 · 코멘트 · 구매내역 */
@@ -249,6 +260,7 @@
     .gh-head h1 { font-size: 24px; }
     .big2 button { font-size: 15.5px; min-height: 52px; }
     .opt .nm { font-size: 14px; }
+    .opt .pthumb { width: 40px; height: 40px; }
   }
 </style>
 </head>
@@ -425,7 +437,7 @@
   try { G.prefill(); } catch (e) {}
 })();
 </script>
-<script src="assets/ghn-pet.js?v=20261214a"></script>
+<script src="assets/ghn-pet.js?v=20261214b"></script>
 <script src="assets/g-practice.js?v=20261128c"></script>
 <script src="assets/pwa.js?v=20261128a"></script>
 <script src="assets/g-counter.js?v=20261208c" data-page="ghn"></script>

@@ -94,13 +94,13 @@
   /* ================= 자료 찾기 ================= */
   function findRecord() {
     return keyOf(GUARD, PET).then(function (key) {
-      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261214a')
+      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261214b')
         .then(function (m) { return m[key] || null; })
         .catch(function () { return null; })
         .then(function (slug) {
           if (!slug && GUARD) {          /* 보호자 없이 아이 이름만 보낸 경우 */
             return keyOf('*', PET).then(function (k2) {
-              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261214a')
+              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261214b')
                 .then(function (m) { return m[k2] || null; }).catch(function () { return null; });
             });
           }
@@ -109,7 +109,7 @@
         .then(function (slug) {
           if (!slug) return null;
           SLUG = slug;
-          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261214a');
+          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261214b');
         });
     });
   }
@@ -297,12 +297,38 @@
     } catch (e) {}
   }
 
+  /* 오늘 날짜 YYYY-MM-DD (기기 시간 기준) */
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  /* 마지막 내원일 — 기록에 남은 날짜(lv·코멘트·구매·결과지·방문기록) 중
+     오늘 이하 가장 최근 날짜. lv 가 오래된 경우(코멘트만 최신)도 바로잡습니다. */
+  function lastVisitOf(rec) {
+    var t = todayStr(), c = [];
+    function add(d) {
+      d = String(d == null ? '' : d).slice(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d) && d <= t) c.push(d);
+    }
+    add(rec.lv);
+    if (rec.cm) add(rec.cm.d);
+    (rec.cmList || []).forEach(function (x) { if (x) add(x.d); });
+    (rec.pu || []).forEach(function (x) { if (x) add(x.d); });
+    (Array.isArray(rec.pdf) ? rec.pdf : (rec.pdf ? [rec.pdf] : [])).forEach(function (x) { if (x) add(x.d); });
+    if (rec.pv) add(rec.pv.d1);
+    (rec.vs || []).forEach(add);          /* 예약·내원 기록에서 확인된 방문일 */
+    if (!c.length) return rec.lv || '';
+    c.sort();
+    return c[c.length - 1];
+  }
+
   function renderHead(rec) {
     $('#ghWho').textContent = (rec.g || GUARD) + ' 보호자님';
     $('#ghPet').textContent = rec.p;
     var sub = [];
     if (rec.br) sub.push(rec.br);
-    if (rec.lv) sub.push('마지막 내원 ' + mdy(rec.lv));
+    var lv = lastVisitOf(rec);
+    if (lv) sub.push('마지막 내원 ' + mdy(lv));
     $('#ghSub').textContent = sub.join(' · ');
     var chips = [];
     if (rec.na && rec.na.d) {
@@ -411,6 +437,32 @@
       o2.appendChild(nf);
     }
 
+    /* ---------- 제품 썸네일 (assets/prod-*.jpg) + 사진 검색 링크 ---------- */
+    var PROD_IMG = {
+      heartworm: 'assets/prod-heartworm.jpg', food: 'assets/prod-food.jpg',
+      supplement: 'assets/prod-supplement.jpg', joint: 'assets/prod-joint.jpg',
+      eye: 'assets/prod-eye.jpg', ear: 'assets/prod-ear.jpg',
+      dental: 'assets/prod-dental.jpg', care: 'assets/prod-care.jpg'
+    };
+    var PROD_EMO = { heartworm: '💊', food: '🍽️', supplement: '🌿', joint: '🦴', eye: '👁️', ear: '🧴', dental: '🦷', care: '🏥' };
+    function prodKey(name, cat) {
+      var s = String(name || '');
+      if (/안약|안연고|점안|결막|각막|옵티뮨/.test(s)) return 'eye';
+      if (/치약|칫솔|덴탈|구강|덴톨|스케일링|치석|덴티/.test(s)) return 'dental';
+      if (/사상충|넥스가드|심패리카|레볼루션|애드보킷|브라벡토|프론트라인|하트가드|구충|예방약|백신/.test(s)) return 'heartworm';
+      if (/샴푸|귀\s*세정|이어|목욕|농피증|피부연고|마보클린/.test(s)) return 'ear';
+      if (/관절|리브렐라|콘드로|글루코사민|조인트|카르프로펜/.test(s)) return 'joint';
+      if (/영양제|비타민|유산균|프로바이오|오메가|보조제|콤플리|엑티베이트|레날|실리마린|FMT|췌장|효소|면역/.test(s)) return 'supplement';
+      if (/사료|화식|습식|건식|키블|처방식|파우치|캔|로얄캐닌|힐스|오리젠|아카나|GI\/A|지디|닥터마스터|시그니처바이/.test(s)) return 'food';
+      var byCat = { '밥': 'food', '간식': 'dental', '보조제': 'supplement', '예방약': 'heartworm', '용품': 'care' };
+      return byCat[cat] || 'care';
+    }
+    function photoSearch(name) {
+      var clean = String(name || '').replace(/^[^·]{1,10}\s*·\s*/, '').replace(/\([^)]*\)/g, ' ').trim();
+      return 'https://search.naver.com/search.naver?where=image&sm=tab_jum&query=' +
+        encodeURIComponent(clean + ' 동물병원');
+    }
+
     function makeOpt(it, kind) {
       var btn = el('button', 'opt'); btn.type = 'button';
       btn.dataset.n = it.n;
@@ -428,7 +480,10 @@
       if (it.why) whyBits.push(esc(it.why));
       var meta = '';
       if (kind === 'again') meta = md(it.d) + ' 구매' + (it.c && it.c > 1 ? ' · ' + it.c + '회' : '') + (it.q && it.q <= 30 ? ' · ' + it.q + '개' : '');
-      btn.innerHTML = '<span class="bx">✓</span><span class="tx">' +
+      var pkey = prodKey(it.n, it.k);
+      var thumb = '<span class="pthumb"><img src="' + BASE + PROD_IMG[pkey] + '" alt="" loading="lazy" decoding="async"' +
+        ' onerror="this.remove()"><span class="pfb">' + PROD_EMO[pkey] + '</span></span>';
+      btn.innerHTML = '<span class="bx">✓</span>' + thumb + '<span class="tx">' +
         '<span class="nm">' + rank + tag + '<span class="form">' + esc(form) + '</span>' + esc(disp) + '</span>' +
         (whyBits.length ? '<span class="why">: ' + whyBits.join(' · ') + '</span>' : '') +
         (it.note ? '<span class="meta">' + esc(it.note) + '</span>' : '') +
@@ -440,7 +495,17 @@
         if (i >= 0) ANS.q2sel.splice(i, 1); else ANS.q2sel.push(it.n);
         save();
       });
-      return btn;
+      /* 제품 행 + 사진 보기 링크(행 안에 안 들어가게 밖에 — 누르면 새 창) */
+      var row = el('div', 'optrow');
+      row.appendChild(btn);
+      var foot = el('div', 'pfoot');
+      var pa = el('a', 'pphoto', '🔍 사진 보기');
+      pa.href = photoSearch(it.n);
+      pa.target = '_blank'; pa.rel = 'noopener noreferrer';
+      pa.setAttribute('aria-label', String(disp).slice(0, 24) + ' 사진 검색 (새 창)');
+      foot.appendChild(pa);
+      row.appendChild(foot);
+      return row;
     }
 
     function cardWrap(title, items, kind) {
