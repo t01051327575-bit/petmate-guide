@@ -175,8 +175,8 @@
   <!-- STEP 2 -->
   <div id="page-2" class="hidden">
     <div class="card">
-      <div class="card-title">🏥 병원 SWOT</div>
-      <div class="card-sub">지금 병원(개원 준비 중이면 앞으로 만들 병원)에 해당하는 항목을 <b>여러 개</b> 눌러 주세요. 꼭 다 고르실 필요는 없습니다.</div>
+      <div class="card-title" id="hosp-swot-title">🏥 우리 병원 SWOT</div>
+      <div class="card-sub" id="hosp-swot-sub">지금 일하고 계신 우리 병원에 해당하는 항목을 <b>여러 개</b> 눌러 주세요. 꼭 다 고르실 필요는 없습니다.</div>
 
       <div class="sec-title s">💪 강점 S <small>우리 병원의 무기</small></div>
       <div class="choice-list" id="list-h-s"></div>
@@ -619,8 +619,27 @@ document.addEventListener("click", e=>{
 });
 
 /* ── step flow ────────────────────────────────────────── */
+function updateHospitalSwotCopy(){
+  const role = getRole();
+  const grp = getRoleGroup(role);
+  const titleEl = document.getElementById("hosp-swot-title");
+  const subEl = document.getElementById("hosp-swot-sub");
+  if(!titleEl || !subEl) return;
+  if(grp === "vet" && role.includes("원장")){
+    titleEl.textContent = "🏥 병원 SWOT";
+    subEl.innerHTML = "지금 우리 병원(개원 준비 중이면 앞으로 만들 병원)에 해당하는 항목을 <b>여러 개</b> 눌러 주세요. 꼭 다 고르실 필요는 없습니다.";
+  } else if(grp === "student"){
+    titleEl.textContent = "🏥 미래의 우리 병원 SWOT";
+    subEl.innerHTML = "앞으로 일하고 싶은 병원(또는 실습·경험한 병원)에 해당하는 항목을 <b>여러 개</b> 눌러 주세요. 꼭 다 고르실 필요는 없습니다.";
+  } else {
+    titleEl.textContent = "🏥 우리 병원 SWOT";
+    subEl.innerHTML = "지금 일하고 계신 우리 병원에 해당하는 항목을 <b>여러 개</b> 눌러 주세요. 꼭 다 고르실 필요는 없습니다.";
+  }
+}
+
 function show(n){
   step = n;
+  if(n === 2) updateHospitalSwotCopy();
   for(let i=1;i<=5;i++) document.getElementById("page-"+i).classList.toggle("hidden", i!==n);
   for(let i=1;i<=4;i++){
     const nav = document.getElementById("nav-"+i);
