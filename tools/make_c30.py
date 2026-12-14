@@ -6,11 +6,17 @@ from PIL import Image, ImageDraw, ImageFont
 slug, pet, typ, date = sys.argv[1:5]
 site = sys.argv[5] if len(sys.argv) > 5 else ''
 days = sys.argv[6] if len(sys.argv) > 6 else '5'
-TAG = {'dental': '치과 처치 후', 'neuter': '중성화수술 후', 'mass': '혹 제거 후', 'dentalmass': '치과·혹 제거 후', 'joint': '관절·결석 처치 후', 'gut': '장내 처치 후'}[typ]
+T1 = {'dental': '치과', 'neuter': '중성화수술', 'mass': '혹 제거', 'gut': '장내', 'endo': '내시경', 'joint': '관절·결석'}
+ORDER = ['dental', 'neuter', 'mass', 'gut', 'endo', 'joint']
+parts = [x for x in ORDER if x in typ.replace('dentalmass', 'dental_mass').split('_')]
+TAG = '·'.join(T1[x] for x in parts) + (' 처치 후' if parts in (['dental'], ['gut'], ['joint']) else ' 후')
+typ = '_'.join(parts)
+next_ = sys.argv[7] if len(sys.argv) > 7 else ''
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.makedirs(os.path.join(root, 'c30'), exist_ok=True)
 q = {'type': typ, 'pet': pet, 'date': date, 'days': days}
 if site: q['site'] = site
+if next_: q['next'] = next_
 target = '../care30.html?' + up.urlencode(q, quote_via=up.quote)
 name = pet.split(' (')[0]
 title = f'🐾 {pet} · {TAG} 30일 복약·홈케어 체크표'

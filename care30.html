@@ -392,12 +392,12 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
 
   <section class="card c30-type-card c30-noprint" id="typeCard">
     <div class="sec-head"><span class="num">1</span><h2>수술·처치 종류<small>고르면 약 사진·체크표·인쇄·카톡 문구가 한 번에 바뀝니다</small></h2></div>
-    <div class="c30-typebar" id="typeBar" role="tablist" aria-label="수술·처치 종류">
+    <div class="c30-typebar" id="typeBar" role="tablist" aria-label="수술·처치 종류 (여러 개 고를 수 있어요)" aria-multiselectable="true">
       <button type="button" class="c30-tb is-on" data-type="dental" role="tab" aria-selected="true"><span class="ic">🦷</span><span class="lb">치과</span><span class="ds">스케일링·발치</span></button>
       <button type="button" class="c30-tb" data-type="neuter" role="tab" aria-selected="false"><span class="ic">✂️</span><span class="lb">중성화수술</span><span class="ds">중성화 후 회복</span></button>
       <button type="button" class="c30-tb" data-type="mass" role="tab" aria-selected="false"><span class="ic">🩺</span><span class="lb">혹제거</span><span class="ds">종괴 제거 후</span></button>
-      <button type="button" class="c30-tb" data-type="dentalmass" role="tab" aria-selected="false"><span class="ic">🦷🩺</span><span class="lb">치과+혹제거</span><span class="ds">같은 날 함께</span></button>
       <button type="button" class="c30-tb" data-type="gut" role="tab" aria-selected="false"><span class="ic">🦠</span><span class="lb">장내처치</span><span class="ds">장내 FMT 후</span></button>
+      <button type="button" class="c30-tb" data-type="endo" role="tab" aria-selected="false"><span class="ic">🔬</span><span class="lb">내시경</span><span class="ds">내시경 검사 후</span></button>
       <button type="button" class="c30-tb" data-type="joint" role="tab" aria-selected="false"><span class="ic">🦴</span><span class="lb">관절·결석</span><span class="ds">관절·결석 처치 후</span></button>
     </div>
     <p class="c30-typenote" id="typeNote">🦷 <b>치과</b> 처방으로 맞춰 놓았습니다 · 진통소염제·오랄리스·밸런스·파로돈겔·인터페론·덴탈필름</p>
@@ -603,12 +603,12 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     { id: 'mass', ko: '혹제거', icon: '🩺', chip: '혹 제거 후', tag: '혹 제거 후', ds: '종괴 제거 후',
       items: ['med', 'balance', 'povigel'],
       lead: '아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>진통소염제는 정한 일수만, 밸런스·프론토산은 30일 표에 함께 들어갑니다.' },
-    { id: 'dentalmass', ko: '치과+혹제거', icon: '🦷🩺', chip: '치과·혹 제거 후', tag: '치과·혹 제거 후', ds: '같은 날 함께',
-      items: ['med', 'oralis', 'balance', 'paste', 'ifn', 'film', 'povigel'],
-      lead: '치과와 혹 제거를 같은 날 했을 때 쓰는 표입니다.<br>치과 약·홈케어에 혹 제거 부위 프론토산까지 30일 표에 함께 들어갑니다.' },
     { id: 'gut', ko: '장내처치', icon: '🦠', chip: '장내 처치 후', tag: '장내 처치 후', ds: '장내 FMT 후',
       items: ['balance'],
       lead: '아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>장내 처치 후에는 밸런스를 30일 동안 하루 1캡슐 체크합니다.' },
+    { id: 'endo', ko: '내시경', icon: '🔬', chip: '내시경 검사 후', tag: '내시경 검사 후', ds: '내시경 검사 후',
+      items: ['balance'],
+      lead: '아이 이름과 검사일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>마취 후 회복을 위해 밸런스를 30일 동안 하루 1캡슐 체크합니다.' },
     { id: 'joint', ko: '관절·결석', icon: '🦴', chip: '관절·결석 처치 후', tag: '관절·결석 처치 후', ds: '관절·결석 처치',
       items: ['med', 'balance'],
       lead: '아이 이름과 처치일만 넣으면 Day 1~30 날짜가 저절로 채워집니다.<br>진통소염제는 정한 일수만, 밸런스는 30일 내내 체크합니다.' }
@@ -644,9 +644,34 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     checks: {}
   };
 
-  function typeById(id) {
+  /* 여러 종류를 함께 고를 수 있습니다 (12/14 지시: 치과하면서 장내하면 둘 다 클릭) — id를 '_'로 이어 씁니다 (예: dental_gut) */
+  function baseType(id) {
     for (var i = 0; i < TYPES.length; i++) { if (TYPES[i].id === id) return TYPES[i]; }
-    return TYPES[0];
+    return null;
+  }
+  function typeIds(id) {
+    var out = [];
+    String(id || '').split(/[_+,]/).forEach(function (x) {
+      if (x === 'dentalmass') { out.push('dental', 'mass'); return; }
+      if (baseType(x)) out.push(x);
+    });
+    return TYPES.map(function (t) { return t.id; }).filter(function (x) { return out.indexOf(x) >= 0; });
+  }
+  var _tcache = {};
+  function typeById(id) {
+    var ids = typeIds(id);
+    if (!ids.length) return TYPES[0];
+    if (ids.length === 1) return baseType(ids[0]);
+    var key = ids.join('_');
+    if (_tcache[key]) return _tcache[key];
+    var ts = ids.map(baseType), items = [];
+    ITEMS.forEach(function (it) { if (ts.some(function (t) { return t.items.indexOf(it.id) >= 0; })) items.push(it.id); });
+    var short = ts.map(function (t) { return t.tag.replace(/\s*(처치|검사)?\s*후$/, ''); });
+    var c = { id: key, ko: ts.map(function (t) { return t.ko; }).join('+'), icon: ts.map(function (t) { return t.icon; }).join(''),
+      chip: short.join('·') + ' 후', tag: short.join('·') + ' 후', ds: '같은 날 함께', items: items,
+      lead: ts.map(function (t) { return t.ko; }).join('·') + '을(를) 같은 날 했을 때 쓰는 표입니다.<br>고른 처치의 약·홈케어가 30일 표에 함께 들어갑니다.' };
+    _tcache[key] = c;
+    return c;
   }
   function curType() { return typeById(state.type); }
   function typeItems() {
@@ -1062,7 +1087,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   function syncTypeUI() {
     var t = curType();
     $$('#typeBar .c30-tb').forEach(function (b) {
-      var on = b.getAttribute('data-type') === t.id;
+      var on = typeIds(t.id).indexOf(b.getAttribute('data-type')) >= 0;
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
@@ -1080,7 +1105,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     });
     $$('[data-only-type]').forEach(function (el) {
       var ids = (el.getAttribute('data-only-type') || '').split(/\s+/);
-      el.classList.toggle('is-hid', ids.indexOf(t.id) < 0);
+      el.classList.toggle('is-hid', !typeIds(t.id).some(function (x) { return ids.indexOf(x) >= 0; }));
     });
     document.body.setAttribute('data-type', t.id);
   }
@@ -1109,7 +1134,12 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     if (!opts || opts.url !== false) writeTypeToUrl();
   }
   $$('#typeBar .c30-tb').forEach(function (b) {
-    b.addEventListener('click', function () { setType(b.getAttribute('data-type')); });
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-type'), cur = typeIds(state.type), k = cur.indexOf(id);
+      if (k >= 0) { if (cur.length > 1) cur.splice(k, 1); }   /* 마지막 하나는 끌 수 없습니다 */
+      else cur.push(id);
+      setType(typeIds(cur.join('_')).join('_'));
+    });
   });
 
   /* ---------- 체크 ---------- */
@@ -1525,12 +1555,21 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   }
 
   function matchType(v) {
+    var raw = String(v || '').toLowerCase();
+    if (/[_+,]/.test(raw)) {
+      var ids = typeIds(raw.split(/[_+,]/).map(function (x) { return matchType1(x) || x; }).join('_'));
+      return ids.join('_');
+    }
+    return matchType1(raw) === 'dentalmass' ? 'dental_mass' : matchType1(raw);
+  }
+  function matchType1(v) {
     var s = String(v || '').replace(/\s+/g, '').toLowerCase();
     if (!s) return '';
     var map = {
       dental: 'dental', teeth: 'dental', '치과': 'dental', '스케일링': 'dental',
       neuter: 'neuter', '중성화': 'neuter', '중성화수술': 'neuter',
       mass: 'mass', lump: 'mass', '혹제거': 'mass', '혹': 'mass',
+      endo: 'endo', '내시경': 'endo',
       gut: 'gut', fmt: 'gut', '장내': 'gut', '장내처치': 'gut', '장내fmt': 'gut',
       dentalmass: 'dentalmass', 'dental+mass': 'dentalmass', '치과+혹제거': 'dentalmass', '치과혹제거': 'dentalmass', '치과·혹제거': 'dentalmass',
       joint: 'joint', stone: 'joint', '관절': 'joint', '결석': 'joint', '관절·결석': 'joint', '관절결석': 'joint'
