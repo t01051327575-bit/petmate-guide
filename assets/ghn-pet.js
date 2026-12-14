@@ -94,13 +94,13 @@
   /* ================= 자료 찾기 ================= */
   function findRecord() {
     return keyOf(GUARD, PET).then(function (key) {
-      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261214b')
+      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261214c')
         .then(function (m) { return m[key] || null; })
         .catch(function () { return null; })
         .then(function (slug) {
           if (!slug && GUARD) {          /* 보호자 없이 아이 이름만 보낸 경우 */
             return keyOf('*', PET).then(function (k2) {
-              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261214b')
+              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261214c')
                 .then(function (m) { return m[k2] || null; }).catch(function () { return null; });
             });
           }
@@ -109,7 +109,7 @@
         .then(function (slug) {
           if (!slug) return null;
           SLUG = slug;
-          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261214b');
+          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261214c');
         });
     });
   }
@@ -445,17 +445,18 @@
       dental: 'assets/prod-dental.jpg', care: 'assets/prod-care.jpg'
     };
     var PROD_EMO = { heartworm: '💊', food: '🍽️', supplement: '🌿', joint: '🦴', eye: '👁️', ear: '🧴', dental: '🦷', care: '🏥' };
-    function prodKey(name, cat) {
+    function prodKey(name, kind) {
       var s = String(name || '');
       if (/안약|안연고|점안|결막|각막|옵티뮨/.test(s)) return 'eye';
       if (/치약|칫솔|덴탈|구강|덴톨|스케일링|치석|덴티/.test(s)) return 'dental';
       if (/사상충|넥스가드|심패리카|레볼루션|애드보킷|브라벡토|프론트라인|하트가드|구충|예방약|백신/.test(s)) return 'heartworm';
-      if (/샴푸|귀\s*세정|이어|목욕|농피증|피부연고|마보클린/.test(s)) return 'ear';
       if (/관절|리브렐라|콘드로|글루코사민|조인트|카르프로펜/.test(s)) return 'joint';
-      if (/영양제|비타민|유산균|프로바이오|오메가|보조제|콤플리|엑티베이트|레날|실리마린|FMT|췌장|효소|면역/.test(s)) return 'supplement';
-      if (/사료|화식|습식|건식|키블|처방식|파우치|캔|로얄캐닌|힐스|오리젠|아카나|GI\/A|지디|닥터마스터|시그니처바이/.test(s)) return 'food';
-      var byCat = { '밥': 'food', '간식': 'dental', '보조제': 'supplement', '예방약': 'heartworm', '용품': 'care' };
-      return byCat[cat] || 'care';
+      if (/샴푸|귀\s*세정|이어|목욕|농피증|마보클린/.test(s)) return 'ear';
+      if (/영양제|비타민|유산균|프로바이오|오메가|프로멕스|콤플리|엑티베이트|레날|실리마린|FMT|췌장|효소|파우더|분말|면역/.test(s)) return 'supplement';
+      if (/사료|화식|습식|건식|키블|파우치|캔|지디|닥터마스터|GI\/A|시그니처바이|로얄캐닌|힐스|오리젠|아카나|USF/.test(s)) return 'food';
+      if (kind === 'sup') return 'supplement';   /* ■ 함께 드리면 좋은 것 */
+      if (kind === 'again') return 'care';       /* ■ 지난번에 사가신 것 */
+      return 'food';                             /* ■ 식단 추천 순위 */
     }
     function photoSearch(name) {
       var clean = String(name || '').replace(/^[^·]{1,10}\s*·\s*/, '').replace(/\([^)]*\)/g, ' ').trim();
@@ -480,7 +481,7 @@
       if (it.why) whyBits.push(esc(it.why));
       var meta = '';
       if (kind === 'again') meta = md(it.d) + ' 구매' + (it.c && it.c > 1 ? ' · ' + it.c + '회' : '') + (it.q && it.q <= 30 ? ' · ' + it.q + '개' : '');
-      var pkey = prodKey(it.n, it.k);
+      var pkey = prodKey(it.n, kind);
       var thumb = '<span class="pthumb"><img src="' + BASE + PROD_IMG[pkey] + '" alt="" loading="lazy" decoding="async"' +
         ' onerror="this.remove()"><span class="pfb">' + PROD_EMO[pkey] + '</span></span>';
       btn.innerHTML = '<span class="bx">✓</span>' + thumb + '<span class="tx">' +
