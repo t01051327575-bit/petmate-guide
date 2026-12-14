@@ -52,6 +52,8 @@
 .c30-guide .strip img{width:100%;height:auto;border-radius:12px;border:1px solid var(--badge-line);display:block}
 .c30-guide .more{display:block;text-align:center;font-weight:800;font-size:14px;padding:10px;border-radius:12px;background:var(--soft2);border:1px solid var(--badge-line);color:var(--ink);text-decoration:none}
 @media print{.c30-cheer,.c30-guide{display:none!important}}
+/* 보호자에게 보낸 링크(아이 이름으로 연 화면)에서는 병원 안내용 포털 링크를 누를 수 없게 (12/14 지시) */
+body.c30-guardian .portal-row a,body.c30-guardian .g-portal-foot,body.c30-guardian a.g-portal{pointer-events:none;cursor:default;opacity:.55}
 .c30-typenote{margin:8px 0 0;padding:8px 11px;border-radius:11px;background:var(--soft2);border:1px solid var(--badge-line);font-size:11.5px;font-weight:700;color:var(--ink-soft);line-height:1.5}
 .c30-typenote b{color:var(--brand-d);font-weight:900}
 .is-hid{display:none!important}
@@ -1661,6 +1663,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
 
     $('#pet').value = state.pet;
     try { renderGuide(); renderCheer(linked); } catch (e) {}
+    try { if (linked && state.pet && state.pet !== DEFAULT_PET) { document.body.classList.add('c30-guardian'); var _blk = function (e) { var a = e.target.closest && e.target.closest('.portal-row a, a.g-portal-foot, a.g-portal'); if (a) { e.preventDefault(); e.stopPropagation(); } }; document.addEventListener('click', _blk, true); } } catch (e) {}
     try { if (linked && state.pet) document.title = '🐾 ' + state.pet + ' · ' + curType().tag + ' 30일 체크표 | 굿모닝펫'; } catch (e) {}
     $('#date').value = state.date;
     $('#days').value = String(state.days);

@@ -56,13 +56,29 @@ if 'dental' in parts:
     g.polygon([(cx - 115, cy - 10), (cx - 90, cy + 150), (cx - 40, cy + 150), (cx, cy + 40), (cx + 40, cy + 150), (cx + 90, cy + 150), (cx + 115, cy - 10)], fill=(255, 255, 255), outline=TEAL)
     g.line([(cx - 115, cy - 10), (cx - 90, cy + 150), (cx - 40, cy + 150), (cx, cy + 40), (cx + 40, cy + 150), (cx + 90, cy + 150), (cx + 115, cy - 10)], fill=TEAL, width=10, joint='curve')
     g.rectangle([cx - 108, cy - 20, cx + 108, cy + 8], fill=(255, 255, 255))
+elif 'gut' in parts:
+    # 장(腸) — 바깥 대장(ㄇ자) + 안쪽 꼬불꼬불 소장
+    import math
+    g.ellipse([cx - 160, cy - 180, cx + 160, cy + 120], fill=(255, 255, 255), outline=TEAL, width=10)
+    colon = [(cx - 95, cy + 70), (cx - 110, cy - 30), (cx - 95, cy - 105), (cx - 40, cy - 125), (cx + 40, cy - 125), (cx + 95, cy - 105), (cx + 110, cy - 30), (cx + 95, cy + 40), (cx + 40, cy + 70), (cx + 10, cy + 95)]
+    g.line(colon, fill=(232, 140, 128), width=34, joint='curve')
+    g.line(colon, fill=(248, 190, 178), width=18, joint='curve')
+    sm = []
+    for row in range(4):
+        y0 = cy - 75 + row * 32
+        xs = range(-60, 61, 4) if row % 2 == 0 else range(60, -61, -4)
+        for xx in xs:
+            sm.append((cx + xx, y0 + 7 * math.sin(xx / 9)))
+    g.line(sm, fill=(232, 140, 128), width=16, joint='curve')
+    g.line(sm, fill=(250, 205, 195), width=7, joint='curve')
 else:
     g.ellipse([cx - 130, cy - 120, cx + 10, cy + 20], fill=(255, 255, 255), outline=TEAL, width=10)
     g.ellipse([cx - 10, cy - 120, cx + 130, cy + 20], fill=(255, 255, 255), outline=TEAL, width=10)
     g.polygon([(cx - 124, cy - 20), (cx, cy + 140), (cx + 124, cy - 20)], fill=(255, 255, 255))
     g.line([(cx - 124, cy - 20), (cx, cy + 140), (cx + 124, cy - 20)], fill=TEAL, width=10)
-g.ellipse([cx - 45, cy - 95, cx + 45, cy - 5], fill=(255, 255, 255), outline=(230, 90, 90), width=8)
-g.line([(cx - 22, cy - 50), (cx - 5, cy - 32), (cx + 25, cy - 68)], fill=(230, 90, 90), width=9, joint='curve')
+ck = (cx + 105, cy - 120) if 'gut' in parts else (cx, cy - 50)
+g.ellipse([ck[0] - 45, ck[1] - 45, ck[0] + 45, ck[1] + 45], fill=(255, 255, 255), outline=(230, 90, 90), width=8)
+g.line([(ck[0] - 22, ck[1]), (ck[0] - 5, ck[1] + 18), (ck[0] + 25, ck[1] - 18)], fill=(230, 90, 90), width=9, joint='curve')
 g.rounded_rectangle([cx - 150, cy + 190, cx + 150, cy + 240], 25, fill=TEAL)
 g.text((cx - 128, cy + 193), '30일 · 하루 한 번 ✓', font=ImageFont.truetype(FB, 30), fill=(255, 255, 255))
 im.save(os.path.join(root, 'c30', slug + '.png'))
