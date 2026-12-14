@@ -831,6 +831,27 @@ var G = (function () {
     };
   }
 
+  /* 🐾 고정 규칙(12/14): 누아 그림(이미지·영상)이 들어간 곳은 누르면 병원 카톡(goodpet 친구추가)으로 자동 연결 */
+  function nuaLinks() {
+    try {
+      var kk = GOODPET_KAKAO; if (!kk) return;
+      var els = document.querySelectorAll('img, video, [data-nua]');
+      for (var i = 0; i < els.length; i++) {
+        var e = els[i];
+        var src = (e.getAttribute('src') || '') + ' ' + (e.getAttribute('poster') || '') + ' ' + ((e.querySelector && e.querySelector('source')) ? e.querySelector('source').getAttribute('src') : '') + ' ' + (e.getAttribute('alt') || '') + ' ' + (e.getAttribute('aria-label') || '');
+        if (!e.hasAttribute('data-nua') && !/nua|누아/i.test(src)) continue;
+        if (e.closest && e.closest('a')) continue;
+        if (e.getAttribute('data-nua-linked')) continue;
+        e.setAttribute('data-nua-linked', '1');
+        e.style.cursor = 'pointer';
+        e.setAttribute('title', '굿모닝펫 카카오톡으로 문의하기');
+        e.addEventListener('click', function (ev) { ev.preventDefault(); window.open(GOODPET_KAKAO, '_blank', 'noopener'); });
+      }
+    } catch (err) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(nuaLinks, 300); }); else setTimeout(nuaLinks, 300);
+  setTimeout(nuaLinks, 2500);
+
   function footer() {
     var host = q('#g-footer');
     if (!host) return;
