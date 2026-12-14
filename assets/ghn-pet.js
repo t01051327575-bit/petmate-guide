@@ -99,13 +99,13 @@
   /* ================= 자료 찾기 ================= */
   function findRecord() {
     return keyOf(GUARD, PET).then(function (key) {
-      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261214h')
+      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261214i')
         .then(function (m) { return m[key] || null; })
         .catch(function () { return null; })
         .then(function (slug) {
           if (!slug && GUARD) {          /* 보호자 없이 아이 이름만 보낸 경우 */
             return keyOf('*', PET).then(function (k2) {
-              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261214h')
+              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261214i')
                 .then(function (m) { return m[k2] || null; }).catch(function () { return null; });
             });
           }
@@ -114,7 +114,7 @@
         .then(function (slug) {
           if (!slug) return null;
           SLUG = slug;
-          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261214h');
+          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261214i');
         });
     });
   }
@@ -348,7 +348,57 @@
   /* 예정일 이름 — 재검·초음파 등 */
   var DUE_LABEL = { '재검': '재검', '초음파': '초음파', '뚜아': '뚜아검사', '항체': '항체검사', '약 소진': '약 소진' };
 
+  /* ================= 상단 히어로 영상·사진 =================
+     아이별 자료에 heroVideo·heroPoster가 있으면 이름 옆 액자에 넣습니다.
+     아이폰 사파리·카톡 인앱은 muted + playsinline 이어야 자동 재생됩니다. */
+  function renderHero(rec) {
+    var box = document.getElementById('ghPhoto');
+    if (!box) return;
+    box.innerHTML = '';
+    box.hidden = true;
+    var vs = rec.heroVideo ? BASE + rec.heroVideo : '';
+    var ps = rec.heroPoster ? BASE + rec.heroPoster : '';
+    if (!vs && !ps) return;
+    if (vs) {
+      var v = document.createElement('video');
+      v.muted = true;
+      v.defaultMuted = true;
+      v.loop = true;
+      v.autoplay = true;
+      v.playsInline = true;
+      v.setAttribute('muted', '');
+      v.setAttribute('loop', '');
+      v.setAttribute('autoplay', '');
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
+      v.setAttribute('preload', 'auto');
+      v.setAttribute('disablepictureinpicture', '');
+      v.setAttribute('aria-label', (rec.p || '아이') + ' 영상');
+      if (ps) v.poster = ps;
+      v.src = vs;
+      box.appendChild(v);
+      var go = function () { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); };
+      v.addEventListener('loadedmetadata', go);
+      v.addEventListener('canplay', go);
+      go();
+      /* 카톡 인앱·저전력 모드에서 첫 재생이 막히면 화면을 한 번 짚을 때 다시 */
+      document.addEventListener('touchstart', go, { once: true });
+    } else {
+      var im = document.createElement('img');
+      im.src = ps;
+      im.alt = (rec.p || '아이') + ' 사진';
+      im.decoding = 'async';
+      box.appendChild(im);
+    }
+    box.hidden = false;
+    try {
+      var hd = box.closest('.gh-head');
+      if (hd) hd.classList.add('has-hero');
+    } catch (e) {}
+  }
+
   function renderHead(rec) {
+    renderHero(rec);
     $('#ghWho').textContent = (rec.g || GUARD) + ' 보호자님';    $('#ghPet').textContent = rec.p;
     var sub = [];
     if (rec.br) sub.push(rec.br);

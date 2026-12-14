@@ -35,6 +35,16 @@
     background: linear-gradient(140deg, #2f86b5, #3aa0c9 55%, #62c0d8); box-shadow: 0 10px 24px rgba(47,134,181,.22); }
   .gh-head .who { font-size: 13.5px; font-weight: 800; opacity: .92; }
   .gh-head h1 { margin: 5px 0 4px; font-size: 27px; line-height: 1.2; letter-spacing: -.03em; font-weight: 900; }
+  /* 상단 히어로 — 아이 영상·사진이 있으면 이름 왼쪽에 액자로 */
+  .gh-hrow { display: flex; align-items: center; gap: 13px; }
+  .gh-htxt { flex: 1 1 auto; min-width: 0; }
+  .gh-photo { flex: 0 0 auto; width: 92px; height: 92px; border-radius: 26px; overflow: hidden;
+    position: relative; background: #0a1418;
+    box-shadow: 0 0 0 3px rgba(255,255,255,.92), 0 9px 20px rgba(10,45,62,.30); }
+  .gh-photo[hidden] { display: none; }
+  .gh-head.has-hero .sub { margin-top: 11px; }
+  .gh-photo video, .gh-photo img { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; }
+  .gh-hrow .gh-photo { margin-left: -1px; }
   .gh-head .sub { font-size: 13px; opacity: .95; line-height: 1.55; }
   /* 다음 일정 안내 — 이번 예약 내용 + 그다음 예정 */
   .gh-next { margin-top: 9px; display: flex; flex-direction: column; gap: 4px; }
@@ -307,6 +317,8 @@
 
   @media (max-width: 380px) {
     .gh-head h1 { font-size: 24px; }
+    .gh-photo { width: 82px; height: 82px; border-radius: 23px; }
+    .gh-hrow { gap: 11px; }
     .big2 button { font-size: 15.5px; min-height: 52px; }
     .opt .nm { font-size: 14px; }
     .opt .pthumb { width: 40px; height: 40px; }
@@ -322,8 +334,13 @@
      ================================================================== -->
 <div class="wrap" id="wGuard" hidden>
   <div class="gh-head">
-    <div class="who" id="ghWho">보호자님</div>
-    <h1 id="ghPet">우리 아이</h1>
+    <div class="gh-hrow">
+      <div class="gh-photo" id="ghPhoto" hidden></div>
+      <div class="gh-htxt">
+        <div class="who" id="ghWho">보호자님</div>
+        <h1 id="ghPet">우리 아이</h1>
+      </div>
+    </div>
     <div class="sub" id="ghSub"></div>
     <div class="gh-chips" id="ghChips"></div>
     <div class="gh-next" id="ghNext"></div>
@@ -487,7 +504,7 @@
   try { G.prefill(); } catch (e) {}
 })();
 </script>
-<script src="assets/ghn-pet.js?v=20261214h"></script>
+<script src="assets/ghn-pet.js?v=20261214i"></script>
 <script src="assets/g-practice.js?v=20261128c"></script>
 <script src="assets/pwa.js?v=20261128a"></script>
 <script src="assets/g-counter.js?v=20261208c" data-page="ghn"></script>
