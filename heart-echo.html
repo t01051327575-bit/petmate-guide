@@ -925,6 +925,8 @@ body.report-mode .report-only{display:block}
         cough: 0, dyspnea: 0, syncope: 0, edema: 0,
         note: '11월 심초(ARIETTA 750) · EF 68.9% · E/A 0.71 · TR 1.48m/s · PA/Ao 1.021 (6개월간 안정 유지)'
       }],
+      praise: '박진주 보호자님, 5월 검사 이후 지난 6개월 동안 약물 없이도 식단과 생활 관리를 너무나 잘해 주셨습니다. 11월 재검에서도 심장이 커지지 않고 수축력이 탄탄하게 유지된 것은 보호자님이 매일 곁에서 꼼꼼히 지켜 주신 덕분입니다.',
+      letter: '5월(5/14) 검사 당시에는 심장병은 있지만 심부전은 아닌 초기 단계로, 역류가 10% 이하로 경미하고 혈류 속도·압력·박출량이 모두 양호한 상태였습니다.\n\n6개월이 지난 11월(11/11) 재검에서도 좌심방(LA/Ao 1.51)과 좌심실(LVIDDn 1.429) 크기가 B2 확대 기준 이내로 잘 유지되었고, 수축력(FS 36.4% · EF 68.9%)과 충만 압력(E 0.66m/s) 역시 안정적입니다. X-ray(VHS 12.5)상 수치가 높게 보이지만 심장초음파 기능 지표가 양호하여 아직 약물 처치 없이 관리가 가능합니다.\n\n지난 6개월간 약 없이 저염·저지방 식단과 생활 관리를 아주 훌륭하게 지켜 주셨습니다. 다만 승모판 역류 속도(4.94m/s)와 E/Em(17.18)은 앞으로도 같은 자리에서 비교해 보려 합니다. 지금처럼 짠 음식과 기름진 음식을 피하시고, 6개월 뒤 정기 검진으로 다시 뵙겠습니다.',
       echo: [
         { src: 'assets/img/echo/heedong_echo1.jpg', cap: 'LA/Ao 1.51 · 좌심방 크기 측정 (B2 기준 이내)', tag: '좌심방/대동맥 비율' },
         { src: 'assets/img/echo/heedong_echo2.jpg', cap: 'MR flow 4.94 m/s · 승모판 역류 속도', tag: '연속파 도플러' },
@@ -2381,6 +2383,8 @@ body.report-mode .report-only{display:block}
           if (S.pet && (!S.pet.owner || S.pet.owner === '박○○')) S.pet.owner = '박진주';
           if (S.echo && S.echo.length <= 2 && SAMPLES.park && SAMPLES.park.echo) S.echo = clone(SAMPLES.park.echo);
           if (S.recs && S.recs.length < 2 && SAMPLES.park && SAMPLES.park.recs) S.recs = clone(SAMPLES.park.recs);
+          if (!S.praise && SAMPLES.park && SAMPLES.park.praise) S.praise = SAMPLES.park.praise;
+          if (!S.letter && SAMPLES.park && SAMPLES.park.letter) S.letter = SAMPLES.park.letter;
         }
       } catch (e) { saved = null; }
     }
@@ -2388,7 +2392,7 @@ body.report-mode .report-only{display:block}
       var base = SAMPLES[id];
       if (base) S = {
         slot: id, virtual: !!base.virtual, pet: clone(base.pet), recs: clone(base.recs),
-        echo: clone(base.echo || []), praise: '', letter: '', echoTrimmed: false
+        echo: clone(base.echo || []), praise: base.praise || '', letter: base.letter || '', echoTrimmed: false
       };
       else S = { slot: 'blank', virtual: false, pet: { name: '', owner: '', breed: '', age: '', sex: '', diag: '이첨판 폐쇄부전(MMVD)' }, recs: [], echo: [], praise: '', letter: '', echoTrimmed: false };
     }
