@@ -867,6 +867,13 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   }
 
   /* ---------- 그리기 ---------- */
+  /* 📍 바르는 곳 — 링크 ?site= 로 받은 혹 제거 부위(수술 기록지 혹 표시)를 포비겔 설명에 붙입니다 (12/14) */
+  function roleOf(it) {
+    var r = it.role || '';
+    if (it.id === 'povigel' && state.site) r += ' · 📍 바르는 곳: ' + esc30(state.site);
+    return r;
+  }
+  function esc30(t) { return String(t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function renderItems() {
     var host = $('#items');
     host.innerHTML = typeItems().map(function (it) {
@@ -877,7 +884,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
         ph +
         '<span class="tx"><span class="hd"><b class="nm">' + it.ko + '</b>' +
         '<span class="sc">' + schedText(it) + '</span></span>' +
-        '<span class="rl">' + it.role + '</span></span>' +
+        '<span class="rl">' + roleOf(it) + '</span></span>' +
         '<input type="checkbox" data-item="' + it.id + '"' + (state.on[it.id] ? ' checked' : '') + '>' +
       '</label>';
     }).join('');
@@ -898,7 +905,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       var cols = '<col class="d">' + list.map(function () { return '<col>'; }).join('');
       var hrow = '<tr class="c30-hrow"><th class="d"><span class="wk-web">날짜</span>' +
         '<span class="wk-print"><b>' + w.n + '</b><span>Day ' + w.from + '–' + w.to + '</span></span></th>' + list.map(function (it) {
-        return '<th class="ih' + (it.tone ? ' ' + it.tone : '') + '" title="' + it.ko + ' · ' + it.role + '">' + it.short + '</th>';
+        return '<th class="ih' + (it.tone ? ' ' + it.tone : '') + '" title="' + it.ko + ' · ' + roleOf(it) + '">' + it.short + '</th>';
       }).join('') + '</tr>';
       var a = dayDate(w.from), b = dayDate(w.to);
       var range = 'Day ' + w.from + '–' + w.to +
@@ -1191,6 +1198,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     if (state.date) q.push('date=' + encodeURIComponent(state.date));
     q.push('days=' + state.days);
     if (state.nx) q.push('next=' + encodeURIComponent(state.nx.iso));
+    if (state.site) q.push('site=' + encodeURIComponent(state.site));
     return G.baseUrl() + '?' + q.join('&');
   }
   $('#copyLink').addEventListener('click', function () {
@@ -1462,7 +1470,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     if (state.on.paste) lines.push('· 파로돈겔(치약) — 하루 1회');
     if (state.on.ifn) lines.push('· 인터페론 — 총 3회: Day 1·4·7');
     if (state.on.film) lines.push('· 덴탈필름 — 1주 뒤 8·9·10일');
-    if (state.on.povigel) lines.push('· 포비겔 — 수술 부위에 처방 횟수대로');
+    if (state.on.povigel) lines.push('· 포비겔 — ' + (state.site ? state.site + '(수술 부위)' : '수술 부위') + '에 처방 횟수대로');
 
     var body = lines.join('\n');
     var nxLine = state.nx ? '* 다음 예약: ' + state.nx.text : '';
@@ -1537,6 +1545,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       qd = sp.get('date') || '';
       qn = parseInt(sp.get('days'), 10);
       qx = (sp.get('next') || '').replace(/\+/g, ' ').trim();
+      state.site = (sp.get('site') || '').replace(/\+/g, ' ').trim().slice(0, 80);
       /* 우리 링크 값이 하나라도 있으면 '링크로 연 것'으로 봅니다 (?v=… 같은 캐시 방지용 주소는 제외) */
       linked = !!(qt || qp || qd || (qn >= 3 && qn <= 14) || qx);
     } catch (e) {}
