@@ -79,6 +79,7 @@
   var host = document.getElementById('wGuard');
   if (staff) staff.hidden = true;
   host.hidden = false;
+  initNuaMascot();
 
   var REC = null, SLUG = '', ANS = { q1: '', q1c: [], q1t: '', q1m: [], q2: '', q2sel: [], q3: '', q3t: '', lump: '', memo: '' };
   var PHOTOS = [];            /* 1번 '있어요' 안에서 고른 혹·피부 사진 (최대 4장) */
@@ -395,6 +396,29 @@
       var hd = box.closest('.gh-head');
       if (hd) hd.classList.add('has-hero');
     } catch (e) {}
+  }
+
+  /* ================= 하단 마스코트 '누아' =================
+     모든 보호자 화면 공통(정적 마크업 .nua-card). 아이 영상과 별개로
+     항상 무한 반복합니다. 카톡 인앱·저전력 모드에서 첫 재생이 막히면
+     화면을 한 번 짚을 때 다시 재생합니다. */
+  function initNuaMascot() {
+    var v = document.querySelector('.nua-v');
+    if (!v) return;
+    v.muted = true;
+    v.defaultMuted = true;
+    var go = function () {
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    };
+    go();
+    v.addEventListener('loadeddata', go);
+    v.addEventListener('canplay', go);
+    document.addEventListener('touchstart', go, { once: true });
+    document.addEventListener('click', go, { once: true });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) go();
+    });
   }
 
   function renderHead(rec) {
