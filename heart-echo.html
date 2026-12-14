@@ -921,7 +921,7 @@ body.report-mode .report-only{display:block}
         cough: 0, dyspnea: 0, syncope: 0, edema: 0,
         note: '5월 심초 · MR/TR 10% 이하 경미한 역류, 혈류 속도·좌심방·폐동맥 압력 정상, 박출량 양호 (심부전 없는 초기 단계)'
       }, {
-        date: '2026-11-11', wt: 3.50, murmur: '', la: 1.51, lv: 1.429, fs: 36.4, ep: 0.66, vhs: '', nt: '', mr: 4.94, eem: 17.18,
+        date: '2026-11-11', wt: 3.50, murmur: '', la: 1.51, lv: 1.429, fs: 36.4, ep: 0.66, vhs: 12.5, nt: '', mr: 4.94, eem: 17.18,
         cough: 0, dyspnea: 0, syncope: 0, edema: 0,
         note: '11월 심초(ARIETTA 750) · EF 68.9% · E/A 0.71 · TR 1.48m/s · PA/Ao 1.021 (6개월간 안정 유지)'
       }],
@@ -2383,6 +2383,7 @@ body.report-mode .report-only{display:block}
           if (S.pet && (!S.pet.owner || S.pet.owner === '박○○')) S.pet.owner = '박진주';
           if (S.echo && S.echo.length <= 2 && SAMPLES.park && SAMPLES.park.echo) S.echo = clone(SAMPLES.park.echo);
           if (S.recs && S.recs.length < 2 && SAMPLES.park && SAMPLES.park.recs) S.recs = clone(SAMPLES.park.recs);
+          if (S.recs && S.recs.length >= 2 && (S.recs[1].vhs === '' || S.recs[1].vhs == null)) S.recs[1].vhs = 12.5;
           if (!S.praise && SAMPLES.park && SAMPLES.park.praise) S.praise = SAMPLES.park.praise;
           if ((!S.letter || S.letter.indexOf('다만 승모판') !== -1) && SAMPLES.park && SAMPLES.park.letter) S.letter = SAMPLES.park.letter;
         }
