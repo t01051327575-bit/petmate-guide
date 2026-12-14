@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 slug, pet, typ, date = sys.argv[1:5]
 site = sys.argv[5] if len(sys.argv) > 5 else ''
 days = sys.argv[6] if len(sys.argv) > 6 else '5'
-TAG = {'dental': '치과 처치 후', 'neuter': '중성화수술 후', 'mass': '혹 제거 후', 'dentalmass': '치과·혹 제거 후', 'joint': '관절·결석 처치 후'}[typ]
+TAG = {'dental': '치과 처치 후', 'neuter': '중성화수술 후', 'mass': '혹 제거 후', 'dentalmass': '치과·혹 제거 후', 'joint': '관절·결석 처치 후', 'gut': '장내 처치 후'}[typ]
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.makedirs(os.path.join(root, 'c30'), exist_ok=True)
 q = {'type': typ, 'pet': pet, 'date': date, 'days': days}
