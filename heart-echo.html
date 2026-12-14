@@ -650,9 +650,9 @@ body.report-mode .report-only{display:block}
     </details>
 
     <div class="eg-up">
-      <div class="field" style="margin-bottom:6px"><label>📷 실제 심장초음파 사진 첨부 <span class="hint">최대 4장 · 리포트·저장 파일에 그대로 들어갑니다</span></label></div>
+      <div class="field" style="margin-bottom:6px"><label>📷 실제 심장초음파 사진 첨부 <span class="hint">최대 12장 · 리포트·저장 파일에 그대로 들어갑니다</span></label></div>
       <input type="file" id="f-echo" accept="image/*" multiple class="sr-hide">
-      <label class="eg-pick" for="f-echo"><span>＋ 사진 고르기 · 촬영</span><b id="echo-count">0 / 4장</b></label>
+      <label class="eg-pick" for="f-echo"><span>＋ 사진 고르기 · 촬영</span><b id="echo-count">0 / 12장</b></label>
       <div class="eg-thumbs" id="echo-thumbs"></div>
     </div>
 
@@ -914,8 +914,8 @@ body.report-mode .report-only{display:block}
     },
     park: {
       label: '박희동 · 실제 26-11-11 심초', virtual: false,
-      note: '실제 2026-11-11 ARIETTA 750 실측값입니다(박○○ 님 · 포메라니안 12세 수컷). LA/Ao·LVIDDn은 B2 기준 미만이지만, 승모판 역류 4.94m/s·E/Em 17.18은 함께 추적하는 사례입니다. 심잡음 등급은 기록에 없어 비워 두었습니다.',
-      pet: { name: '박희동', owner: '박○○', breed: '포메라니안', age: '12세', sex: '수컷', diag: '이첨판 폐쇄부전(MMVD)' },
+      note: '실제 2026-11-11 ARIETTA 750 실측값입니다(박진주 님 · 포메라니안 12세 수컷). LA/Ao·LVIDDn은 B2 기준 미만이지만, 승모판 역류 4.94m/s·E/Em 17.18은 함께 추적하는 사례입니다. 심잡음 등급은 기록에 없어 비워 두었습니다.',
+      pet: { name: '박희동', owner: '박진주', breed: '포메라니안', age: '12세', sex: '수컷', diag: '이첨판 폐쇄부전(MMVD)' },
       recs: [{
         date: '2026-11-11', wt: 3.50, murmur: '', la: 1.51, lv: 1.429, fs: 36.4, ep: 0.66, vhs: '', nt: '', mr: 4.94, eem: 17.18,
         cough: 0, dyspnea: 0, syncope: 0, edema: 0,
@@ -923,7 +923,15 @@ body.report-mode .report-only{display:block}
       }],
       echo: [
         { src: 'assets/img/echo/heedong_echo1.jpg', cap: 'LA/Ao 1.51 · 좌심방 크기 측정 (B2 기준 이내)', tag: '좌심방/대동맥 비율' },
-        { src: 'assets/img/echo/heedong_echo2.jpg', cap: 'MR flow 4.94 m/s · 승모판 역류 속도', tag: '연속파 도플러' }
+        { src: 'assets/img/echo/heedong_echo2.jpg', cap: 'MR flow 4.94 m/s · 승모판 역류 속도', tag: '연속파 도플러' },
+        { src: 'assets/img/echo/heedong_echo3.jpg', cap: 'LVIDDn 1.429 · 좌심실 내경 (3.50 kg 보정)', tag: '이완기 내경 지수' },
+        { src: 'assets/img/echo/heedong_echo4.jpg', cap: 'M-mode · EF 68.9% · FS 36.4% 수축력 양호', tag: '좌심실 수축 기능' },
+        { src: 'assets/img/echo/heedong_echo5.jpg', cap: 'PA/Ao 1.021 · 폐동맥/대동맥 비율', tag: '폐동맥 비율' },
+        { src: 'assets/img/echo/heedong_echo6.jpg', cap: 'Trans M Flow · E/A 0.71 이완기 유입 혈류', tag: '승모판 유입 혈류' },
+        { src: 'assets/img/echo/heedong_echo7.jpg', cap: 'TDI E/Em 17.18 · 좌심실 충만압 참고 지표', tag: '조직 도플러' },
+        { src: 'assets/img/echo/heedong_echo8.jpg', cap: 'TR flow 1.48 m/s · 삼첨판 역류 속도', tag: '삼첨판 도플러' },
+        { src: 'assets/img/echo/heedong_echo9.jpg', cap: '컬러 도플러 · 승모판 역류(MR) 혈류 확인', tag: '컬러 도플러' },
+        { src: 'assets/img/echo/heedong_echo10.jpg', cap: '컬러 도플러 · 삼첨판(TR) 우심방 혈류 확인', tag: '컬러 도플러' }
       ]
     },
     b2: {
@@ -1710,7 +1718,7 @@ body.report-mode .report-only{display:block}
   }
 
   /* ---------------- 4. 실제 초음파 사진 ---------------- */
-  var ECHO_MAX = 4;
+  var ECHO_MAX = 12;
   function echoList() { if (!S.echo) S.echo = []; return S.echo; }
   function setHTML(el, html) { if (el && el.innerHTML !== html) el.innerHTML = html; }
 
@@ -2365,6 +2373,10 @@ body.report-mode .report-only{display:block}
           slot: id, virtual: !!o.virtual, pet: o.pet || {}, recs: o.recs || [],
           echo: o.echo || [], praise: o.praise || '', letter: o.letter || '', echoTrimmed: false
         };
+        if (id === 'park') {
+          if (S.pet && (!S.pet.owner || S.pet.owner === '박○○')) S.pet.owner = '박진주';
+          if (S.echo && S.echo.length <= 2 && SAMPLES.park && SAMPLES.park.echo) S.echo = clone(SAMPLES.park.echo);
+        }
       } catch (e) { saved = null; }
     }
     if (!saved) {
