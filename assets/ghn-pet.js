@@ -445,6 +445,10 @@
     }).replace(/·\s*·/g, '·').replace(/·\s*,/g, ',').replace(/\s+,/g, ',').replace(/[\s·]+$/, '').trim();
     if (w) {
       nx.push('<div class="nxrow"><span class="nxk">예약 내용</span><span class="nxv">' + esc(w) + '</span></div>');
+      if (/비예약 대기/.test(w)) {
+        nx.push('<div class="nxrow nxnote" style="margin-top:-2px"><span class="nxk" style="visibility:hidden">예약 내용</span>' +
+          '<span class="nxv" style="font-weight:600;opacity:.92">(아쉽게도 자리가 나지 않아, 원내 대기접수가 필요합니다).</span></div>');
+      }
     }
     var t0 = G.today ? G.today() : '';
     var later = [];
