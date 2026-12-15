@@ -569,7 +569,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       <li><b>수술 후 3일은 식사·대소변도</b> — 1주차 표 왼쪽 두 칸에 Day 1~3만 체크 칸이 있습니다. 잘 먹고 잘 보는지 한눈에 남겨 두세요.</li>
     </ul>
     <div class="callout warn">
-      <b>빠뜨린 날은 두 배로 먹이지 마세요.</b> 진통소염제·인터페론 모두 마찬가지입니다. 다음 시간을 그대로 지키고, 걱정되면 카톡 <b>goodpet</b>으로 먼저 물어 주세요. 사람용 진통제·소염제는 절대 먹이지 않습니다.
+      <b>빠뜨린 날은 두 배로 먹이지 마세요.</b> 진통소염제·안약 모두 마찬가지입니다. 다음 시간을 그대로 지키고, 걱정되면 카톡 <b>goodpet</b>으로 먼저 물어 주세요. 사람용 진통제·소염제는 절대 먹이지 않습니다.
     </div>
     <p class="note">이 페이지는 처방을 대신하지 않습니다. 약 이름·용량·일수는 병원 처방과 다르면 <b>처방이 우선</b>입니다.</p>
   </section>
@@ -625,6 +625,8 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   var BYEORI_PET = '별이';
   var BYEORI_OWNER = '박나래';
   var BYEORI_DATE = '2026-12-15';
+  /* 다음 진료 — 12/29 11:00 결막염 상태재진·수술 후 첫 진료 */
+  var BYEORI_NEXT = '2026-12-29 11:00';
   var LOCKED = true;
   var DEFAULT_PET = BYEORI_PET;
   var KEY_PREFIX = 'byeori.v1|';
@@ -959,12 +961,10 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
 
   function dailyDoseText(withPaste) {
     var out = [];
-    var caps = [];
-    if (state.on.oralis) caps.push('오랄리스');
-    if (state.on.balance) caps.push('밸런스');
-    if (caps.length) out.push(caps.join('·') + ' 하루 1캡슐');
-    if (withPaste && state.on.paste) out.push('파로돈겔 하루 1회');
-    if (withPaste && state.on.povigel) out.push('프론토산 우측 앞발 수술 부위');
+    if (state.on.balance) out.push('밸런스 하루 1캡슐');
+    if (state.on.eye) out.push('소염 안약 하루 2번');
+    if (state.on.tear) out.push('인공눈물 수시로');
+    if (withPaste && state.on.collar) out.push('넥칼라 착용');
     return out.join(' · ');
   }
 
@@ -1126,9 +1126,9 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   function syncFromInputs() {
     state.pet = BYEORI_PET;
     state.date = BYEORI_DATE;
-    state.next = '';
-    state.nx = null;
-    state.days = 7;
+    state.next = BYEORI_NEXT;
+    state.nx = parseNext(BYEORI_NEXT);
+    state.days = 3;
     state.tAlarm = timeOr($('#tAlarm') && $('#tAlarm').value, '09:00');
   }
   ['tAlarm'].forEach(function (id) {
@@ -1334,14 +1334,10 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   function alarmItems() {
     var p = [];
     if (state.on.med) p.push('· 진통소염제 — Day 1~' + state.days + ' · 하루 2회 · 식후 30분');
-    var caps = [];
-    if (state.on.oralis) caps.push('오랄리스');
-    if (state.on.balance) caps.push('밸런스');
-    if (caps.length) p.push('· ' + caps.join('·') + ' — 하루 1캡슐 · Day 1~30');
-    if (state.on.paste) p.push('· 파로돈겔(덴탈벡스 치약) — 하루 1회 · Day 1~30');
-    if (state.on.ifn) p.push('· 인터페론 — Day 1·4·7 (12/15·12/18·12/21) 총 3회');
-    if (state.on.film) p.push('· 덴탈필름 — Day 8·9·10 (12/22·12/23·12/24) · 1주 뒤 3일');
-    if (state.on.povigel) p.push('· 프론토산 — 우측 앞발 수술 부위에 처방 횟수대로');
+    if (state.on.balance) p.push('· 밸런스 — 하루 1캡슐 · Day 1~30');
+    if (state.on.eye) p.push('· 소염 안약 — 하루 2번 · Day 1~14 (12/28까지)');
+    if (state.on.tear) p.push('· 인공눈물 — 수시로 · Day 1~30');
+    if (state.on.collar) p.push('· 넥칼라 — Day 1~7 · 수술 부위 핥지 않게');
     return p;
   }
   function alarmTitle() {
@@ -1410,14 +1406,10 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
 
     var lines = [];
     if (state.on.med) lines.push('· 진통소염제 — Day 1~' + state.days + ', 하루 2회 식후 30분');
-    var daily = [];
-    if (state.on.oralis) daily.push('오랄리스');
-    if (state.on.balance) daily.push('밸런스');
-    if (daily.length) lines.push('· ' + daily.join('·') + ' — 하루 1캡슐');
-    if (state.on.paste) lines.push('· 파로돈겔(치약) — 하루 1회');
-    if (state.on.ifn) lines.push('· 인터페론 — 총 3회: Day 1·4·7 (12/15·12/18·12/21)');
-    if (state.on.film) lines.push('· 덴탈필름 — 1주 뒤 8·9·10일 (12/22~12/24)');
-    if (state.on.povigel) lines.push('· 프론토산 — 우측 앞발 수술 부위에 처방 횟수대로');
+    if (state.on.balance) lines.push('· 밸런스 — 하루 1캡슐');
+    if (state.on.eye) lines.push('· 소염 안약 — 하루 2번, 2주(12/28까지)');
+    if (state.on.tear) lines.push('· 인공눈물 — 수시로');
+    if (state.on.collar) lines.push('· 넥칼라 — 1주, 수술 부위 핥지 않게');
 
     var body = lines.join('\n');
     var nxLine = state.nx ? '* 다음 예약: ' + state.nx.text : '';
@@ -1465,10 +1457,10 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     var s = String(v || '').replace(/\s+/g, '').toLowerCase();
     if (!s) return '';
     var map = {
-      dental: 'dental', teeth: 'dental', '치과': 'dental', '스케일링': 'dental',
       neuter: 'neuter', '중성화': 'neuter', '중성화수술': 'neuter',
-      mass: 'mass', lump: 'mass', '혹제거': 'mass', '혹': 'mass',
-      joint: 'joint', stone: 'joint', '관절': 'joint', '결석': 'joint', '관절·결석': 'joint', '관절결석': 'joint'
+      dental: 'neuter', '치과': 'neuter', '스케일링': 'neuter',
+      mass: 'neuter', '혹': 'neuter',
+      joint: 'neuter', '관절': 'neuter'
     };
     return map[s] || '';
   }
@@ -1482,12 +1474,12 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       if (kn) kn.hidden = false;
     }
     /* 별이 전용 페이지 — 이름·처치일·복용 일수는 주소와 상관없이 고정입니다 */
-    state.type = 'dental';
+    state.type = 'neuter';
     state.pet = BYEORI_PET;
     state.date = BYEORI_DATE;
-    state.next = '';
-    state.nx = null;
-    state.days = 7;
+    state.next = BYEORI_NEXT;
+    state.nx = parseNext(BYEORI_NEXT);
+    state.days = 3;
     if ($('#tAlarm')) $('#tAlarm').value = timeOr(state.tAlarm, '09:00');
 
     if (!state.onByType[state.type]) state.onByType[state.type] = presetOn(state.type);
