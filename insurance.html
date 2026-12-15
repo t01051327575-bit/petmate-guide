@@ -228,19 +228,20 @@ input.datebad{border-color:var(--danger)!important;background:#fff8f7}
   body>*:not(#printArea){display:none!important}
   #printArea{display:block!important}
   #printArea .paper{border:0;box-shadow:none;border-radius:0;padding:0;margin:0}
-  #printArea .doc{font-size:9.2pt;line-height:1.42;color:#000}
+  #printArea .doc{font-size:9.6pt;line-height:1.42;color:#000}
   #printArea .doc h1{font-size:15pt;margin:0 0 1px}
-  #printArea .doc .doc-hosp{margin-bottom:8px;font-size:9.6pt}
-  #printArea .doc table{font-size:9pt;margin-bottom:6px}
+  #printArea .doc .doc-hosp{margin-bottom:7px;font-size:9.6pt}
+  #printArea .doc table{font-size:9pt;margin-bottom:5px}
   #printArea .doc th,#printArea .doc td{padding:2px 6px}
-  #printArea .doc h2{font-size:10pt;margin:6px 0 2px}
-  #printArea .doc p{margin:0 0 3px;text-align:justify}
-  #printArea .doc .doc-ul{margin:0 0 4px}
+  #printArea .doc h2{font-size:10pt;margin:5px 0 2px}
+  /* 본문 문단 — 공용 CSS의 p{14.5px}가 이기지 않도록 인쇄에서 직접 9.6pt로 맞춘다 */
+  #printArea .doc p{font-size:9.6pt;line-height:1.42;margin:0 0 2.5px;text-align:justify}
+  #printArea .doc .doc-ul{margin:0 0 3px;padding-left:15px}
   #printArea .doc .doc-ul li{margin:0;line-height:1.42}
-  #printArea .doc .doc-confirm{margin-top:8px}
-  #printArea .doc-note{font-size:7.8pt;margin-top:8px;padding-top:5px}
-  #printArea .doc-foot{margin-top:6px;font-size:8.8pt;line-height:1.4}
-  #printArea .doc-foot .doc-issue{margin-top:8px}
+  #printArea .doc p.doc-confirm{margin-top:7px}
+  #printArea .doc p.doc-note{font-size:7.8pt;line-height:1.45;margin-top:6px;padding-top:4px}
+  #printArea .doc-foot{margin-top:5px;font-size:8.8pt;line-height:1.36}
+  #printArea .doc-foot .doc-issue{margin-top:6px}
   #printArea .doc-sign,#printArea .doc-confirm,#printArea .doc-foot{page-break-inside:avoid}
   #printArea .doc table,#printArea .doc h2{page-break-after:avoid}
 }
@@ -2107,6 +2108,10 @@ input.datebad{border-color:var(--danger)!important;background:#fff8f7}
     } catch (e) { return false; }
   }
   function clearForm() {
+    /* 비운 즉시 이 기기 저장값을 지운다 — 350ms 저장 예약(scheduleSave)만 믿으면
+       '입력 비우기' 직후 새로고침했을 때 예전 환자가 그대로 되살아납니다. */
+    clearTimeout(saveTimer); saveTimer = null;
+    try { localStorage.removeItem(KEY); } catch (e) {}
     fillForm({
       types: ['out', 'exam'], exams: [], visits: [],
       doctor: G.settings().vet || DEFAULT_VET,
@@ -2117,6 +2122,7 @@ input.datebad{border-color:var(--danger)!important;background:#fff8f7}
     qa('#exGrid button[data-ex]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
     kakaoEdited = false; claimEdited = false;
     refresh(true);
+    saveNow();   /* 빈 상태를 바로 저장 — 비우자마자 새로고침해도 빈 폼이 유지됩니다 */
   }
   function loadExample(key) {
     var ex = EXAMPLES[key];

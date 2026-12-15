@@ -65,8 +65,9 @@ var G = (function () {
   ];
   var KEY = 'gnet_settings_v1';
   var SHORT_KEY = 'gnet_short_v1';
-  /* 병원 브랜딩 — 주소(?hospital=·?slogan=·?kakao=·?vet=·?addr=·?vetLic=)로만 정해집니다.
-     주소에 없으면 굿모닝펫 기본값이고, 이 기기 저장값은 보지 않습니다. */
+  /* 병원 브랜딩 — ① 주소(?hospital=·?slogan=·?kakao=·?vet=·?addr=·?vetLic=)로 온 값이 가장 세고,
+     ② 주소에 없으면 이 기기에서 ⚙ 세팅으로 저장해 둔 값, ③ 둘 다 없으면 굿모닝펫 기본값입니다.
+     (다른 병원이 세팅을 저장한 뒤 쿼리 없는 주소로 다시 들어와도 그 병원 이름이 그대로 남습니다) */
   var BRAND_KEYS = ['hospital', 'slogan', 'sloganOwn', 'kakao', 'vet', 'addr', 'vetLic'];
   /* 굿모닝펫 병원 카톡 채널(1:1 채팅) 주소 — 비어 있으면 누아 카드는 'goodpet 검색' 안내만 */
   var GOODPET_KAKAO = 'https://qr.kakao.com/talk/tnuityRjiEmc4cKmYpckF60vx_A-';
@@ -111,34 +112,51 @@ var G = (function () {
     return false;
   }
 
+  function has(o, k) {
+    return !!o && Object.prototype.hasOwnProperty.call(o, k) && o[k] != null;
+  }
   function load() {
-    var out = {};
+    var out = {}, o = {};
     for (var k in DEFAULTS) { if (Object.prototype.hasOwnProperty.call(DEFAULTS, k)) out[k] = DEFAULTS[k]; }
     try {
       var raw = window.localStorage.getItem(KEY);
-      if (raw) {
-        var o = JSON.parse(raw);
-        for (var p in o) {
-          if (o[p] == null) continue;
-          /* 병원 이름·슬로건·카톡·원장님·주소·면허는 링크로만 옵니다 —
-             이 기기에 예전에 남은 다른 병원 값은 읽지 않습니다. */
-          if (BRAND_KEYS.indexOf(p) >= 0) continue;
-          /* 주소·면허번호는 일부러 비워 둘 수 있다(타 병원) */
-          if (o[p] === '' && p !== 'addr' && p !== 'vetLic') continue;
-          out[p] = o[p];
-        }
-      }
-    } catch (e) {}
+      if (raw) o = JSON.parse(raw) || {};
+    } catch (e) { o = {}; }
+    for (var p in o) {
+      if (!Object.prototype.hasOwnProperty.call(o, p)) continue;
+      if (o[p] == null) continue;
+      /* 주소·면허번호는 일부러 비워 둘 수 있다(타 병원) */
+      if (o[p] === '' && p !== 'addr' && p !== 'vetLic') continue;
+      out[p] = o[p];
+    }
     return out;
   }
-  function save(o) {
+  /* ⚙ 세팅으로 이 기기에 저장해 둔 병원 값만 골라냅니다(저장한 적 없으면 빈 객체). */
+  function storedBrand() {
+    var out = {}, o = {};
+    try { o = JSON.parse(window.localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return out; }
+    for (var i = 0; i < BRAND_KEYS.length; i++) {
+      if (has(o, BRAND_KEYS[i])) out[BRAND_KEYS[i]] = o[BRAND_KEYS[i]];
+    }
+    return out;
+  }
+  /* viewOnly — 주소로 잠깐 다녀간 보기 설정(테마·색 진하기)만 남기고
+     병원 이름·주소·면허는 저장하지 않습니다. */
+  function save(o, viewOnly) {
     try {
-      /* 이 기기에는 보기 설정(테마·색 진하기)만 남깁니다 —
-         병원 브랜딩은 주소에 담겨 다니므로 여기에 쌓아 두지 않습니다. */
       var keep = {};
+      /* viewOnly — 주소로 다녀간 보기 설정만 갱신하고, 이 기기에 이미 저장된 병원 정보는 그대로 둔다 */
+      if (viewOnly) {
+        try {
+          var prev = JSON.parse(window.localStorage.getItem(KEY) || '{}') || {};
+          for (var i = 0; i < BRAND_KEYS.length; i++) {
+            if (has(prev, BRAND_KEYS[i])) keep[BRAND_KEYS[i]] = prev[BRAND_KEYS[i]];
+          }
+        } catch (e) {}
+      }
       for (var k in o) {
         if (!Object.prototype.hasOwnProperty.call(o, k)) continue;
-        if (BRAND_KEYS.indexOf(k) >= 0) continue;
+        if (viewOnly && BRAND_KEYS.indexOf(k) >= 0) continue;
         keep[k] = o[k];
       }
       window.localStorage.setItem(KEY, JSON.stringify(keep));
@@ -188,20 +206,23 @@ var G = (function () {
   }
   function settings() {
     var saved = load();
+    var sb = storedBrand();
     var p = readParams();
     var bp = brandParams();
     var s = { theme: saved.theme, tone: saved.tone };
-    /* 병원 브랜딩은 처음 열린 주소로 온 값만 — 없으면 굿모닝펫 기본값.
-       타 병원 모드 테스트 등으로 이 기기에 남은 이름이 일반 링크에 묻어 나오지 않게 합니다. */
+    /* 병원 브랜딩 — ① 처음 열린 주소로 온 값 ② ⚙ 세팅으로 저장해 둔 값 ③ 굿모닝펫 기본값.
+       주소에 실린 값이 있으면 그 값이 이기고, 없으면 이 기기에 저장된 병원 정보를 그대로 씁니다. */
     for (var i = 0; i < BRAND_KEYS.length; i++) {
       var bk = BRAND_KEYS[i];
-      s[bk] = Object.prototype.hasOwnProperty.call(bp, bk) ? bp[bk] : DEFAULTS[bk];
+      if (Object.prototype.hasOwnProperty.call(bp, bk)) s[bk] = bp[bk];
+      else if (has(sb, bk)) s[bk] = sb[bk];
+      else s[bk] = DEFAULTS[bk];
     }
     /* 다른 병원에는 굿모닝펫 주소·면허번호·슬로건을 물려주지 않습니다 */
     if (!isGoodMorning(s.hospital)) {
-      if (!Object.prototype.hasOwnProperty.call(bp, 'addr')) s.addr = '';
-      if (!Object.prototype.hasOwnProperty.call(bp, 'vetLic')) s.vetLic = '';
-      if (!Object.prototype.hasOwnProperty.call(bp, 'slogan')) s.slogan = '';
+      if (!Object.prototype.hasOwnProperty.call(bp, 'addr') && !has(sb, 'addr')) s.addr = '';
+      if (!Object.prototype.hasOwnProperty.call(bp, 'vetLic') && !has(sb, 'vetLic')) s.vetLic = '';
+      if (!Object.prototype.hasOwnProperty.call(bp, 'slogan') && !has(sb, 'slogan')) s.slogan = '';
     }
     var hasParam = false;
     for (var k in p) {
@@ -211,11 +232,12 @@ var G = (function () {
     }
     /* 주소로 받은 슬로건은 그 병원이 정한 값으로 본다 */
     if (bp.slogan || p.slogan) s.sloganOwn = s.hospital;
-    else if (!isGoodMorning(s.hospital)) s.sloganOwn = '';
+    else if (sb.sloganOwn === s.hospital) s.sloganOwn = s.hospital;
+    else s.sloganOwn = '';
     stripDefaultSlogan(s);
-    /* 주소로 들어온 보기 설정은 이 기기에도 남긴다 — 주소에 병원 이름이 실려 있으므로
-       다음 방문에서 다른 병원 이름을 불러오는 일은 없습니다. */
-    if (hasParam) save(s);
+    /* 주소로 들어온 보기 설정(테마·색 진하기)만 이 기기에 남긴다 —
+       병원 이름·주소·면허는 ⚙ 세팅에서 저장을 눌렀을 때만 남깁니다. */
+    if (hasParam) save(s, true);
     if (!/^(sky|mint|pink|navy|cream)$/.test(s.theme)) s.theme = 'sky';
     if (!/^(soft|normal|strong)$/.test(s.tone)) s.tone = 'normal';
     return s;
@@ -308,24 +330,8 @@ var G = (function () {
   function hasSaved() {
     try { return !!window.localStorage.getItem(KEY); } catch (e) { return false; }
   }
-  /* 예전에 이 기기에 저장된 다른 병원 세팅을 지금 정리합니다.
-     다른 병원 이름이 저장돼 있으면 그 세트(테마 포함)를 통째로 지우고,
-     이름만 섞여 있으면 보기 설정만 남깁니다. — 화면에는 이미 반영되지 않지만,
-     폰 안에 남은 이름을 그대로 두지 않습니다. */
-  function cleanStorage() {
-    try {
-      var raw = window.localStorage.getItem(KEY);
-      if (!raw) return;
-      var o = JSON.parse(raw) || {};
-      if (o.hospital && !isGoodMorning(o.hospital)) {
-        window.localStorage.removeItem(KEY);
-        return;
-      }
-      for (var i = 0; i < BRAND_KEYS.length; i++) {
-        if (Object.prototype.hasOwnProperty.call(o, BRAND_KEYS[i])) { save(o); return; }
-      }
-    } catch (e) {}
-  }
+  /* 이 기기에 저장된 병원 세팅은 이제 화면에 그대로 이어집니다(⚙ 세팅 저장값).
+     지우는 곳은 하나뿐입니다 — 세팅의 '기본값' 단추(resetSettings → save(DEFAULTS)). */
   function applyTheme(id) {
     document.documentElement.setAttribute('data-theme', id || 'sky');
     var meta = q('meta[name="theme-color"]');
@@ -734,7 +740,7 @@ var G = (function () {
         applyTheme(t.id);
         qa('.sw', th).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
         b.setAttribute('aria-pressed', 'true');
-        var cur = settings(); cur.theme = t.id; save(cur);
+        var cur = settings(); cur.theme = t.id; save(cur, true);
       });
       th.appendChild(b);
     });
@@ -751,7 +757,7 @@ var G = (function () {
           applyTone(t.id);
           qa('.tone', tn).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
           b.setAttribute('aria-pressed', 'true');
-          var cur = settings(); cur.tone = t.id; save(cur);
+          var cur = settings(); cur.tone = t.id; save(cur, true);
           toast(t.name + '으로 보기 — 모든 페이지에 함께 적용됩니다');
         });
         tn.appendChild(b);
@@ -937,7 +943,6 @@ var G = (function () {
   }
 
   function init() {
-    cleanStorage();
     header();
     footer();
     paintChrome();
