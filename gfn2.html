@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GFN2 · 맞춤 사료 추천 (범용) | G-시리즈</title>
+<meta name="claude:search" content="동물병원이 자기 병원 취급 사료를 등록해 쓰는 맞춤 사료 추천 웹앱입니다. 원장님 코멘트, 알러지 검사, 검사 수치를 넣으면 1·2·3순위 사료와 선정 근거, 하루 급여량을 보여 주고 같은 브랜드 라인업을 건물 기준으로 비교합니다. 보호자용 링크로 6단계 체크 추천도 보낼 수 있습니다.">
+<meta name="description" content="GFN2 범용판 — 우리 병원 취급 사료를 등록하면, 원장님 코멘트·알러지 검사·검사 수치로 1·2·3순위 사료(조단백·조지방·칼로리·선정 근거)와 하루 급여량을 계산하고 같은 브랜드 전 라인업을 건물(DM) 기준으로 비교합니다.">
+<meta name="theme-color" content="#2f7d5b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GFN2 · 맞춤 사료 추천 (범용판)">
+<meta property="og:description" content="우리 병원 사료를 등록하면 검사 결과에 맞춘 1·2·3순위 사료와 하루 급여량을 바로 안내해요. 진심경영멘토 유희진">
+<meta property="og:url" content="https://t01051327575-bit.github.io/petmate-guide/gfn2.html">
+<meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--g:#2f7d5b;--gd:#1f5a40;--g2:#e8f4ee;--o:#f08a24;--o2:#fff3e6;--ink:#1f2a25;--mut:#5b6862;--line:#dbe4df;--bg:#f6f8f5;--red:#c4372b;--blue:#1d4fa8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;font-size:18px;line-height:1.65;color:var(--ink);background:var(--bg);word-break:keep-all;overflow-x:clip}
+header{background:var(--g);color:#fff;padding:12px 18px;position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px}
+header .ht{flex:1}
+header h1{margin:0;font-size:22px;font-weight:900;line-height:1.25}
+header p{margin:0;font-size:14px;opacity:.92;line-height:1.4}
+header .hb{background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.7);font:700 16px 'Noto Sans KR',sans-serif;padding:9px 13px;border-radius:12px;cursor:pointer;white-space:nowrap;min-height:44px}
+.tabs{display:flex;gap:6px;background:#fff;padding:8px;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:70px;z-index:19}
+.tab{flex:1 0 auto;border:0;background:var(--g2);color:var(--g);font:700 17px 'Noto Sans KR',sans-serif;padding:12px 10px;border-radius:12px;cursor:pointer;white-space:nowrap;min-height:48px}
+.tab.on{background:var(--g);color:#fff}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.card h2{margin:0 0 8px;font-size:22px;color:var(--g);line-height:1.35}
+.card h3{margin:14px 0 6px;font-size:19px}
+.sn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--g);color:#fff;font-size:17px;font-weight:900;margin-right:8px;vertical-align:2px}
+label.f{display:block;font-weight:700;margin:12px 0 4px;font-size:17px}
+input,select,textarea{width:100%;font:18px 'Noto Sans KR',sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:48px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #9fd3b9;outline-offset:1px;border-color:var(--g)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hint{font-size:15.5px;color:var(--mut);margin:4px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:var(--g);color:#fff;font:700 17px 'Noto Sans KR',sans-serif;padding:13px 20px;border-radius:14px;cursor:pointer;min-height:50px;text-decoration:none}
+.btn.o{background:var(--o)}
+.btn.l{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn.s{padding:8px 14px;font-size:15.5px;min-height:44px}
+.btn.w{width:100%}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.warn{background:var(--o2);border-left:6px solid var(--o);padding:13px 16px;border-radius:12px;font-size:16.5px;margin:10px 0}
+.info{background:var(--g2);border-left:6px solid var(--g);padding:12px 16px;border-radius:12px;font-size:16.5px;margin:10px 0}
+.order{background:#fff;border:2px solid var(--g);border-radius:16px;padding:14px 16px;margin:10px 0}
+.order ol{margin:6px 0 0;padding-left:24px}.order li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:30px;padding:8px 16px;font:500 17px 'Noto Sans KR',sans-serif;cursor:pointer;color:var(--ink);min-height:44px}
+.chip.on{border-color:var(--g);background:var(--g);color:#fff;font-weight:700}
+.chip.red.on{border-color:var(--red);background:var(--red)}
+.chip.blue.on{border-color:var(--blue);background:var(--blue)}
+.chip.first{box-shadow:0 0 0 3px var(--o)}
+.ckl{display:flex;gap:10px;align-items:center;font-weight:700;margin:12px 0 0;cursor:pointer}
+.ckl input{width:26px;height:26px;min-height:0;flex:0 0 26px;accent-color:var(--g)}
+.copybox{background:#f3f5f4;border:1.5px dashed var(--g);border-radius:12px;padding:14px;white-space:pre-wrap;font-size:16.5px;margin:10px 0;max-height:420px;overflow:auto;word-break:break-all}
+.tblw{overflow-x:auto}
+.tbl,.cmp{width:100%;border-collapse:collapse;font-size:16px}
+.tbl th,.tbl td,.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.tbl th,.cmp th{background:var(--g2);color:var(--gd);white-space:nowrap}
+.cmp{font-size:15.5px}.cmp td:first-child{min-width:7em}
+.cmp tr.ask td{background:var(--o2);font-weight:700}.cmp tr.best td{background:#eaf8ef}
+.badge{display:inline-block;font-size:14px;font-weight:700;padding:2px 10px;border-radius:20px;background:var(--g2);color:var(--g);margin:0 4px 2px 0;white-space:nowrap}
+.badge.r{background:#fde8e8;color:var(--red)}.badge.o{background:var(--o2);color:#a8560a}.badge.b{background:#e7eefb;color:var(--blue)}
+.drop{border:2.5px dashed var(--g);border-radius:14px;padding:22px;text-align:center;background:var(--g2);cursor:pointer;font-weight:700;color:var(--g)}
+.drop.on{background:#d3ecdf}
+.sec[hidden],.tabs[hidden],[hidden]{display:none!important}
+.rec{border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;background:#fff}
+.rec.top{border-color:var(--o);background:#fffaf3}
+.rec h3{margin:0 0 4px;font-size:21px;line-height:1.4}
+.rank{font-weight:900;color:var(--o);margin-right:6px}
+.nut{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.nut span{background:#fff;border:1.5px solid var(--g);color:var(--gd);border-radius:20px;padding:3px 12px;font-weight:700;font-size:15.5px}
+.nut span.hi{border-color:var(--red);color:var(--red)}.nut span.lo{border-color:var(--blue);color:var(--blue)}
+.basis{margin:6px 0 0;padding-left:22px;font-size:16.5px}.basis li{margin:3px 0}
+.gram{font-size:28px;font-weight:900;color:var(--g)}
+.caut{background:#fff8e1;border:2px solid #e0a800;border-radius:12px;padding:12px 14px;font-size:16.5px;font-weight:700;color:#6f5200;margin-top:10px}
+.steps{display:flex;gap:6px;margin-bottom:12px}.steps i{flex:1;height:9px;border-radius:6px;background:var(--line)}.steps i.on{background:var(--o)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big button{border:3px solid var(--line);background:#fff;border-radius:16px;padding:24px 10px;font:900 23px 'Noto Sans KR',sans-serif;cursor:pointer;color:var(--ink)}
+.big button.on{border-color:var(--g);background:var(--g2);color:var(--g)}
+.bcs button{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;margin:6px 0;font:500 17px 'Noto Sans KR',sans-serif;cursor:pointer;color:var(--ink);min-height:48px}
+.bcs button.on{border-color:var(--g);background:var(--g2);font-weight:700}
+.nav2{display:flex;gap:10px;margin-top:14px}.nav2 .btn{flex:1}
+.kv{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:6px 0}
+.kv b{color:var(--gd)}
+footer{text-align:center;color:var(--mut);font-size:15px;padding:18px 16px 40px;line-height:1.7}
+footer b{color:var(--g)}
+footer .sl{display:block;margin-top:4px;font-size:14px}
+.foot2{text-align:center;margin:18px 0 0}.foot2 button{background:none;border:0;color:var(--mut);font-size:15px;text-decoration:underline;cursor:pointer;min-height:44px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:30px;font-size:17px;opacity:0;transition:.3s;z-index:90;pointer-events:none;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+/* 3분 사용 가이드 — 제목·하단 버튼 고정, 가운데만 스크롤, 배경 눌러 닫기 */
+#guide{position:fixed;inset:0;background:rgba(20,40,30,.58);z-index:80;display:flex;align-items:center;justify-content:center;padding:12px}
+#guide[hidden]{display:none}
+#guide .box{background:#fff;width:100%;max-width:32rem;max-height:88vh;max-height:88dvh;border-radius:20px;display:flex;flex-direction:column;overflow:hidden}
+#guide .gh{flex-shrink:0;padding:18px 20px 12px;border-bottom:1px solid var(--line);position:relative}
+#guide .gh h2{margin:0;font-size:24px;color:var(--g);padding-right:44px;line-height:1.3}
+#guide .gh p{margin:2px 0 0;color:var(--mut);font-size:15.5px}
+#guide .gx{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--g2);color:var(--g);font-size:20px;font-weight:900;cursor:pointer}
+#guide .gb{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:8px 20px 14px}
+#guide .gf{flex-shrink:0;padding:12px 20px 16px;border-top:1px solid var(--line);background:#fff}
+.gstep{display:flex;gap:14px;align-items:flex-start;margin:12px 0}
+.gstep .num{flex:0 0 40px;height:40px;border-radius:50%;background:var(--g);color:#fff;font:900 20px 'Noto Sans KR',sans-serif;display:flex;align-items:center;justify-content:center}
+.gstep b{font-size:18px}.gstep p{margin:2px 0 0;color:var(--mut);font-size:16px}
+.gwhy{background:var(--o2);border-radius:12px;padding:12px 16px;margin:12px 0;font-size:16px}
+@media(max-width:640px){.row,.row3{grid-template-columns:minmax(0,1fr)}body{font-size:17px}header h1{font-size:20px}.tabs{top:66px}.tab{font-size:16px}}
+@media print{header,.tabs,.noprint,#guide,.foot2{display:none!important}body{background:#fff}.card{border:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="guide" hidden>
+ <div class="box" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <div class="gh"><h2 id="gTitle">📖 3분 사용 가이드</h2><p>GFN2 · 맞춤 사료 추천 범용판<br><b style="color:var(--o)">진심경영멘토 유희진</b></p><button class="gx" type="button" id="gClose" aria-label="닫기">✕</button></div>
+  <div class="gb">
+   <div class="gstep"><div class="num">1</div><div><b>병원 세팅</b><p>병원 이름·카톡만 넣기. 환자 정보는 넣지 않아요.</p></div></div>
+   <div class="gstep"><div class="num">2</div><div><b>우리 병원 사료 등록</b><p>엑셀 한 번에 올리기 / 간편 추가 / 예시로 먼저 써 보기. 라벨의 조단백·조지방·수분·인·칼로리를 넣으면 건물(DM) 기준이 자동 계산돼요.</p></div></div>
+   <div class="gstep"><div class="num">3</div><div><b>상담·추천 (직원용)</b><p>① 원장님 코멘트 → ② 알러지 검사 → ③ 같은 브랜드 라인업 비교 순서로 확인. 1·2·3순위 사료·선정 근거·하루 급여량이 나와요.</p></div></div>
+   <div class="gstep"><div class="num">4</div><div><b>궁금한 사료 판정</b><p>보호자가 물어본 사료는 적정성 판정 + 같은 브랜드 전 라인업 비교 + 처방 저지방(7% 이하) 대비 차이 + 다음 재검 지표까지.</p></div></div>
+   <div class="gstep"><div class="num">5</div><div><b>보호자 링크 보내기</b><p>[보호자용 링크 만들기] → 복사해 카톡으로. 보호자는 6단계 체크로 추천을 받고 병원 카톡으로 바로 문의해요.</p></div></div>
+   <div class="gwhy">💡 처방식은 늘 <b>원장님 상담 후 급여</b>로 안내돼요.<br>💡 주문 링크는 <b>병원이 확인한 링크만</b> 넣기.<br>💡 세팅은 이 기기에 저장돼요. 다른 기기는 [세팅 백업]으로 옮기기.</div>
+  </div>
+  <div class="gf"><button class="btn o w" type="button" id="gStart">우리 병원 세팅 시작하기 →</button></div>
+ </div>
+</div>
+
+<header>
+ <div class="ht"><h1 id="hTitle">GFN2 · 맞춤 사료 추천</h1><p id="hSub">범용판 · 우리 병원에 맞게 세팅해 쓰는 사료 추천</p><p style="font-size:13px;opacity:.85">진심경영멘토 유희진</p></div>
+ <button class="hb" type="button" id="hbGuide">📖 사용법</button>
+</header>
+<nav class="tabs" id="nav">
+ <button class="tab on" data-t="s1" type="button">① 병원 세팅</button>
+ <button class="tab" data-t="s2" type="button">② 상담·추천</button>
+ <button class="tab" data-t="s3" type="button">③ 보호자 화면</button>
+</nav>
+
+<div class="wrap">
+
+<!-- ① 병원 세팅 -->
+<section class="sec" id="s1">
+ <div class="card">
+  <h2>🏥 병원 정보</h2>
+  <p class="hint">보호자 화면과 안내 문구에 들어가요. 우리 병원 것으로 바꿔 넣기.</p>
+  <div class="row"><div><label class="f" for="c_name">병원 이름</label><input id="c_name" placeholder="예: 행복동물병원"></div>
+  <div><label class="f" for="c_vet">상담하는 분 호칭</label><input id="c_vet" placeholder="예: 원장님"></div></div>
+  <div class="row"><div><label class="f" for="c_kakao">카톡 채널 이름·ID</label><input id="c_kakao" placeholder="예: 행복동물병원"></div>
+  <div><label class="f" for="c_kurl">카톡 문의 링크 <span class="hint">선택 · https로 시작</span></label><input id="c_kurl" inputmode="url" placeholder="https://pf.kakao.com/..."></div></div>
+  <label class="f" for="c_note">문의 안내 한 줄 <span class="hint">선택</span></label><input id="c_note" placeholder="예: 진료 중에는 답이 늦을 수 있어요">
+ </div>
+
+ <div class="card">
+  <h2>📂 우리 병원 사료 — 엑셀로 한 번에</h2>
+  <div class="drop" id="drop" role="button" tabindex="0">📎 엑셀·CSV 파일을 끌어다 놓거나 눌러서 선택<br><small style="font-weight:500">.xlsx · .xls · .csv</small></div>
+  <input type="file" id="file" accept=".xlsx,.xls,.csv" hidden>
+  <p class="hint">열 이름: 품목 · 브랜드 · 구분(처방식/일반식) · 형태(건식/습식/화식) · 종(개/고양이/공용) · 연령 · 원재료 · 추천기능 · kcal/kg · 조단백% · 조지방% · 인% · 수분% · 판매(O/X) · 주문링크</p>
+  <div class="btns"><button class="btn l s" type="button" id="bSampleCopy">엑셀 양식 복사</button><button class="btn l s" type="button" id="bSampleLoad">예시 사료로 먼저 써 보기</button></div>
+ </div>
+
+ <div class="card">
+  <h2>➕ 간편 추가</h2>
+  <div class="row"><div><label class="f" for="a_name">품목 이름</label><input id="a_name" placeholder="예: ○○ 저지방 연어"></div><div><label class="f" for="a_brand">브랜드</label><input id="a_brand" placeholder="같은 브랜드끼리 비교돼요"></div></div>
+  <div class="row3"><div><label class="f" for="a_kind">구분</label><select id="a_kind"><option>일반식</option><option>처방식</option></select></div>
+  <div><label class="f" for="a_form">형태</label><select id="a_form"><option>건식</option><option>습식</option><option>화식</option></select></div>
+  <div><label class="f" for="a_sp">종</label><select id="a_sp"><option>개</option><option>고양이</option><option>공용</option></select></div></div>
+  <div class="row"><div><label class="f" for="a_age">연령</label><select id="a_age"><option>전연령</option><option>성장기</option><option>성견·성묘</option><option>노령</option></select></div>
+  <div><label class="f" for="a_kcal">칼로리 (kcal/kg)</label><input id="a_kcal" type="number" inputmode="decimal" placeholder="예: 3600"></div></div>
+  <div class="row"><div><label class="f" for="a_prot">조단백 % (라벨)</label><input id="a_prot" type="number" inputmode="decimal" step="0.1" placeholder="예: 24"></div><div><label class="f" for="a_fat">조지방 % (라벨)</label><input id="a_fat" type="number" inputmode="decimal" step="0.1" placeholder="예: 7"></div></div>
+  <div class="row"><div><label class="f" for="a_moist">수분 % (라벨)</label><input id="a_moist" type="number" inputmode="decimal" step="0.1" placeholder="건식 보통 10"></div><div><label class="f" for="a_phos">인 % <span class="hint">있으면</span></label><input id="a_phos" type="number" inputmode="decimal" step="0.01" placeholder="예: 0.6"></div></div>
+  <label class="f" for="a_main">원재료 (주원료 위주)</label><input id="a_main" placeholder="예: 연어, 쌀, 보리">
+  <label class="f">추천 기능</label><div class="chips" id="a_goals"></div>
+  <label class="ckl"><input type="checkbox" id="a_sold" checked> 우리 병원에서 판매해요</label>
+  <label class="f" for="a_link">주문 링크 <span class="hint">확인된 실제 링크만 · 모르면 비우기</span></label><input id="a_link" inputmode="url" placeholder="https://...">
+  <button class="btn w" type="button" id="bAdd" style="margin-top:14px">사료 추가</button>
+ </div>
+
+ <div class="card">
+  <h2>📋 등록된 사료 <span id="cnt" class="badge"></span></h2>
+  <div class="tblw"><table class="tbl" id="ftbl"></table></div>
+  <p class="hint">건물(DM) = 라벨 수치 ÷ (100 − 수분%) × 100. 건식에 수분이 없으면 10%로 계산해요.</p>
+  <div class="btns"><button class="btn l s" type="button" id="bClearFoods">사료 목록 모두 지우기</button></div>
+ </div>
+
+ <div class="card">
+  <h2>🔗 보호자 링크 · 세팅 백업</h2>
+  <div class="btns"><button class="btn o" type="button" id="bLink">💬 보호자용 링크 만들기</button><button class="btn l" type="button" id="bGoS2">상담·추천 하러 가기 →</button></div>
+  <div id="linkOut"></div>
+  <h3>다른 기기로 옮기기</h3>
+  <div class="btns"><button class="btn l s" type="button" id="bBackup">세팅 백업 복사</button><button class="btn l s" type="button" id="bRestore">백업 붙여넣어 불러오기</button></div>
+  <textarea id="restoreBox" placeholder="복사해 둔 세팅 백업을 여기에 붙여넣고 [백업 붙여넣어 불러오기]" hidden></textarea>
+ </div>
+</section>
+
+<!-- ② 상담·추천 (직원용) -->
+<section class="sec" id="s2" hidden>
+ <div class="order"><b>확인 순서 (꼭 이 순서대로)</b><ol><li><b>원장님 코멘트</b> — 핵심 관리 포인트</li><li><b>알러지 검사 결과</b> — IgE·IgG, 같은 과 교차반응</li><li><b>같은 브랜드 전 라인업</b> — 건물(DM) 수치 비교</li></ol></div>
+
+ <div class="card">
+  <h2><span class="sn">1</span>원장님 코멘트</h2>
+  <label class="f" for="p_cmt">코멘트 원문 <span class="hint">선택 · 안내 문구에 요약돼요</span></label>
+  <textarea id="p_cmt" placeholder="예: 중성지방 높음. 저지방 처방식 권장, 6주 후 재검."></textarea>
+  <label class="f">핵심 관리 포인트 <span class="hint">처음 고른 것이 가장 중요 (주황 테두리)</span></label>
+  <div class="chips" id="p_points"></div>
+ </div>
+
+ <div class="card">
+  <h2><span class="sn">2</span>알러지 검사 결과</h2>
+  <label class="f">급성 (IgE) 양성 원료</label><div class="chips" id="p_ige"></div>
+  <label class="f">지연성 (IgG) 양성 원료</label><div class="chips" id="p_igg"></div>
+  <label class="ckl"><input type="checkbox" id="p_cross"> 같은 과 교차반응 원료도 제외하기 <span class="hint">끄면 ‘주의’로 표시</span></label>
+  <div id="algSum" class="info" hidden></div>
+ </div>
+
+ <div class="card">
+  <h2><span class="sn">3</span>최근 검사 결과</h2>
+  <div class="chips" id="p_labs"></div>
+  <div class="row3" style="margin-top:8px">
+   <div><label class="f" for="n_tg">중성지방</label><input id="n_tg" inputmode="decimal" placeholder="수치 (선택)"></div>
+   <div><label class="f" for="n_chol">콜레스테롤</label><input id="n_chol" inputmode="decimal" placeholder="수치 (선택)"></div>
+   <div><label class="f" for="n_cpl">췌장(cPL)</label><input id="n_cpl" inputmode="decimal" placeholder="수치 (선택)"></div>
+   <div><label class="f" for="n_sdma">SDMA</label><input id="n_sdma" inputmode="decimal" placeholder="수치 (선택)"></div>
+   <div><label class="f" for="n_bun">BUN</label><input id="n_bun" inputmode="decimal" placeholder="수치 (선택)"></div>
+   <div><label class="f" for="n_etc">기타</label><input id="n_etc" placeholder="예: 담낭 슬러지 중등도"></div>
+  </div>
+  <p class="hint">수치는 다음 재검 비교 줄에 들어가요. 높고 낮음은 위 버튼으로 골라 주기.</p>
+ </div>
+
+ <div class="card">
+  <h2><span class="sn">4</span>아이 정보</h2>
+  <div class="row"><div><label class="f" for="p_pet">아이 이름 <span class="hint">선택 · 저장 안 돼요</span></label><input id="p_pet" placeholder="예: 콩이"></div>
+  <div><label class="f" for="p_sp">종</label><select id="p_sp"><option value="개">강아지</option><option value="고양이">고양이</option></select></div></div>
+  <div class="row"><div><label class="f" for="p_stage">나이대</label><select id="p_stage"><option value="성견·성묘">성체</option><option value="성장기">성장기 (1살 미만)</option><option value="노령">노령</option></select></div>
+  <div><label class="f" for="p_kg">현재 체중 (kg)</label><input id="p_kg" type="number" inputmode="decimal" step="0.1" placeholder="예: 5.2"></div></div>
+  <div class="row"><div><label class="f" for="p_bcs">몸매 (BCS 9점)</label><select id="p_bcs"><option value="3">3 — 말랐어요</option><option value="4">4 — 약간 말랐어요</option><option value="5" selected>5 — 딱 좋아요</option><option value="6">6 — 약간 통통</option><option value="7">7 — 통통해요</option><option value="8">8 — 많이 통통</option><option value="9">9 — 비만</option></select></div>
+  <div><label class="f" for="p_neut">중성화</label><select id="p_neut"><option value="1">했어요</option><option value="0">안 했어요</option></select></div></div>
+  <div class="row"><div><label class="f" for="p_act">활동량</label><select id="p_act"><option>보통</option><option>적음</option><option>많음</option></select></div>
+  <div><label class="f" for="p_goal">목표</label><select id="p_goal"><option>유지</option><option>감량</option><option>증량</option></select></div></div>
+  <div class="row"><div><label class="f" for="p_target">목표 체중 (kg) <span class="hint">감량·증량 때</span></label><input id="p_target" type="number" inputmode="decimal" step="0.1"></div>
+  <div><label class="f" for="p_meals">하루 급여 횟수</label><select id="p_meals"><option>2</option><option>3</option><option>1</option><option>4</option></select></div></div>
+ </div>
+
+ <div class="card">
+  <h2><span class="sn">5</span>지금 먹는 사료 · 궁금한 사료</h2>
+  <div class="row"><div><label class="f" for="p_cur">지금 먹이는 브랜드 <span class="hint">같은 브랜드를 우선해요</span></label><input id="p_cur" placeholder="예: ○○브랜드" list="brandList"></div>
+  <div><label class="f" for="p_ask">보호자가 물어본 사료</label><select id="p_ask"></select></div></div>
+  <datalist id="brandList"></datalist>
+  <p class="hint">목록에 없는 사료는 ① 병원 세팅 → 간편 추가에서 먼저 넣어 주기.</p>
+  <button class="btn o w" type="button" id="bRec" style="margin-top:14px">✨ 1·2·3순위 추천 보기</button>
+ </div>
+
+ <div id="out2"></div>
+</section>
+
+<!-- ③ 보호자 화면 -->
+<section class="sec" id="s3" hidden>
+ <div class="card"><div class="steps" id="stepBar"></div><div id="qArea"></div>
+  <div class="nav2"><button class="btn l" type="button" id="qPrev">← 이전</button><button class="btn o" type="button" id="qNext">다음 →</button></div></div>
+ <div id="out3"></div>
+ <div class="foot2 noprint" id="staffLink"><button type="button" id="bStaff">🏥 병원용 화면</button></div>
+</section>
+
+</div>
+
+<footer>
+ <b>GFN2 · 맞춤 사료 추천 (범용판)</b> | 진심경영멘토 유희진
+ <span class="sl">보호자도, 원장님도, 근무자도, 아이도 행복해지는 G-시리즈</span>
+ <span class="sl">추천과 급여량은 참고용이에요. 최종 결정은 진료 상담으로 해 주세요.</span>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='gfn2Cfg_v1',GKEY='gfn2GuideSeen';
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+function copyTxt(t,msg){const done=()=>toast(msg||'복사했어요 — 카톡에 붙여넣기');
+ const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){toast('복사가 안 돼요 — 길게 눌러 복사해 주세요')}a.remove()};
+ try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}}
+const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/i.test(String(u||'').trim())?String(u).trim():'';
+
+/* ---------- 기준 데이터 ---------- */
+const GOALS=['저지방','신장','체중 관리','피부·모질','알러지','장 건강','요로·결석','관절','노령 관리','성장','치아'];
+/* 원장님 코멘트 핵심 관리 포인트 → 사료 추천 기능 */
+const POINTS=[
+ {k:'저지방',d:'췌장염·고지혈·담낭',g:['저지방']},
+ {k:'신장',d:'저인·저단백',g:['신장']},
+ {k:'체중 감량',d:'저칼로리',g:['체중 관리']},
+ {k:'알러지·피부',d:'원료 제한',g:['알러지','피부·모질']},
+ {k:'장 건강',d:'소화·장내미생물',g:['장 건강']},
+ {k:'요로·결석',d:'',g:['요로·결석']},
+ {k:'관절',d:'',g:['관절']},
+ {k:'노령 관리',d:'',g:['노령 관리']},
+ {k:'성장기',d:'',g:['성장']}];
+/* 알러지 원료 — 원재료 글자로 찾기, 같은 과(교차반응 참고) */
+const ALG=[
+ {k:'닭',t:['닭','치킨','chicken'],x:'가금류'},
+ {k:'오리',t:['오리','duck'],x:'가금류'},
+ {k:'칠면조',t:['칠면조','turkey'],x:'가금류'},
+ {k:'소',t:['소고기','쇠고기','비프','beef','우육'],x:'소·양 등 반추류'},
+ {k:'양',t:['양고기','lamb','mutton'],x:'소·양 등 반추류'},
+ {k:'사슴',t:['사슴','venison'],x:'소·양 등 반추류'},
+ {k:'우유·유제품',t:['우유','치즈','요거트','요구르트','유청','유제품','milk','dairy','whey'],x:'소·양 등 반추류'},
+ {k:'돼지',t:['돼지','포크','pork'],x:''},
+ {k:'연어',t:['연어','salmon'],x:'연어·송어'},
+ {k:'송어',t:['송어','trout'],x:'연어·송어'},
+ {k:'대구·명태',t:['대구','명태','황태','코다리','cod','pollock'],x:'흰살생선'},
+ {k:'참치·고등어',t:['참치','고등어','tuna','mackerel'],x:'등푸른생선'},
+ {k:'계란',t:['계란','달걀','난황','난백','egg'],x:''},
+ {k:'밀·글루텐',t:['밀가루','소맥','글루텐','wheat','gluten','통밀'],x:'글루텐 곡류'},
+ {k:'보리',t:['보리','barley'],x:'글루텐 곡류'},
+ {k:'옥수수',t:['옥수수','corn','maize'],x:''},
+ {k:'대두',t:['대두','두부','soy'],x:''},
+ {k:'쌀',t:['쌀','현미','rice'],x:''}];
+const LABS=[
+ {k:'tg',n:'중성지방 높음',p:'저지방'},{k:'chol',n:'콜레스테롤 높음',p:'저지방'},{k:'cpl',n:'췌장 수치(cPL) 높음',p:'저지방'},
+ {k:'gb',n:'담낭 슬러지·담낭 이상',p:'저지방'},{k:'kid',n:'신장 수치(SDMA·BUN) 높음',p:'신장'},{k:'obese',n:'체중 과다',p:'체중 감량'},
+ {k:'alg',n:'알러지 양성',p:'알러지·피부'},{k:'gut',n:'장내미생물 불균형',p:'장 건강'},{k:'uro',n:'요로 결정·결석',p:'요로·결석'}];
+const LOWFAT_LABEL=7,LOWFAT_DM=+(7/0.9).toFixed(1); /* 처방 저지방: 건사료 라벨 7% (수분 10%) = 건물 약 7.8% */
+
+const SAMPLES=[
+ ['예시 연어 스킨케어','예시브랜드A','일반식','건식','개','성견·성묘','연어, 쌀, 보리',['피부·모질','알러지'],3650,24,14,0.9,10,1],
+ ['예시 칠면조 라이트','예시브랜드A','일반식','건식','개','성견·성묘','칠면조, 현미',['체중 관리','저지방','관절'],3150,26,8,0.8,10,1],
+ ['예시 명태 시니어','예시브랜드A','일반식','건식','개','노령','명태, 쌀',['노령 관리','관절'],3400,22,10,0.6,10,0],
+ ['예시 닭고기 퍼피','예시브랜드A','일반식','건식','개','성장기','닭, 쌀',['성장'],3900,30,18,1.2,10,0],
+ ['예시 저지방 위장 처방식','예시처방B','처방식','건식','개','전연령','쌀, 계란, 칠면조',['장 건강','저지방'],3300,22,6.5,0.7,10,1],
+ ['예시 저지방 위장 캔','예시처방B','처방식','습식','개','전연령','칠면조, 쌀',['장 건강','저지방'],900,6,1.5,0.2,78,1],
+ ['예시 신장 처방식','예시처방B','처방식','건식','공용','노령','쌀, 오리',['신장','노령 관리'],3900,14,16,0.3,10,1],
+ ['예시 요로 처방식(캣)','예시처방B','처방식','건식','고양이','전연령','닭, 쌀',['요로·결석'],3800,32,14,0.8,10,1],
+ ['예시 오리 시니어 캣','예시브랜드A','일반식','건식','고양이','노령','오리, 쌀',['노령 관리','신장','관절'],3700,30,13,0.6,10,0],
+ ['예시 소고기 화식','예시화식C','일반식','화식','개','성견·성묘','소고기, 고구마, 당근',['피부·모질'],1300,10,6,0.25,70,0]
+].map(a=>({name:a[0],brand:a[1],kind:a[2],form:a[3],sp:a[4],age:a[5],main:a[6],goals:a[7],kcal:a[8],prot:a[9],fat:a[10],phos:a[11],moist:a[12],sold:!!a[13],link:''}));
+const SHEET='품목\t브랜드\t구분\t형태\t종\t연령\t원재료\t추천기능\tkcal/kg\t조단백%\t조지방%\t인%\t수분%\t판매\t주문링크\n예시 칠면조 라이트\t예시브랜드A\t일반식\t건식\t개\t성견·성묘\t칠면조, 현미\t체중 관리, 저지방\t3150\t26\t8\t0.8\t10\tO\t';
+
+/* ---------- 세팅 ---------- */
+let GUARD=false;
+const C=Object.assign({hosp:{name:'',vet:'원장님',kakao:'',kurl:'',note:''},foods:[]},lsGet(KEY,{}));
+C.hosp=Object.assign({name:'',vet:'원장님',kakao:'',kurl:'',note:''},C.hosp||{});
+const save=()=>{if(!GUARD)lsSet(KEY,C)};
+const hn=()=>C.hosp.name||'우리 병원';
+const vn=()=>C.hosp.vet||'원장님';
+
+[['#c_name','name'],['#c_vet','vet'],['#c_kakao','kakao'],['#c_kurl','kurl'],['#c_note','note']].forEach(([s,k])=>{const e=$(s);e.value=C.hosp[k]||'';e.oninput=()=>{C.hosp[k]=e.value.trim();save();paintHead()}});
+function paintHead(){$('#hSub').textContent=C.hosp.name?C.hosp.name+' · 맞춤 사료 추천':'범용판 · 우리 병원에 맞게 세팅해 쓰는 사료 추천'}
+
+function chipGroup(wrap,opts,sel,cb,cls){wrap.innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='chip '+(cls||'');b.textContent=o;
+ const i=sel.indexOf(o);b.classList.toggle('on',i>=0);b.classList.toggle('first',i===0&&cls==='rk');b.setAttribute('aria-pressed',i>=0);
+ b.onclick=()=>{const j=sel.indexOf(o);j>=0?sel.splice(j,1):sel.push(o);chipGroup(wrap,opts,sel,cb,cls);cb&&cb()};wrap.appendChild(b)})}
+
+/* ---------- 사료 등록 ---------- */
+const NEW={goals:[]};chipGroup($('#a_goals'),GOALS,NEW.goals);
+const num=v=>{const n=Number(String(v??'').replace(/[^0-9.]/g,''));return isFinite(n)&&n>0?n:0};
+function dm(f,v){if(!v)return null;let m=f.moist;if(!m){if(f.form==='건식'||!f.form)m=10;else return null}if(m>=100)return null;return Math.round(v/(100-m)*1000)/10}
+const assumedM=f=>!f.moist&&(f.form==='건식'||!f.form);
+function addFood(){const n=$('#a_name').value.trim();if(!n){toast('품목 이름을 적어 주세요');return}
+ C.foods.push({name:n,brand:$('#a_brand').value.trim(),kind:$('#a_kind').value,form:$('#a_form').value,sp:$('#a_sp').value,age:$('#a_age').value,main:$('#a_main').value.trim(),goals:[...NEW.goals],
+  kcal:num($('#a_kcal').value),prot:num($('#a_prot').value),fat:num($('#a_fat').value),phos:num($('#a_phos').value),moist:num($('#a_moist').value),sold:$('#a_sold').checked,link:safeUrl($('#a_link').value)});
+ if($('#a_link').value.trim()&&!safeUrl($('#a_link').value))toast('주문 링크는 https로 시작해야 해서 빼고 저장했어요');else toast(n+' 추가');
+ ['#a_name','#a_main','#a_kcal','#a_prot','#a_fat','#a_phos','#a_moist','#a_link'].forEach(k=>$(k).value='');NEW.goals.length=0;chipGroup($('#a_goals'),GOALS,NEW.goals);save();renderFoods()}
+function renderFoods(){$('#cnt').textContent=C.foods.length+'개';
+ $('#ftbl').innerHTML=C.foods.length?'<tr><th>품목</th><th>구분</th><th>단백 / 지방 / 인 (건물)</th><th>kcal/kg</th><th></th></tr>'+C.foods.map((f,i)=>`<tr><td><b>${esc(f.name)}</b><br><small>${esc(f.brand||'브랜드 없음')} · ${esc(f.main||'-')}</small><br><small>${esc((f.goals||[]).join(', '))}</small></td><td>${f.kind==='처방식'?'<span class="badge r">처방식</span>':'<span class="badge">일반식</span>'}<br><span class="badge b">${esc(f.form||'건식')}</span> <small>${esc(f.sp)} · ${esc(f.age)}</small>${f.sold?'<br><span class="badge o">우리 병원 판매</span>':''}</td><td><small>${pct(f.prot)} / ${pct(f.fat)} / ${pct(f.phos)}<br>(${pct(dm(f,f.prot))} / ${pct(dm(f,f.fat))} / ${pct(dm(f,f.phos))})</small></td><td>${f.kcal||'-'}</td><td><button class="btn l s" type="button" data-sold="${i}">${f.sold?'판매 해제':'판매 표시'}</button> <button class="btn l s" type="button" data-del="${i}" aria-label="${esc(f.name)} 지우기">✕</button></td></tr>`).join(''):'<tr><td>아직 등록된 사료가 없어요. 엑셀을 올리거나 [예시 사료로 먼저 써 보기]를 눌러 주세요.</td></tr>';
+ $('#brandList').innerHTML=[...new Set(C.foods.map(f=>f.brand).filter(Boolean))].map(b=>`<option value="${esc(b)}">`).join('');
+ const cur=$('#p_ask').value;$('#p_ask').innerHTML='<option value="">— 없음 —</option>'+C.foods.map((f,i)=>`<option value="${i}">${esc((f.brand?f.brand+' · ':'')+f.name)}</option>`).join('');if(C.foods[+cur])$('#p_ask').value=cur}
+const pct=v=>v==null||v===0?'-':v+'%';
+$('#ftbl').onclick=e=>{const d=e.target.closest('[data-del]'),s=e.target.closest('[data-sold]');
+ if(d){C.foods.splice(+d.dataset.del,1);save();renderFoods()}if(s){const f=C.foods[+s.dataset.sold];f.sold=!f.sold;save();renderFoods()}};
+$('#bAdd').onclick=addFood;
+$('#bSampleCopy').onclick=()=>copyTxt(SHEET,'엑셀 양식을 복사했어요 — 엑셀 A1칸에 붙여넣기');
+$('#bSampleLoad').onclick=()=>{C.foods=C.foods.concat(SAMPLES.map(f=>JSON.parse(JSON.stringify(f))));save();renderFoods();toast('예시 사료 '+SAMPLES.length+'개를 넣었어요 — 실제 제품 아님')};
+$('#bClearFoods').onclick=()=>{if(!C.foods.length)return;const b=$('#bClearFoods');if(b.dataset.arm){C.foods=[];save();renderFoods();b.textContent='사료 목록 모두 지우기';delete b.dataset.arm;toast('목록을 비웠어요')}else{b.dataset.arm=1;b.textContent='한 번 더 누르면 모두 지워져요';setTimeout(()=>{delete b.dataset.arm;b.textContent='사료 목록 모두 지우기'},4000)}};
+/* 엑셀·CSV */
+const split=s=>String(s||'').split(/[,/·;|]+/).map(x=>x.trim()).filter(Boolean);
+function normGoals(s){const out=[];split(s).forEach(x=>{const m=GOALS.find(g=>g.split('·').some(p=>x.includes(p)||p.includes(x)));out.push(m||x)});return[...new Set(out)]}
+function handleFile(file){const r=new FileReader();r.onload=e=>{try{
+ if(typeof XLSX==='undefined')throw new Error('엑셀 모듈을 불러오지 못했어요 — 인터넷 연결 확인');
+ const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});
+ const pick=(r,keys)=>{const k=Object.keys(r).find(h=>keys.some(x=>h.replace(/\s/g,'').includes(x)));return k?r[k]:''};
+ let n=0;rows.forEach(r=>{const name=String(pick(r,['품목','제품','상품'])).trim();if(!name)return;const sp=String(pick(r,['종','대상'])),fm=String(pick(r,['형태','타입']));
+  C.foods.push({name,brand:String(pick(r,['브랜드','제조사'])).trim(),kind:/처방/.test(pick(r,['구분','분류']))?'처방식':'일반식',form:/습|캔|파우치/.test(fm)?'습식':/화식|생식|동결/.test(fm)?'화식':'건식',
+   sp:/고양|묘|cat/i.test(sp)&&/개|견|dog/i.test(sp)?'공용':/고양|묘|cat/i.test(sp)?'고양이':/공용/.test(sp)?'공용':'개',age:String(pick(r,['연령','나이'])||'전연령').trim()||'전연령',
+   main:String(pick(r,['원재료','주성분','원료'])).trim(),goals:normGoals(pick(r,['추천','기능','질환'])),kcal:num(pick(r,['kcal','칼로리','열량'])),
+   prot:num(pick(r,['조단백','단백'])),fat:num(pick(r,['조지방','지방'])),phos:num(pick(r,['인%','인('])),moist:num(pick(r,['수분'])),
+   sold:/^(o|ㅇ|y|예|판매|v|1)/i.test(String(pick(r,['판매'])).trim()),link:safeUrl(pick(r,['링크','url','URL']))});n++});
+ save();renderFoods();toast(n+'개 사료를 불러왔어요')}catch(err){toast('파일을 읽지 못했어요: '+err.message)}};r.readAsArrayBuffer(file)}
+const dz=$('#drop');dz.onclick=()=>$('#file').click();dz.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#file').click()}};
+$('#file').onchange=e=>{e.target.files[0]&&handleFile(e.target.files[0]);e.target.value=''};
+['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('on')}));
+['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('on')}));
+dz.addEventListener('drop',e=>e.dataTransfer.files[0]&&handleFile(e.dataTransfer.files[0]));
+
+/* ---------- 링크·백업 (병원 정보 + 사료 목록만, 환자 정보 없음) ---------- */
+const b64u=u8=>{let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');const s=atob(t+'==='.slice((t.length+3)%4));return Uint8Array.from(s,c=>c.charCodeAt(0))};
+const pack=()=>({h:C.hosp,f:C.foods.map(f=>[f.name,f.brand,f.kind,f.form,f.sp,f.age,f.main,f.goals,f.kcal,f.prot,f.fat,f.phos,f.moist,f.sold?1:0,f.link||''])});
+const unpack=o=>({hosp:o.h||{},foods:(o.f||[]).map(a=>({name:a[0],brand:a[1],kind:a[2],form:a[3],sp:a[4],age:a[5],main:a[6],goals:a[7]||[],kcal:a[8],prot:a[9],fat:a[10],phos:a[11],moist:a[12],sold:!!a[13],link:safeUrl(a[14])}))});
+async function enc(o){const s=JSON.stringify(o);if(window.CompressionStream){try{const st=new Blob([s]).stream().pipeThrough(new CompressionStream('deflate-raw'));return 'z'+b64u(new Uint8Array(await new Response(st).arrayBuffer()))}catch(e){}}return 'j'+b64u(new TextEncoder().encode(s))}
+async function dec(t){t=String(t||'').trim();const k=t[0],body=ub64(t.slice(1));if(k==='z'){const st=new Blob([body]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return JSON.parse(await new Response(st).text())}return JSON.parse(new TextDecoder().decode(body))}
+const baseUrl=()=>location.href.split('#')[0].split('?')[0];
+$('#bLink').onclick=async()=>{if(!C.foods.length){toast('사료를 먼저 등록해 주세요');return}if(!C.hosp.name)toast('병원 이름을 넣으면 보호자 화면에 표시돼요');
+ const url=baseUrl()+'#p='+await enc(pack());
+ $('#linkOut').innerHTML=`<div class="copybox" id="linkBox">${esc(url)}</div><div class="btns"><button class="btn" type="button" id="bLinkCopy">📋 링크 복사</button><a class="btn l" href="${esc(url)}" target="_blank" rel="noopener">새 창에서 미리 보기</a></div><p class="hint">링크 안에 병원 정보와 사료 목록이 들어 있어요. 사료를 바꾸면 링크를 다시 만들어 주세요.${url.length>6000?' (사료가 많아 링크가 길어요 — 카톡에서 그대로 보내면 돼요)':''}</p>`;
+ $('#bLinkCopy').onclick=()=>copyTxt(url,'보호자용 링크를 복사했어요')};
+$('#bBackup').onclick=async()=>copyTxt('GFN2:'+await enc(pack()),'세팅 백업을 복사했어요 — 다른 기기에 붙여넣기');
+$('#bRestore').onclick=async()=>{const box=$('#restoreBox');if(box.hidden){box.hidden=false;box.focus();toast('백업을 붙여넣고 한 번 더 눌러 주세요');return}
+ try{const d=unpack(await dec(box.value.replace(/^GFN2:/,'').trim()));C.hosp=Object.assign(C.hosp,d.hosp);C.foods=d.foods;save();
+  [['#c_name','name'],['#c_vet','vet'],['#c_kakao','kakao'],['#c_kurl','kurl'],['#c_note','note']].forEach(([s,k])=>$(s).value=C.hosp[k]||'');renderFoods();paintHead();box.value='';box.hidden=true;toast('세팅을 불러왔어요 ('+C.foods.length+'개 사료)')}
+ catch(e){toast('백업 글자를 알아보지 못했어요 — 처음부터 끝까지 복사했는지 확인')}};
+$('#bGoS2').onclick=()=>go('s2');
+
+/* ---------- 추천 엔진 ---------- */
+const S={points:[],ige:[],igg:[],labs:[]};
+const has=(f,a)=>{const m=String(f.main||'').toLowerCase()+' '+String(f.name||'').toLowerCase();const A=ALG.find(x=>x.k===a);return A?A.t.some(t=>m.includes(t.toLowerCase())):m.includes(String(a).toLowerCase())};
+function algInfo(P){const pos=[...new Set([...(P.ige||[]),...(P.igg||[])])];const grp=[...new Set(pos.map(a=>(ALG.find(x=>x.k===a)||{}).x).filter(Boolean))];
+ const cross=ALG.filter(a=>a.x&&grp.includes(a.x)&&!pos.includes(a.k)).map(a=>a.k);return{pos,cross}}
+function allPoints(P){const s=[...(P.points||[])];(P.labs||[]).forEach(l=>{const L=LABS.find(x=>x.n===l);if(L&&!s.includes(L.p))s.push(L.p)});if(P.bcs>=7&&!s.includes('체중 감량'))s.push('체중 감량');if(P.stage==='성장기'&&!s.includes('성장기'))s.push('성장기');return s}
+function score(f,P){
+ if(!(f.sp===P.sp||f.sp==='공용'))return null;
+ if(P.stage==='성장기'&&f.age==='노령')return null;if(P.stage!=='성장기'&&f.age==='성장기')return null;
+ const A=algInfo(P);const hit=A.pos.filter(a=>has(f,a));if(hit.length)return{s:-99,why:[],out:'알러지 원료('+hit.join('·')+') 포함'};
+ const crossHit=A.cross.filter(a=>has(f,a));if(crossHit.length&&P.crossEx)return{s:-99,why:[],out:'교차반응 원료('+crossHit.join('·')+') 포함'};
+ const pts=allPoints(P);let s=0;const why=[];const fd=dm(f,f.fat),pd=dm(f,f.prot),hd=dm(f,f.phos);
+ pts.forEach((p,i)=>{const PT=POINTS.find(x=>x.k===p);if(PT&&PT.g.some(g=>(f.goals||[]).includes(g))){s+=i===0?6:4;why.push((i===0&&P.staff?vn()+' 코멘트 핵심 · ':i===0?'가장 먼저 고른 관리 · ':'')+p+' 기능 사료')}});
+ if(pts.includes('저지방')){if(fd==null){s-=1;why.push('지방 수치 미등록 — 라벨 확인 필요')}else if(fd<=LOWFAT_DM){s+=7;why.push('저지방: 건물 지방 '+fd+'% — 처방 저지방 기준(라벨 7%·건물 약 '+LOWFAT_DM+'%) 이하')}else if(fd<=11){s+=2;why.push('지방 건물 '+fd+'% — 낮은 편이지만 처방 저지방 기준보다 '+(Math.round((fd-LOWFAT_DM)*10)/10)+'%p 높음')}else{s-=Math.min(8,(fd-11)*1.2);why.push('⚠ 지방 건물 '+fd+'% — 지방 관리가 필요한 아이에게 높음')}}
+ if(pts.includes('신장')){if(hd!=null){if(hd<=0.6){s+=6;why.push('인 건물 '+hd+'% — 신장 부담 적음')}else if(hd>=1.1){s-=5;why.push('⚠ 인 건물 '+hd+'% — 신장에 부담')}}else why.push('인 수치 미등록 — 라벨 확인 필요');
+  if(pd!=null){if(pd<=20){s+=3;why.push('단백 건물 '+pd+'% 제한 — 신장 부담 감소')}else if(pd>=32){s-=3;why.push('⚠ 단백 건물 '+pd+'% — 신장 부담')}}}
+ if(pts.includes('체중 감량')&&f.kcal){const k=f.form==='건식'||!f.form?f.kcal:null;if(k){if(k<=3300){s+=3;why.push(k+'kcal/kg 저칼로리 — 체중 관리')}else if(k>=3900){s-=2;why.push('⚠ '+k+'kcal/kg 칼로리 높음')}}}
+ if(crossHit.length){s-=4;why.push('⚠ 같은 과 교차반응 원료('+crossHit.join('·')+') — '+vn()+' 확인')}
+ if(A.pos.length){s+=2;why.push('알러지 양성 원료('+A.pos.join('·')+') 없음')}
+ if(f.age===P.stage){s+=2;why.push(P.stage+' 맞춤')}else if(f.age==='전연령')s+=1;
+ if(f.kind==='처방식'&&!pts.some(p=>{const PT=POINTS.find(x=>x.k===p);return PT&&PT.g.some(g=>(f.goals||[]).includes(g))}))s-=3;
+ if(f.sold){s+=2;why.push(hn()+' 취급 제품')}
+ if(P.cur&&f.brand&&f.brand.replace(/\s/g,'')===P.cur.replace(/\s/g,'')){s+=2;why.push('지금 먹는 브랜드('+f.brand+') — 바꾸기 쉬움')}
+ return{s,why}}
+function rankAll(P){const ok=[],out=[];C.foods.forEach((f,i)=>{const r=score(f,P);if(!r)return;if(r.s<=-99)out.push({f,i,out:r.out});else ok.push({f,i,s:r.s,why:r.why})});ok.sort((a,b)=>b.s-a.s);return{top:ok.slice(0,3),ok,out}}
+function verdict(f,P){const pts=allPoints(P),r=[],A=algInfo(P);let lv=0;const up=(l,t)=>{lv=Math.max(lv,l);r.push(t)};
+ const hit=A.pos.filter(a=>has(f,a));if(hit.length)return['⛔ 제외','알러지 양성 원료('+hit.join('·')+')가 들어 있어요'];
+ const ch=A.cross.filter(a=>has(f,a));if(ch.length)up(P.crossEx?3:1,'같은 과 교차반응 원료('+ch.join('·')+')');
+ const fd=dm(f,f.fat),hd=dm(f,f.phos),pd=dm(f,f.prot);
+ if(pts.includes('저지방')){if(fd==null)up(0.5,'지방 수치가 없어 판정 보류');else if(fd<=LOWFAT_DM)r.push('저지방 기준 충족(건물 '+fd+'%)');else if(fd<=11)up(1,'지방 건물 '+fd+'% — 처방 저지방보다 높음');else up(2,'지방 건물 '+fd+'% — 높음')}
+ if(pts.includes('신장')){if(hd!=null&&hd>=1.1)up(2,'인 건물 '+hd+'% — 높음');else if(pd!=null&&pd>=32)up(1,'단백 건물 '+pd+'% — 높은 편');else if(hd!=null&&hd<=0.6)r.push('인 낮음(건물 '+hd+'%)')}
+ if(pts.includes('체중 감량')&&f.kcal&&(f.form==='건식'||!f.form)&&f.kcal>=3900)up(1,'칼로리 '+f.kcal+'kcal/kg — 감량 중엔 높음');
+ if(!(f.sp===P.sp||f.sp==='공용'))up(2,(P.sp==='개'?'고양이':'강아지')+'용 사료');
+ const L=lv>=3?'⛔ 제외':lv>=2?'⚠️ 주의':lv>=1?'🟡 조건부':lv>0?'❔ 판정 보류':'✅ 적합';return[L,r.join(' · ')||'선택한 관리 포인트 기준 큰 제한 없음']}
+function recheck(P){const pts=allPoints(P),t=[],n=P.nums||{};const v=(k,l)=>n[k]?l+'(이번 '+n[k]+')':l;
+ if(pts.includes('저지방')){const k=[v('tg','중성지방'),v('chol','콜레스테롤')];if((P.labs||[]).some(l=>/췌장/.test(l))||n.cpl)k.push(v('cpl','췌장 수치(cPL)'));if((P.labs||[]).some(l=>/담낭/.test(l)))k.push('담낭 초음파');t.push(k.join('·'))}
+ if(pts.includes('신장'))t.push([v('sdma','SDMA'),v('bun','BUN'),'크레아티닌','인'].join('·'));
+ if(pts.includes('체중 감량'))t.push('체중·BCS (2주 간격)');
+ if(pts.includes('알러지·피부'))t.push('가려움·피부 상태 (바꾼 뒤 6~8주)');
+ if(pts.includes('장 건강'))t.push('변 상태·장내미생물');
+ if(pts.includes('요로·결석'))t.push('소변 검사(요비중·결정)');
+ if(n.etc)t.push(n.etc);return t.length?'다음 재검 때 '+t.join(' / ')+' 변화를 꼭 비교하기':''}
+function lowFatLine(f){const fd=dm(f,f.fat);if(fd==null)return'지방 수치가 없어 처방 저지방과 비교할 수 없어요 — 라벨 확인 필요';
+ const d=Math.round((fd-LOWFAT_DM)*10)/10;return'처방 저지방 기준(라벨 7% 이하 · 건물 약 '+LOWFAT_DM+'%) 대비: 건물 지방 '+fd+'% → '+(d>0?d+'%p 높음':d<0?(-d)+'%p 낮음 (기준 충족)':'기준과 같음')+(f.fat?' (라벨 '+f.fat+'%)':'')}
+function energy(P){const kg=+P.kg;if(!(kg>0))return null;let ref=kg;
+ if(P.goal==='감량'){ref=P.target>0&&P.target<kg?P.target:(P.bcs>5?kg/(1+0.1*(P.bcs-5)):kg)}
+ const rer=70*Math.pow(ref,0.75);let fac;
+ if(P.stage==='성장기')fac=2.5;else if(P.goal==='감량')fac=P.sp==='고양이'?0.8:1.0;else if(P.goal==='증량')fac=1.2*(P.neut?1.6:1.8)/1.6;
+ else if(P.stage==='노령')fac=P.sp==='고양이'?1.1:1.4;else{fac=P.sp==='고양이'?(P.neut?1.2:1.4):(P.neut?1.6:1.8);if(P.act==='적음')fac*=0.9;if(P.act==='많음')fac*=1.15}
+ return{rer:Math.round(rer),fac:Math.round(fac*100)/100,kcal:Math.round(rer*fac),ref:Math.round(ref*10)/10}}
+const grams=(f,E)=>E&&f.kcal?Math.round(E.kcal/f.kcal*1000):null;
+function nutTag(f,P){const pts=allPoints(P),lf=pts.includes('저지방'),kd=pts.includes('신장');const fd=dm(f,f.fat),pd=dm(f,f.prot),hd=dm(f,f.phos);
+ const t=(lab,v,d,c)=>`<span class="${c||''}">${lab} ${v?v+'%':'미등록'}${d!=null?' (건물 '+d+'%)':''}</span>`;
+ return `<div class="nut">${t('조단백',f.prot,pd,kd&&pd>=32?'hi':'')}${t('조지방',f.fat,fd,lf&&fd!=null?(fd<=LOWFAT_DM?'lo':fd>11?'hi':''):'')}${f.phos?t('인',f.phos,hd,kd&&hd>=1.1?'hi':kd&&hd<=0.6?'lo':''):''}<span>${f.kcal?f.kcal+' kcal/kg':'칼로리 미등록'}</span></div>${assumedM(f)&&(f.prot||f.fat)?'<p class="hint">수분 미등록 — 건식 10%로 건물 계산</p>':''}`}
+function recCard(x,i,P,E){const f=x.f,g=grams(f,E),m=P.meals||2,ln=safeUrl(f.link);
+ return `<div class="rec ${i?'':'top'}"><h3><span class="rank">${i+1}순위</span>${esc(f.name)}</h3><div>${f.brand?'<span class="badge">'+esc(f.brand)+'</span>':''}${f.kind==='처방식'?'<span class="badge r">처방식</span>':''}${f.sold?'<span class="badge o">'+esc(hn())+' 판매</span>':''}<span class="badge b">${esc(f.form||'건식')}</span></div>
+ ${nutTag(f,P)}<div style="font-weight:700;margin-top:6px">📌 ${i+1}순위 선정 근거</div><ul class="basis">${(x.why.length?x.why:['기본 조건(종·연령·알러지)에 맞는 사료']).map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
+ <p class="hint">원재료: ${esc(f.main||'-')}</p>
+ ${g?`<div>하루 급여량 <span class="gram">약 ${g}g</span> <small class="hint">(하루 ${m}번 · 한 번 약 ${Math.round(g/m)}g)</small></div>`:''}
+ ${f.kind==='처방식'?`<div class="warn">⚕️ 처방식은 ${esc(vn())} 진료·상담 후 급여해 주세요</div>`:''}
+ ${ln?`<div class="btns"><a class="btn l s" href="${esc(ln)}" target="_blank" rel="noopener">🛒 ${esc(hn())} 등록 주문 링크</a></div>`:''}</div>`}
+function brandCmp(P){const a=C.foods[+P.ask];if(P.ask===''||P.ask==null||!a)return'';const v=verdict(a,P),pts=allPoints(P);
+ const same=C.foods.map((f,i)=>({f,i,r:score(f,P)})).filter(x=>x.i===+P.ask||(a.brand&&x.f.brand===a.brand)).map(x=>({...x,s:x.r?x.r.s:-999}));
+ const sa=(same.find(x=>x.i===+P.ask)||{}).s;const best=same.filter(x=>x.i!==+P.ask&&x.s>-99&&x.s>sa).sort((p,q)=>q.s-p.s)[0];
+ let h=`<div class="card"><h2>🔍 보호자가 물어본 사료 판정</h2><h3 style="margin:4px 0">${esc((a.brand?a.brand+' · ':'')+a.name)}</h3>${nutTag(a,P)}<div class="info"><b>${v[0]}</b> — ${esc(v[1])}</div>`;
+ if(pts.includes('저지방'))h+=`<div class="info">${esc(lowFatLine(a))}</div>`;
+ if(a.brand){same.sort((p,q)=>(dm(p.f,p.f.fat)??99)-(dm(q.f,q.f.fat)??99));
+  h+=`<h3>같은 브랜드(${esc(a.brand)}) 전 라인업 · 건물(DM) 비교</h3><div class="tblw"><table class="cmp"><tr><th>제품</th><th>조단백</th><th>조지방</th><th>인</th><th>kcal/kg</th></tr>${same.map(x=>`<tr class="${x.i===+P.ask?'ask':best&&x.i===best.i?'best':''}"><td>${x.i===+P.ask?'❓ ':best&&x.i===best.i?'👍 ':''}${esc(x.f.name)}<br><small>${esc(x.f.form||'건식')}${x.f.kind==='처방식'?' · 처방식':''}</small><br><b>${esc(verdict(x.f,P)[0])}</b></td><td>${pct(dm(x.f,x.f.prot))}</td><td>${pct(dm(x.f,x.f.fat))}</td><td>${pct(dm(x.f,x.f.phos))}</td><td>${x.f.kcal||'-'}</td></tr>`).join('')}</table></div><p class="hint">지방이 낮은 순서 · 수치는 모두 건물(DM) 기준</p>`;
+  h+=best?`<div class="info">👍 같은 브랜드에서는 <b>${esc(best.f.name)}</b> 쪽이 이 아이에게 더 맞아요 — ${esc((best.r.why||[]).filter(w=>!/⚠/.test(w)).slice(0,2).join(' · ')||'조건 점수가 더 높음')}</div>`:(same.length>1?'<div class="info">같은 브랜드 안에서는 물어본 제품이 가장 잘 맞아요.</div>':'<p class="hint">이 브랜드의 다른 제품이 등록되어 있지 않아요 — 전 라인업을 등록하면 비교돼요.</p>')}
+ const rc=recheck(P);if(rc)h+=`<div class="caut">⚠ ${esc(rc)}</div>`;return h+'</div>'}
+
+/* ---------- ② 상담·추천 (직원용) ---------- */
+chipGroup($('#p_points'),POINTS.map(p=>p.k),S.points,null,'rk');
+const ALGK=ALG.map(a=>a.k);
+const paintAlg=()=>{const P={ige:S.ige,igg:S.igg};const A=algInfo(P);const box=$('#algSum');if(!A.pos.length){box.hidden=true;return}box.hidden=false;
+ box.innerHTML=`<b>제외 원료:</b> ${esc(A.pos.join(' · '))}${A.cross.length?`<br><b>같은 과 교차반응 ${$('#p_cross').checked?'(제외)':'(주의)'}:</b> ${esc(A.cross.join(' · '))}`:''}<br><small>교차반응은 참고용 묶음이에요 — 최종 판단은 ${esc(vn())}께 확인.</small>`};
+chipGroup($('#p_ige'),ALGK,S.ige,paintAlg,'red');chipGroup($('#p_igg'),ALGK,S.igg,paintAlg,'blue');$('#p_cross').onchange=paintAlg;
+chipGroup($('#p_labs'),LABS.map(l=>l.n),S.labs);
+function staffP(){const n={};['tg','chol','cpl','sdma','bun','etc'].forEach(k=>{const v=$('#n_'+k).value.trim();if(v)n[k]=v});
+ return{staff:true,sp:$('#p_sp').value,stage:$('#p_stage').value,kg:+$('#p_kg').value||0,bcs:+$('#p_bcs').value,neut:$('#p_neut').value==='1',act:$('#p_act').value,goal:$('#p_goal').value,target:+$('#p_target').value||0,meals:+$('#p_meals').value||2,
+  points:[...S.points],ige:[...S.ige],igg:[...S.igg],crossEx:$('#p_cross').checked,labs:[...S.labs],nums:n,ask:$('#p_ask').value,cur:$('#p_cur').value.trim(),pet:$('#p_pet').value.trim(),cmt:$('#p_cmt').value.trim()}}
+$('#bRec').onclick=()=>{if(!C.foods.length){toast('① 병원 세팅에서 사료를 먼저 등록해 주세요');return}const P=staffP();if(!(P.kg>0))toast('체중을 넣으면 하루 급여량도 계산돼요');
+ const R=rankAll(P),E=energy(P),pts=allPoints(P);
+ let h=`<div class="card"><h2>✨ ${esc(P.pet||(P.sp==='개'?'강아지':'고양이'))} 맞춤 추천 1·2·3순위</h2>
+ <div class="kv"><span>① ${esc(vn())} 코멘트 핵심</span><b>${esc(pts.join(' · ')||'없음')}</b></div>
+ <div class="kv"><span>② 알러지 제외 원료</span><b>${esc(algInfo(P).pos.join(' · ')||'없음')}</b></div>
+ <div class="kv"><span>③ 검사 결과</span><b>${esc(P.labs.join(' · ')||'없음')}</b></div>
+ ${E?`<div class="kv"><span>하루 필요 칼로리</span><b>약 ${E.kcal} kcal</b></div><p class="hint">RER ${E.rer}kcal (기준 체중 ${E.ref}kg) × 계수 ${E.fac}</p>`:''}</div>`;
+ if(!R.top.length)h+=`<div class="card">조건에 맞는 등록 사료가 없어요. 알러지 원료가 빠진 사료나 관리 포인트에 맞는 사료를 더 등록해 주세요.</div>`;
+ R.top.forEach((x,i)=>h+=recCard(x,i,P,E));
+ if(R.out.length)h+=`<div class="card"><h3 style="margin-top:0">⛔ 추천에서 뺀 사료 ${R.out.length}개</h3><ul class="basis">${R.out.map(o=>`<li>${esc(o.f.name)} — ${esc(o.out)}</li>`).join('')}</ul></div>`;
+ h+=brandCmp(P);
+ if(P.ask===''&&recheck(P))h+=`<div class="caut">⚠ ${esc(recheck(P))}</div>`;
+ const msg=guardMsg(P,R,E);
+ h+=`<div class="card"><h2>💬 보호자 카톡 안내 문구</h2><div class="copybox" id="msgBox">${esc(msg)}</div><button class="btn w" type="button" id="bMsg">📋 안내 문구 복사</button></div>`;
+ h+=`<div class="card"><h2>🤖 AI 대조 프롬프트 <small class="hint">성분표·검사지를 함께 올려 다시 확인할 때</small></h2><div class="copybox">${esc(aiPrompt(P,R,E))}</div><button class="btn l w" type="button" id="bAi">📋 프롬프트 복사</button></div>`;
+ $('#out2').innerHTML=h;$('#bMsg').onclick=()=>copyTxt(msg);$('#bAi').onclick=()=>copyTxt(aiPrompt(P,R,E),'프롬프트를 복사했어요');$('#out2').scrollIntoView({behavior:'smooth'})};
+function guardMsg(P,R,E){const nm=P.pet||'아이',L=[];const pts=allPoints(P);
+ L.push(`[${hn()}] ${nm} 맞춤 사료 안내`);L.push('');
+ L.push(`보호자님, ${nm} 검사 결과와 ${vn()} 코멘트를 함께 보고 사료를 골랐어요.`);
+ if(pts.length)L.push(`관리 포인트: ${pts.join(' · ')}`);
+ const A=algInfo(P);if(A.pos.length)L.push(`피해야 할 원료: ${A.pos.join(' · ')}`);L.push('');
+ R.top.forEach((x,i)=>{const f=x.f,g=grams(f,E);L.push(`${i+1}순위 ${f.brand?f.brand+' ':''}${f.name}`);L.push(`  조단백 ${f.prot||'-'}% · 조지방 ${f.fat||'-'}% · ${f.kcal||'-'}kcal/kg${g?' · 하루 약 '+g+'g':''}`);
+  const w=x.why.filter(t=>!/⚠|미등록/.test(t)).slice(0,2);if(w.length)L.push('  이유: '+w.join(', '));if(f.kind==='처방식')L.push(`  처방식이라 ${vn()} 상담 후 급여해 주세요`)});
+ if(E&&R.top[0]&&grams(R.top[0].f,E))L.push('',`하루 ${P.meals}번 나눠 주세요. 간식은 하루 칼로리의 10% 이내로 해 주세요.`);
+ const rc=recheck(P);if(rc)L.push('',rc.replace('꼭 비교하기','같이 비교해 볼게요.'));
+ L.push('','사료를 바꿀 때는 7일 동안 조금씩 섞어 바꿔 주세요.','지금처럼 잘 챙겨 주시면 충분히 좋아질 수 있어요. 앞으로도 함께 살펴볼게요 😊');
+ if(C.hosp.kakao)L.push('',`문의: 카톡 ${C.hosp.kakao}${C.hosp.note?' ('+C.hosp.note+')':''}`);return L.join('\n')}
+function aiPrompt(P,R,E){const A=algInfo(P);return[
+ '너는 동물병원 영양 상담을 돕는 보조자야. 아래 순서를 반드시 지켜 사료를 판정해 줘.',
+ '확인 순서: ① 원장님 코멘트(핵심 관리 포인트) → ② 알러지 검사 결과(IgE/IgG, 같은 과 교차반응) → ③ 같은 브랜드 전 라인업을 건물(DM) 기준으로 나란히 비교.','',
+ '[아이] '+(P.sp==='개'?'강아지':'고양이')+' / '+P.stage+' / '+(P.kg||'-')+'kg / BCS '+P.bcs+' / 중성화 '+(P.neut?'함':'안 함')+' / 목표 '+P.goal,
+ '[원장님 코멘트] '+(P.cmt||'(원문 없음)'),'[핵심 관리 포인트] '+(allPoints(P).join(', ')||'없음'),
+ '[알러지] IgE: '+(P.ige.join(', ')||'없음')+' / IgG: '+(P.igg.join(', ')||'없음')+' / 교차반응 참고: '+(A.cross.join(', ')||'없음'),
+ '[검사] '+(P.labs.join(', ')||'없음')+(Object.keys(P.nums).length?' / 수치: '+Object.entries(P.nums).map(([k,v])=>k+' '+v).join(', '):''),
+ E?'[계산] RER '+E.rer+'kcal × '+E.fac+' = 하루 약 '+E.kcal+'kcal':'','',
+ '[1차 추천]',...R.top.map((x,i)=>`${i+1}. ${x.f.brand||''} ${x.f.name} — 조단백 ${x.f.prot||'-'}% 조지방 ${x.f.fat||'-'}% 수분 ${x.f.moist||'-'}% ${x.f.kcal||'-'}kcal/kg`),'',
+ '[요청]','1) 1·2·3순위마다 조단백%·조지방%·칼로리와 선정 근거를 적어 줘.','2) 처방 저지방(라벨 7% 이하)과 비교해 차이를 적어 줘.','3) 같은 브랜드 다른 라인까지 건물 기준으로 비교해 더 맞는 것이 있으면 알려 줘.','4) 다음 재검 때 추적할 지표를 1줄로.','5) 주문 링크는 확인된 실제 링크만. 모르면 비워 둬.','6) 최종 결정은 원장님 상담이라는 점을 남겨 줘.'].filter(x=>x!=='').join('\n')}
+
+/* ---------- ③ 보호자 화면 ---------- */
+const Gp={sp:'',age:'',kg:'',bcs:5,neut:true,alg:[],goals:[],labs:[],ask:''};let cur=0;
+const BCS=[[3,'많이 말랐어요 — 갈비뼈·허리뼈가 보여요'],[4,'약간 말랐어요 — 갈비뼈가 쉽게 만져져요'],[5,'딱 좋아요 — 허리가 잘록, 갈비뼈가 만져져요'],[7,'약간 통통해요 — 갈비뼈가 잘 안 만져져요'],[9,'많이 통통해요 — 허리가 없고 배가 처져요']];
+const GWANT=['피부·모질','장 건강','신장','관절','체중 관리','요로·결석','노령 관리','알러지'];
+const G2P={'피부·모질':'알러지·피부','알러지':'알러지·피부','장 건강':'장 건강','신장':'신장','관절':'관절','체중 관리':'체중 감량','요로·결석':'요로·결석','노령 관리':'노령 관리'};
+const Q=[
+ ()=>`<h2>1. 우리 아이는?</h2><div class="big"><button type="button" data-v="개">🐶 강아지</button><button type="button" data-v="고양이">🐱 고양이</button></div>`,
+ ()=>`<h2>2. 나이는?</h2><div class="chips" id="ageC"></div>`,
+ ()=>`<h2>3. 체중과 몸매</h2><label class="f" for="gkg">지금 체중 (kg)</label><input id="gkg" type="number" step="0.1" inputmode="decimal" value="${esc(Gp.kg)}"><label class="f">몸매</label><div class="bcs">${BCS.map(b=>`<button type="button" data-b="${b[0]}" class="${Gp.bcs==b[0]?'on':''}">${b[1]}</button>`).join('')}</div><label class="ckl"><input type="checkbox" id="gneut" ${Gp.neut?'checked':''}> 중성화했어요</label>`,
+ ()=>`<h2>4. 피해야 할 원료</h2><p class="hint">알러지가 있거나 먹으면 탈이 나는 원료 (없으면 다음)</p><div class="chips" id="algC"></div>`,
+ ()=>`<h2>5. 관리하고 싶은 것</h2><p class="hint">여러 개 골라도 돼요</p><div class="chips" id="goalC"></div>`,
+ ()=>`<h2>6. 최근 검사 결과 · 궁금한 사료</h2><p class="hint">병원에서 들은 결과를 골라 주세요 (없으면 바로 추천 보기)</p><div class="chips" id="labC"></div><label class="f" for="askS">먹이고 싶은(궁금한) 사료</label><select id="askS"><option value="">— 없음 —</option>${C.foods.map((f,i)=>`<option value="${i}" ${String(Gp.ask)===String(i)?'selected':''}>${esc((f.brand?f.brand+' · ':'')+f.name)}</option>`).join('')}</select>`];
+function qStep(d){if(d>0&&!qValid())return;cur+=d;if(cur>5){cur=5;showGuard();return}if(cur<0)cur=0;renderQ()}
+function qValid(){if(cur===0&&!Gp.sp){toast('강아지/고양이를 골라 주세요');return false}if(cur===1&&!Gp.age){toast('나이를 골라 주세요');return false}
+ if(cur===2){Gp.kg=$('#gkg').value;Gp.neut=$('#gneut').checked;if(!(Number(Gp.kg)>0)){toast('체중을 적어 주세요');return false}}return true}
+function renderQ(){$('#stepBar').innerHTML=[0,1,2,3,4,5].map(i=>`<i class="${i<=cur?'on':''}"></i>`).join('');$('#qArea').innerHTML=Q[cur]();
+ $('#qPrev').style.visibility=cur?'visible':'hidden';$('#qNext').textContent=cur===5?'추천 보기 ✨':'다음 →';
+ if(cur===0)$$('.big button').forEach(b=>{b.classList.toggle('on',Gp.sp===b.dataset.v);b.onclick=()=>{Gp.sp=b.dataset.v;Gp.age='';qStep(1)}});
+ if(cur===1){const o=Gp.sp==='개'?['1살 미만 (성장기)','1~7살','7살 이상']:['1살 미만 (성장기)','1~10살','10살 이상'];const sel=Gp.age?[Gp.age]:[];chipGroup($('#ageC'),o,sel,()=>{Gp.age=sel[sel.length-1]||'';if(Gp.age)qStep(1)})}
+ if(cur===2){$$('.bcs button').forEach(b=>b.onclick=()=>{Gp.bcs=+b.dataset.b;$$('.bcs button').forEach(x=>x.classList.toggle('on',x===b))});$('#gkg').oninput=e=>Gp.kg=e.target.value}
+ if(cur===3)chipGroup($('#algC'),ALGK,Gp.alg);if(cur===4)chipGroup($('#goalC'),GWANT,Gp.goals);
+ if(cur===5){chipGroup($('#labC'),LABS.map(l=>l.n),Gp.labs);$('#askS').onchange=e=>Gp.ask=e.target.value}$('#out3').innerHTML=''}
+$('#qPrev').onclick=()=>qStep(-1);$('#qNext').onclick=()=>qStep(1);
+function guardP(){const st=/미만/.test(Gp.age)?'성장기':/이상/.test(Gp.age)?'노령':'성견·성묘';
+ return{sp:Gp.sp,stage:st,kg:+Gp.kg,bcs:Gp.bcs,neut:Gp.neut,act:'보통',goal:Gp.bcs>=7?'감량':Gp.bcs<=4?'증량':'유지',target:0,meals:2,points:[...new Set(Gp.goals.map(g=>G2P[g]).filter(Boolean))],ige:[...Gp.alg],igg:[],crossEx:false,labs:[...Gp.labs],nums:{},ask:Gp.ask,cur:''}}
+function showGuard(){if(!C.foods.length){$('#out3').innerHTML='<div class="card">등록된 사료가 없어요. 병원에 문의해 주세요.</div>';return}
+ const P=guardP(),R=rankAll(P),E=energy(P);
+ let h=`<div class="card"><h2>✨ ${P.sp==='개'?'강아지':'고양이'} 맞춤 추천 1·2·3순위</h2><p class="hint">${esc(Gp.age)} · ${esc(Gp.kg)}kg${Gp.goals.length?' · '+esc(Gp.goals.join(', ')):''}</p>${P.labs.length?`<div class="info">🩺 반영한 검사 결과: <b>${esc(P.labs.join(' · '))}</b></div>`:''}</div>`;
+ if(!R.top.length)h+=`<div class="card">조건에 맞는 사료가 없어요. ${esc(hn())}에 문의해 주세요.</div>`;
+ R.top.forEach((x,i)=>h+=recCard(x,i,P,E));h+=brandCmp(P);
+ if(P.ask===''&&recheck(P))h+=`<div class="caut">⚠ ${esc(recheck(P))}</div>`;
+ const ku=safeUrl(C.hosp.kurl);
+ h+=`<div class="card"><p class="hint">급여량은 체중·몸매로 계산한 참고값이에요. 활동량·간식에 따라 달라지니 병원과 상담해 주세요.</p>
+ <button class="btn o w" type="button" id="bInq">💬 ${esc(hn())}에 보낼 문의 내용 복사</button>${ku?`<div class="btns"><a class="btn l w" href="${esc(ku)}" target="_blank" rel="noopener">카톡으로 문의하러 가기 →</a></div>`:''}${C.hosp.kakao?`<p class="hint" style="text-align:center">카톡: <b>${esc(C.hosp.kakao)}</b>${C.hosp.note?' · '+esc(C.hosp.note):''}</p>`:''}</div>`;
+ $('#out3').innerHTML=h;$('#bInq').onclick=()=>copyTxt(inq(P,R,E),'문의 내용을 복사했어요 — 카톡에 붙여넣기');$('#out3').scrollIntoView({behavior:'smooth'})}
+function inq(P,R,E){const a=C.foods[+P.ask];return`[${hn()} 사료 문의]\n아이: ${P.sp==='개'?'강아지':'고양이'} / ${Gp.age} / ${Gp.kg}kg (BCS ${P.bcs})\n피할 원료: ${P.ige.join(', ')||'없음'}\n관리하고 싶은 것: ${Gp.goals.join(', ')||'없음'}\n검사 결과: ${P.labs.join(', ')||'없음'}${P.ask!==''&&a?'\n궁금한 사료: '+a.name:''}\n\n추천 받은 사료:\n${R.top.map((x,i)=>`${i+1}순위. ${x.f.name} (단백 ${x.f.prot||'-'}% · 지방 ${x.f.fat||'-'}%${grams(x.f,E)?' · 하루 약 '+grams(x.f,E)+'g':''})`).join('\n')}\n\n재고와 구매 방법 문의드려요!`}
+
+/* ---------- 화면 전환 · 가이드 ---------- */
+function go(t){$$('.sec').forEach(s=>s.hidden=s.id!==t);$$('.tab[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));window.scrollTo(0,0);if(t==='s3'){cur=0;renderQ()}}
+$$('.tab[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));
+const gd=$('#guide');
+function openGuide(){gd.hidden=false;document.body.style.overflow='hidden';const b=gd.querySelector('.gb');if(b)b.scrollTop=0}
+function closeGuide(){gd.hidden=true;document.body.style.overflow='';lsSet(GKEY,1)}
+$('#gClose').onclick=closeGuide;$('#gStart').onclick=()=>{closeGuide();go('s1')};gd.addEventListener('click',e=>{if(e.target===gd)closeGuide()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!gd.hidden)closeGuide()});
+$('#hbGuide').onclick=openGuide;
+$('#bStaff').onclick=()=>{if(GUARD){location.href=baseUrl();return}go('s1')};
+
+renderFoods();paintHead();renderQ();
+(async()=>{const m=location.hash.match(/^#p=(.+)$/);
+ if(m){try{const d=unpack(await dec(m[1]));GUARD=true;C.hosp=Object.assign({name:'',vet:'원장님',kakao:'',kurl:'',note:''},d.hosp);C.foods=d.foods;
+  $('#nav').hidden=true;$('#hbGuide').hidden=true;$('#staffLink').hidden=true;$('#hTitle').textContent=(C.hosp.name||'우리 병원')+' 맞춤 사료 추천';$('#hSub').textContent='6가지만 체크하면 1·2·3순위 사료를 알려 드려요';
+  document.title=(C.hosp.name||'우리 병원')+' 맞춤 사료 추천';renderFoods();go('s3');return}catch(e){toast('링크를 읽지 못했어요 — 병원에 새 링크를 요청해 주세요')}}
+ if(!lsGet(GKEY,0))openGuide()})();
+}
+</script>
+</body>
+</html>
