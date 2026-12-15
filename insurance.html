@@ -630,6 +630,24 @@ input.datebad{border-color:var(--danger)!important;background:#fff8f7}
   var EXAM_BY = {};
   EXAMS.forEach(function (x) { EXAM_BY[x.k] = x; });
 
+  /* X-ray 한 줄 설명 — 진단명·처치 맥락에 맞춰 고른다 (근골격계 → 치과 → 비뇨기 → 흉복부)
+     같은 X-ray라도 관절·디스크에서 찍으면 근골격계 병변 확인, 방광·결석이면 비뇨기계 확인이다. */
+  var XRAY_KINDS = [
+    { re: /관절|디스크|추간판|척추|슬개골|십자인대|파행|골절|탈구|고관절|골관절|뒷다리|앞다리|보행|사지/, short: '관절·척추 등 근골격계 병변 및 경과 확인' },
+    { re: /치아|치주|치조골|치근|구강|치석|스케일링|발치|치과/, short: '치아·치조골 상태 확인' },
+    { re: /방광|요로|요관|결석|FLUTD|배뇨|혈뇨|소변/, short: '복부·비뇨기계 결석 및 장기 상태 확인' }
+  ];
+  /* 검사 한 줄 설명 — X-ray만 맥락 분기, 나머지는 고정 설명 */
+  function examShort(x, d) {
+    if (!x) return '';
+    if (x.k !== 'xray') return x.short || x.why;
+    var ctx = [d.dxMain, d.priorDx, d.tx].join(' ');
+    for (var i = 0; i < XRAY_KINDS.length; i++) {
+      if (XRAY_KINDS[i].re.test(ctx)) return XRAY_KINDS[i].short;
+    }
+    return x.short;
+  }
+
   var RX_PRESETS = ['30일분 처방', '간약 30일분', '소화기약 30일분', '췌장·소화기약 30일분', '심장약 30일분', '피부약 30일분', '관절약 30일분', '항생제 7일분', '진통·소염제 5일분', '안약 14일분', '귀 점안액 14일분', '처방 없음(검사만)'];
   var TX_PRESETS = ['전신마취 수술', '슬개골 탈구 교정술', '십자인대 교정술(TTA/TPLO)', '종괴 절제술·조직검사', '유선종 절제술', '중성화 수술', '치과 스케일링·발치', '창상 봉합', '농양 절개·배농', '귀 세척·외이도 약물 처치', '관절 처치', '레이저·재활 치료', '입원 처치'];
   var DX_PRESETS = ['간 손상', '설사 및 염증성 장질환(IBD)', '췌장염', '이첨판 폐쇄부전', '위장염', '급성 위장염(구토·설사)', '위장관 내 이물', '만성 신장질환', '농피증', '피부 알러지', '만성 외이염', '슬개골 탈구', '십자인대 파열', '관절염', '요추 디스크', '피부 종양', '유선종', '치주질환', '방광염(FLUTD)', '각막 궤양·결막염'];
@@ -1034,6 +1052,16 @@ input.datebad{border-color:var(--danger)!important;background:#fff8f7}
   }
   function esc(s) { return G.esc(s); }
   function josa(word, a, b) { return G.josa(word, a, b); }
+  /* 차트 메모를 그대로 인용할 때 뒤에 붙는 말 — “...필요를 차트에 기록”이라는, “...필요하다”라는 */
+  function quoteJosa(text) {
+    var s = String(text || '').trim().replace(/[\s"'“”‘’\)\]\}.,。]+$/, '');
+    var last = s.slice(-1);
+    if (!last) return '';
+    if (/[다요네죠]$/.test(last)) return '라는';
+    var code = last.charCodeAt(0);
+    if (code < 0xAC00 || code > 0xD7A3) return '이라는';
+    return ((code - 0xAC00) % 28 !== 0) ? '이라는' : '라는';
+  }
   /* 괄호 안 영문을 뺀 말로 조사를 고른다: “간 상해(Liver Injury)” → “간 상해을” */
   function jw(s) { return String(s || '').replace(/\s*\([^)]*\)\s*$/, ''); }
   function listJoin(arr, sep) {
@@ -1668,7 +1696,7 @@ input.datebad{border-color:var(--danger)!important;background:#fff8f7}
         paras.push('이번 진료기간에는 다음 검사를 시행하였습니다.');
         d.exams.forEach(function (k) {
           var x = EXAM_BY[k];
-          if (x) paras.push({ t: x.name + ' — ' + (x.short || x.why), li: true });
+          if (x) paras.push({ t: x.name + ' — ' + examShort(x, d), li: true });
         });
         var who = (d.defense.link && d.dxList.length)
           ? '기존에 진단된 ' + d.dxList[0] + ' 등 기존 질환'
@@ -1680,8 +1708,8 @@ input.datebad{border-color:var(--danger)!important;background:#fff8f7}
       if (d.defense.prechk && (d.prechkReason || d.exams.length || d.visits.length)) {
         var reason = String(d.prechkReason || '').trim();
         paras.push('금번 검사·처치는 단순한 정기 건강검진이 아니라, ' +
-          (reason ? '“' + reason + '” 사유에 따라 ' : '직전 진료에서 확인된 증상과 검사 수치의 경과를 확인하기 위해 ') +
-          '시행한 추적 진료입니다. 해당 사유는 검진 직전 진료기록에 기재되어 있으며, 그 소견에 따라 이번 검사·처치 항목을 정하였습니다.');
+          (reason ? '“' + reason + '”' + quoteJosa(reason) + ' 직전 진료 기록에 따라 ' : '직전 진료에서 확인된 증상과 검사 수치의 경과를 확인하기 위해 ') +
+          '시행한 추적 진료입니다. 해당 사유는 검진 직전 진료 차트에 기재되어 있으며, 그 소견에 따라 이번 검사·처치 항목을 정하였습니다.');
       }
 
       /* 6) 계획 */
@@ -1788,47 +1816,88 @@ input.datebad{border-color:var(--danger)!important;background:#fff8f7}
   /* =========================================================
      6. 보호자 카톡 · 청구 사유 · 프롬프트
      ========================================================= */
+  /* 보호자 카톡 — 400자. 문장을 말줄임표로 자르지 않고, 덜 중요한 안내 줄부터 덜어 내고
+     서류 설명을 짧은 말로 바꿔서 끝까지 완결된 문장으로 맞춘다(굿모닝펫 보호자 문안 원칙). */
   function kakaoText() {
     var d = read();
-    var checks = neededDocs(d);
     var ig = insurerGuide(d);
     var extraDocs = insurerExtraDocs(d);
     var head = '[보험 청구 서류 안내]\n\n';
     head += (d.guardian ? d.guardian + ' 보호자님, ' : '') + (d.pet || '아이') + ' 보험 청구 준비물입니다.\n\n';
 
-    var body = '';
-    if (extraDocs.length) {
-      body += '[' + (ig.label || d.insurerName || '보험사') + ' 기준 추가 확인] ' + extraDocs.join(' · ') + '\n\n';
-    }
-    var docLines = ['진료 소견서 — 병원에서 발급 (진단명·검사 사유·처방 목적 포함)', '진료비 세부내역서', '진료비 영수증'];
-    if (d.exams.length) {
-      var names = d.exams.slice(0, 3).map(function (k) { return EXAM_BY[k] ? EXAM_BY[k].label : k; }).join('·');
-      docLines.push('검사 결과지 (' + names + (d.exams.length > 3 ? ' 외' : '') + ')');
-    }
-    if (d.surgery) docLines.push('수술기록지·마취기록');
-    if (d.types.indexOf('adm') >= 0) docLines.push('입·퇴원 확인서');
-    if (d.exams.indexOf('histo') >= 0) docLines.push('병리 결과지');
-    var CIR = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧'];
-    docLines.forEach(function (t, i) { body += (CIR[i] || '·') + ' ' + t + '\n'; });
-    body += '\n';
+    var extra = extraDocs.length
+      ? '[' + (ig.label || d.insurerName || '보험사') + ' 기준 추가 확인] ' + extraDocs.join(' · ') + '\n\n'
+      : '';
 
+    var CIR = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧'];
+    /* lean 0 = 그대로 · 1 = 소견서 괄호 설명을 줄임 · 2 = 서류를 한 줄로 */
+    function docBlock(lean) {
+      if (lean >= 2) {
+        var one = ['진료 소견서', '진료비 세부내역서', '진료비 영수증'];
+        if (d.exams.length) one.push('검사 결과지');
+        if (d.surgery) one.push('수술기록지·마취기록');
+        if (d.types.indexOf('adm') >= 0) one.push('입·퇴원 확인서');
+        if (d.exams.indexOf('histo') >= 0) one.push('병리 결과지');
+        return (CIR[0] + ' ' + one.join(' · ') + '\n\n');
+      }
+      var list = [lean ? '진료 소견서 (병원 발급)' : '진료 소견서 — 병원에서 발급 (진단명·검사 사유·처방 목적 포함)',
+                  '진료비 세부내역서', '진료비 영수증'];
+      if (d.exams.length) {
+        var max = lean ? 2 : 3;
+        var names = d.exams.slice(0, max).map(function (k) { return EXAM_BY[k] ? EXAM_BY[k].label : k; }).join('·');
+        list.push('검사 결과지 (' + names + (d.exams.length > max ? ' 외' : '') + ')');
+      }
+      if (d.surgery) list.push('수술기록지·마취기록');
+      if (d.types.indexOf('adm') >= 0) list.push('입·퇴원 확인서');
+      if (d.exams.indexOf('histo') >= 0) list.push('병리 결과지');
+      return list.map(function (t, i) { return (CIR[i] || '·') + ' ' + t; }).join('\n') + '\n\n';
+    }
+
+    /* 안내 줄 — 앞에 둘수록 오래 남는다. 400자를 넘으면 뒤에서부터 덜어 낸다. */
     var tips = [];
     if (d.joinDate && d.priorDate) {
-      tips.push('가입일(' + koDate(d.joinDate) + ')과 처음 진단일(' + koDate(d.priorDate) + ')을 확인해 주세요. 가입 전 병력은 기왕증으로 볼 수 있어 이전 진단서를 함께 내시는 게 좋습니다.');
+      tips.push({
+        long: '가입일(' + koDate(d.joinDate) + ')과 처음 진단일(' + koDate(d.priorDate) + ')을 확인해 주세요. 가입 전 병력은 기왕증으로 볼 수 있어 이전 진단서를 함께 내시는 게 좋습니다.',
+        short: '가입일(' + koDate(d.joinDate) + ')과 처음 진단일(' + koDate(d.priorDate) + ')을 확인해 주세요. 가입 전 병력은 기왕증으로 볼 수 있습니다.'
+      });
     } else if (d.priorDate) {
-      tips.push('처음 진단일은 ' + koDate(d.priorDate) + '입니다. 이전 진단서를 함께 내시면 “원래 있던 병”이라는 설명이 쉬워집니다.');
+      tips.push({
+        long: '처음 진단일은 ' + koDate(d.priorDate) + '입니다. 이전 진단서를 함께 내시면 “원래 있던 병”이라는 설명이 쉬워집니다.',
+        short: '처음 진단일은 ' + koDate(d.priorDate) + '입니다. 이전 진단서를 함께 내주세요.'
+      });
     }
-    tips.push('건강검진·예방·미용·영양제 항목은 보장되지 않는 경우가 많아 이번 청구에서는 빼 두었습니다.');
     if (d.defense.prechk && d.prechkReason) {
-      tips.push('이번 검진은 직전 진료에 남긴 사유(증상·수치 추적)에 따른 검진입니다. 예방검진으로 오해받지 않도록 진료기록 사유를 함께 보관해 주세요.');
+      tips.push({
+        long: '이번 검진은 직전 진료에 남긴 사유(증상·수치 추적)에 따른 검진입니다. 예방검진으로 오해받지 않도록 진료기록 사유를 함께 보관해 주세요.',
+        short: '이번 검진은 직전 진료에 남긴 사유에 따른 추적 검진입니다. 진료기록 사유를 함께 보관해 주세요.'
+      });
     }
-    tips.push('영수증 날짜를 나누어 청구하면 안 됩니다. 실제 진료일 그대로 내주세요.');
-    body += tips.map(function (t) { return '· ' + t; }).join('\n') + '\n\n';
+    tips.push({
+      long: '건강검진·예방·미용·영양제 항목은 보장되지 않는 경우가 많아 이번 청구에서는 빼 두었습니다.',
+      short: '건강검진·예방·미용·영양제 항목은 이번 청구에서 빼 두었습니다.'
+    });
+    tips.push({
+      long: '영수증 날짜를 나누어 청구하면 안 됩니다. 실제 진료일 그대로 내주세요.',
+      short: '영수증 날짜는 실제 진료일 그대로 내주세요.'
+    });
 
     var tail = '궁금하시면 병원으로 연락 주세요.\n- ' + d.hospital;
-    var text = head + body + tail;
-    if (G.count(text) > 400) {
-      text = G.cut(head + body, Math.max(80, 400 - G.count(tail) - 2)) + '\n' + tail;
+    function build(opt) {
+      var out = head + extra + docBlock(opt.lean || 0);
+      var lines = tips.slice(0, opt.keep).map(function (t) { return '· ' + (opt.compact ? t.short : t.long); });
+      if (lines.length) out += lines.join('\n') + '\n\n';
+      return out + tail;
+    }
+    /* ① 전문 → ② 안내 줄·서류 설명을 짧게 → ③ 뒤 안내부터 하나씩 덜기(서류 ①②③ 모양은 유지)
+       → ④ 그래도 넘치면 서류를 한 줄로. 어느 단계에서도 글자를 가운데서 자르지 않는다. */
+    var n = tips.length, plans = [{ keep: n, compact: false, lean: 0 }, { keep: n, compact: true, lean: 1 }];
+    for (var k = n - 1; k >= 1; k--) plans.push({ keep: k, compact: true, lean: 1 });
+    plans.push({ keep: n, compact: true, lean: 2 });
+    for (var k2 = n - 1; k2 >= 0; k2--) plans.push({ keep: k2, compact: true, lean: 2 });
+    var text = '';
+    for (var i = 0; i < plans.length; i++) {
+      text = build(plans[i]);
+      if (G.count(text) <= 400) break;
     }
     return text;
   }
@@ -1851,7 +1920,7 @@ input.datebad{border-color:var(--danger)!important;background:#fff8f7}
       L.push('검사(' + listJoin(names) + ')는 기존 질환의 상태를 확인하기 위해 시행했습니다.');
     }
     if (d.defense.prechk && d.prechkReason) {
-      L.push('이번 검진·검사는 직전 진료에서 “' + d.prechkReason + '” 사유로 필요했던 추적 검진이며, 예방 목적의 건강검진이 아닙니다.');
+      L.push('이번 검진·검사는 직전 진료에서 “' + d.prechkReason + '”' + quoteJosa(d.prechkReason) + ' 사유로 필요했던 추적 검진이며, 예방 목적의 건강검진이 아닙니다.');
     }
     if (d.rx) L.push(josa(d.rx, '은', '는') + ' 같은 질환의 치료를 위해 처방받았습니다.');
     if (d.tx) L.push('수술·처치는 ' + josa(d.tx, '을', '를') + ' 시행했습니다.');
