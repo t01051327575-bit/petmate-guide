@@ -517,13 +517,11 @@ input.datebad{border-color:var(--danger)!important;background:#fff8f7}
         <textarea id="docBody" placeholder="비워 두면 입력한 내용만으로 자동 조립합니다. GPT 결과를 붙여넣으면 그 문장으로 인쇄됩니다." style="min-height:110px"></textarea>
       </div>
       <div class="paper" id="docPreview"></div>
-      <!-- 발급 전 확인 — 3가지를 모두 체크해야 인쇄가 열립니다 (인쇄물에는 안 찍힌) -->
+      <!-- 발급 전 확인 — 1줄만 체크하면 인쇄가 열립니다 (인쇄물에는 안 찍힌) -->
       <div class="preprint" id="preprint">
-        <b>발급 전 마지막 확인<em>3가지를 모두 체크해야 인쇄가 열립니다</em></b>
-        <label class="pcrow"><input type="checkbox" class="pc"><span>병원명·원장님·면허번호·보호자/환자명이 실제 기록과 일치합니다</span></label>
-        <label class="pcrow"><input type="checkbox" class="pc"><span>영수증 날짜·항목·실납부액과 소견서 내용이 일치합니다</span></label>
-        <label class="pcrow"><input type="checkbox" class="pc"><span>담당 수의사가 최종 확인·서명할 준비가 되었습니다</span></label>
-        <p class="pc-hint" id="pcHint" hidden>위 3가지를 확인하고 체크해 주세요 — 엉동한 병원명·이전 환자 이름으로 인쇄되는 일을 막습니다.</p>
+        <b>발급 전 마지막 확인<em>아래 한 가지만 체크하면 인쇄가 열립니다</em></b>
+        <label class="pcrow"><input type="checkbox" class="pc"><span>병원명·원장님·보호자/환자명·영수증 내용(날짜·항목·실납부액)이 실제 기록과 일치함을 확인했습니다</span></label>
+        <p class="pc-hint" id="pcHint" hidden>위 확인 사항을 체크해 주세요 — 엉뚱한 병원명·이전 환자 이름으로 인쇄되는 일을 막습니다.</p>
       </div>
       <div class="btns" style="margin-top:10px">
         <button class="btn solid" id="docPrint" type="button">🖨 인쇄 / PDF 저장</button>
@@ -2395,7 +2393,7 @@ input.datebad{border-color:var(--danger)!important;background:#fff8f7}
       else copy($('#kakaoMsg').value, '보호자 카톡 문구를 복사했습니다');
     });
 
-    /* 인쇄 — 발급 전 확인 3개를 다 체크해야 열립니다 */
+    /* 인쇄 — 발급 전 확인 1줄을 체크해야 열립니다 */
     function preDone() {
       return qa('#preprint .pc').every(function (x) { return x.checked; });
     }
@@ -2409,7 +2407,7 @@ input.datebad{border-color:var(--danger)!important;background:#fff8f7}
         if (box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
       if ($('#pcHint')) $('#pcHint').hidden = false;
-      G.toast('발급 전 확인 3가지를 먼저 체크해 주세요');
+      G.toast('발급 전 확인 사항을 먼저 체크해 주세요');
     }
     function doPrint() {
       if (!preDone()) { preAlert(); return; }
