@@ -676,7 +676,7 @@
 
       <div class="hosp">
         <label class="hosp-label" for="hospitalName">🏥 우리 병원 이름 <span class="opt">여기만 바꾸면 병원별 완성</span></label>
-        <input type="text" id="hospitalName" maxlength="40" autocomplete="off" spellcheck="false" value="순천 오천동물의료센터" placeholder="예: 순천 오천동물의료센터">
+        <input type="text" id="hospitalName" maxlength="40" autocomplete="off" spellcheck="false" value="" placeholder="예: ○○동물병원 (우리 병원 이름을 적어 주세요)">
         <p class="hosp-hint">적은 이름이 <b>점검표 파일 이름</b>과 <b>발주·보고 문구 첫 줄</b>에 그대로 들어갑니다. <b>병원 이름을 바꾸면 재고 표는 비워집니다</b>(다른 병원 자료가 섞이지 않도록).</p>
         <p class="hosp-note" id="hospNote" hidden></p>
       </div>
@@ -3472,7 +3472,7 @@
   function init() {
     load();
 
-    if (!S.hospital) S.hospital = '순천 오천동물의료센터';
+    if (!S.hospital) S.hospital = '';
     var hn = $('#hospitalName');
     hn.value = S.hospital;
     $('#confidTitle').textContent = '🔒 ' + (S.hospital.trim() || '우리 병원') + ' 내부 전용 · 서버 전송 없음';
