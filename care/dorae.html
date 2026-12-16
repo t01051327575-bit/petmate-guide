@@ -426,6 +426,10 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
 .c30-today .td-next{margin:10px 0 0;font-size:14px;color:#5a4650;line-height:1.6;word-break:keep-all}
 .c30-today .td-next b{color:#a8325a}
 @media print{.c30-today{display:none}}
+.mno{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;margin-right:4px;padding:0 4px;border-radius:999px;background:#a8325a;color:#fff;font-style:normal;font-weight:900;font-size:13px;line-height:1;vertical-align:middle}
+th .mno{min-width:18px;height:18px;font-size:11px;margin:0 2px 0 0}
+.c30-today .td-it b .mno{min-width:26px;height:26px;font-size:15px}
+@media print{.mno{background:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body data-code="DORAE">
@@ -912,7 +916,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
         : '<span class="ph ph-none" role="img" aria-label="' + it.ko + ' 제품 사진 준비 중"><b>' + it.ko + '</b><span>' + (it.phLabel || '') + '</span></span>';
       return '<div class="c30-it' + (state.on[it.id] ? '' : ' is-off') + '"' + (it.tone ? ' data-tone="' + it.tone + '"' : '') + '>' +
         ph +
-        '<span class="tx"><span class="hd"><b class="nm">' + it.ko + '</b>' +
+        '<span class="tx"><span class="hd"><b class="nm">' + noTag(it) + it.ko + '</b>' +
         '<span class="sc">' + schedText(it) + '</span></span>' +
         '<span class="rl">' + it.role + '</span></span>' +
         '<span class="c30-fixed" role="img" aria-label="처방된 약">✓</span>' +
@@ -920,6 +924,9 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     }).join('');
   }
 
+  /* 💊 약 번호 — 처방된 약 순서대로 1·2·3… 사진·오늘 할 일·표 머리에 같은 번호 (12/16 지시: 번호로 기억하기 쉽게) */
+  function medNo(it) { var l = enabled(); for (var i = 0; i < l.length; i++) if (l[i].id === it.id) return i + 1; return 0; }
+  function noTag(it) { var n = medNo(it); return n ? '<i class="mno">' + n + '</i>' : ''; }
   /* 📌 오늘 할 일 — 그날 먹이고 발라 줄 것만 사진으로 (모든 G30N 공통) */
   function renderToday() {
     var box = $('#todayBox'); if (!box) return;
@@ -940,14 +947,14 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     var today = on.filter(function (it) { return isActive(it, dd); });
     var later = [];
     on.forEach(function (it) {
-      if (isActive(it, dd)) { if (it.sched === 'every3') { for (var n = dd + 1; n <= 30; n++) if (isActive(it, n)) { later.push('<b>' + it.ko + '</b> 다음 ' + md(n)); break; } } return; }
-      for (var d = dd + 1; d <= 30; d++) if (isActive(it, d)) { later.push('<b>' + it.ko + '</b> ' + md(d) + '부터'); break; }
+      if (isActive(it, dd)) { if (it.sched === 'every3') { for (var n = dd + 1; n <= 30; n++) if (isActive(it, n)) { later.push('<b>' + noTag(it) + it.ko + '</b> 다음 ' + md(n)); break; } } return; }
+      for (var d = dd + 1; d <= 30; d++) if (isActive(it, d)) { later.push('<b>' + noTag(it) + it.ko + '</b> ' + md(d) + '부터'); break; }
     });
     var head = day < 1 ? ('📌 처치일(' + md(1) + ')부터 이렇게 해 주세요') : ('📌 오늘 ' + md(dd) + ' (Day ' + dd + ') ' + (function (nm) { nm = nm || ''; var c = nm.charCodeAt(nm.length - 1); return nm + ((c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28) ? '이가' : '가'); })(state.pet) + ' 할 것 — ' + today.length + '가지');
     box.innerHTML = '<h4>' + head + '</h4><p class="td-sub">사진과 약봉투를 맞춰 보고 하나씩 챙겨 주세요 · 표에서 오늘 칸에 체크</p>' +
       '<div class="td-grid">' + today.map(function (it) {
         var ph = it.photo ? '<img src="assets/meds/' + it.photo + '" alt="' + (it.alt || it.ko) + '" loading="lazy" onerror="this.outerHTML=&#39;<span class=td-noph>' + it.ko + '</span>&#39;">' : '<span class="td-noph">' + it.ko + '</span>';
-        return '<div class="td-it' + (it.tone ? ' key' : '') + '">' + ph + '<b>' + it.ko + '</b><span>' + how(it) + '</span></div>';
+        return '<div class="td-it' + (it.tone ? ' key' : '') + '">' + ph + '<b>' + noTag(it) + it.ko + '</b><span>' + how(it) + '</span></div>';
       }).join('') + '</div>' +
       (later.length ? '<p class="td-next">📅 날짜 정해진 것 — ' + later.join(' · ') + '</p>' : '');
     box.hidden = false;
@@ -960,7 +967,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
       var cols = '<col class="d">' + list.map(function () { return '<col>'; }).join('');
       var hrow = '<tr class="c30-hrow"><th class="d"><span class="wk-web">날짜</span>' +
         '<span class="wk-print"><b>' + w.n + '</b><span>Day ' + w.from + '–' + w.to + '</span></span></th>' + list.map(function (it) {
-        return '<th class="ih' + (it.tone ? ' ' + it.tone : '') + '" title="' + it.ko + ' · ' + it.role + '">' + it.short + '</th>';
+        return '<th class="ih' + (it.tone ? ' ' + it.tone : '') + '" title="' + it.ko + ' · ' + it.role + '">' + noTag(it) + it.short + '</th>';
       }).join('') + '</tr>';
       var a = dayDate(w.from), b = dayDate(w.to);
       var range = 'Day ' + w.from + '–' + w.to +
