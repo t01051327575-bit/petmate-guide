@@ -229,7 +229,9 @@
     'G-P-N': '자리 지도 — 원무·진료·검사 자리와 그날 할 일',
     'G-T-N': '카톡 안내 — 진료 메모 하나로 400자 카톡 문구 만들기',
     '펫메이트': '펫메이트 카드뉴스를 엽니다',
-    '인스타': '인스타그램에서 봅니다'
+    '인스타': '인스타그램에서 봅니다',
+    'NEW': '새로 만든 칸입니다',
+    '신규': '새로 만든 칸입니다'
   };
   Object.keys(COMMON).forEach(function (k) { if (!EXACT[norm(k)]) EXACT[norm(k)] = COMMON[k]; });
 
@@ -315,12 +317,8 @@
     { re: /(모두|전부)?\s*(지우기|삭제|비우기|초기화|해제)$/, fn: function () { return '지웁니다 — 되돌릴 수 없습니다'; } },
     { re: /(추가|만들기|더하기)$/, fn: function (el) { return clip(txt(el), 20) + ' — 누르면 한 칸 더 만듭니다'; } },
     { re: /(올리기|불러오기|선택)$/, fn: function () { return '내 컴퓨터·휴대폰에서 파일을 고르는 창이 열립니다'; } },
-    { re: /(열기|바로가기|이동|보기)$/, fn: function (el) {
-        var h = href(el);
-        return (h ? (hostOf(h) ? hostOf(h) + ' — ' : '') : '') + '누르면 ' + (h && h.charAt(0) === '#' ? '이 화면의 해당 자리로' : '이 내용을') + ' 엽니다';
-      } },
-    { re: /(펼치기|펼쳐|보기)$/, fn: function () { return '접힌 내용을 펼쳐 봅니다'; } },
-    { re: /(접기|닫기)$/, fn: function () { return '펼친 내용을 접습니다'; } }
+    { re: /(펼치기|펼쳐)$/, test: function (el) { return el.tagName !== 'A'; }, fn: function () { return '누르면 내용이 그 자리에서 펼쳐집니다'; } },
+    { re: /(접기|닫기)$/, test: function (el) { return el.tagName !== 'A'; }, fn: function () { return '누르면 다시 접습니다'; } }
   ];
 
   /* 사전 찾기 순서 — 긴 말부터(「카톡 문구 복사」가 「복사」보다 먼저) */
@@ -385,10 +383,10 @@
     var n = norm(raw);
     if (!n && !(el.tagName === 'IMG' && el.getAttribute('alt'))) return null;
 
-    /* 이미지는 alt 를 그대로 */
+    /* 이미지는 alt 를 그대로 (너무 길면 줄인다) */
     if (el.tagName === 'IMG') {
       var alt = norm(el.getAttribute('alt') || '');
-      return alt ? alt + ' (그림)' : null;
+      return alt ? clip(alt, 60) + ' (그림)' : null;
     }
 
     /* ③ 코드가 들어 있는 단추 — "건강관리표 (GHN)" "G-C-N" 같은 것 */
@@ -427,6 +425,10 @@
     /* ⑥ 마지막 — 링크는 어디로 가는지, 단추는 무엇을 하는지 */
     var h = href(el);
     var short = clip(n || raw, 24);
+    /* 제목(H1~H6)은 그 자체가 설명 — 사전·규칙에 걸린 것만 */
+    if (/^H[1-6]$/.test(el.tagName)) return null;
+    /* 꼬리표·구분 배지는 글자 자체가 표시라 사전·규칙에 걸리지 않으면 두지 않는다 */
+    if (/(^|\s)(tag|tg|kind|rk|flag)($|\s)/.test(cls(el))) return null;
     if (el.tagName === 'A' && h) {
       var host = hostOf(h);
       if (h.charAt(0) === '#') return '이 화면의 ' + short + ' 자리로 이동합니다';
@@ -442,10 +444,10 @@
 
   function kindOf(el) {
     var c = cls(el);
-    if (/bdg|badge/.test(c)) return '배지 — 이 아이에게 해당하는 표시입니다';
+    if (/bdg|badge/.test(c)) return '이 아이에게 붙은 표시입니다';
     if (/chip/.test(c)) return '누르면 내용이 펼쳐집니다';
-    if (/tab/.test(c)) return '탭 — 누르면 이 화면으로 바뀝니다';
-    if (/tag|tg/.test(c)) return '꼬리표 — 이 건에 붙은 표시입니다';
+    if (/tab/.test(c)) return '누르면 이 화면으로 바뀝니다';
+    if (/tag|tg/.test(c)) return '이 건에 붙은 표시입니다';
     return '표시입니다';
   }
 
