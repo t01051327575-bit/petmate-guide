@@ -109,6 +109,8 @@
     '원장님 소견': '원장님이 남긴 소견이 붙은 건',
     '원장님 확인 필요': '원장님이 정해 주셔야 다음 준비가 되는 건',
     '오늘 약 준비 확인': '오늘 처방 방향을 정해야 내일 약 수령 준비가 되는 건',
+    '답변만 필요': '오늘 진료 예약은 없고 답변만 하면 되는 문의',
+    '답변 필요': '오늘 진료 예약은 없고 답변만 하면 되는 문의',
     '보호자 카톡 문의': '보호자가 카톡으로 보낸 문의',
     '차트 예약 예약표 미등록': '차트에는 예약이 있는데 예약표에 아직 올라오지 않은 줄',
     '오늘 추가 현장대기': '오늘 현장에서 추가된 줄 — 예약표에는 아직 없습니다',
@@ -231,7 +233,9 @@
     '펫메이트': '펫메이트 카드뉴스를 엽니다',
     '인스타': '인스타그램에서 봅니다',
     'NEW': '새로 만든 칸입니다',
-    '신규': '새로 만든 칸입니다'
+    '신규': '새로 만든 칸입니다',
+    'G NET': 'A~Z 26칸 그물망 포털',
+    'A Z 26 HEX': 'A부터 Z까지 26칸 벌집 — 칸을 누르면 설명과 페이지 열기가 뜹니다'
   };
   Object.keys(COMMON).forEach(function (k) { if (!EXACT[norm(k)]) EXACT[norm(k)] = COMMON[k]; });
 
@@ -239,9 +243,13 @@
   /* 순서가 중요하다: 위에서 먼저 걸리는 규칙이 이긴다 */
   var RULES = [
     /* 글자 수 안내 */
-    { re: /^\d+\s*자(\s*\/\s*400자.*)?$|^공백 포함.*자/, fn: function () {
+    { re: /^\d+\s*자(\s*\/\s*400자.*)?$|^공백 포함.*자|\d+\s*\/\s*400자/, fn: function () {
         return '지금 쓴 글자 수 — 카톡은 400자까지 한 번에 보입니다';
       } },
+
+    /* 둘 중 하나를 고르는 단추(방식 선택) */
+    { re: /./, test: function (el) { return !!(el.getAttribute && el.getAttribute('aria-pressed') !== null); },
+      fn: function (el) { return clip(txt(el), 26) + ' — 누르면 이 방식으로 바뀝니다'; } },
 
     /* GCN — 카드 이름 앞 A 배지(보호자 추가 내용) */
     { re: /^A$/, test: function (el) { return /aflag/.test(cls(el)); },
@@ -308,6 +316,18 @@
     /* 26칸 벌집 */
     { re: /^[A-Z]$/, test: function (el) { return /(^|\s)(hex|cell|hx)/.test(cls(el)) || /hex/.test(cls(el.parentNode || {})); },
       fn: function (el) { return 'G-' + txt(el).trim() + ' 칸 — 누르면 이 칸의 설명과 페이지 열기가 뜹니다'; } },
+
+    /* 조건 고르는 칩 */
+    { re: /./, test: function (el) { return /(^|\s)fchip(\s|$)/.test(cls(el)); },
+      fn: function (el) { return clip(txt(el), 22) + ' — 누르면 이 조건만 골라 봅니다'; } },
+
+    /* 사진·파일 고르기 */
+    { re: /사진|갤러리|앨범/, test: function (el) { return el.tagName === 'BUTTON'; },
+      fn: function () { return '내 휴대폰·컴퓨터에서 사진을 고르는 창이 열립니다'; } },
+    { re: /(읽기|읽어)/, test: function (el) { return el.tagName === 'BUTTON'; },
+      fn: function () { return '올린 표·사진을 이 링크 안에서 다시 읽어 표로 만듭니다'; } },
+    { re: /(체험|샘플|예시)/, test: function (el) { return el.tagName === 'BUTTON'; },
+      fn: function () { return '예시 자료로 먼저 해 보는 화면이 열립니다'; } },
 
     /* 단추 글자 꼬리말로 하는 일반 규칙 (가장 마지막에 둔다) */
     { re: /복사|복사하기$/, fn: function () { return '클립보드에 복사합니다 — 카톡·문자에 그대로 붙여넣으세요'; } },
@@ -428,7 +448,7 @@
     /* 제목(H1~H6)은 그 자체가 설명 — 사전·규칙에 걸린 것만 */
     if (/^H[1-6]$/.test(el.tagName)) return null;
     /* 꼬리표·구분 배지는 글자 자체가 표시라 사전·규칙에 걸리지 않으면 두지 않는다 */
-    if (/(^|\s)(tag|tg|kind|rk|flag)($|\s)/.test(cls(el))) return null;
+    if (/(^|\s)(tag|tg|kind|rk|flag|code-chip|eng-chip|srcchip)($|\s)/.test(cls(el))) return null;
     if (el.tagName === 'A' && h) {
       var host = hostOf(h);
       if (h.charAt(0) === '#') return '이 화면의 ' + short + ' 자리로 이동합니다';
