@@ -648,7 +648,7 @@
 
   <div class="privacy">
     <div class="ptxt">
-      <strong class="ptitle" id="confidTitle">🔒 서버 전송 없음 · 우리 병원 기기 안에서만 처리</strong>
+      <strong class="ptitle" id="confidTitle">🔒 우리 동물병원 내부 전용 · 서버 전송 없음</strong>
       <span class="psub">올린 사진·엑셀·CSV·붙여넣은 표는 <b>이 브라우저 안에서만</b> 처리되고 서버로 전송되지 않습니다. 기기에 남는 건 병원 이름·운영 방식·재고 표·사입 이력·주간 요약뿐이고, 사진 원본은 창을 닫으면 사라집니다.</span>
       <span class="prule">개인 정보가 포함된 자료입니다. 개인용으로만 사용하고 외부 유출은 금합니다.</span>
     </div>
@@ -3629,7 +3629,7 @@
     }
     var hn = $('#hospitalName');
     hn.value = S.hospital;
-    $('#confidTitle').textContent = '🔒 ' + (S.hospital.trim() || DEFAULT_HOSP) + ' 내부 전용 · 서버 전송 없음';
+    setConfidTitle();
     $('#folderUrl').value = S.folder;
     if (S.mode === 'auto') setMode('auto', true);
     else setMode('easy', true);
@@ -3640,7 +3640,7 @@
     /* hospital */
     hn.addEventListener('input', function () {
       S.hospital = hn.value;
-      $('#confidTitle').textContent = '🔒 ' + (S.hospital.trim() || DEFAULT_HOSP) + ' 내부 전용 · 서버 전송 없음';
+      setConfidTitle();
       save();
       renderMsg();
     });
@@ -4082,7 +4082,7 @@
       $('#folderUrl').value = '';
       $('#pasteBox').value = '';
       $('#hospNote').hidden = true;
-      $('#confidTitle').textContent = '🔒 서버 전송 없음 · 우리 병원 기기 안에서만 처리';
+      setConfidTitle();
       setMode('easy', true);
       render();
       renderPhotos();
@@ -4099,6 +4099,12 @@
     });
 
     bindItems();
+  }
+
+  /* 맨 위 안내줄 — 병원 이름을 적기 전에는 '우리 동물병원'으로 (다른 병원 이름이 기본값으로 남지 않게) */
+  function setConfidTitle() {
+    var t = $('#confidTitle');
+    if (t) t.textContent = '🔒 ' + ((S.hospital || '').trim() || DEFAULT_HOSP) + ' 내부 전용 · 서버 전송 없음';
   }
 
   function setMode(m, silent) {
