@@ -179,6 +179,20 @@
   .rowlabel{font-size:12.2px;font-weight:800;color:var(--ink-soft)}
   .mode-panel .save{font-size:11.4px;color:var(--muted);font-weight:600;margin-top:5px}
   .statsteps{margin:10px 0 0;padding-left:18px;font-size:12px;color:var(--ink-soft);font-weight:500;line-height:1.68}
+  /* ② 자동 누적 — 우리 병원 구글 드라이브 설정 1·2·3 */
+  .setupflow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 11px;font-size:11.6px;font-weight:800;color:var(--ink-soft)}
+  .setupflow .sf{padding:5px 9px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+  .setupflow .sf.now{background:var(--blue-bg);border-color:#cfe3f2;color:#1b5c8a}
+  .setupflow .ar{color:var(--muted);font-weight:800}
+  .setupstep{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px 12px;margin-top:9px}
+  .setupstep .sn{flex:0 0 auto;width:26px;height:26px;border-radius:999px;background:var(--slate);color:#fff;font-size:12.6px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .setupstep .sb{flex:1 1 auto;min-width:0}
+  .setupstep .sb > b{display:block;font-size:12.8px;font-weight:800;color:var(--ink);line-height:1.45}
+  .setupstep .sb > p{margin:4px 0 0;font-size:11.6px;font-weight:600;color:var(--ink-soft);line-height:1.6}
+  .setupstep .sb > p code{font-size:11px;background:var(--mint-l);border:1px solid var(--line-2);border-radius:5px;padding:1px 5px}
+  .setupstep .btnrow{margin-top:8px}
+  .setupstep .rowlabel{display:block;margin-top:9px}
+  .setupstep a.btn{text-decoration:none;display:inline-flex;align-items:center}
   .statsteps b{color:var(--ink)}
   .mode-note{margin:9px 0 0;font-size:11.4px;color:var(--muted);font-weight:600}
 
@@ -297,6 +311,20 @@
     font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size:11px;line-height:1.6;white-space:pre-wrap;word-break:break-all;max-height:240px;overflow:auto;
   }
+
+  /* AI 지시문 카드 — 접어 두지 않고 사진 올리기 바로 아래에 (판독이 약할 때 가장 정확) */
+  .aicard{margin-top:11px;border:1px solid #cfe3f2;background:var(--blue-bg);border-radius:12px;padding:11px 12px}
+  .aicard-t{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-size:12.6px;font-weight:800;color:#1b5c8a;line-height:1.45}
+  .aicard-t .tag-ai{font-size:10.4px;font-weight:800;background:var(--blue);color:#fff;border-radius:999px;padding:2px 8px;letter-spacing:-.01em}
+  .aicard-p{margin:6px 0 9px;font-size:11.6px;font-weight:600;color:#295a7a;line-height:1.6}
+  .aicard-p b{color:#123f5c}
+  .aicard details.promptbox{margin-top:9px;border-color:#cfe3f2;background:#fff}
+  .aicard details.promptbox summary{background:#f4fafd}
+  /* 판독이 약할 때 2단계 결과 위에 뜨는 안내 */
+  .ocrwarn{margin-top:12px;border:1px solid #f0cf9a;background:var(--warn-bg);border-radius:13px;padding:11px 12px}
+  .ocrwarn-t{font-size:12.8px;font-weight:800;color:#8a5a08;line-height:1.45}
+  .ocrwarn p{margin:6px 0 9px;font-size:11.7px;font-weight:600;color:#7a5310;line-height:1.6}
+  .ocrwarn p b{color:#5f3f06}
 
   /* ---------- lightbox ---------- */
   .lbx{position:fixed;inset:0;z-index:80;background:rgba(8,20,24,.94);display:flex;flex-direction:column}
@@ -647,19 +675,57 @@
     </div>
 
     <div class="mode-panel" id="autoPanel" hidden>
-      <span class="rowlabel">📁 우리 병원 구글 드라이브 폴더 URL</span>
-      <input type="url" id="folderUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://drive.google.com/drive/folders/...">
-      <div class="save">붙여 넣으면 이 기기에 저장됩니다. 아래 직원 안내 문구에 그대로 들어가요.</div>
-      <div class="btnrow">
-        <button type="button" class="btn primary" id="staffCopyBtn">📋 직원 안내 문구 복사</button>
-        <button type="button" class="btn ghost" id="folderOpenBtn">↗ 폴더 열어 보기</button>
+      <div class="setupflow">
+        <span class="sf now">① 간편 시작 — 링크 열자마자 엑셀·표 붙여넣기·AI 표 변환</span>
+        <span class="ar">→</span>
+        <span class="sf">② 자동 누적 — 우리 병원 드라이브 폴더 + 피클</span>
       </div>
-      <ol class="statsteps">
-        <li>직원에게는 위 폴더 주소와 <b>파일 이름 규칙</b>(예: <code style="font-size:11px">2026-11-27_재고</code>)만 알려 주세요.</li>
-        <li>원장님(또는 대표) 피클에서 <b>구글 드라이브를 연결</b>하고 이 폴더를 공유 대상으로 지정하면 1분이면 끝납니다.</li>
-        <li>그다음부터는 폴더에 올라온 재고 파일만으로 <b>주간 점검표</b>와 <b>유통기한·과잉 재고 분석</b>이 자동으로 쌓입니다.</li>
-      </ol>
-      <p class="mode-note">지금 이 화면은 안내용입니다. 실제 연결은 원장님 피클에서 하시면 되고, 그전까지는 ① 간편 시작으로 그대로 쓰시면 됩니다.</p>
+
+      <div class="setupstep">
+        <div class="sn">1</div>
+        <div class="sb">
+          <b>원장님 본인 구글 드라이브에 전용 폴더 만들기</b>
+          <p>이름 예: <code>우리병원_재고_명세서</code> — 타 병원 자료와 섞이지 않고 <b>우리 병원 계정 안에서만</b> 보관됩니다. 병원마다 폴더를 하나씩 따로 씁니다.</p>
+          <div class="btnrow">
+            <a class="btn ghost" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">↗ 내 드라이브 열어 폴더 만들기</a>
+          </div>
+          <label class="rowlabel" for="folderUrl">📁 만든 폴더 주소 붙여넣기</label>
+          <input type="url" id="folderUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://drive.google.com/drive/folders/...">
+          <div class="save">붙여 넣으면 이 기기에 저장됩니다. 아래 직원 안내 문구와 3단계 지시문에 그대로 들어가요.</div>
+        </div>
+      </div>
+
+      <div class="setupstep">
+        <div class="sn">2</div>
+        <div class="sb">
+          <b>거래명세서 사진·전산 재고 엑셀을 그 폴더에 올리기</b>
+          <p>직원이 폰으로 명세서를 찍어 바로 올려도 됩니다. 파일 이름은 <code>2026-12-16_재고</code>처럼 날짜를 앞에 붙이면 나중에 찾기 쉽습니다.</p>
+          <div class="btnrow">
+            <button type="button" class="btn ghost" id="folderOpenBtn">↗ 폴더 열어 보기</button>
+            <button type="button" class="btn" id="staffCopyBtn">📋 직원 안내 문구 복사</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="setupstep">
+        <div class="sn">3</div>
+        <div class="sb">
+          <b>피클·클로드·GPT에 이 폴더를 연결해 자동 정리 맡기기</b>
+          <p>아래 지시문을 복사해 원장님 피클(또는 클로드·GPT)에 붙이면, 폴더에 새로 올라온 파일을 주기적으로 읽어 <b>주간 점검표·유통기한·과잉 재고</b>로 차곡차곡 쌓아 줍니다.</p>
+          <div class="btnrow">
+            <button type="button" class="btn primary" id="autoCopyBtn">📋 자동 정리 연결 지시문 복사</button>
+          </div>
+          <details class="promptbox">
+            <summary>▸ 지시문 내용 보기</summary>
+            <div class="pbody">
+              <p>복사 버튼을 누르면 아래 문장이 그대로 복사됩니다(폴더 주소가 함께 들어갑니다).</p>
+              <pre class="prompt" id="autoPrompt"></pre>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <p class="mode-note">처음 며칠은 <b>① 간편 시작</b>으로 바로 쓰시고, 폴더에 자료가 서너 개 쌓이면 <b>② 자동 누적</b>으로 넘어오시면 됩니다. 연결은 원장님 피클에서 도와드립니다.</p>
     </div>
   </section>
 
@@ -698,6 +764,22 @@
         <input type="file" id="photoInput" accept="image/*" multiple hidden>
         <input type="file" id="camInput" accept="image/*" capture="environment" multiple hidden>
 
+        <!-- AI 지시문 — 접어 두지 않고 사진 올리기 바로 아래에 둡니다 (손글씨·작은 글씨 명세서는 이쪽이 정확) -->
+        <div class="aicard" id="promptBox">
+          <div class="aicard-t">🤖 사진이 잘 안 읽히면 — AI(클로드·GPT·피클)로 표 뽑아 붙여넣기 <span class="tag-ai">가장 정확</span></div>
+          <p class="aicard-p">손글씨이거나 글씨가 작고 표 선이 많은 명세서는 이 링크의 자동 판독이 <b>일부만 읽힐 수 있습니다</b>. 클로드·GPT·피클에 <b>사진과 아래 지시문을 함께</b> 붙여넣으면 표를 정확히 뽑아 줍니다. 받은 표는 1단계 <b>⬇️ 붙여넣은 표 읽기</b> 칸에 그대로 넣으세요.</p>
+          <div class="btnrow">
+            <button type="button" class="btn primary" id="aiCopyBtn">📋 AI용 명세서 표 변환 지시문 복사</button>
+          </div>
+          <details class="promptbox">
+            <summary>▸ 지시문 내용 보기</summary>
+            <div class="pbody">
+              <p>위 복사 버튼을 누르면 아래 문장이 그대로 복사됩니다. 사진과 함께 AI 대화창에 붙여넣으세요.</p>
+              <pre class="prompt" id="aiPrompt"></pre>
+            </div>
+          </details>
+        </div>
+
         <div class="empty-photo" id="photoEmpty">아직 올린 사진이 없습니다 · 사진 원본은 서버로 가지 않고 이 기기 안에서만 보입니다</div>
         <div class="pgrid" id="photoGrid" hidden></div>
         <p class="ph-count" id="photoCount" hidden></p>
@@ -712,17 +794,6 @@
           <div class="bar"><i id="ocrFill"></i></div>
           <p class="ocrbar-note" id="ocrNote">사진은 서버로 가지 않고 이 기기 안에서만 읽습니다. 처음 한 번은 읽기 부품을 내려받아 조금 걸립니다(10~30초).</p>
         </div>
-
-        <details class="promptbox" id="promptBox">
-          <summary>▸ 사진이 잘 안 읽힐 때만 (선택)</summary>
-          <div class="pbody">
-            <p>글씨가 흐리거나 기울어 자동 판독이 어려우면, 다른 AI(클로드·ChatGPT 등)에 사진과 함께 붙여넣어 표를 받을 때 쓰는 지시문입니다. 평소에는 필요 없습니다.</p>
-            <pre class="prompt" id="aiPrompt"></pre>
-            <div class="btnrow">
-              <button type="button" class="btn ghost" id="aiCopyBtn">📋 표로 바꾸는 지시문 복사</button>
-            </div>
-          </div>
-        </details>
       </div>
 
       <div class="mat">
@@ -761,10 +832,20 @@
       <div class="num">2</div>
       <div>
         <h2>판독 확인·수정 &amp; 이전 단가 비교</h2>
-        <span class="hint">사진을 읽은 결과가 여기에 표로 뜽니다. <b>사진과 나란히 보며 숫자만</b> 고치면 지난 사입 단가와 바로 비교해 드립니다.</span>
+        <span class="hint">사진을 읽은 결과가 여기에 표로 뜹니다. <b>사진과 나란히 보며 숫자만</b> 고치면 지난 사입 단가와 바로 비교해 드립니다.</span>
       </div>
     </div>
     <div class="step-body">
+
+      <!-- 판독이 약할 때만 뜨는 안내 — 2단계 결과 바로 위 -->
+      <div class="ocrwarn" id="ocrWarn" hidden>
+        <div class="ocrwarn-t">⚠️ 사진 자동 판독이 일부만 읽혔습니다</div>
+        <p>글씨가 작거나 표 선이 많은 명세서는 브라우저 자동 판독이 일부만 읽힐 수 있습니다. 아래 <b>AI(클로드·GPT·피클)로 표 뽑아 붙여넣기</b>를 쓰시면 정확합니다.</p>
+        <div class="btnrow">
+          <button type="button" class="btn primary" id="ocrWarnCopyBtn">📋 AI용 명세서 표 변환 지시문 복사</button>
+          <button type="button" class="btn ghost" id="ocrWarnPasteBtn">⬇️ 붙여넣은 표 읽기로 가기</button>
+        </div>
+      </div>
 
       <div class="review" id="review">
         <div class="revgrid">
@@ -780,7 +861,7 @@
               <button type="button" class="btn ghost sm" id="manualBtn">✍️ 직접 입력</button>
             </div>
             <div id="ocrRows"></div>
-            <p class="revnote">엔터로 다음 줄 품목명으로 넘어갑니다. <b>숫자는 사진과 꼭 대조</b>해 주세요 — 판독은 100%가 아닙니다. 작은 글씨 명세서는 품목명이 일부만 읽힐 수 있으니 <b>사진 크게 보기</b>로 대조하고, 잘 안 읽히면 <b>직접 입력</b>이나 위쪽 <b>“사진이 잘 안 읽힐 때”</b>의 AI 지시문·<b>엑셀 올리기</b>를 쓰시면 됩니다.</p>
+            <p class="revnote">엔터로 다음 줄 품목명으로 넘어갑니다. <b>숫자는 사진과 꼭 대조</b>해 주세요 — 판독은 100%가 아닙니다. 작은 글씨 명세서는 품목명이 일부만 읽힐 수 있으니 <b>사진 크게 보기</b>로 대조하고, 잘 안 읽히면 <b>직접 입력</b>이나 위쪽 <b>🤖 AI용 지시문 복사</b>·<b>엑셀 올리기</b>를 쓰시면 됩니다.</p>
             <label class="stockchk"><input type="checkbox" id="qtyAsStock"> 수량을 ‘현재 재고’ 칸에도 넣기 <span>— 재고표 사진일 때만</span></label>
             <div class="btnrow">
               <button type="button" class="btn primary" id="applyOcrBtn">⬇️ 이 표를 재고 신호등에 반영</button>
@@ -1577,8 +1658,19 @@
   }
 
   /* ---------------- messages ---------------- */
+  /* 공용 기본값 — 어느 병원에서 열어도 우리 병원 이름이 뜨고, 적은 이름이 있으면 그 이름을 씁니다 */
+  var DEFAULT_HOSP = '우리 동물병원';
+
   function hospitalName() {
-    return (S.hospital || '').trim() || '우리 병원';
+    return (S.hospital || '').trim() || DEFAULT_HOSP;
+  }
+  /* 공유 링크에 병원 이름을 붙여 보낼 때(?hospital=○○동물병원) — 이 기기에 저장된 이름이 없을 때만 씁니다 */
+  function urlHospital() {
+    try {
+      var q = new URLSearchParams(location.search);
+      var v = q.get('hospital') || q.get('h') || '';
+      return String(v).replace(/\s+/g, ' ').trim().slice(0, 40);
+    } catch (e) { return ''; }
   }
 
   function orderLines(limit) {
@@ -1731,6 +1823,14 @@
       ok ? res() : rej(new Error('복사 실패'));
     });
   }
+  /* AI 지시문 복사 — 사진이 잘 안 읽힐 때 바로 쓰도록 버튼 두 곳(1단계·2단계 안내)에서 같은 동작 */
+  function copyAiPrompt() {
+    copyText(AI_PROMPT).then(function () {
+      toast('AI 지시문을 복사했습니다 — 사진과 함께 클로드·GPT·피클에 붙여넣으세요');
+    }, function () {
+      toast('복사가 막혔습니다 — “지시문 내용 보기”를 펼쳐 길게 눌러 복사해 주세요');
+    });
+  }
 
   function csvCell(v) {
     var s = v == null ? '' : String(v);
@@ -1792,6 +1892,33 @@
     ];
     var t = lines.join('\n');
     return len(t) > MAXMSG ? cut(t, MAXMSG) : t;
+  }
+
+  /* ② 자동 누적 — 3단계: 피클·클로드·GPT에 우리 병원 폴더를 연결하는 지시문 */
+  function autoPromptText() {
+    var h = hospitalName();
+    var f = (S.folder || '').trim();
+    return [
+      '[' + h + '] 재고 자료 자동 정리 요청',
+      '',
+      '1) 구글 드라이브 폴더: ' + (f || '(아래 폴더 주소를 붙여넣어 주세요)'),
+      '2) 이 폴더에 새로 올라온 거래명세서 사진·전산 재고 엑셀을 읽어, 아래 칸 순서의 표로 정리해 주세요.',
+      '   품목명 | 현재 재고 | 안전 재고 | 유통기한 | 최근 단가 | 월 평균 사용량',
+      '3) 지킬 것',
+      '   - 사진에 보이는 글자만 옮기고, 없는 품목·숫자를 만들지 마세요.',
+      '   - 숫자는 쉼표와 "원", "개"를 빼고 숫자만 적어 주세요. (예: 34,500원 → 34500)',
+      '   - 모르는 칸은 추측하지 말고 비워 두세요.',
+      '   - 같은 품목은 하나로 합치고, 합계·소계·빈 줄은 넣지 마세요.',
+      '4) 정리한 표로 재고 2개 이하(또는 안전재고 미만)·유통기한 30/60일 이내·과잉 재고(10개 이상)를 신호등으로 나눠 주세요.',
+      '5) 매주 한 번(월요일 아침) 새로 쌓인 자료만 더해 "주간 점검표"로 정리하고, 지난주와 달라진 품목을 알려 주세요.',
+      '6) 읽을 수 없거나 형식이 다른 파일은 추측하지 말고 파일 이름과 함께 알려 주세요.',
+      '',
+      '이 폴더는 ' + h + ' 자료만 담습니다. 다른 병원 자료와 섞지 마세요.'
+    ].join('\n');
+  }
+  function renderAutoPrompt() {
+    var el = $('#autoPrompt');
+    if (el) el.textContent = autoPromptText();
   }
 
   /* ---------------- toast ---------------- */
@@ -2758,7 +2885,7 @@
       var W = img.naturalWidth, H = img.naturalHeight;
       var cv1 = null, best = null, bestQ = -1, bestText = '', bestPsm = 4, bestData = null;
       progA(0, '사진 전체를 훑는 중…');
-      cv1 = prepCanvas(img, null, twWhole(W, H, 1600), { contrast: 1.5 });
+      cv1 = prepCanvas(img, null, twWhole(W, H, 1800), { contrast: 1.5, sharp: true, amt: 0.7 });
       function pass(psmTry) {
         return setPsm(psmTry).then(function () { return recognizeWith(cv1, progA); }).then(function (r) {
           var d = (r && r.data) || {};
@@ -2795,7 +2922,7 @@
         }
         if (!rect) return { rows: best, text: bestText };
         progB(0, '표 부분을 확대해 읽는 중…');
-        var cv2 = prepCanvas(img, rect, twRect(rect.w, 1800, 2400), { contrast: 1.3 });
+        var cv2 = prepCanvas(img, rect, twRect(rect.w, 1800, 2400), { contrast: 1.3, sharp: true, amt: 0.8 });
         var sc2 = cv2.width / rect.w;
         return setPsm(bestPsm).then(function () { return recognizeWith(cv2, progB); }).then(function (r2) {
           var d2 = (r2 && r2.data) || {};
@@ -2891,6 +3018,22 @@
   function updateReviewVisible() {
     $('#review').hidden = false;
   }
+  /* 판독이 약한지 — 1~2줄만 읽혔거나, 품목명 절반 이상이 한글로 읽히지 않았을 때.
+     작은 글씨·표 선이 많은 명세서·손글씨는 브라우저 자동 판독이 일부만 읽습니다 → AI 지시문 안내를 띄웁니다. */
+  function ocrLooksWeak(rows) {
+    if (!rows || !rows.length) return true;
+    var bad = 0, i;
+    for (i = 0; i < rows.length; i++) if (!/[가-힣]{2,}/.test(String(rows[i].name || ''))) bad++;
+    return rows.length <= 2 || bad * 2 >= rows.length;
+  }
+  function updateOcrWarn(rows) {
+    var el = $('#ocrWarn');
+    if (!el) return;
+    if (rows == null) { el.hidden = true; return; }
+    var t = el.querySelector('.ocrwarn-t');
+    if (t) t.textContent = rows.length ? '⚠️ 사진 자동 판독이 일부만 읽혔습니다' : '⚠️ 사진에서 표를 읽지 못했습니다';
+    el.hidden = !ocrLooksWeak(rows);
+  }
   function rowHTML(r, i) {
     return '<div class="orow" data-i="' + i + '">' +
       '<div class="orow-top">' +
@@ -2972,9 +3115,10 @@
         setBar('#ocrTitle', '#ocrPct', '#ocrFill', 1, '표를 찾지 못했습니다');
         $('#ocrNote').innerHTML = lastOcrError
           ? '판독 중 문제가 생겼습니다(' + esc(lastOcrError) + '). 아래 <b>표</b>에 직접 적어 주세요 — 한 줄씩 엔터로 넘어갑니다.'
-          : '글씨가 흐리거나 표가 기울었을 수 있습니다. <b>사진 크게 보기</b>로 확인하며 아래 <b>표</b>에 직접 적어 주시고, 명세서가 작게 찍혔다면 위쪽 <b>“사진이 잘 안 읽힐 때”</b>의 AI 지시문이나 <b>엑셀 올리기</b>가 더 정확합니다.';
+          : '글씨가 흐리거나 표가 기울었을 수 있습니다. <b>사진 크게 보기</b>로 확인하며 아래 <b>표</b>에 직접 적어 주시고, 명세서가 작게 찍혔다면 위쪽 <b>🤖 AI용 지시문 복사</b>나 <b>엑셀 올리기</b>가 더 정확합니다.';
         ocrRows = [{ name: '', qty: '', price: '', amount: '' }];
         renderOcrRows();
+        updateOcrWarn(rows);
         toast('읽은 줄이 없습니다 — 직접 입력으로 채워 주세요');
         scrollToEl('#step2');
         return;
@@ -2987,6 +3131,7 @@
         $('#ocrNote').innerHTML = '사진에서 품목 줄을 믿을 만큼 읽지 못했습니다. 명세서를 펴서 정면에서 밝게 다시 찍으면 잘 읽힙니다. 아래 <b>표</b>에 직접 적어 주세요 — 한 줄씩 엔터로 넘어갑니다.';
         ocrRows = [{ name: '', qty: '', price: '', amount: '' }];
         renderOcrRows();
+        updateOcrWarn(rows);
         toast('읽은 줄이 없습니다 — 직접 입력으로 채워 주세요');
         scrollToEl('#step2');
         return;
@@ -2997,6 +3142,7 @@
       rows = kept;
       ocrRows = rows;
       renderOcrRows();
+      updateOcrWarn(rows);
       setBar('#ocrTitle', '#ocrPct', '#ocrFill', 1, '사진 판독 완료 · ' + rows.length + '줄');
       var junk = (rows.__junk || 0) + dropped;
       var weak = rows.filter(function (r) { return !/[가-힣]{2,}/.test(String(r.name || '')); }).length;
@@ -3011,6 +3157,7 @@
       $('#ocrNote').innerHTML = '판독 부품을 불러오지 못했습니다(인터넷 연결 필요). 아래 <b>표</b>에 직접 적어 주시면 그대로 쓸 수 있습니다.';
       if (!ocrRows.length) ocrRows = [{ name: '', qty: '', price: '', amount: '' }];
       renderOcrRows();
+      updateOcrWarn([]);
       $('#review').hidden = false;
       toast('자동 판독 실패 — 직접 입력으로 채워 주세요');
       scrollToEl('#step2');
@@ -3473,9 +3620,16 @@
     load();
 
     if (!S.hospital) S.hospital = '';
+    /* 링크에 병원 이름이 붙어 오면 그 이름으로 시작합니다. 이 기기에 이미 다른 병원 재고가
+       쌓여 있으면 자료를 지키려고 그대로 둡니다. */
+    var urlH = urlHospital();
+    if (urlH && urlH !== (S.hospital || '').trim() && !S.items.length) {
+      S.hospital = urlH;
+      save();
+    }
     var hn = $('#hospitalName');
     hn.value = S.hospital;
-    $('#confidTitle').textContent = '🔒 ' + (S.hospital.trim() || '우리 병원') + ' 내부 전용 · 서버 전송 없음';
+    $('#confidTitle').textContent = '🔒 ' + (S.hospital.trim() || DEFAULT_HOSP) + ' 내부 전용 · 서버 전송 없음';
     $('#folderUrl').value = S.folder;
     if (S.mode === 'auto') setMode('auto', true);
     else setMode('easy', true);
@@ -3486,7 +3640,7 @@
     /* hospital */
     hn.addEventListener('input', function () {
       S.hospital = hn.value;
-      $('#confidTitle').textContent = '🔒 ' + (S.hospital.trim() || '우리 병원') + ' 내부 전용 · 서버 전송 없음';
+      $('#confidTitle').textContent = '🔒 ' + (S.hospital.trim() || DEFAULT_HOSP) + ' 내부 전용 · 서버 전송 없음';
       save();
       renderMsg();
     });
@@ -3524,6 +3678,7 @@
       ocrRows = [];
       WKROWS = [];
       $('#ocrBar').hidden = true;
+      updateOcrWarn(null);
       renderPhotos();
       renderOcrRows();
       renderHist();
@@ -3562,6 +3717,22 @@
     renderHist();
     renderCmp(null);
     $('#aiPrompt').textContent = AI_PROMPT;
+    renderAutoPrompt();
+    $('#aiCopyBtn').addEventListener('click', copyAiPrompt);
+    $('#ocrWarnCopyBtn').addEventListener('click', copyAiPrompt);
+    $('#ocrWarnPasteBtn').addEventListener('click', function () {
+      var pb = $('#pasteBox');
+      scrollToEl('#step1');
+      if (pb) pb.focus();
+      toast('1단계 붙여넣기 칸에 AI가 뽑은 표를 붙여넣고 “붙여넣은 표 읽기”를 누르세요');
+    });
+    $('#autoCopyBtn').addEventListener('click', function () {
+      copyText(autoPromptText()).then(function () {
+        toast('자동 정리 지시문을 복사했습니다 — 피클·클로드·GPT에 붙여넣으세요');
+      }, function () {
+        toast('복사가 막혔습니다 — “지시문 내용 보기”를 펼쳐 길게 눌러 복사해 주세요');
+      });
+    });
 
     $('#photoBtn').addEventListener('click', function () { $('#photoInput').click(); });
     $('#camBtn').addEventListener('click', function () { $('#camInput').click(); });
@@ -3661,6 +3832,7 @@
       ocrSource = '직접 입력';
       ocrRows = [{ name: '', qty: '', price: '', amount: '' }];
       renderOcrRows();
+      updateOcrWarn(null);
       $('#review').hidden = false;
       var el = $('#ocrRows .orow .oname');
       if (el) el.focus();
@@ -3670,6 +3842,7 @@
     $('#discardOcrBtn').addEventListener('click', function () {
       ocrRows = [];
       renderOcrRows();
+      updateOcrWarn(null);
       $('#ocrBar').hidden = true;
       toast('판독 결과를 버렸습니다');
     });
@@ -3880,7 +4053,7 @@
     $('#printBtn').addEventListener('click', function () { window.print(); });
 
     /* folder */
-    $('#folderUrl').addEventListener('input', function () { S.folder = $('#folderUrl').value; save(); });
+    $('#folderUrl').addEventListener('input', function () { S.folder = $('#folderUrl').value; save(); renderAutoPrompt(); });
     $('#staffCopyBtn').addEventListener('click', function () {
       copyText(staffNote()).then(function () { toast('직원 안내 문구를 복사했습니다'); })
         .catch(function () { toast('복사가 안 되면 화면의 안내를 그대로 전해 주세요'); });
@@ -3938,6 +4111,7 @@
     });
     var panel = $('#autoPanel');
     panel.hidden = S.mode !== 'auto';
+    renderAutoPrompt();
     save();
     if (!silent && S.mode === 'auto') $('#folderUrl').focus();
   }
