@@ -925,7 +925,7 @@ th .mno{min-width:18px;height:18px;font-size:11px;margin:0 2px 0 0}
   }
 
   /* 💊 약 번호 — 처방된 약 순서대로 1·2·3… 사진·오늘 할 일·표 머리에 같은 번호 (12/16 지시: 번호로 기억하기 쉽게) */
-  function medNo(it) { var l = enabled(); for (var i = 0; i < l.length; i++) if (l[i].id === it.id) return i + 1; return 0; }
+  function medNo(it) { if (it.id === 'med') return 1; var l = enabled().filter(function (x) { return x.id !== 'med'; }); for (var i = 0; i < l.length; i++) if (l[i].id === it.id) return i + 2; return 0; }  /* 진통소염제는 언제나 ① · 나머지는 ②부터 (12/16 지시) */
   function noTag(it) { var n = medNo(it); return n ? '<i class="mno">' + n + '</i>' : ''; }
   /* 📌 오늘 할 일 — 그날 먹이고 발라 줄 것만 사진으로 (모든 G30N 공통) */
   function renderToday() {
