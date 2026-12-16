@@ -1735,6 +1735,23 @@ th .mno{min-width:18px;height:18px;font-size:11px;margin:0 2px 0 0}
     applyHashRecord();
     syncTypeUI();
     render();
+    watchDayChange();
+  }
+
+  /* 🕛 자정 자동 갱신 (12/16 지시) — 화면을 열어 둔 채 날짜가 바뀌어도
+     '오늘 할 일'·표의 오늘 줄·진행률이 새 날짜로 바로 바뀝니다 */
+  function watchDayChange() {
+    var lastDay = dateOf(new Date());
+    function check() {
+      var now = dateOf(new Date());
+      if (now === lastDay) return;
+      lastDay = now;
+      try { render(); } catch (_) {}
+    }
+    setInterval(check, 60000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+    window.addEventListener('pageshow', check);
+    window.addEventListener('focus', check);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
