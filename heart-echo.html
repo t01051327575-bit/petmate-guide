@@ -1114,7 +1114,7 @@ body.report-mode .report-only{display:block}
     var pet = S.pet;
     var first = recs[0];
     var wtA = n(first.wt), wtB = n(L.wt);
-    var nextDate = addMonths(L.date, st.months);
+    var nextDate = addMonths(L.date, (S.pet && n(S.pet.months)) ? n(S.pet.months) : st.months);
 
     var meta = [];
     if (recs.length > 1) {
@@ -1181,7 +1181,7 @@ body.report-mode .report-only{display:block}
     kpis += '<div class="kpi"><div class="k">B2 진단기준</div><div class="v">' + b2.met + '/' + b2.known + ' <small>기준 넘음</small></div></div>';
     kpis += '<div class="kpi"><div class="k">MINE score 2</div><div class="v">' + (mine ? mine.total + '점 <small>' + mine.cls + '</small>' : '—') + '</div></div>';
 
-    var todo = TODO[key] || TODO.B1;
+    var todo = (S.pet && S.pet.todo && S.pet.todo.length) ? S.pet.todo : (TODO[key] || TODO.B1);
     var todoHtml = todo.slice(0, 3).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
 
     var warn = '';

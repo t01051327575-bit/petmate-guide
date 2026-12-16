@@ -572,7 +572,7 @@ body.report-mode .report-only{display:block}
 </style>
 </head>
 <body data-code="ECHO">
-<script>window.__GE_STATE__={"state":{"pet":{"name":"시루","owner":"강지현","breed":"","age":"4세","sex":"암컷","diag":"이첨판 폐쇄부전(MMVD) 의심","next":""},"recs":[{"date":"2026-12-02","wt":2.9,"murmur":"","la":1.68,"lv":0.87,"fs":54.6,"ep":"","vhs":"","nt":"","mr":"","eem":"","note":"ARIETTA 750 · LVIDd 11.9mm · EF 88.5% · MR flow 0.36m/s","stage":"","cough":0,"dyspnea":0,"syncope":0,"edema":0}],"virtual":false,"echo":[{"src":"assets/img/echo/siru_echo1.jpg","cap":"컬러 도플러 · 좌심방으로 새는 피(역류)","tag":"좌심방 · 좌심실 · 대동맥"},{"src":"assets/img/echo/siru_echo2.jpg","cap":"LA/Ao 1.68 · 좌심방 크기 측정","tag":"좌심방/대동맥 비율"}],"praise":"","letter":""}};</script>
+<script>window.__GE_STATE__={"state":{"pet":{"name":"시루","owner":"강지현","breed":"","age":"4세","sex":"암컷","diag":"이첨판 폐쇄부전(MMVD) 의심","next":"","months":"","todo":[]},"recs":[{"date":"2026-12-02","wt":2.9,"murmur":"","la":1.68,"lv":0.87,"fs":54.6,"ep":"","vhs":"","nt":"","mr":"","eem":"","note":"ARIETTA 750 · LVIDd 11.9mm · EF 88.5% · MR flow 0.36m/s","stage":"","cough":0,"dyspnea":0,"syncope":0,"edema":0}],"virtual":false,"echo":[{"src":"assets/img/echo/siru_echo1.jpg","cap":"컬러 도플러 · 좌심방으로 새는 피(역류)","tag":"좌심방 · 좌심실 · 대동맥"},{"src":"assets/img/echo/siru_echo2.jpg","cap":"LA/Ao 1.68 · 좌심방 크기 측정","tag":"좌심방/대동맥 비율"}],"praise":"","letter":""}};</script>
 
 <div id="g-top"></div>
 
@@ -1117,7 +1117,7 @@ body.report-mode .report-only{display:block}
     var pet = S.pet;
     var first = recs[0];
     var wtA = n(first.wt), wtB = n(L.wt);
-    var nextDate = addMonths(L.date, st.months);
+    var nextDate = addMonths(L.date, (S.pet && n(S.pet.months)) ? n(S.pet.months) : st.months);
 
     var meta = [];
     if (recs.length > 1) {
@@ -1184,7 +1184,7 @@ body.report-mode .report-only{display:block}
     kpis += '<div class="kpi"><div class="k">B2 진단기준</div><div class="v">' + b2.met + '/' + b2.known + ' <small>기준 넘음</small></div></div>';
     kpis += '<div class="kpi"><div class="k">MINE score 2</div><div class="v">' + (mine ? mine.total + '점 <small>' + mine.cls + '</small>' : '—') + '</div></div>';
 
-    var todo = TODO[key] || TODO.B1;
+    var todo = (S.pet && S.pet.todo && S.pet.todo.length) ? S.pet.todo : (TODO[key] || TODO.B1);
     var todoHtml = todo.slice(0, 3).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
 
     var warn = '';

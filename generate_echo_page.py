@@ -87,7 +87,8 @@ def build_state(pet):
         "pet": {"name": pet.get("name", ""), "owner": pet.get("owner", ""),
                 "breed": pet.get("breed", ""), "age": pet.get("age", ""),
                 "sex": pet.get("sex", ""), "diag": pet.get("diag", ""),
-                "next": pet.get("next", "")},
+                "next": pet.get("next", ""), "months": pet.get("months", ""),
+                "todo": pet.get("todo", [])},
         "recs": recs, "virtual": False, "echo": echo,
         "praise": pet.get("praise", ""), "letter": pet.get("letter", ""),
     }}
