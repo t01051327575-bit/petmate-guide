@@ -1001,6 +1001,8 @@ body.report-mode .report-only{display:block}
 
   function stageOf(rec, b2) {
     var mur = n(rec.murmur), la = n(rec.la), lv = n(rec.lv);
+    /* 원장님이 직접 판정한 단계가 기록에 있으면 그것을 따릅니다 (심잡음 등급이 숫자로 남지 않은 회차) */
+    if (rec.stage && ST[rec.stage]) return rec.stage;
     if (rec.dyspnea || rec.edema) return 'CD';
     if (la == null && lv == null && mur == null && n(rec.vhs) == null && n(rec.fs) == null && n(rec.ep) == null && !rec.cough && !rec.syncope) return 'X';
     if (mur != null && mur >= 3 && b2.met === 4) return 'B2';
@@ -1143,7 +1145,8 @@ body.report-mode .report-only{display:block}
     } else if (lv != null) {
       ps.push('좌심실은 <b>' + dLv(lv) + '</b>로 ' + (lv >= 1.7 ? 'B2 진단기준 1.7을 넘었습니다.' : '정상입니다.'));
     }
-    var metTxt = b2.met === 0 ? 'B2 진단기준은 모두 정상 범위입니다. B2가 되지 않게 관리하는 것이 핵심입니다.' :
+    var metTxt = (L.stage && ST[L.stage]) ? 'B2 진단기준 중 <b>' + b2.met + '가지</b>를 넘어 원장님 판정은 <b>' + ST[L.stage].label + '</b>입니다. 약을 유지하며 같은 기준으로 다시 재는 것이 핵심입니다.' :
+      b2.met === 0 ? 'B2 진단기준은 모두 정상 범위입니다. B2가 되지 않게 관리하는 것이 핵심입니다.' :
       b2.met === 4 ? 'B2 진단기준 네 가지를 모두 넘어 약을 시작할 때가 되었습니다.' :
         'B2 진단기준 중 <b>' + b2.met + '가지</b>만 기준을 넘었고, 아직 B2 단계는 아닙니다. B2로 넘어가지 않도록 관리하는 것이 중요합니다.';
     ps.push((n(L.murmur) != null ? '심잡음 <b>' + (+L.murmur === 0 ? '없음' : L.murmur + '/6') + '</b>, ' : '') + metTxt);
@@ -1194,7 +1197,7 @@ body.report-mode .report-only{display:block}
         '<small>' + esc(diag) + ' · ' + esc(st.label) + '</small></h2>' +
       '<div class="sum-meta">' + meta.map(esc).join(' · ') + '</div>' +
       '<div class="sum-lead' + (isWarn ? ' warn' : '') + '">' + esc(lead) +
-        '<small>' + esc(st.next) + '</small></div>' +
+        '<small>' + esc((S.pet && S.pet.next) ? S.pet.next : st.next) + '</small></div>' +
       stageGauge(key) +
       gaugeHTML +
       '<div class="sum-body">' + ps.map(function (x) { return '<p>' + x + '</p>'; }).join('') +
@@ -1693,7 +1696,9 @@ body.report-mode .report-only{display:block}
       t1 += '<tr class="' + (i.met ? 'hit' : '') + '"><th>' + i.label + '</th><td>' + i.ref + '</td><td class="v">' + i.val + '</td>' + jcell(i.known, i.met) + '</tr>';
     });
     t1 += '</tbody></table><div class="sumline">입력된 B2 진단기준 ' + b2Show.length + '가지 중 <b>' + b2.met + '가지</b> 기준 넘음 — ' +
-      (b2.met === 4 ? 'ACVIM B2(치료 시작 대상)' : b2.met >= 1 ? '아직 B2 단계가 아니며, B2가 되지 않게 관리하는 것이 포인트입니다' : '모두 정상 — B2가 되지 않게 관리하는 것이 포인트입니다') + '</div></div>';
+      ((L.stage && ST[L.stage]) ? '원장님 판정은 <b>' + ST[L.stage].label + '</b>이며, 같은 기준으로 다시 재어 비교합니다'
+        + (b2.known < b2.items.length ? ' (심잡음 등급은 이번 기록에 숫자로 남아 있지 않습니다)' : '')
+        : b2.met === 4 ? 'ACVIM B2(치료 시작 대상)' : b2.met >= 1 ? '아직 B2 단계가 아니며, B2가 되지 않게 관리하는 것이 포인트입니다' : '모두 정상 — B2가 되지 않게 관리하는 것이 포인트입니다') + '</div></div>';
 
     /* Advanced B2 참고 */
     var advMet = (mine && mine.total >= REF.mine) ? 1 : 0;

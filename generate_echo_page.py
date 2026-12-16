@@ -77,6 +77,7 @@ def build_state(pet):
             "la": r.get("la", ""), "lv": r.get("lv", ""), "fs": r.get("fs", ""),
             "ep": r.get("ep", ""), "vhs": r.get("vhs", ""), "nt": r.get("nt", ""),
             "mr": r.get("mr", ""), "eem": r.get("eem", ""), "note": r.get("note", ""),
+            "stage": r.get("stage", ""),
             "cough": 1 if f & 1 else 0, "dyspnea": 1 if f & 2 else 0,
             "syncope": 1 if f & 4 else 0, "edema": 1 if f & 8 else 0,
         })
@@ -85,7 +86,8 @@ def build_state(pet):
     return {"state": {
         "pet": {"name": pet.get("name", ""), "owner": pet.get("owner", ""),
                 "breed": pet.get("breed", ""), "age": pet.get("age", ""),
-                "sex": pet.get("sex", ""), "diag": pet.get("diag", "")},
+                "sex": pet.get("sex", ""), "diag": pet.get("diag", ""),
+                "next": pet.get("next", "")},
         "recs": recs, "virtual": False, "echo": echo,
         "praise": pet.get("praise", ""), "letter": pet.get("letter", ""),
     }}
