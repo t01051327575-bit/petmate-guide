@@ -83,7 +83,7 @@ def build_state(pet):
         })
     echo = [{"src": e.get("src", ""), "cap": e.get("cap", ""), "tag": e.get("tag", "")}
             for e in pet.get("echo", [])]
-    return {"state": {
+    state = {
         "pet": {"name": pet.get("name", ""), "owner": pet.get("owner", ""),
                 "breed": pet.get("breed", ""), "age": pet.get("age", ""),
                 "sex": pet.get("sex", ""), "diag": pet.get("diag", ""),
@@ -91,7 +91,11 @@ def build_state(pet):
                 "todo": pet.get("todo", [])},
         "recs": recs, "virtual": False, "echo": echo,
         "praise": pet.get("praise", ""), "letter": pet.get("letter", ""),
-    }}
+    }
+    # 아이별 주치의 사진을 지정했을 때만 그 사진을 씁니다 (없으면 기본 doctor_jang.jpg)
+    if pet.get("doctor_photo"):
+        state["assets"] = {"doc": pet["doctor_photo"]}
+    return {"state": state}
 
 
 def render_page(template, pet, cfg):
