@@ -412,6 +412,20 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   .wrap{zoom:.9}
   .byeori-id .v,.rx .ds{letter-spacing:-.02em}
 }
+/* 📌 오늘 할 일 — 사진으로 (12/16 도래 보호자 "오늘은 뭘 먹이고 해야 하는지" 계기) */
+.c30-today{margin:10px 0 14px;padding:14px;border:2px solid #e7a3b8;border-radius:16px;background:#fff7fa}
+.c30-today h4{margin:0 0 4px;font-size:18px;font-weight:900;color:#a8325a;letter-spacing:-.03em}
+.c30-today .td-sub{margin:0 0 10px;font-size:13.5px;color:#7a5a64}
+.c30-today .td-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.c30-today .td-it{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px;background:#fff;border:1px solid #f1cfda;border-radius:14px;text-align:center}
+.c30-today .td-it img,.c30-today .td-it .td-noph{width:100%;max-width:130px;aspect-ratio:1/1;object-fit:cover;border-radius:10px;background:#f6eef1}
+.c30-today .td-it .td-noph{display:flex;align-items:center;justify-content:center;font-weight:900;color:#a8325a;border:2px dashed #e7a3b8;font-size:15px}
+.c30-today .td-it b{font-size:16px;font-weight:900;color:#222;line-height:1.25;word-break:keep-all}
+.c30-today .td-it span{font-size:14px;font-weight:800;color:#a8325a;line-height:1.3;word-break:keep-all}
+.c30-today .td-it.key{border:2px solid #c2185b;background:#fff0f5}
+.c30-today .td-next{margin:10px 0 0;font-size:14px;color:#5a4650;line-height:1.6;word-break:keep-all}
+.c30-today .td-next b{color:#a8325a}
+@media print{.c30-today{display:none}}
 </style>
 </head>
 <body data-code="BYEORI">
@@ -518,6 +532,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
 
     <h3 class="c30-title" id="gridTitle">30일 복약·홈케어 체크표<small id="gridSub"></small></h3>
 
+    <div class="c30-today" id="todayBox" hidden></div>
     <div class="c30-wrap">
       <div class="c30-weeks" id="weeks"></div>
     </div>
@@ -891,6 +906,38 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
     }).join('');
   }
 
+  /* 📌 오늘 할 일 — 그날 먹이고 발라 줄 것만 사진으로 (모든 G30N 공통) */
+  function renderToday() {
+    var box = $('#todayBox'); if (!box) return;
+    if (!state.date) { box.hidden = true; return; }
+    var t = new Date(); t.setHours(0, 0, 0, 0);
+    var p = String(state.date).split('-'); var s = new Date(+p[0], +p[1] - 1, +p[2]);
+    var day = Math.round((t - s) / 86400000) + 1;
+    if (day > 30) { box.hidden = true; return; }
+    var dd = Math.max(day, 1);
+    var md = function (n) { var d = new Date(s); d.setDate(d.getDate() + n - 1); return (d.getMonth() + 1) + '/' + d.getDate(); };
+    var how = function (it) {
+      if (it.sched === 'med') return '하루 2번 · 밥 먹고 30분 뒤';
+      if (it.sched === 'every3') return '오늘 1번';
+      if (it.sched === 'film') return '오늘 1장';
+      return it.dose || '하루 1번';
+    };
+    var on = enabled();
+    var today = on.filter(function (it) { return isActive(it, dd); });
+    var later = [];
+    on.forEach(function (it) {
+      if (isActive(it, dd)) { if (it.sched === 'every3') { for (var n = dd + 1; n <= 30; n++) if (isActive(it, n)) { later.push('<b>' + it.ko + '</b> 다음 ' + md(n)); break; } } return; }
+      for (var d = dd + 1; d <= 30; d++) if (isActive(it, d)) { later.push('<b>' + it.ko + '</b> ' + md(d) + '부터'); break; }
+    });
+    var head = day < 1 ? ('📌 처치일(' + md(1) + ')부터 이렇게 해 주세요') : ('📌 오늘 ' + md(dd) + ' (Day ' + dd + ') ' + (function (nm) { nm = nm || ''; var c = nm.charCodeAt(nm.length - 1); return nm + ((c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28) ? '이가' : '가'); })(state.pet) + ' 할 것 — ' + today.length + '가지');
+    box.innerHTML = '<h4>' + head + '</h4><p class="td-sub">사진과 약봉투를 맞춰 보고 하나씩 챙겨 주세요 · 표에서 오늘 칸에 체크</p>' +
+      '<div class="td-grid">' + today.map(function (it) {
+        var ph = it.photo ? '<img src="assets/meds/' + it.photo + '" alt="' + (it.alt || it.ko) + '" loading="lazy" onerror="this.outerHTML=&#39;<span class=td-noph>' + it.ko + '</span>&#39;">' : '<span class="td-noph">' + it.ko + '</span>';
+        return '<div class="td-it' + (it.tone ? ' key' : '') + '">' + ph + '<b>' + it.ko + '</b><span>' + how(it) + '</span></div>';
+      }).join('') + '</div>' +
+      (later.length ? '<p class="td-next">📅 날짜 정해진 것 — ' + later.join(' · ') + '</p>' : '');
+    box.hidden = false;
+  }
   function renderTable() {
     var todayIso = dateOf(new Date());
     var nxDay = state.nx ? state.nx.day : 0;
@@ -1036,6 +1083,7 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
   function render() {
     renderItems();
     renderTable();
+    try { renderToday(); } catch (_) {}
     renderSummary();
     renderProgress();
     kit && kit.refresh();
