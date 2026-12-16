@@ -20,7 +20,7 @@
 공통 모듈 하나를 한 줄 붙이면 나머지는 자동이다.
 
 ```html
-<script src="assets/g-tip.js?v=20261216c" defer></script>
+<script src="assets/g-tip.js?v=20261216d" defer></script>
 ```
 
 - 만드는 순서: **사전**(26종 코드 · GCN 배지 · 단추 · 아이콘) → **말투 규칙** → **마지막 일반 규칙**
