@@ -21,6 +21,15 @@
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
+  /* 원장님 코멘트 본문 — 줄바꿈 그대로 + 번호 항목·';' 결과 줄을 눈에 띄게 (2026-12-16) */
+  function cmtHtml(t) {
+    return String(t == null ? '' : t).split('\n').map(function (ln) {
+      if (/^\s*\d{1,2}\s*[.)]\s*\S/.test(ln)) return '<b class="cmit">' + esc(ln) + '</b>';
+      if (/^\s*;/.test(ln)) return '<span class="cmsemi">' + esc(ln) + '</span>';
+      if (/^\s*[-•·▪◦]\s/.test(ln)) return '<span class="cmbul">' + esc(ln) + '</span>';
+      return esc(ln);
+    }).join('\n');
+  }
   function md(s) {                       /* 2026-11-03 → 11/03 */
     s = String(s || '');
     return s.length >= 10 ? s.slice(5, 7) + '/' + s.slice(8, 10) : s;
@@ -100,13 +109,13 @@
   /* ================= 자료 찾기 ================= */
   function findRecord() {
     return keyOf(GUARD, PET).then(function (key) {
-      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261216d')
+      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261216e')
         .then(function (m) { return m[key] || null; })
         .catch(function () { return null; })
         .then(function (slug) {
           if (!slug && GUARD) {          /* 보호자 없이 아이 이름만 보낸 경우 */
             return keyOf('*', PET).then(function (k2) {
-              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261216d')
+              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261216e')
                 .then(function (m) { return m[k2] || null; }).catch(function () { return null; });
             });
           }
@@ -115,7 +124,7 @@
         .then(function (slug) {
           if (!slug) return null;
           SLUG = slug;
-          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261216d');
+          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261216e');
         });
     });
   }
@@ -789,18 +798,27 @@
     var h4 = '<div class="qh"><span class="qn">＋</span><h2>이전 검사결과 · 원장님 코멘트</h2></div>' +
       '<div class="qsub">지난 진료 기록 그대로입니다. 이번에 이어서 볼 수 있게 모았습니다.</div>';
     var inner = '';
-    /* 날짜별 원장님 코멘트 전체(cmList) — 최신 1건만 보이고 나머지는 '이전 코멘트 더 보기' */
+    /* 날짜별 원장님 코멘트 전체(cmList) — 최근 코멘트 묶음만 보이고 나머지는 '이전 코멘트 더 보기'
+       긴 코멘트는 서버에서 항목 경계로 여러 장(pi/pn)으로 나눠 두었으므로, 이어지는 장은 함께 펼친다. */
     var clist = (rec.cmList && rec.cmList.length) ? rec.cmList : (rec.cm && rec.cm.t ? [rec.cm] : []);
+    var visN = clist.length ? 1 : 0;
+    while (visN < clist.length) {
+      var a0 = clist[visN - 1], b0 = clist[visN];
+      if (a0 && b0 && a0.pn && b0.pn && a0.pn === b0.pn && b0.pi === a0.pi + 1) visN++;
+      else break;
+    }
     if (clist.length) {
       clist.forEach(function (c, i) {
-        inner += '<div class="cmtbox cmitem' + (i ? ' hid' : ' cifirst') + '"' + (i ? ' hidden' : '') +
+        var hid = i >= visN;
+        var ptag = (c.pi && c.pn) ? ' <span class="cmpt">' + c.pi + '/' + c.pn + '</span>' : '';
+        inner += '<div class="cmtbox cmitem' + (hid ? ' hid' : ' cifirst') + '"' + (hid ? ' hidden' : '') +
           ' data-ci="' + i + '">' +
-          '<div class="d">' + mdy(c.d) + ' 원장님 코멘트</div>' +
+          '<div class="d">' + mdy(c.d) + ' 원장님 코멘트' + ptag + '</div>' +
           (c.h ? '<div class="h">' + esc(c.h) + '</div>' : '') +
-          '<div class="t">' + esc(c.t) + '</div></div>';
+          '<div class="t">' + cmtHtml(c.t) + '</div></div>';
       });
-      if (clist.length > 1) {
-        inner += '<button class="morebtn cm-more" type="button">이전 코멘트 더 보기 (' + (clist.length - 1) + '건)</button>';
+      if (clist.length > visN) {
+        inner += '<button class="morebtn cm-more" type="button">이전 코멘트 더 보기 (' + (clist.length - visN) + '건)</button>';
       }
     } else {
       inner += '<div class="empty" style="margin-top:10px">최근 코멘트 기록이 없습니다. 진료 때 원장님이 직접 안내드립니다.</div>';
@@ -818,7 +836,7 @@
     if (firstCm) d4.insertBefore(dv, firstCm); else d4.appendChild(dv);
     var cmMore = d4.querySelector('.cm-more');
     if (cmMore) {
-      var cmRest = [].slice.call(d4.querySelectorAll('.cmitem')).slice(1);
+      var cmRest = [].slice.call(d4.querySelectorAll('.cmitem')).slice(visN);
       var cmMoreText = cmMore.textContent;
       cmMore.addEventListener('click', function () {
         var collapsed = cmRest.every(function (b) { return b.hidden; });
@@ -859,9 +877,10 @@
           cb.setAttribute('aria-pressed', 'false');
           var panel = el('div', 'pdfcm');
           panel.hidden = true;
-          panel.innerHTML = '<div class="d">' + mdy(c.d) + ' 원장님 코멘트</div>' +
+          panel.innerHTML = '<div class="d">' + mdy(c.d) + ' 원장님 코멘트' +
+            ((c.pi && c.pn) ? ' <span class="cmpt">' + c.pi + '/' + c.pn + '</span>' : '') + '</div>' +
             (c.h ? '<div class="h">' + esc(c.h) + '</div>' : '') +
-            '<div class="t">' + esc(c.t) + '</div>';
+            '<div class="t">' + cmtHtml(c.t) + '</div>';
           cb.addEventListener('click', function () {
             var open = panel.hidden;
             panel.hidden = !open;

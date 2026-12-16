@@ -227,7 +227,13 @@
   .mentor .bub span { display: block; font-size: 11.8px; font-weight: 700; color: var(--ink-soft);
     margin-top: 2px; line-height: 1.5; word-break: keep-all; }
   .cmtbox .d { font-size: 11.5px; font-weight: 900; color: var(--brand-d); letter-spacing: .02em; }
+  .cmtbox .d .cmpt { display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 6px;
+    background: var(--bg); border: 1px solid var(--line); color: var(--muted); font-size: 10.5px; font-weight: 800;
+    letter-spacing: 0; vertical-align: 1px; }
   .cmtbox .t { font-size: 13.6px; line-height: 1.65; color: var(--ink-soft); margin-top: 5px; white-space: pre-wrap; word-break: keep-all; }
+  .cmtbox .t b.cmit { font-weight: 900; color: var(--ink); }        /* '1.' 항목 머리 */
+  .cmtbox .t .cmsemi { color: var(--brand-d); font-weight: 700; }   /* ';' 결과 줄 */
+  .cmtbox .t .cmbul { color: var(--ink); font-weight: 700; }        /* '- ' 지시 줄 */
   .cmtbox .h { font-size: 14px; font-weight: 900; color: var(--ink); margin-top: 3px; }
   .duerow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .duerow span { font-size: 12px; font-weight: 800; color: var(--ink-soft); background: var(--bg);
@@ -257,6 +263,9 @@
   .pdfcm .h { font-size: 13px; font-weight: 900; color: var(--ink); margin-top: 2px; }
   .pdfcm .t { font-size: 12.6px; line-height: 1.62; color: var(--ink-soft); margin-top: 4px;
     white-space: pre-wrap; word-break: keep-all; }
+  .pdfcm .t b.cmit { font-weight: 900; color: var(--ink); }
+  .pdfcm .t .cmsemi { color: var(--brand-d); font-weight: 700; }
+  .pdfcm .t .cmbul { color: var(--ink); font-weight: 700; }
   .pdfrow:active { background: var(--soft); border-color: var(--brand); }
   .pdfrow .pd { flex: 0 0 76px; font-size: 12.5px; font-weight: 900; color: var(--brand-d); letter-spacing: -.01em;
     font-variant-numeric: tabular-nums; line-height: 1.25; }
@@ -541,7 +550,7 @@
   try { G.prefill(); } catch (e) {}
 })();
 </script>
-<script src="assets/ghn-pet.js?v=20261216d"></script>
+<script src="assets/ghn-pet.js?v=20261216e"></script>
 <script src="assets/g-practice.js?v=20261128c"></script>
 <script src="assets/pwa.js?v=20261128a"></script>
 <script src="assets/g-counter.js?v=20261208c" data-page="ghn"></script>
