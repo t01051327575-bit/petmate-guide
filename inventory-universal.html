@@ -783,6 +783,14 @@
         <div class="empty-photo" id="photoEmpty">아직 올린 사진이 없습니다 · 사진 원본은 서버로 가지 않고 이 기기 안에서만 보입니다</div>
         <div class="pgrid" id="photoGrid" hidden></div>
         <p class="ph-count" id="photoCount" hidden></p>
+        <div class="aicard" id="photoNext" hidden>
+          <div class="aicard-t">📷 사진을 올렸습니다 — 어떻게 읽을까요?</div>
+          <p class="aicard-p"><b>① 추천 · 바로:</b> 지시문을 복사해 클로드·GPT·피클에 <b>이 사진과 함께</b> 보내기 → 받은 표를 아래 <b>⬇️ 붙여넣은 표 읽기</b>에 넣기 (휴대폰 명세서도 정확)<br><b>② 자동 판독:</b> 이 기기에서 직접 읽기 — <b>30초 이상</b> 걸리고 손글씨·작은 글씨는 틀릴 수 있어요</p>
+          <div class="btnrow">
+            <button type="button" class="btn primary" id="photoNextAi">📋 ① AI 지시문 복사 (추천)</button>
+            <button type="button" class="btn ghost" id="photoNextOcr">⏳ ② 자동 판독 해보기</button>
+          </div>
+        </div>
 
         <ol class="photosteps">
           <li><span class="n">①</span><div><b>사진 올리기</b> — 위 버튼으로 거래명세서·재고표를 찍거나 골라 올립니다. (썸네일을 누르면 크게 볼 수 있어요)</div></li>
@@ -3740,8 +3748,21 @@
     function onPhotoPicked(e) {
       var f = Array.prototype.slice.call(e.target.files || []);
       e.target.value = '';
-      addPhotoFiles(f).then(function (added) { if (added && added.length) runPurchaseOcr(added); });
+      /* 12/16: 사진을 올리면 바로 긴 자동 판독(30초+)을 돌리지 않고, 정확한 AI 붙여넣기를 먼저 안내 — 자동 판독은 버튼으로 */
+      addPhotoFiles(f).then(function (added) {
+        if (!added || !added.length) return;
+        pendingOcr = (pendingOcr || []).concat(added);
+        var box = $('#photoNext'); box.hidden = false;
+        try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_) {}
+      });
     }
+    var pendingOcr = [];
+    $('#photoNextAi').addEventListener('click', function () { $('#aiCopyBtn').click(); });
+    $('#photoNextOcr').addEventListener('click', function () {
+      var list = pendingOcr; pendingOcr = [];
+      $('#photoNext').hidden = true;
+      if (list && list.length) runPurchaseOcr(list);
+    });
     $('#photoInput').addEventListener('change', onPhotoPicked);
     $('#camInput').addEventListener('change', onPhotoPicked);
 
