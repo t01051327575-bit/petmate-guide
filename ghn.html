@@ -46,6 +46,12 @@
   .gh-photo video, .gh-photo img { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; }
   .gh-hrow .gh-photo { margin-left: -1px; }
   .gh-head .sub { font-size: 13px; opacity: .95; line-height: 1.55; }
+  /* 평생주치의 문구 — 파란 카드 안 한 줄 배지 */
+  .gh-head .gh-tag { display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 999px;
+    background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.34);
+    font-size: 12px; font-weight: 800; letter-spacing: -.02em; line-height: 1.45; color: #fff;
+    word-break: keep-all; }
+  .gh-head .gh-tag:empty { display: none; }
   /* 다음 일정 안내 — 이번 예약 내용 + 그다음 예정 */
   .gh-next { margin-top: 9px; display: flex; flex-direction: column; gap: 4px; }
   .gh-next:empty { display: none; }
@@ -346,6 +352,7 @@
     .nua-badge { font-size: 11px; padding: 2px 8px; }
     .nua-line { font-size: 12.2px; margin-top: 5px; }
     .gh-head h1 { font-size: 24px; }
+    .gh-head .gh-tag { font-size: 11.5px; padding: 4px 9px; }
     .gh-photo { width: 82px; height: 82px; border-radius: 23px; }
     .gh-hrow { gap: 11px; }
     .big2 button { font-size: 15.5px; min-height: 52px; }
@@ -371,6 +378,7 @@
       </div>
     </div>
     <div class="sub" id="ghSub"></div>
+    <div class="gh-tag" id="ghTag"></div>
     <div class="gh-chips" id="ghChips"></div>
     <div class="gh-next" id="ghNext"></div>
   </div>
@@ -550,7 +558,7 @@
   try { G.prefill(); } catch (e) {}
 })();
 </script>
-<script src="assets/ghn-pet.js?v=20261216i"></script>
+<script src="assets/ghn-pet.js?v=20261216j"></script>
 <script src="assets/g-practice.js?v=20261128c"></script>
 <script src="assets/pwa.js?v=20261128a"></script>
 <script src="assets/g-counter.js?v=20261208c" data-page="ghn"></script>

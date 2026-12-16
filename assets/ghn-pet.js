@@ -124,7 +124,7 @@
         .then(function (slug) {
           if (!slug) return null;
           SLUG = slug;
-          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261216i');
+          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261216j');
         });
     });
   }
@@ -335,6 +335,31 @@
     var d = new Date();
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
+  /* 한국시간 오늘 YYYY-MM-DD — 해외·기기 시간대와 무관하게 방어 코드가 같은 날을 보게 */
+  function kstToday() {
+    try {
+      var s = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    } catch (e) {}
+    return todayStr();
+  }
+  /* 다음 예약 — 동기화 사이 지난 날짜가 남아 있으면 내려보내지 않는다 (2026-12-16 방어 코드).
+     자료(na)는 한국시간 오늘 이후 예약일 때만 살아 있는 것으로 본다. */
+  function liveNa(rec) {
+    var na = rec && rec.na;
+    if (!na || !na.d) return null;
+    var d = String(na.d).slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < kstToday()) return null;
+    return na;
+  }
+  /* '평생주치의와 함께 금동이 스무 살까지' — 받침 있으면 '이', 없으면 이름 그대로 */
+  function petI(name) {
+    var s = String(name == null ? '' : name).trim();
+    if (!s) return '';
+    var c = s.charCodeAt(s.length - 1);
+    if (c < 0xac00 || c > 0xd7a3) return s;
+    return ((c - 0xac00) % 28) ? s + '이' : s;
+  }
   /* 마지막 내원일 — 기록에 남은 날짜(lv·코멘트·구매·결과지·방문기록) 중
      오늘 이하 가장 최근 날짜. lv 가 오래된 경우(코멘트만 최신)도 바로잡습니다. */
   function lastVisitOf(rec) {
@@ -438,16 +463,19 @@
     var lv = lastVisitOf(rec);
     if (lv) sub.push('마지막 내원 ' + mdy(lv));
     $('#ghSub').textContent = sub.join(' · ');
-    var rawW = String((rec.na && rec.na.w) || '').replace(/\s+/g, ' ').trim();
+    var tagEl = document.getElementById('ghTag');
+    if (tagEl) tagEl.textContent = '평생주치의와 함께 ' + petI(rec.p || PET) + ' 스무 살까지 건강하게';
+    var na = liveNa(rec);
+    var rawW = String((na && na.w) || '').replace(/\s+/g, ' ').trim();
     /* '비' = 비예약 대기 — 보호자는 '비'만 보면 모르므로 풀어서 표기 (2026-12-14) */
     var w = rawW.replace(/비대기/g, '비').replace(/(^|[\s·,\/(\[])비(?:\)\s*|\s+(?=\S)|(?=[·,\/\])]|$))/g, function (m, p1) {
       return p1 + '비예약 대기 · ';
     }).replace(/·\s*·/g, '·').replace(/·\s*,/g, ',').replace(/\s+,/g, ',').replace(/[\s·]+$/, '').trim();
     var isWaitlist = /비예약 대기/.test(w);
     var chips = [];
-    if (rec.na && rec.na.d) {
-      chips.push('<span>다음 예약 <b>' + mdy(rec.na.d) + '(' + wd(rec.na.d) + ')' +
-        (isWaitlist ? ' · 비예약 대기(08:30~10:30 현장접수)' : (rec.na.t ? ' ' + esc(rec.na.t) : '')) + '</b></span>');
+    if (na) {
+      chips.push('<span>다음 예약 <b>' + mdy(na.d) + '(' + wd(na.d) + ')' +
+        (isWaitlist ? ' · 비예약 대기(08:30~10:30 현장접수)' : (na.t ? ' ' + esc(na.t) : '')) + '</b></span>');
     }
     if (rec.pc) { /* 올해 구매 횟수 칩은 보호자 요청으로 표시하지 않음(2026-12-14) */ }
     $('#ghChips').innerHTML = chips.join('');
@@ -1516,11 +1544,12 @@
       if (L.marks) lumpMemo += ' · ' + L.marks;
       if (ANS.q1 === 'yes' && (ANS.q1t || '').trim()) lumpMemo += ' · ' + ANS.q1t.trim();
     }
+    var naNow = liveNa(rec);
     var body = {
       petName: rec.p,
       guardianName: rec.g || GUARD,
-      visitDate: (rec.na && rec.na.d) || '',
-      visitTime: (rec.na && rec.na.t) || '',
+      visitDate: (naNow && naNow.d) || '',
+      visitTime: (naNow && naNow.t) || '',
       items: ANS.q2 === 'yes' ? ANS.q2sel : [],
       notes: notes.join(' / '),
       hasLump: hasLump,
@@ -1613,9 +1642,10 @@
       L.push('4. 혹 기록: ' + lumpLabel(ANS.lump) + (rec.lumps.last ? ' (최근 확인 ' + mdy(rec.lumps.last) + ')' : ''));
     }
     if ((ANS.memo || '').trim()) L.push('추가 메모: ' + ANS.memo.trim());
-    if (rec.na && rec.na.d) {
+    var naCopy = liveNa(rec);
+    if (naCopy) {
       L.push('');
-      L.push('* 다음 예약: ' + mdy(rec.na.d) + '(' + wd(rec.na.d) + ')' + (rec.na.t ? ' ' + rec.na.t : ''));
+      L.push('* 다음 예약: ' + mdy(naCopy.d) + '(' + wd(naCopy.d) + ')' + (naCopy.t ? ' ' + naCopy.t : ''));
     }
     L.push('- 굿모닝펫동물병원');
     G.copy(L.join('\n')).then(function (ok) {
