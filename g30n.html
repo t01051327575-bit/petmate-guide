@@ -779,7 +779,12 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
         sub: lvH ? '밤 ' + hhmm(t2) + ' 함께 — 식후 여부와 상관없습니다'
                  : '저녁 식사 ' + hhmm(t2) + ' ' + human(gap) + ' 뒤', items: hPm });
     }
-    rows.sort(function (a, b) { return a.min - b.min; });
+    rows.sort(function (a, b) {
+      if (a.min !== b.min) return a.min - b.min;
+      if (a.kind === 'heart' && b.kind !== 'heart') return -1;   /* 같은 시각이면 약이 먼저 */
+      if (b.kind === 'heart' && a.kind !== 'heart') return 1;
+      return 0;
+    });
     return rows;
   }
 
