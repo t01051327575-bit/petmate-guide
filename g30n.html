@@ -1526,8 +1526,10 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
       var rows = map[t];
       var desc = rows.map(function (r) {
         var a = r.items.filter(function (x) { return x !== 'rice'; }).map(function (x) { return kl(x); });
-        /* 줄 이름에 이미 들어 있는 약 이름은 다시 적지 않습니다 */
-        var extra = a.filter(function (x) { return r.title.indexOf(x) < 0; });
+        /* 줄 이름·설명에 이미 들어 있는 약 이름은 다시 적지 않습니다 */
+        var extra = a.filter(function (x) {
+          return r.title.indexOf(x) < 0 && (!r.sub || r.sub.indexOf(x) < 0);
+        });
         return '· ' + r.title + (extra.length ? ' — ' + extra.join(', ') : '') + (r.sub ? ' (' + r.sub + ')' : '');
       }).join('\n');
       desc += '\n\n먹였으면 시간표에서 체크해 주세요. 놓쳤으면 두 배로 먹이지 말고 카톡 goodpet으로 먼저 물어 주세요.';
