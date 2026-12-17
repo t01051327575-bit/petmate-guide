@@ -978,6 +978,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
 
     buildChecks(); renderGal(); renderMonth(); fillInputs(); updateMsg(); paintSync(); autoShort();
     renderAlarm(); notiBox();
+    if (noti.on) scheduleNoti();   /* 아이·시간을 바꾸면 오늘 남은 알림도 다시 잡습니다 */
     if (shareChanged) startPoll();
   }
 
