@@ -1685,7 +1685,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     if (pn === 'petit' || pn === 'petit1') pv = 'petit';
     if (pn === 'pong' || pn === 'pong2') pv = 'pong';
     if (!pv && (pid === 'petit' || pid === 'petit1')) pv = 'petit';
-    if (!pv && pid === 'pong2') pv = 'pong';
+    if (!pv && pid === 'pong2' && !g('m1') && !g('it')) pv = 'pong';   /* 예전 전체 파라미터 링크는 그 값 그대로 */
     var pp = pv ? PRESETS[pv] : null;
     if (pp) { setPreset(pp); fromUrl = true; }
     if (g('id')) { S.id = g('id'); fromUrl = true; }
