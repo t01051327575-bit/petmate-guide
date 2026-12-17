@@ -1119,13 +1119,16 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     var L = [who + ', ' + pet + ' 약 시간표입니다.', ''];
     rows.forEach(function (r) { L.push(hhmm(r.min) + ' ' + rowText(r, compact)); });
     L.push('');
-    if (isHeartWithLiver()) L.push('심장약과 간약은 같은 시간에 함께 드셔도 됩니다 — 보조제 개념입니다.');
+    /* 보호자님께 한 줄(tip)이 이미 답한 내용은 두 번 쓰지 않습니다 */
+    var tp = withTip ? (S.tip || '') : '';
+    function need(w) { return tp.indexOf(w) < 0; }
+    if (isHeartWithLiver()) { if (need('함께')) L.push('심장약과 간약은 같은 시간에 함께 드셔도 됩니다(보조제 개념).'); }
     else if (on('heart') && on('liver')) L.push('꼭 지킬 건 심장약 두 번의 공복뿐이에요. 간약은 식사와 상관없이 편한 시간에 드셔도 됩니다.');
     else if (on('heart')) L.push('심장약 두 번은 꼭 식사 1시간 전, 공복에 주세요.');
     else if (on('liver')) L.push('간약은 식사와 상관없이 편한 시간에 드셔도 됩니다.');
     var amN = ['balance', 'omega', 'lacto', 'joint'].filter(on).length;
     var s1 = toMin(S.s1), s2 = toMin(S.s2);
-    if (S.allSup) L.push('보조영양제는 ' + hhmm(s1 == null ? 960 : s1) + (s2 == null ? '' : '~' + hhmm(s2)) + '에 한 번에 드세요.');
+    if (S.allSup) { if (need('4시')) L.push('보조영양제는 ' + hhmm(s1 == null ? 960 : s1) + (s2 == null ? '' : '~' + hhmm(s2)) + '에 한 번에 드세요.'); }
     else if (isPetit()) { if (amN) L.push('아침 영양제 ' + amN + '가지는 밥과 섞어 먹여도 됩니다.'); }
     else if (amN) L.push('아침 영양제 4가지는 밥이나 약과 섞어 먹여도 됩니다.');
     if (withTip && S.tip) L.push(S.tip);
