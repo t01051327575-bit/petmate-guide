@@ -373,6 +373,21 @@
   ];
   var FORMS = ['액', '현탁액', '겔', '연고'];
   var FORM_RANK = { '액': 0, '현탁액': 1, '겔': 2, '연고': 3 };
+  /* 병원 안약 14종 — 안약 이름에 번호·이름이 있으면 기본 사진(assets/meds/eye-*.webp)을 붙입니다 */
+  var EYE_IMG = 'assets/meds/'; var EYE_IMGV = '?v=20261218a';
+  var EYE_BY_NUM = { '30': 'eye-30-vigamox', '31': 'eye-31-atropine', '33': 'eye-33-bronuck', '34': 'eye-34-maxitrol',
+                    '37': 'eye-37-cosopt', '40': 'eye-40-ocucarpine', '52': 'eye-52-amikacin', '53': 'eye-53-lanoclear' };
+  var EYE_BY_NAME = [[/후코솔/, 'eye-fucosol'], [/아이드롭스벳/, 'eye-eyedropsvet'], [/옵티뮨/, 'eye-optimmune'],
+                     [/옵티실드/, 'eye-optishield'], [/싸이포린|사이포린/, 'eye-ciporin'], [/닥터드롭스|닥터 드롭스/, 'eye-drdrops']];
+  function eyeDefaultPhoto(m) {
+    if (!m || m.kind !== 'eye') return '';
+    var s = String(m.name || '');
+    var num = s.match(/(\d{1,2})\s*번/);
+    if (num && EYE_BY_NUM[num[1]]) return EYE_IMG + EYE_BY_NUM[num[1]] + '.webp' + EYE_IMGV;
+    for (var i = 0; i < EYE_BY_NAME.length; i++) if (EYE_BY_NAME[i][0].test(s)) return EYE_IMG + EYE_BY_NAME[i][1] + '.webp' + EYE_IMGV;
+    return '';
+  }
+  function medPhoto(m) { return (m && m.photo) || eyeDefaultPhoto(m); }
   var DEF_TIMES = {
     1: ['09:00'],
     2: ['08:00', '20:00'],
@@ -587,7 +602,8 @@
     h += '</div>';
     h += '<div class="gk-photo-row">';
     h += '<button class="gk-mini-btn" type="button" data-photo="' + m.id + '">📷 사진</button>';
-    h += '<img class="gk-thumb' + (m.photo ? ' on' : '') + '" data-thumb="' + m.id + '" src="' + (m.photo || '') + '" alt="약 사진">';
+    var ph0 = medPhoto(m);
+    h += '<img class="gk-thumb' + (ph0 ? ' on' : '') + '" data-thumb="' + m.id + '" src="' + (ph0 || '') + '" alt="약 사진">';
     h += '<select class="gk-cap-sel" title="뚜껑·라벨 색">' + opts([{ v: '', l: '뚜껑색' }].concat(CAPS.map(function (c) { return { v: c.id, l: c.name }; })), m.cap) + '</select>';
     if (cap) h += '<span class="gk-dot" style="background:' + cap.hex + '"></span>';
     h += '<select class="gk-cap-sel gk-meal-sel">' + opts([{ v: '', l: '식전·식후' }, { v: '식후 30분', l: '식후' }, { v: '식전 30분', l: '식전' }, { v: '관계없이', l: '관계없이' }], m.meal) + '</select>';
@@ -608,8 +624,8 @@
 
   /* ================= 오늘의 복약표 ================= */
   function mediaHTML(m) {
-    var cap = capOf(m);
-    if (m.photo) return '<button type="button" class="gk-media" data-view="' + m.id + '" aria-label="약 사진 크게 보기"><img src="' + m.photo + '" alt=""></button>';
+    var cap = capOf(m), ph = medPhoto(m);
+    if (ph) return '<button type="button" class="gk-media" data-view="' + m.id + '" aria-label="약 사진 크게 보기"><img src="' + ph + '" alt=""></button>';
     if (cap) return '<span class="gk-media"><span class="gk-dot" style="background:' + cap.hex + '"></span></span>';
     return '<span class="gk-media">' + (KINDS[m.kind] || KINDS.oral).icon + '</span>';
   }
@@ -1363,7 +1379,7 @@
       var ph = e.target.closest ? e.target.closest('[data-photo]') : null;
       if (ph) { pendingPhoto = ph.getAttribute('data-photo'); $('#photoIn').value = ''; $('#photoIn').click(); return; }
       var th = e.target.closest ? e.target.closest('[data-thumb]') : null;
-      if (th) { var m3 = findMed(th.getAttribute('data-thumb')); if (m3 && m3.photo) openView(m3.photo); }
+      if (th) { var m3 = findMed(th.getAttribute('data-thumb')); if (m3 && medPhoto(m3)) openView(medPhoto(m3)); }
     });
     $('#photoIn').addEventListener('change', function (e) {
       if (e.target.files && e.target.files[0]) onPhoto(e.target.files[0]);
@@ -1383,7 +1399,7 @@
         G.toast('되돌렸습니다 — 다시 체크할 수 있어요');
       } else if (b.hasAttribute('data-view')) {
         var m = findMed(b.getAttribute('data-view'));
-        if (m && m.photo) openView(m.photo);
+        if (m && medPhoto(m)) openView(medPhoto(m));
       }
     });
     qa('.gk-date-nav button').forEach(function (b) {

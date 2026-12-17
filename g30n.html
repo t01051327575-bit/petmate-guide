@@ -386,6 +386,12 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     <p class="g3-tip" id="tipLine" hidden></p>
   </section>
 
+  <section class="card" id="eyeCard" hidden>
+    <div class="sec-head"><span class="num">💧</span><h2>처방받은 안약<small>처방 횟수대로 따로 · 번호·용도로 찾아보세요</small></h2></div>
+    <div class="g3-gal" id="eyeGal"></div>
+    <p class="g3-cap" id="eyeCap"></p>
+  </section>
+
   <section class="card" id="alarmCard">
     <div class="sec-head"><span class="num">🔔</span><h2>폰 알림<small>이 시간표 그대로 30일치</small></h2></div>
 
@@ -417,6 +423,14 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     <div class="g3-gal" id="gal"></div>
     <p class="g3-cap" id="galCap"></p>
   </section>
+
+  <details class="g3-fold" id="foldEye">
+    <summary>💧 병원 안약 14종 — 번호·용도로 찾아보기<span class="ar">▾</span></summary>
+    <div class="g3-fb">
+      <div class="g3-gal" id="eyeAll"></div>
+      <p class="g3-cap">굿모닝펫에서 쓰는 안약입니다 — 보호자님께는 <b>번호와 용도</b>로 안내합니다. 처방받은 안약만 처방 횟수대로 따로 넣어 주세요.</p>
+    </div>
+  </details>
 
   <section class="card" id="monthCard">
     <div class="g3-mprint" id="mPrintHead">
@@ -516,6 +530,8 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
       <div class="g3-chklist" id="listMed"></div>
       <p class="g3-gh">보조영양제 <span class="hint" id="supHint">(12:00 밥과 함께 4종 · 16:00 따로 4종)</span></p>
       <div class="g3-chklist" id="listSup"></div>
+      <p class="g3-gh">처방받은 안약 <span class="hint">(병원 안약 — 해당하는 것만 · 횟수는 처방대로)</span></p>
+      <div class="g3-chklist" id="listEye"></div>
       <p class="g3-gh">잠시 쉬는 것</p>
       <div class="g3-chklist" id="listRest"></div>
 
@@ -657,7 +673,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   var $ = G.q, $$ = G.qa, esc = G.esc;
   var DAY = ['일', '월', '화', '수', '목', '금', '토'];
   var IMG = 'assets/meds/';
-  var IMGV = '?v=20261217a';   /* 제품 사진 교체 시 올려서 폰 캐시를 비웁니다 */
+  var IMGV = '?v=20261218a';   /* 제품 사진 교체 시 올려서 폰 캐시를 비웁니다 */
 
   /* ---------- 제품 사전 ---------- */
   var ITEMS = {
@@ -686,6 +702,27 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   };
   var ORDER = ['heart', 'liver', 'gut', 'renal', 'livsup', 'cardibex', 'eye', 'lacto', 'joint', 'balance', 'omega', 'complivit',
                'thyroid', 'brain', 'cardio', 'extonin', 'atocain', 'immune', 'enzyme', 'kito'];
+
+  /* ---------- 병원 안약 14종 (2026-12-17 제작 — 번호·용도 카드, assets/meds/eye-*.webp) ---------- */
+  var EYES = {
+    eye30:        { ko: '30번 항생제 BG',      img: 'eye-30-vigamox' },
+    eye31:        { ko: '31번 산동제 AT',      img: 'eye-31-atropine' },
+    eye33:        { ko: '33번 소염제 BR',      img: 'eye-33-bronuck' },
+    eye34:        { ko: '34번 항생/소염제 MX',  img: 'eye-34-maxitrol',  warn: '*흔들어서 사용' },
+    eye37:        { ko: '37번 녹내장 CO',      img: 'eye-37-cosopt' },
+    eye40:        { ko: '40번 녹내장 OQ',      img: 'eye-40-ocucarpine' },
+    eye52:        { ko: '52번 항생제 AM',      img: 'eye-52-amikacin',  warn: '*흔들어서 사용' },
+    eye53:        { ko: '53번 백내장 LC',      img: 'eye-53-lanoclear', warn: '*흔들어서 사용' },
+    eyeFucosol:   { ko: '후코솔',              img: 'eye-fucosol' },
+    eyeEyedropsvet:{ ko: '아이드롭스벳',        img: 'eye-eyedropsvet' },
+    eyeOptimmune: { ko: '옵티뮨',              img: 'eye-optimmune' },
+    eyeOptishield:{ ko: '옵티실드',            img: 'eye-optishield' },
+    eyeCiporin:   { ko: '싸이포린엔',           img: 'eye-ciporin' },
+    eyeDrdrops:   { ko: '닥터드롭스 인 아이즈',  img: 'eye-drdrops' }
+  };
+  var EYE_ORDER = ['eye30', 'eye31', 'eye33', 'eye34', 'eye37', 'eye40', 'eye52', 'eye53',
+                   'eyeFucosol', 'eyeEyedropsvet', 'eyeOptimmune', 'eyeOptishield', 'eyeCiporin', 'eyeDrdrops'];
+  function itemOf(id) { return ITEMS[id] || EYES[id]; }
 
   var PRESET = {
     id: 'pong2', grp: 'jin', pet: '퐁이', owner: '진유정',
@@ -753,6 +790,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     id: 'heidi1', grp: 'park', pet: '하이디', owner: '박선미',
     m1: '08:00', m2: '19:00', s1: '15:00', s2: '15:30', liver: 'both', hb: 0, allSup: 1,
     on: { joint: 1, lacto: 1, complivit: 1, kito: 1, eye: 1, atocain: 1, gut: 1 },
+    eyes: ['eyeEyedropsvet'],
     supIds: ['joint', 'lacto', 'complivit', 'kito', 'eye', 'atocain'], gutName: 'FMT 마이크로바이옴(냉장)',
     names: { joint: '런어게인', lacto: '프로멕스S(냉장)', complivit: '콤플리비트',
              kito: '뉴키토펫', eye: '액티베이트XS', atocain: '아토카인 캡슐', gut: 'FMT 마이크로바이옴(냉장)' },
@@ -960,7 +998,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   function pcfg() { var p = PETCFG[S.id]; if (p) return p; if (S.pet === '로이' && S.owner === '윤정인') return PETCFG.roy1; if (S.pet === '연우' && S.owner === '이솔내') return PETCFG.yeonwoo1; if (S.pet === '칸') return PETCFG.khan1; if (S.pet === '하이디' && S.owner === '박선미') return PETCFG.heidi1; return null; }
   function prName(id) { var p = PRESETS[S.id]; return (p && p.names && p.names[id]) ? p.names[id] : ''; }
   function prVal(k) { var p = PRESETS[S.id]; return p ? p[k] : null; }
-  function kl(id) { var it = ITEMS[id]; if (!it) return ''; var n = prName(id); if (n) return n; if (isHaneul() && HN_NAMES[id]) return HN_NAMES[id]; return (isPetit() && it.ko2) ? it.ko2 : it.ko; }
+  function kl(id) { var it = itemOf(id); if (!it) return ''; var n = prName(id); if (n) return n; if (isHaneul() && HN_NAMES[id]) return HN_NAMES[id]; return (isPetit() && it.ko2) ? it.ko2 : it.ko; }
   function isHeartWithLiver() { return on('heart') && S.liver === 'heart'; }
 
   function buildRows() {
@@ -1078,6 +1116,8 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
 
   /* ---------- 사진 ---------- */
   function imgSrc(id) {
+    var e = EYES[id];
+    if (e) return IMG + e.img + '.webp' + IMGV;
     if (S.photo === 'upload') return up[petKey()] || '';
     var it = ITEMS[id]; if (!it) return '';
     /* 정하늘·보조제 2~5위 아이는 실제 제품 사진이 없어 이름·아이콘으로 보여 줍니다(다른 제품 사진 오해 방지) */
@@ -1089,7 +1129,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   /* ---------- 그리기 ---------- */
   function chips(ids) {
     return ids.map(function (id) {
-      var it = ITEMS[id]; if (!it) return '';
+      var it = itemOf(id); if (!it) return '';
       var src = imgSrc(id), nm = kl(id);
       if (src) return '<li class="g3-it"><img src="' + esc(src) + '" alt="' + esc(nm) + '" loading="lazy" data-lb="' + esc(src) + '"><span>' + esc(nm) + '</span></li>';
       return '<li class="g3-it"><i class="noimg">' + esc(it.em || '💊') + '</i><span>' + esc(nm) + '</span></li>';
@@ -1200,10 +1240,35 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     var tp = $('#tipLine');
     if (S.tip) { tp.innerHTML = '💬 ' + esc(S.tip); tp.hidden = false; } else tp.hidden = true;
 
-    buildChecks(); renderGal(); renderMonth(); fillInputs(); updateMsg(); paintSync(); autoShort();
+    buildChecks(); renderEyes(); renderGal(); renderMonth(); fillInputs(); updateMsg(); paintSync(); autoShort();
     renderAlarm(); notiBox();
     if (noti.on) scheduleNoti();   /* 아이·시간을 바꾸면 오늘 남은 알림도 다시 잡습니다 */
     if (shareChanged) startPoll();
+  }
+
+  /* 처방받은 안약 — 이 아이에게 체크된 병원 안약(eye-*.webp)만 보여 줍니다 */
+  function renderEyes() {
+    var hostAll = $('#eyeAll');
+    if (hostAll) {
+      hostAll.style.gridTemplateColumns = '';
+      hostAll.innerHTML = EYE_ORDER.map(function (id) {
+        var e = EYES[id], src = IMG + e.img + '.webp' + IMGV;
+        var nm = e.ko + (e.warn ? ' · ' + e.warn : '');
+        return '<button type="button" data-lb="' + esc(src) + '"><img src="' + esc(src) + '" alt="' + esc(e.ko) + '" loading="lazy" style="object-fit:contain;background:#fff"><span>' + esc(nm) + '</span></button>';
+      }).join('');
+    }
+    var card = $('#eyeCard'); if (!card) return;
+    var ids = EYE_ORDER.filter(on);
+    if (!ids.length) { card.hidden = true; return; }
+    var host = $('#eyeGal'), cap = $('#eyeCap');
+    card.hidden = false;
+    host.style.gridTemplateColumns = '';
+    host.innerHTML = ids.map(function (id) {
+      var e = EYES[id], src = IMG + e.img + '.webp' + IMGV;
+      var nm = e.ko + (e.warn ? ' · ' + e.warn : '');
+      return '<button type="button" data-lb="' + esc(src) + '"><img src="' + esc(src) + '" alt="' + esc(e.ko) + '" loading="lazy" style="object-fit:contain;background:#fff"><span>' + esc(nm) + '</span></button>';
+    }).join('');
+    cap.innerHTML = '<b>' + esc(S.pet || '우리 아이') + '</b> 처방받은 안약입니다 — 처방 횟수대로 따로 넣어 주세요. 번호·용도로 확인하고, <b>*흔들어서 사용</b> 안약은 넣기 전에 흔들어 주세요.';
   }
 
   function renderGal() {
@@ -1352,7 +1417,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
 
   function checklist(host, ids) {
     host.innerHTML = ids.map(function (id) {
-      var it = ITEMS[id]; if (!it) return '';
+      var it = itemOf(id); if (!it) return '';
       return '<label class="g3-ci" data-id="' + id + '"><input type="checkbox" data-id="' + id + '"><span>' + esc(kl(id)) + '</span></label>';
     }).join('');
     if (host.getAttribute('data-bound')) return;
@@ -1369,6 +1434,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     checklist($('#listMed'), ['heart', 'liver', 'gut']);
     checklist($('#listSup'), ['balance', 'omega', 'lacto', 'joint', 'renal', 'livsup', 'cardibex', 'eye']);
     checklist($('#listRest'), ['complivit']);
+    var le = $('#listEye'); if (le) checklist(le, EYE_ORDER);
   }
 
   /* ---------- 카톡 문구 ---------- */
@@ -1383,7 +1449,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     if (S.s1) q.push('s1=' + encodeURIComponent(S.s1));
     if (S.s2) q.push('s2=' + encodeURIComponent(S.s2));
     if (S.liver !== 'supp') q.push('la=' + S.liver);
-    q.push('it=' + ORDER.filter(function (id) { return on(id); }).join(','));
+    q.push('it=' + ORDER.concat(EYE_ORDER).filter(function (id) { return on(id); }).join(','));
     if (S.tip) q.push('tip=' + encodeURIComponent(S.tip));
     if (S.photo === 'builtin') q.push('ph=builtin');
     if (heartOffset() !== 60) q.push('hb=' + heartOffset());
@@ -1440,6 +1506,8 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     if (S.allSup) { if (need('4시')) L.push('보조영양제는 ' + hhmm(s1 == null ? 960 : s1) + (s2 == null ? '' : '~' + hhmm(s2)) + '에 한 번에 드세요.'); }
     else if (isPetit()) { if (amN) L.push('아침 영양제 ' + amN + '가지는 밥과 섞어 먹여도 됩니다.'); }
     else if (amN) L.push('아침 영양제 4가지는 밥이나 약과 섞어 먹여도 됩니다.');
+    var eids = EYE_ORDER.filter(on);
+    if (eids.length) L.push('안약: ' + eids.map(function (id) { return EYES[id].ko; }).join(' · ') + ' — 처방 횟수대로 따로');
     if (withTip && S.tip) L.push(S.tip);
     if (url) L.push(url);
     L.push('');
@@ -1669,6 +1737,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     S.m1 = p.m1; S.m2 = p.m2; S.s1 = p.s1; S.s2 = p.s2; S.liver = p.liver;
     S.hb = (p.hb == null) ? 60 : p.hb; S.allSup = p.allSup ? 1 : 0;
     S.on = {}; for (var k in p.on) S.on[k] = 1;
+    if (p.eyes) p.eyes.forEach(function (id) { S.on[id] = 1; });
     S.tip = p.tip || ''; S.photo = p.photo || 'none';
   }
   function applyPreset(p) {
