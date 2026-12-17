@@ -161,6 +161,27 @@ table.g3-mt tbody tr.is-future th,table.g3-mt tbody tr.is-future td{opacity:.62}
 .g3-pwrap,.g3-ppart{display:none}
 .g3-mprint,.g3-mfoot{display:none}
 
+/* 폰 알림 */
+.g3-alarm{display:flex;gap:9px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line)}
+.g3-alarm:first-of-type{padding-top:2px}
+.g3-alarm .ic{flex:0 0 auto;width:32px;height:32px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:15px}
+.g3-alarm .tx{flex:1 1 auto;min-width:0}
+.g3-alarm .tx b{display:block;font-size:13px;font-weight:900;color:var(--ink);letter-spacing:-.02em;line-height:1.35}
+.g3-alarm .tx span{display:block;font-size:11px;font-weight:700;color:var(--muted);line-height:1.45;margin-top:1px}
+.g3-alarm .btn{flex:0 0 auto;min-height:38px;font-size:12px;padding:8px 11px;white-space:nowrap}
+.g3-gcal{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}
+.g3-gc{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--brand-d);font-size:12px;font-weight:900;text-decoration:none;letter-spacing:-.02em}
+.g3-gc b{font-weight:900}
+.g3-gc i{font-style:normal;font-size:11px;color:#9db4c1}
+.g3-gc:active{transform:scale(.97)}
+.g3-gcal .none{margin:0;font-size:11.5px;font-weight:800;color:var(--muted)}
+.g3-arange{margin:9px 0 0;font-size:11px;font-weight:900;color:var(--brand-d);letter-spacing:-.01em}
+.g3-arange[hidden]{display:none!important}
+.g3-hint{margin:8px 0 0;font-size:11px;font-weight:700;color:var(--ink-soft);line-height:1.5}
+.g3-hint b{color:var(--brand-d)}
+.g3-limit{margin:11px 0 0;padding:9px 10px;border-radius:11px;background:var(--bg);border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--muted);line-height:1.55}
+.g3-limit b{color:var(--ink-soft)}
+
 /* 접는 칸 */
 details.g3-fold{margin:12px 0 0;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
 details.g3-fold>summary{list-style:none;cursor:pointer;padding:14px 15px;font-size:13px;font-weight:900;color:var(--brand-d);display:flex;align-items:center;gap:8px;letter-spacing:-.02em;-webkit-tap-highlight-color:transparent}
@@ -217,7 +238,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   @page{size:A4 portrait;margin:9mm}
   html,body{background:#fff!important}
   body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  #g-top,.page-hero,.webnav,.philo,#g-footer,#g-toast,.g3-fold,.g3-bar,.g3-act,.g3-lb,.g3-md,.g3-noprint,.g3-sync{display:none!important}
+  #g-top,.page-hero,.webnav,.philo,#g-footer,#g-toast,.g3-fold,.g3-bar,.g3-act,.g3-lb,.g3-md,.g3-noprint,.g3-sync,#alarmCard{display:none!important}
   .wrap{max-width:none;margin:0;padding:0}
   .card{box-shadow:none!important;border:0!important;padding:0!important;margin:0!important;border-radius:0!important}
   .sec-head{display:none!important}
@@ -349,6 +370,32 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
 
     <p class="g3-label" id="labelNote" hidden></p>
     <p class="g3-tip" id="tipLine" hidden></p>
+  </section>
+
+  <section class="card" id="alarmCard">
+    <div class="sec-head"><span class="num">🔔</span><h2>폰 알림<small>이 시간표 그대로 30일치</small></h2></div>
+
+    <div class="g3-alarm">
+      <div class="ic">📅</div>
+      <div class="tx"><b>폰 캘린더에 30일 알림 한 번에 넣기</b><span id="icsState">아이폰 캘린더 · 갤럭시 캘린더 모두 됩니다. 앱을 닫아도 울립니다.</span></div>
+      <button class="btn primary" id="icsBtn" type="button">.ics 받기</button>
+    </div>
+
+    <div class="g3-alarm">
+      <div class="ic">📆</div>
+      <div class="tx"><b>구글 캘린더로 넣기</b><span>카톡 안에서 파일이 안 열릴 때 이 길로 넣어 주세요.</span></div>
+    </div>
+    <div class="g3-gcal" id="gcalWrap"></div>
+    <p class="g3-arange" id="alarmRange" hidden></p>
+    <p class="g3-hint">카톡 안에서 파일이 안 열리면 오른쪽 아래 <b>⋮</b> → <b>다른 브라우저로 열기</b> 후 눌러 주세요.</p>
+
+    <div class="g3-alarm">
+      <div class="ic">🔔</div>
+      <div class="tx"><b>이 화면 알림 켜기</b><span id="notiState">아직 켜지 않았습니다.</span></div>
+      <button class="btn ghost" id="notiBtn" type="button">알림 켜기</button>
+    </div>
+
+    <p class="g3-limit"><b>정확히 말씀드립니다.</b> 캘린더 알림은 앱을 닫아도 울립니다 — 가장 확실합니다. <b>이 화면 알림</b>은 폰에서 알림을 허용해도 이 화면을 열어 둔 동안만 오고, 카톡 안 브라우저에서는 되지 않습니다. 둘 다 넣어 두시면 가장 안전합니다.</p>
   </section>
 
   <section class="card" id="photoCard">
@@ -510,6 +557,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
         <li><b>이미 체크된 걸 다시 누르면</b> 중복 급여 경고가 뜹니다. 잘못 눌렀을 때만 ‘체크 취소’를 눌러 주세요.</li>
         <li><b>체크는 매일 자정에 새로 시작</b>합니다. 그날 기록은 ↺로 직접 지울 수도 있습니다.</li>
         <li><b>30일 한 달 체크표</b> — 바로 아래 표에서 날짜를 누르면 그날 시간표로 갑니다. 지난 날짜도 거기서 고칠 수 있고, 🖨 인쇄하면 <b>오늘 시간표(1장) + 30일 수기 체크판(2장)</b>이 나옵니다.</li>
+        <li><b>폰 알림</b> — 🔔 칸에서 <b>📅 캘린더 파일(.ics)</b>을 받아 열면 이 시간표 그대로 <b>30일치 알림</b>이 폰에 들어갑니다. 카톡 안에서 안 열리면 <b>⋮ → 다른 브라우저로 열기</b>를 눌러 주세요.</li>
       </ul>
       <ul class="clean" id="helpPetit" style="margin:0" hidden>
         <li><b>FMT 엠바이옴 캡슐은 냉장 보관</b> — 하루 1캡슐, 아침 밥과 함께 주세요.</li>
@@ -519,6 +567,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
         <li><b>먹였으면 큰 버튼</b> — 누가 몇 시에 먹였는지 남아, 다른 가족이 또 먹이는 일을 막습니다.</li>
         <li><b>체크는 매일 자정에 새로 시작</b>합니다. 그날 기록은 ↺로 직접 지울 수도 있습니다.</li>
         <li><b>30일 한 달 체크표</b> — 날짜를 누르면 그날 시간표로 갑니다. 🖨 인쇄하면 <b>오늘 시간표(1장) + 30일 수기 체크판(2장)</b>이 나옵니다.</li>
+        <li><b>폰 알림</b> — 🔔 칸에서 <b>📅 캘린더 파일(.ics)</b>을 받아 열면 이 시간표 그대로 <b>30일치 알림</b>이 폰에 들어갑니다. 카톡 안에서 안 열리면 <b>⋮ → 다른 브라우저로 열기</b>를 눌러 주세요.</li>
       </ul>
       <div class="callout warn">
         <b>두 배로 먹이지 마세요.</b> 시간을 놓쳤으면 다음 시간을 그대로 지키고, 걱정되면 카톡 <b>goodpet</b>으로 먼저 물어 주세요. 사람용 약은 절대 먹이지 않습니다.
@@ -928,6 +977,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     if (S.tip) { tp.innerHTML = '💬 ' + esc(S.tip); tp.hidden = false; } else tp.hidden = true;
 
     buildChecks(); renderGal(); renderMonth(); fillInputs(); updateMsg(); paintSync(); autoShort();
+    renderAlarm(); notiBox();
     if (shareChanged) startPoll();
   }
 
@@ -1411,6 +1461,230 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     return '✅ [' + (S.pet || '우리 아이') + '] ' + hhmm(r.min) + ' ' + r.short + ' 급여 완료 (' + c.t + ' ' + c.who + ')';
   }
 
+  /* ---------- 폰 알림 · 캘린더 ---------- */
+  var K_NOTI = 'g30n.noti.v1';
+  var noti = { on: false, timers: {} };
+  function loadNoti() { try { noti.on = localStorage.getItem(K_NOTI) === '1'; } catch (e) { noti.on = false; } }
+  function saveNoti() { try { localStorage.setItem(K_NOTI, noti.on ? '1' : '0'); } catch (e) {} }
+  function permiss() {
+    try { if (!('Notification' in window)) return 'unsupported'; return Notification.permission || 'default'; }
+    catch (e) { return 'unsupported'; }
+  }
+  function p2(n) { return ('0' + n).slice(-2); }
+  function utcStamp(d) {
+    return d.getUTCFullYear() + p2(d.getUTCMonth() + 1) + p2(d.getUTCDate()) + 'T' +
+      p2(d.getUTCHours()) + p2(d.getUTCMinutes()) + p2(d.getUTCSeconds()) + 'Z';
+  }
+  function lStamp(d) {
+    return d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + 'T' +
+      p2(d.getHours()) + p2(d.getMinutes()) + '00';
+  }
+  function icsEsc(s) {
+    return String(s == null ? '' : s).replace(/\r/g, '').replace(/[\\;,\n]/g, function (c) {
+      return c === '\n' ? '\\n' : '\\' + c;
+    });
+  }
+  function icsFold(line) {
+    if (line.length <= 73) return line;
+    var out = line.slice(0, 73), rest = line.slice(73);
+    while (rest.length) { out += '\r\n ' + rest.slice(0, 72); rest = rest.slice(72); }
+    return out;
+  }
+  /* 같은 시각의 줄은 알림 하나로 묶습니다 — 11:00에 알림이 두 번 울리지 않게 */
+  function alarmGroups() {
+    var map = {}, order = [];
+    buildRows().forEach(function (r) {
+      var t = hhmm(r.min);
+      if (!map[t]) { map[t] = []; order.push(t); }
+      map[t].push(r);
+    });
+    function nm(r) {
+      var a = r.items.filter(function (x) { return x !== 'rice'; }).map(function (x) { return kl(x); });
+      if (r.items.indexOf('rice') >= 0) a.unshift('식사');
+      return a.length ? a.join('·') : r.title;
+    }
+    order.sort(function (a, b) { return toMin(a) - toMin(b); });
+    return order.map(function (t) {
+      var rows = map[t];
+      var desc = rows.map(function (r) {
+        var a = r.items.filter(function (x) { return x !== 'rice'; }).map(function (x) { return kl(x); });
+        return '· ' + r.title + (a.length ? ' — ' + a.join(', ') : '') + (r.sub ? ' (' + r.sub + ')' : '');
+      }).join('\n');
+      desc += '\n\n먹였으면 시간표에서 체크해 주세요. 놓쳤으면 두 배로 먹이지 말고 카톡 goodpet으로 먼저 물어 주세요.';
+      return { t: t, min: toMin(t), rows: rows, names: rows.map(nm).join(' / '), desc: desc };
+    });
+  }
+  /* 30일 알림의 첫날 — 30일 표의 Day 1이 오늘 이후면 그날부터, 지났으면 오늘부터 */
+  function alarmFirst() {
+    var s = startDate(), t = parseISO(todayISO());
+    if (!s) s = t || new Date();
+    return (t && s.getTime() < t.getTime()) ? t : s;
+  }
+  function alarmLast() {
+    var f = alarmFirst();
+    return new Date(f.getFullYear(), f.getMonth(), f.getDate() + MN - 1);
+  }
+  function alarmAt(g, first) {
+    return new Date(first.getFullYear(), first.getMonth(), first.getDate(), Math.floor(g.min / 60), g.min % 60, 0);
+  }
+  function icsText() {
+    var pet = S.pet || '우리 아이', first = alarmFirst(), groups = alarmGroups();
+    var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Goodmorningpet//G30N Meds//KO',
+      'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+    L.push('X-WR-CALNAME:' + icsEsc('약 시간표 · ' + pet));
+    L.push('X-WR-TIMEZONE:Asia/Seoul');
+    L.push('BEGIN:VTIMEZONE', 'TZID:Asia/Seoul', 'BEGIN:STANDARD', 'DTSTART:19700101T000000',
+      'TZOFFSETFROM:+0900', 'TZOFFSETTO:+0900', 'TZNAME:KST', 'END:STANDARD', 'END:VTIMEZONE');
+    var stamp = utcStamp(new Date());
+    var slug = String(pet).replace(/[^0-9A-Za-z가-힣]/g, '').slice(0, 12) || 'pet';
+    groups.forEach(function (g) {
+      var d0 = alarmAt(g, first), d1 = new Date(d0.getTime() + 10 * 60000);
+      L.push('BEGIN:VEVENT');
+      L.push('UID:g30n-' + slug + '-' + g.t.replace(':', '') + '@goodmorningpet');
+      L.push('DTSTAMP:' + stamp);
+      L.push('DTSTART;TZID=Asia/Seoul:' + lStamp(d0));
+      L.push('DTEND;TZID=Asia/Seoul:' + lStamp(d1));
+      L.push('RRULE:FREQ=DAILY;COUNT=30');
+      L.push('SUMMARY:' + icsEsc('💊 ' + pet + ' ' + g.t + ' — ' + g.names));
+      L.push('DESCRIPTION:' + icsEsc(g.desc));
+      L.push('LOCATION:' + icsEsc('굿모닝펫동물병원'));
+      L.push('BEGIN:VALARM', 'TRIGGER:PT0M', 'ACTION:DISPLAY',
+        'DESCRIPTION:' + icsEsc(pet + ' 약 먹일 시간입니다'), 'END:VALARM');
+      L.push('END:VEVENT');
+    });
+    L.push('END:VCALENDAR');
+    return L.map(icsFold).join('\r\n') + '\r\n';
+  }
+  function icsName() {
+    var pet = String(S.pet || '아이').replace(/[^0-9A-Za-z가-힣]/g, '') || '아이';
+    return '약시간표_' + pet + '_' + todayISO().replace(/-/g, '') + '.ics';
+  }
+  function downloadICS() {
+    var groups = alarmGroups();
+    if (!groups.length) { G.toast('먼저 ⚙ 시간·약 바꾸기에서 약·영양제를 골라 주세요'); return; }
+    try {
+      var blob = new Blob([icsText()], { type: 'text/calendar;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = icsName();
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      $('#icsState').textContent = '파일을 받았습니다 — 폰에서 열어 ‘캘린더에 추가’를 눌러 주세요.';
+      G.toast('캘린더 파일을 받았습니다 — 열어서 추가해 주세요');
+    } catch (e) {
+      G.toast('파일을 만들지 못했습니다 — ⋮ 다른 브라우저로 열기 후 다시 눌러 주세요');
+    }
+  }
+  function gcalUrl(g) {
+    var first = alarmFirst(), d0 = alarmAt(g, first), d1 = new Date(d0.getTime() + 10 * 60000);
+    var q = [
+      'action=TEMPLATE',
+      'text=' + encodeURIComponent('💊 ' + (S.pet || '우리 아이') + ' ' + g.t + ' — ' + g.names),
+      'dates=' + lStamp(d0) + '/' + lStamp(d1),
+      'ctz=Asia/Seoul',
+      'details=' + encodeURIComponent(g.desc),
+      'location=' + encodeURIComponent('굿모닝펫동물병원'),
+      'recur=' + encodeURIComponent('RRULE:FREQ=DAILY;COUNT=30')
+    ];
+    return 'https://calendar.google.com/calendar/render?' + q.join('&');
+  }
+  function renderAlarm() {
+    var wrap = $('#gcalWrap'), rng = $('#alarmRange');
+    if (!wrap) return;
+    var gs = alarmGroups();
+    wrap.innerHTML = gs.length ? gs.map(function (g) {
+      return '<a class="g3-gc" href="' + esc(gcalUrl(g)) + '" target="_blank" rel="noopener">' +
+        '<b>' + esc(g.t) + '</b> 넣기 <i>↗</i></a>';
+    }).join('') : '<p class="none">시간표에 약·영양제가 없습니다 — ⚙ 시간·약 바꾸기에서 먼저 골라 주세요.</p>';
+    if (rng) {
+      var f = alarmFirst(), l = alarmLast();
+      rng.hidden = !gs.length;
+      rng.textContent = '📅 ' + mdOf(f) + '(' + DAY[f.getDay()] + ') ~ ' + mdOf(l) + '(' + DAY[l.getDay()] + ')' +
+        ' · 30일 · 하루 ' + gs.length + '번 (' + gs.map(function (g) { return g.t; }).join(' · ') + ')';
+    }
+    var b = $('#icsBtn');
+    if (b) b.disabled = !gs.length;
+  }
+  function notiLeft() {
+    var d = new Date(), nowMin = d.getHours() * 60 + d.getMinutes(), out = [];
+    alarmGroups().forEach(function (g) { if (g.min > nowMin) out.push(g.t); });
+    return out;
+  }
+  function notiBox() {
+    var el = $('#notiState'), btn = $('#notiBtn');
+    if (!el || !btn) return;
+    var p = permiss(), left = notiLeft();
+    btn.disabled = false; btn.className = 'btn ghost';
+    if (p === 'unsupported') {
+      el.textContent = '이 브라우저(카톡 안 등)는 화면 알림을 지원하지 않습니다 — 위 캘린더로 넣어 주세요.';
+      btn.textContent = '지원 안 됨'; btn.disabled = true;
+      return;
+    }
+    if (p === 'denied') {
+      el.textContent = '폰 브라우저 설정에서 이 사이트 알림을 허용해야 옵니다 — 지금은 위 캘린더로 넣어 주세요.';
+      btn.textContent = '차단됨';
+      return;
+    }
+    if (p === 'granted' && noti.on) {
+      el.textContent = left.length
+        ? '켜짐 · 오늘 남은 알림 ' + left.join(' · ') + ' — 이 화면을 닫으면 오지 않습니다.'
+        : '켜짐 · 오늘 남은 알림 없음 — 내일 첫 시간부터 알려 드립니다.';
+      btn.textContent = '끄기';
+      return;
+    }
+    el.textContent = '아직 켜지 않았습니다. 켜면 오늘 남은 ' + (left.length ? left.join(' · ') + ' 시간에' : '시간에') + ' 알려 드립니다.';
+    btn.textContent = '알림 켜기';
+  }
+  function rawNotify(title, body, tag) {
+    try { new Notification(title, { body: body, tag: 'g30n-' + (tag || 'x'), icon: 'assets/icon-192.png' }); } catch (e) {}
+  }
+  function notifyNow(title, body, tag) {
+    if (navigator.serviceWorker && navigator.serviceWorker.ready && navigator.serviceWorker.ready.then) {
+      navigator.serviceWorker.ready.then(function (reg) {
+        if (reg && reg.showNotification) {
+          reg.showNotification(title, {
+            body: body, tag: 'g30n-' + (tag || 'x'), data: { url: location.href },
+            icon: 'assets/icon-192.png', badge: 'assets/icon-192.png', requireInteraction: true
+          });
+        } else rawNotify(title, body, tag);
+      }).catch(function () { rawNotify(title, body, tag); });
+    } else rawNotify(title, body, tag);
+  }
+  function scheduleNoti() {
+    Object.keys(noti.timers).forEach(function (k) { clearTimeout(noti.timers[k]); delete noti.timers[k]; });
+    if (permiss() !== 'granted' || !noti.on) return;
+    var now = Date.now(), base = parseISO(todayISO());
+    if (!base) return;
+    alarmGroups().forEach(function (g) {
+      var at = alarmAt(g, base).getTime(), gap = at - now;
+      if (gap > 0 && gap < 16 * 3600 * 1000) {
+        noti.timers[g.t] = setTimeout(function () { fireAlarm(g.t); }, gap);
+      }
+    });
+  }
+  function fireAlarm(t) {
+    delete noti.timers[t];
+    var g = null;
+    alarmGroups().forEach(function (x) { if (x.t === t) g = x; });
+    if (!g) return;
+    notifyNow('💊 ' + (S.pet || '우리 아이') + ' ' + t + ' 약 시간', g.names + ' — 먹였으면 시간표에서 체크해 주세요', t);
+    notiBox();
+  }
+  function askNoti() {
+    var p = permiss();
+    if (p === 'unsupported') { G.toast('이 브라우저는 화면 알림을 지원하지 않습니다 — 캘린더로 넣어 주세요'); return; }
+    if (p === 'denied') { G.toast('폰 설정 > 사이트 설정에서 알림을 허용해 주세요'); return; }
+    if (p === 'granted') {
+      noti.on = !noti.on; saveNoti(); notiBox(); scheduleNoti();
+      G.toast(noti.on ? '이 화면 알림을 켰습니다' : '이 화면 알림을 껐습니다');
+      return;
+    }
+    Notification.requestPermission().then(function (r) {
+      noti.on = (r === 'granted'); saveNoti(); notiBox(); scheduleNoti();
+      G.toast(r === 'granted' ? '알림을 켰습니다 — 오늘 남은 시간에 알려 드립니다' : '알림이 꺼져 있습니다 — 캘린더로 넣어 주세요');
+    });
+  }
+
   var mdCb = null;
   function modal(o) {
     $('#mdTitle').textContent = o.title || '';
@@ -1558,6 +1832,8 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
 
   $('#printBtn').addEventListener('click', function () { window.print(); });
   $('#printBtn2').addEventListener('click', function () { window.print(); });
+  $('#icsBtn').addEventListener('click', downloadICS);
+  $('#notiBtn').addEventListener('click', askNoti);
 
   $('#gasCopy').addEventListener('click', function () {
     G.copy($('#gasCode').value).then(function (ok) { G.toast(ok ? '서버 코드를 복사했습니다' : '복사하지 못했습니다'); });
@@ -1567,7 +1843,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     var t = todayISO();
     if (t === lastToday) return;
     if (VIEW === lastToday) VIEW = t;   /* 오늘을 보고 있었다면 새 오늘로 */
-    lastToday = t; loadLog(); render();
+    lastToday = t; loadLog(); render(); scheduleNoti();
   }
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) { checkDay(); syncPull(true); }
@@ -1672,6 +1948,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   /* ---------- 시작 ---------- */
   buildChecks();
   $('#gasCode').value = GAS;
+  loadNoti();
 
   var params;
   try { params = new URLSearchParams(window.location.search); } catch (e) { params = null; }
@@ -1721,6 +1998,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   render();
   if (!fromUrl) writeUrl();
   startPoll();
+  if (noti.on) scheduleNoti();
 
   $('#copyUrl').addEventListener('click', function () {
     var url = shortCache[longLink()] || longLink();
