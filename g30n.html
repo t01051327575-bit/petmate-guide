@@ -459,13 +459,13 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
         </div>
       </div>
       <div class="btnrow" style="margin-top:2px">
-        <button class="btn ghost" id="presetRoy" type="button">🐾 윤정인님 · 로이 예시 넣기</button>
-        <button class="btn ghost" id="presetYeonwoo" type="button">🐾 이솔내님 · 연우 예시 넣기</button>
-        <button class="btn ghost" id="presetKhan" type="button">🐾 안경은·이용설님 · 칸 예시 넣기</button>
-        <button class="btn ghost" id="presetHeidi" type="button">🐾 박선미님 · 하이디 예시 넣기</button>
-        <button class="btn ghost" id="preset" type="button">🐾 진유정님 · 퐁이 예시 넣기</button>
-        <button class="btn ghost" id="presetPetit" type="button">🐾 진유정님 · 쁘띠 예시 넣기</button>
-        <button class="btn ghost" id="presetHaneul" type="button">🐾 정은혜님 · 정하늘 예시 넣기</button>
+        <button class="btn ghost pr-ex" id="presetRoy" type="button">🐾 윤정인님 · 로이 예시 넣기</button>
+        <button class="btn ghost pr-ex" id="presetYeonwoo" type="button">🐾 이솔내님 · 연우 예시 넣기</button>
+        <button class="btn ghost pr-ex" id="presetKhan" type="button">🐾 안경은·이용설님 · 칸 예시 넣기</button>
+        <button class="btn ghost pr-ex" id="presetHeidi" type="button">🐾 박선미님 · 하이디 예시 넣기</button>
+        <button class="btn ghost pr-ex" id="preset" type="button">🐾 진유정님 · 퐁이 예시 넣기</button>
+        <button class="btn ghost pr-ex" id="presetPetit" type="button">🐾 진유정님 · 쁘띠 예시 넣기</button>
+        <button class="btn ghost pr-ex" id="presetHaneul" type="button">🐾 정은혜님 · 정하늘 예시 넣기</button>
         <button class="btn ghost" id="blank" type="button">새 아이로 시작</button>
       </div>
 
@@ -684,7 +684,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
                'thyroid', 'brain', 'cardio', 'extonin', 'atocain', 'immune', 'enzyme', 'kito'];
 
   var PRESET = {
-    id: 'pong2', pet: '퐁이', owner: '진유정',
+    id: 'pong2', grp: 'jin', pet: '퐁이', owner: '진유정',
     m1: '11:00', m2: '23:00', s1: '16:00', s2: '16:30', liver: 'heart', hb: 0, allSup: 1,
     on: { heart: 1, liver: 1, gut: 1, renal: 1, livsup: 1, cardibex: 1, eye: 1, lacto: 1, joint: 1, balance: 1, omega: 1 },
     tip: '심장약과 간약은 오전 11시 · 밤 11시에 함께 먹이셔도 괜찮습니다(독한 약 성분이 아닌 보조제 개념입니다). 보조영양제는 오후 4시~4시 30분에 급여해 주세요. 밥은 저지방식으로 바꿔 주세요.',
@@ -692,7 +692,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   };
   /* 쁘띠 — 고지혈·장·눈·관절 (사진은 아직 없어 제품 이름으로만 표시) */
   var PETIT = {
-    id: 'petit1', pet: '쁘띠', owner: '진유정',
+    id: 'petit1', grp: 'jin', pet: '쁘띠', owner: '진유정',
     m1: '11:00', m2: '23:00', s1: '16:00', s2: '16:30', liver: 'both', hb: 60, allSup: 1,
     on: { gut: 1, eye: 1, joint: 1, balance: 1, omega: 1 },
     tip: '밥은 저지방 처방식으로 변경해 주세요. 항산화제·소화효소를 함께 챙기고, 눈(O/V)·관절(B/J) 보충도 이어갑니다.',
@@ -700,7 +700,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   };
   /* 정하늘 — 눈(녹내장)·간·장·관절 (2026년 꾸준히 구매한 보조제 기준) */
   var HANEUL = {
-    id: 'haneul1', pet: '정하늘', owner: '정은혜',
+    id: 'haneul1', grp: 'jeong', pet: '정하늘', owner: '정은혜',
     m1: '08:00', m2: '19:00', s1: '15:00', s2: '15:30', liver: 'both', hb: 60, allSup: 1,
     on: { gut: 1, lacto: 1, livsup: 1, eye: 1, joint: 1, omega: 1, complivit: 1 },
     tip: '락토벳 유산균·새밀린·콤플리비트·코텍스·액티베이트XS·런어게인을 매일 챙겨 주세요. 췌장 소화효소가 높아 저지방 식단이 필요합니다. 시간은 ⚙에서 맞춰 주세요.',
@@ -711,7 +711,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
      집에서 매일 급여하는 경구 보조제·유산균·FMT·내복약만 시간표에 담았습니다.
      원내 주사(JBP플라센타·리브렐라)·안약·구강젤은 한 줄(tip)로만 안내합니다. */
   var ROY = {
-    id: 'roy1', pet: '로이', owner: '윤정인',
+    id: 'roy1', grp: 'yoon', pet: '로이', owner: '윤정인',
     m1: '08:00', m2: '19:00', s1: '15:00', s2: '15:30', liver: 'both', hb: 0, allSup: 1,
     on: { thyroid: 1, extonin: 1, atocain: 1, gut: 1 },
     supIds: ['extonin', 'atocain'], gutName: 'FMT 마이크로바이옴(냉장)',
@@ -722,7 +722,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     photo: 'none'
   };
   var YEONWOO = {
-    id: 'yeonwoo1', pet: '연우', owner: '이솔내',
+    id: 'yeonwoo1', grp: 'lee', pet: '연우', owner: '이솔내',
     m1: '08:00', m2: '19:00', s1: '15:00', s2: '15:30', liver: 'both', hb: 0, allSup: 1,
     on: { cardio: 1, complivit: 1, enzyme: 1, eye: 1, immune: 1, atocain: 1, renal: 1 },
     supIds: ['complivit', 'eye', 'immune', 'atocain', 'renal'], mealIds: ['enzyme'],
@@ -734,7 +734,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     photo: 'none'
   };
   var KHAN = {
-    id: 'khan1', pet: '칸', owner: '안경은 이용설',
+    id: 'khan1', grp: 'ahn', pet: '칸', owner: '안경은 이용설',
     m1: '08:00', m2: '19:00', s1: '15:00', s2: '15:30', liver: 'both', hb: 0, allSup: 1,
     on: { brain: 1, livsup: 1, extonin: 1, renal: 1, immune: 1, omega: 1, gut: 1 },
     supIds: ['livsup', 'extonin', 'renal', 'immune', 'omega'], gutName: 'FMT 마이크로바이옴(냉장)',
@@ -746,7 +746,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     photo: 'none'
   };
   var HEIDI = {
-    id: 'heidi1', pet: '하이디', owner: '박선미',
+    id: 'heidi1', grp: 'park', pet: '하이디', owner: '박선미',
     m1: '08:00', m2: '19:00', s1: '15:00', s2: '15:30', liver: 'both', hb: 0, allSup: 1,
     on: { joint: 1, lacto: 1, complivit: 1, kito: 1, eye: 1, atocain: 1, gut: 1 },
     supIds: ['joint', 'lacto', 'complivit', 'kito', 'eye', 'atocain'], gutName: 'FMT 마이크로바이옴(냉장)',
@@ -759,6 +759,36 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
                   roy1: ROY, roy: ROY, yeonwoo1: YEONWOO, yeonwoo: YEONWOO,
                   khan1: KHAN, khan: KHAN, heidi1: HEIDI, heidi: HEIDI };
   /* 프리셋별 화면 문구 — 시간표·도움말·안내 한 줄을 아이에 맞게 */
+  /* 가족 그룹 — 같은 보호자(가족)의 아이들만 서로 전환할 수 있습니다 */
+  var GROUPS = { pong2: 'jin', pong: 'jin', petit1: 'jin', petit: 'jin',
+                 haneul1: 'jeong', haneul: 'jeong',
+                 roy1: 'yoon', roy: 'yoon', yeonwoo1: 'lee', yeonwoo: 'lee',
+                 khan1: 'ahn', khan: 'ahn', heidi1: 'park', heidi: 'park' };
+  /* 기본 화면(g30n.html)과 ?staff=1 에서만 전체 아이를 보여 줍니다.
+     보호자용 ?p=… 링크에서는 같은 가족 아이만, 한 마리면 아이 선택 줄 자체를 숨깁니다. */
+  var SHOW_ALL = true;
+  function applyPrivacy() {
+    var seg = $('#petSeg'); if (!seg) return;
+    var bar = $('#petBar');
+    var btns = G.qa('#petSeg button');
+    var myGrp = GROUPS[S.id] || '';
+    var same = btns.filter(function (b) { return GROUPS[b.getAttribute('data-preset')] === myGrp; });
+    btns.forEach(function (b) { b.hidden = false; b.style.display = ''; });
+    if (bar) bar.style.display = '';
+    /* 기본 화면·?staff=1 이면 전체 아이를 그대로 보여 줍니다 */
+    if (SHOW_ALL) return;
+    /* 보호자용 링크 — 같은 가족 아이가 한 마리뿐이면 아이 선택 줄을 문서에서 뺍니다 */
+    if (!myGrp || same.length < 2) { if (bar) bar.remove(); return; }
+    btns.forEach(function (b) {
+      if (GROUPS[b.getAttribute('data-preset')] !== myGrp) { b.hidden = true; b.style.display = 'none'; }
+    });
+  }
+  function applyStaffMode() {
+    /* 보호자용 링크에서는 편집 칸의 다른 아이 예시 버튼도 감춥니다 */
+    G.qa('.pr-ex').forEach(function (b) { b.style.display = SHOW_ALL ? '' : 'none'; });
+    applyPrivacy();
+  }
+
   var PETCFG = {
     roy1: {
       note: '갑상선약은 아침·저녁 2회 · 영양제는 15:00에 한 번에 · FMT는 냉장 보관 · 먹인 뒤 □에 체크',
@@ -1138,6 +1168,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
       if (pc0 && pc0.help) hx.innerHTML = pc0.help.map(function (x) { return '<li>' + x + '</li>'; }).join('');
     }
     markPreset();
+    applyStaffMode();
 
     var L = issues(), al = $('#alertLine');
     if (L.length) { al.className = 'g3-alert warn'; al.innerHTML = '⚠ ' + L.map(esc).join('<br>⚠ '); al.hidden = false; }
@@ -2182,6 +2213,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   var params;
   try { params = new URLSearchParams(window.location.search); } catch (e) { params = null; }
   var fromUrl = false;
+  var staffMode = false;
   if (params) {
     function g(k) { var v = params.get(k); return v == null ? '' : v; }
     /* 프리셋으로 바로 열기 — ?p=petit / ?p=pong (예전 ?pet=petit·?id=petit1 도 받아 줍니다) */
@@ -2224,6 +2256,9 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     if (g('sv')) { S.sv = g('sv'); fromUrl = true; }
     if (g('fk')) { S.fk = g('fk'); fromUrl = true; }
   }
+  /* ?staff=1 이거나 파라미터 없는 기본 화면일 때만 전체 아이 선택을 보여 줍니다 */
+  try { staffMode = params ? (params.get('staff') === '1') : false; } catch (e) { staffMode = false; }
+  SHOW_ALL = staffMode || !fromUrl;
   if (!fromUrl) loadCfg();
   loadPhotos(); loadLog();
   if (!parseISO(S.start)) S.start = todayISO();
