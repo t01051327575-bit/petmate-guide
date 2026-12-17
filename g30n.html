@@ -310,6 +310,10 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   table.g3-mt .g3-pwrap{display:flex!important;align-items:center;justify-content:center;gap:1.4mm}
   table.g3-mt .g3-ppart{display:inline!important;font-style:normal;font-size:5.8pt;font-weight:900;color:#a9762a;letter-spacing:-.02em}
 }
+/* 하단 철학 띠 — 네 가지 기준(아이 건강까지)이 모바일에서도 2×2로 줄을 맞춥니다 */
+.philo .three.four{grid-template-columns:1fr 1fr}
+@media (max-width:380px){.philo .three.four{grid-template-columns:1fr 1fr}}
+@media print{.philo .three.four{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body data-code="G30N">
@@ -577,8 +581,8 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
       <ul class="clean" id="helpPetit" style="margin:0" hidden>
         <li><b>FMT 엠바이옴 캡슐은 냉장 보관</b> — 하루 1캡슐, 아침 밥과 함께 주세요.</li>
         <li><b>밥은 저지방 처방식(06 O/F)</b> — 12/1 원장님 처방대로 저지방으로 바꿔 주세요.</li>
-        <li><b>눈(O/V)·관절(B/J)·항산화·소화효소</b> — 각 1일 1포, 밥이나 약과 섞어 먹여도 됩니다.</li>
-        <li><b>간약·소화기약 조제약은 11/26에 소진</b>되어 12월 새 처방이 없습니다 — 지금은 먹이지 않습니다.</li>
+        <li><b>눈(O/V)·관절(B/J)</b> — 각 1일 1포, 밥이나 약과 섞어 먹여도 됩니다.</li>
+        <li><b>종합비타민·소화효소·오메가</b> — 12/8 안내대로 함께 챙깁니다. 종합비타민은 콤플리비트, 소화효소는 락토엔자임(유산균+소화효소) 제품입니다.</li>
         <li><b>먹였으면 큰 버튼</b> — 누가 몇 시에 먹였는지 남아, 다른 가족이 또 먹이는 일을 막습니다.</li>
         <li><b>체크는 매일 자정에 새로 시작</b>합니다. 그날 기록은 ↺로 직접 지울 수도 있습니다.</li>
         <li><b>30일 한 달 체크표</b> — 날짜를 누르면 그날 시간표로 갑니다. 🖨 인쇄하면 <b>오늘 시간표(1장) + 30일 수기 체크판(2장)</b>이 나옵니다.</li>
@@ -624,7 +628,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     <div class="q">굿모닝펫 A~Z 그물망 시리즈 · 평생 주치의 시스템</div>
     <div class="d" style="font-weight:800;color:#2f6f7e;margin-top:-2px">굿모닝펫동물병원 유희진 진심경영멘토</div>
     <div class="d">약이 다섯 번이면 다섯 번 다 헷갈립니다. 시간과 사진을 한 장에 붙여 두면, 보호자는 확인하지 않고도 순서대로 주게 됩니다.</div>
-    <div class="three"><span>직원도 편하고</span><span>보호자도 편하고</span><span>병원에도 좋은</span></div>
+    <div class="three four"><span>직원도 편하고</span><span>보호자도 편하고</span><span>병원에도 좋은</span><span>아이 건강에 도움되는</span></div>
   </div>
 
   <div id="g-footer"></div>
@@ -646,29 +650,29 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   </div>
 </div>
 
-<script src="assets/g-common.js?v=20261214q"></script>
+<script src="assets/g-common.js?v=20261217a"></script>
 <script>
 (function () {
   'use strict';
   var $ = G.q, $$ = G.qa, esc = G.esc;
   var DAY = ['일', '월', '화', '수', '목', '금', '토'];
   var IMG = 'assets/meds/';
-  var IMGV = '?v=20261210e';   /* 제품 사진 교체 시 올려서 폰 캐시를 비웁니다 */
+  var IMGV = '?v=20261217a';   /* 제품 사진 교체 시 올려서 폰 캐시를 비웁니다 */
 
   /* ---------- 제품 사전 ---------- */
   var ITEMS = {
     heart:    { ko: '심장약',      img: 'g30n-heart',    grp: 'med', em: '❤️' },
     liver:    { ko: '간약',        img: 'g30n-liver',    grp: 'med', em: '💊' },
-    gut:      { ko: '정장제',      img: 'g30n-gut',      grp: 'med', ko2: 'FMT 엠바이옴', img2: '', em: '🧊' },
+    gut:      { ko: '정장제',      img: 'g30n-gut',      grp: 'med', ko2: 'FMT 엠바이옴', img2: 'g30n-fmt', em: '🧊' },
     renal:    { ko: 'Renal',       img: 'g30n-renal',    grp: 'sup', em: '🫘' },
     livsup:   { ko: '간영양제',     img: 'g30n-liversup', grp: 'sup', em: '🌿' },
     cardibex: { ko: '카디백스',     img: 'g30n-cardibex', grp: 'sup', em: '💗' },
-    eye:      { ko: '눈치유',      img: 'g30n-eye',      grp: 'sup', ko2: '웰케어 눈 O/V', img2: '', em: '👁' },
+    eye:      { ko: '눈치유',      img: 'g30n-eye',      grp: 'sup', ko2: '웰케어 눈 O/V', img2: 'g30n-eye', em: '👁' },
     lacto:    { ko: '유산균(Lacto)', img: 'g30n-lacto',    grp: 'sup', em: '🥛' },
-    joint:    { ko: '관절영양제',   img: 'g30n-joint',    grp: 'sup', ko2: '웰케어 관절 B/J', img2: '', em: '🦴' },
-    balance:  { ko: '밸런스',       img: 'g30n-balance',  grp: 'sup', ko2: '소화효소', img2: '', em: '🥣' },
-    omega:    { ko: '알갈 오메가3', img: 'g30n-algal',    grp: 'sup', ko2: '항산화제', img2: '', em: '🐟' },   /* id는 예전 링크·저장값 호환을 위해 omega 유지 (제품: 시그니처바이 알갈 오메가3) */
-    complivit:{ ko: '콤플리비트',   img: '',             grp: 'rest', em: '🍊' },
+    joint:    { ko: '관절영양제',   img: 'g30n-joint',    grp: 'sup', ko2: '웰케어 관절 B/J', img2: 'g30n-joint', em: '🦴' },
+    balance:  { ko: '종합비타민(밸런스)', img: 'g30n-balance', grp: 'sup', ko2: '소화효소', img2: 'g30n-lacto', em: '🥣' },
+    omega:    { ko: '알갈 오메가3', img: 'g30n-algal',    grp: 'sup', ko2: '오메가3', img2: 'g30n-algal', em: '🐟' },   /* id는 예전 링크·저장값 호환을 위해 omega 유지 (제품: 시그니처바이 알갈 오메가3) */
+    complivit:{ ko: '콤플리비트',   img: 'g30n-complivit', grp: 'rest', ko2: '종합비타민', img2: 'g30n-complivit', em: '🍊' },
     rice:     { ko: '밥',          img: '',             grp: 'sys', em: '🍚' },
     /* ── 보조제 2~5위(로이·연우·칸·하이디)용 품목 ── */
     thyroid:  { ko: '갑상선약',    img: '',             grp: 'med', em: '💊' },
@@ -687,15 +691,15 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     id: 'pong2', grp: 'jin', pet: '퐁이', owner: '진유정',
     m1: '11:00', m2: '23:00', s1: '16:00', s2: '16:30', liver: 'heart', hb: 0, allSup: 1,
     on: { heart: 1, liver: 1, gut: 1, renal: 1, livsup: 1, cardibex: 1, eye: 1, lacto: 1, joint: 1, balance: 1, omega: 1 },
-    tip: '심장약과 간약은 오전 11시 · 밤 11시에 함께 먹이셔도 괜찮습니다(독한 약 성분이 아닌 보조제 개념입니다). 보조영양제는 오후 4시~4시 30분에 급여해 주세요. 밥은 저지방식으로 바꿔 주세요.',
+    tip: '심장약과 간약은 오전 11시 · 밤 11시에 함께 먹이셔도 괜찮습니다(독한 약 성분이 아닌 보조제 개념입니다). 보조영양제는 오후 4시~4시 30분에 급여해 주세요. 밸런스는 종합비타민, 알갈은 오메가3, 유산균(락토엔자임)은 유산균+소화효소 제품입니다. 밥은 저지방식으로 바꿔 주세요.',
     photo: 'builtin'
   };
-  /* 쁘띠 — 고지혈·장·눈·관절 (사진은 아직 없어 제품 이름으로만 표시) */
+  /* 쁘띠 — 고지혈·장·눈·관절 (2026-12-08 안내: 종합비타민·소화효소·오메가 + 웰케어 눈 O/V·관절 B/J·FMT) */
   var PETIT = {
     id: 'petit1', grp: 'jin', pet: '쁘띠', owner: '진유정',
     m1: '11:00', m2: '23:00', s1: '16:00', s2: '16:30', liver: 'both', hb: 60, allSup: 1,
-    on: { gut: 1, eye: 1, joint: 1, balance: 1, omega: 1 },
-    tip: '밥은 저지방 처방식으로 변경해 주세요. 항산화제·소화효소를 함께 챙기고, 눈(O/V)·관절(B/J) 보충도 이어갑니다.',
+    on: { gut: 1, eye: 1, joint: 1, balance: 1, omega: 1, complivit: 1 },
+    tip: 'FMT 엠바이옴 캡슐은 냉장 보관, 하루 1캡슐입니다. 보조영양제는 4시~4시30분에 한 번에 주세요.',
     photo: 'none'
   };
   /* 정하늘 — 눈(녹내장)·간·장·관절 (2026년 꾸준히 구매한 보조제 기준) */
@@ -1158,8 +1162,9 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
           : '심장약은 식전 1시간, 간약은 식사와 상관없이.<br>먹일 때마다 체크하면 가족끼리 중복 급여를 막을 수 있습니다.'));
     var sh = $('#supHint');
     var pcEl = $('#photoCard');
-    if (pcEl) pcEl.classList.toggle('g3-noprint', S.photo === 'none' && (isPetit() || isHaneul() || !!pc0));   /* 사진이 없으면 인쇄에서 빠짐 */
-    if (sh) sh.textContent = isPetit() ? '(4시~4시30분에 4종 한 번에)' : (S.allSup ? '(전부 보조영양제 시간에 한 번에)' : '(12:00 밥과 함께 4종 · 16:00 따로 4종)');
+    if (pcEl) pcEl.classList.toggle('g3-noprint', S.photo === 'none' && (isHaneul() || !!pc0));   /* 아이 사진이 없으면 인쇄에서 빠짐 — 쁘띠는 제품 사진이 있어 인쇄합니다 */
+    var supN = ['balance', 'omega', 'lacto', 'joint', 'renal', 'livsup', 'cardibex', 'eye', 'complivit'].filter(on).length;
+    if (sh) sh.textContent = isPetit() ? '(4시~4시30분에 ' + supN + '종 한 번에)' : (S.allSup ? '(전부 보조영양제 시간에 한 번에)' : '(12:00 밥과 함께 4종 · 16:00 따로 4종)');
     var hp = $('#helpPong'), he = $('#helpPetit'), hh = $('#helpHaneul'), hx = $('#helpPet');
     if (hp) hp.hidden = isPetit() || isHaneul() || !!pc0;
     if (he) he.hidden = !isPetit(); if (hh) hh.hidden = !isHaneul();
@@ -1185,7 +1190,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
       ln.innerHTML = pc0.label;
       ln.hidden = false;
     } else if (isPetit()) {
-      ln.innerHTML = '<b>FMT 엠바이옴 캡슐은 냉장 보관</b>, 하루 1캡슐입니다. <b>밥은 저지방 처방식</b>으로 바꿔 주세요 — 간약·소화기약 조제약은 11/26에 소진되었습니다.';
+      ln.innerHTML = '밥은 <b>저지방 처방식</b>으로 변경해 주세요. <b>종합비타민·소화효소·오메가</b>를 함께 챙기고, 눈(O/V)·관절(B/J)·FMT 보충도 이어갑니다.';
       ln.hidden = false;
     } else if (isHaneul()) {
       ln.innerHTML = '<b>FMT 마이크로바이옴은 냉장 보관</b> · 하루 1캡슐, 아침에 밥과 함께 주세요. 눈(녹내장) 안약은 처방대로 따로 넣어 주세요.';
@@ -1219,9 +1224,20 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
       return;
     }
     if (isPetit()) {
+      /* 쁘띠는 연결해 둔 실제 제품 사진을 그대로 보여 줍니다 (이모지 대신) */
+      var pids = ORDER.filter(function (id) { return on(id) && imgSrc(id); });
+      if (pids.length) {
+        host.style.gridTemplateColumns = '';
+        host.innerHTML = pids.map(function (id) {
+          var src = imgSrc(id), nm = kl(id);
+          return '<button type="button" data-lb="' + esc(src) + '"><img src="' + esc(src) + '" alt="' + esc(nm) + '" loading="lazy" style="object-fit:contain;background:#fff"><span>' + esc(nm) + '</span></button>';
+        }).join('');
+        cap.innerHTML = '<b>' + esc(pet) + '</b>가 먹는 제품 사진입니다 — 눌러서 크게 볼 수 있습니다. 사진을 보내주시면 여기에 함께 보입니다.';
+        return;
+      }
       host.style.gridTemplateColumns = '';
       host.innerHTML = '<button type="button" style="grid-column:1/-1;cursor:default;padding:22px 10px;font-size:12.5px;font-weight:800;color:var(--muted)">📷 쁘띠 제품 사진은 아직 없습니다 — <b>시간·약 바꾸기</b>에서 넣어 주세요</button>';
-      cap.innerHTML = '<b>쁘띠</b>는 제품 이름(웰케어 눈 O/V · 관절 B/J · 항산화제 · 소화효소 · FMT)으로 확인해 주세요. 사진을 보내주시면 여기에 함께 보입니다.';
+      cap.innerHTML = '<b>쁘띠</b>는 제품 이름(FMT 엠바이옴 · 웰케어 눈 O/V · 관절 B/J · 소화효소 · 오메가3 · 종합비타민)으로 확인해 주세요.';
       return;
     }
     if (isHaneul()) {
