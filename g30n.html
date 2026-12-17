@@ -1485,10 +1485,28 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     });
   }
   function icsFold(line) {
-    if (line.length <= 73) return line;
-    var out = line.slice(0, 73), rest = line.slice(73);
-    while (rest.length) { out += '\r\n ' + rest.slice(0, 72); rest = rest.slice(72); }
-    return out;
+    /* RFC 5545: 한 줄은 75옥텟을 넘지 않게 — 한글·이모지는 글자 수가 아니라 바이트로 셉니다 */
+    function bytes(s) {
+      var n = 0;
+      for (var i = 0; i < s.length; i++) {
+        var c = s.charCodeAt(i);
+        if (c < 0x80) n += 1;
+        else if (c < 0x800) n += 2;
+        else if (c >= 0xD800 && c <= 0xDBFF) { n += 4; i++; }
+        else n += 3;
+      }
+      return n;
+    }
+    if (bytes(line) <= 73) return line;
+    var out = '', cur = '', used = 0, limit = 73;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line.charAt(i), c = line.charCodeAt(i), w;
+      if (c >= 0xD800 && c <= 0xDBFF) { ch = line.substr(i, 2); i++; w = 4; }
+      else w = c < 0x80 ? 1 : c < 0x800 ? 2 : 3;
+      if (used + w > limit) { out += cur + '\r\n '; cur = ''; used = 0; limit = 72; }
+      cur += ch; used += w;
+    }
+    return out + cur;
   }
   /* 같은 시각의 줄은 알림 하나로 묶습니다 — 11:00에 알림이 두 번 울리지 않게 */
   function alarmGroups() {
@@ -1508,7 +1526,9 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
       var rows = map[t];
       var desc = rows.map(function (r) {
         var a = r.items.filter(function (x) { return x !== 'rice'; }).map(function (x) { return kl(x); });
-        return '· ' + r.title + (a.length ? ' — ' + a.join(', ') : '') + (r.sub ? ' (' + r.sub + ')' : '');
+        /* 줄 이름에 이미 들어 있는 약 이름은 다시 적지 않습니다 */
+        var extra = a.filter(function (x) { return r.title.indexOf(x) < 0; });
+        return '· ' + r.title + (extra.length ? ' — ' + extra.join(', ') : '') + (r.sub ? ' (' + r.sub + ')' : '');
       }).join('\n');
       desc += '\n\n먹였으면 시간표에서 체크해 주세요. 놓쳤으면 두 배로 먹이지 말고 카톡 goodpet으로 먼저 물어 주세요.';
       return { t: t, min: toMin(t), rows: rows, names: rows.map(nm).join(' / '), desc: desc };
