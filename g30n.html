@@ -45,6 +45,9 @@
 .g3-seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
 .g3-seg button{border:0;background:transparent;font-family:inherit;font-size:12px;font-weight:900;color:var(--muted);padding:7px 12px;cursor:pointer;min-height:34px;-webkit-tap-highlight-color:transparent}
 .g3-seg button.is-on{background:var(--brand);color:#fff}
+#petSeg{display:flex;flex-wrap:wrap;gap:5px;border:0;background:transparent;overflow:visible;border-radius:0;padding:0}
+#petSeg button{border:1px solid var(--line);border-radius:999px;background:#fff;padding:6px 10px;min-height:32px;font-size:11.5px}
+#petSeg button.is-on{background:var(--brand);color:#fff;border-color:var(--brand)}
 .g3-ib{margin-left:0;border:1px solid var(--line);background:#fff;border-radius:999px;font-family:inherit;font-size:14px;line-height:1;color:var(--muted);width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto}
 .g3-ib:first-of-type{margin-left:auto}
 .g3-ib:active{transform:scale(.97)}
@@ -333,6 +336,10 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     <div class="g3-bar g3-noprint" id="petBar" style="margin:0 0 7px">
       <span class="lb">아이 선택</span>
       <div class="g3-seg" id="petSeg" role="group" aria-label="아이 선택">
+        <button type="button" data-preset="roy1" aria-pressed="false">🐾 윤정인님 · 로이</button>
+        <button type="button" data-preset="yeonwoo1" aria-pressed="false">🐾 이솔내님 · 연우</button>
+        <button type="button" data-preset="khan1" aria-pressed="false">🐾 안경은·이용설님 · 칸</button>
+        <button type="button" data-preset="heidi1" aria-pressed="false">🐾 박선미님 · 하이디</button>
         <button type="button" data-preset="pong2" class="is-on" aria-pressed="true">🐾 진유정님 · 퐁이</button>
         <button type="button" data-preset="petit1" aria-pressed="false">🐾 진유정님 · 쁘띠</button>
         <button type="button" data-preset="haneul1" aria-pressed="false">🐾 정은혜님 · 정하늘</button>
@@ -452,6 +459,10 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
         </div>
       </div>
       <div class="btnrow" style="margin-top:2px">
+        <button class="btn ghost" id="presetRoy" type="button">🐾 윤정인님 · 로이 예시 넣기</button>
+        <button class="btn ghost" id="presetYeonwoo" type="button">🐾 이솔내님 · 연우 예시 넣기</button>
+        <button class="btn ghost" id="presetKhan" type="button">🐾 안경은·이용설님 · 칸 예시 넣기</button>
+        <button class="btn ghost" id="presetHeidi" type="button">🐾 박선미님 · 하이디 예시 넣기</button>
         <button class="btn ghost" id="preset" type="button">🐾 진유정님 · 퐁이 예시 넣기</button>
         <button class="btn ghost" id="presetPetit" type="button">🐾 진유정님 · 쁘띠 예시 넣기</button>
         <button class="btn ghost" id="presetHaneul" type="button">🐾 정은혜님 · 정하늘 예시 넣기</button>
@@ -583,6 +594,7 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
         <li><b>30일 한 달 체크표</b> — 날짜를 누르면 그날 시간표로 갑니다. 🖨 인쇄하면 <b>오늘 시간표(1장) + 30일 수기 체크판(2장)</b>이 나옵니다.</li>
         <li><b>폰 알림</b> — 🔔 칸에서 <b>📅 캘린더 파일(.ics)</b>을 받아 열면 이 시간표 그대로 <b>30일치 알림</b>이 폰에 들어갑니다. 카톡 안에서 안 열리면 <b>⋮ → 다른 브라우저로 열기</b>를 눌러 주세요.</li>
       </ul>
+      <ul class="clean" id="helpPet" style="margin:0" hidden></ul>
       <div class="callout warn">
         <b>두 배로 먹이지 마세요.</b> 시간을 놓쳤으면 다음 시간을 그대로 지키고, 걱정되면 카톡 <b>goodpet</b>으로 먼저 물어 주세요. 사람용 약은 절대 먹이지 않습니다.
       </div>
@@ -645,21 +657,31 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
 
   /* ---------- 제품 사전 ---------- */
   var ITEMS = {
-    heart:    { ko: '심장약',      img: 'g30n-heart',    grp: 'med' },
-    liver:    { ko: '간약',        img: 'g30n-liver',    grp: 'med' },
-    gut:      { ko: '정장제',      img: 'g30n-gut',      grp: 'med', ko2: 'FMT 엠바이옴', img2: '' },
-    renal:    { ko: 'Renal',       img: 'g30n-renal',    grp: 'sup' },
-    livsup:   { ko: '간영양제',     img: 'g30n-liversup', grp: 'sup' },
-    cardibex: { ko: '카디백스',     img: 'g30n-cardibex', grp: 'sup' },
-    eye:      { ko: '눈치유',      img: 'g30n-eye',      grp: 'sup', ko2: '웰케어 눈 O/V', img2: '' },
-    lacto:    { ko: '유산균(Lacto)', img: 'g30n-lacto',    grp: 'sup' },
-    joint:    { ko: '관절영양제',   img: 'g30n-joint',    grp: 'sup', ko2: '웰케어 관절 B/J', img2: '' },
-    balance:  { ko: '밸런스',       img: 'g30n-balance',  grp: 'sup', ko2: '소화효소', img2: '' },
-    omega:    { ko: '알갈 오메가3', img: 'g30n-algal',    grp: 'sup', ko2: '항산화제', img2: '' },   /* id는 예전 링크·저장값 호환을 위해 omega 유지 (제품: 시그니처바이 알갈 오메가3) */
-    complivit:{ ko: '콤플리비트',   img: '',             grp: 'rest' },
-    rice:     { ko: '밥',          img: '',             grp: 'sys', em: '🍚' }
+    heart:    { ko: '심장약',      img: 'g30n-heart',    grp: 'med', em: '❤️' },
+    liver:    { ko: '간약',        img: 'g30n-liver',    grp: 'med', em: '💊' },
+    gut:      { ko: '정장제',      img: 'g30n-gut',      grp: 'med', ko2: 'FMT 엠바이옴', img2: '', em: '🧊' },
+    renal:    { ko: 'Renal',       img: 'g30n-renal',    grp: 'sup', em: '🫘' },
+    livsup:   { ko: '간영양제',     img: 'g30n-liversup', grp: 'sup', em: '🌿' },
+    cardibex: { ko: '카디백스',     img: 'g30n-cardibex', grp: 'sup', em: '💗' },
+    eye:      { ko: '눈치유',      img: 'g30n-eye',      grp: 'sup', ko2: '웰케어 눈 O/V', img2: '', em: '👁' },
+    lacto:    { ko: '유산균(Lacto)', img: 'g30n-lacto',    grp: 'sup', em: '🥛' },
+    joint:    { ko: '관절영양제',   img: 'g30n-joint',    grp: 'sup', ko2: '웰케어 관절 B/J', img2: '', em: '🦴' },
+    balance:  { ko: '밸런스',       img: 'g30n-balance',  grp: 'sup', ko2: '소화효소', img2: '', em: '🥣' },
+    omega:    { ko: '알갈 오메가3', img: 'g30n-algal',    grp: 'sup', ko2: '항산화제', img2: '', em: '🐟' },   /* id는 예전 링크·저장값 호환을 위해 omega 유지 (제품: 시그니처바이 알갈 오메가3) */
+    complivit:{ ko: '콤플리비트',   img: '',             grp: 'rest', em: '🍊' },
+    rice:     { ko: '밥',          img: '',             grp: 'sys', em: '🍚' },
+    /* ── 보조제 2~5위(로이·연우·칸·하이디)용 품목 ── */
+    thyroid:  { ko: '갑상선약',    img: '',             grp: 'med', em: '💊' },
+    brain:    { ko: '신경약',      img: '',             grp: 'med', em: '🧠' },
+    cardio:   { ko: '심장약',      img: '',             grp: 'med', em: '❤️' },
+    extonin:  { ko: '엑스토닌',    img: '',             grp: 'sup', em: '💧' },
+    atocain:  { ko: '아토카인',    img: '',             grp: 'sup', em: '🦠' },
+    immune:   { ko: '알루액티브 D&C', img: '',          grp: 'sup', em: '🛡' },
+    enzyme:   { ko: '췌장 소화효소', img: '',            grp: 'sup', em: '🍽' },
+    kito:     { ko: '뉴키토펫',    img: '',             grp: 'sup', em: '🎗' }
   };
-  var ORDER = ['heart', 'liver', 'gut', 'renal', 'livsup', 'cardibex', 'eye', 'lacto', 'joint', 'balance', 'omega', 'complivit'];
+  var ORDER = ['heart', 'liver', 'gut', 'renal', 'livsup', 'cardibex', 'eye', 'lacto', 'joint', 'balance', 'omega', 'complivit',
+               'thyroid', 'brain', 'cardio', 'extonin', 'atocain', 'immune', 'enzyme', 'kito'];
 
   var PRESET = {
     id: 'pong2', pet: '퐁이', owner: '진유정',
@@ -685,7 +707,112 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     photo: 'none'
   };
   var HN_NAMES = { gut: 'FMT 마이크로바이옴', lacto: '락토벳 유산균', livsup: '새밀린', eye: '액티베이트XS', joint: '런어게인', omega: '코텍스펌프', complivit: '콤플리비트' };
-  var PRESETS = { pong2: PRESET, pong: PRESET, petit1: PETIT, petit: PETIT, haneul1: HANEUL, haneul: HANEUL };
+  /* ---------- 2026년 보조제 꾸준히 구매 2~5위 — 로이·연우·칸·하이디 ----------
+     집에서 매일 급여하는 경구 보조제·유산균·FMT·내복약만 시간표에 담았습니다.
+     원내 주사(JBP플라센타·리브렐라)·안약·구강젤은 한 줄(tip)로만 안내합니다. */
+  var ROY = {
+    id: 'roy1', pet: '로이', owner: '윤정인',
+    m1: '08:00', m2: '19:00', s1: '15:00', s2: '15:30', liver: 'both', hb: 0, allSup: 1,
+    on: { thyroid: 1, extonin: 1, atocain: 1, gut: 1 },
+    supIds: ['extonin', 'atocain'], gutName: 'FMT 마이크로바이옴(냉장)',
+    meds: [{ id: 'thyroid', title: '갑상선약', tag: '아침·저녁 2회',
+             sub: '처방대로 — 처음엔 하루 2회, 1~2개월 뒤 하루 1회로 조정' }],
+    names: { extonin: '엑스토닌', atocain: '아토카인 캡슐', gut: 'FMT 마이크로바이옴(냉장)' },
+    tip: 'JBP플라센타(2~3일에 1개)·리브렐라 관절주사는 병원 안내대로 따로 챙겨 주세요. 장내 미생물이 48점이라 FMT는 당분간 유지합니다. 시간은 ⚙에서 맞춰 주세요.',
+    photo: 'none'
+  };
+  var YEONWOO = {
+    id: 'yeonwoo1', pet: '연우', owner: '이솔내',
+    m1: '08:00', m2: '19:00', s1: '15:00', s2: '15:30', liver: 'both', hb: 0, allSup: 1,
+    on: { cardio: 1, complivit: 1, enzyme: 1, eye: 1, immune: 1, atocain: 1, renal: 1 },
+    supIds: ['complivit', 'eye', 'immune', 'atocain', 'renal'], mealIds: ['enzyme'],
+    meds: [{ id: 'cardio', title: '심장약', tag: '아침·저녁',
+             sub: '12/14 처방 — 아침·저녁 식사와 함께, 횟수는 처방대로' }],
+    names: { eye: '액티베이트XS', immune: '마이다케어 M/D', renal: '레날AD',
+             complivit: '콤플리비트', enzyme: '췌장 소화효소(판크레딘·에피클)' },
+    tip: '췌장 효소는 밥과 함께 먹여 주세요. 고지혈·간 수치는 좋아지는 중이고 신장은 부담을 보는 단계라 저지방 식단을 이어갑니다. 각막 궤양 안약은 처방대로 따로 넣어 주세요.',
+    photo: 'none'
+  };
+  var KHAN = {
+    id: 'khan1', pet: '칸', owner: '안경은 이용설',
+    m1: '08:00', m2: '19:00', s1: '15:00', s2: '15:30', liver: 'both', hb: 0, allSup: 1,
+    on: { brain: 1, livsup: 1, extonin: 1, renal: 1, immune: 1, omega: 1, gut: 1 },
+    supIds: ['livsup', 'extonin', 'renal', 'immune', 'omega'], gutName: 'FMT 마이크로바이옴(냉장)',
+    meds: [{ id: 'brain', title: '신경약', tag: '아침·저녁 2회',
+             sub: '10/26부터 증량해 하루 2회 — 3개월 같은 용량 유지' }],
+    names: { livsup: '리버랄(간)', extonin: '엑스토닌', renal: '레날AD',
+             immune: '알루액티브 D&C', omega: '알갈 오메가3', gut: 'FMT 마이크로바이옴(냉장)' },
+    tip: 'JBP플라센타(2~3일에 1개)와 덴탈벡스 구강겔은 처방대로 따로 챙겨 주세요. 신장 수치가 조금 올라 짜고 기름진 음식은 피하고 저지방으로 규칙적으로 급여합니다.',
+    photo: 'none'
+  };
+  var HEIDI = {
+    id: 'heidi1', pet: '하이디', owner: '박선미',
+    m1: '08:00', m2: '19:00', s1: '15:00', s2: '15:30', liver: 'both', hb: 0, allSup: 1,
+    on: { joint: 1, lacto: 1, complivit: 1, kito: 1, eye: 1, atocain: 1, gut: 1 },
+    supIds: ['joint', 'lacto', 'complivit', 'kito', 'eye', 'atocain'], gutName: 'FMT 마이크로바이옴(냉장)',
+    names: { joint: '런어게인', lacto: '프로멕스S(냉장)', complivit: '콤플리비트',
+             kito: '뉴키토펫', eye: '액티베이트XS', atocain: '아토카인 캡슐', gut: 'FMT 마이크로바이옴(냉장)' },
+    tip: '왼쪽 눈 건조증은 인공누액(아이드롭스벳)으로 자주 닦아 주세요. 고관절 아탈구·퇴행성관절염이 있어 온찜질과 관절 영양제를 꾸준히 챙깁니다.',
+    photo: 'none'
+  };
+  var PRESETS = { pong2: PRESET, pong: PRESET, petit1: PETIT, petit: PETIT, haneul1: HANEUL, haneul: HANEUL,
+                  roy1: ROY, roy: ROY, yeonwoo1: YEONWOO, yeonwoo: YEONWOO,
+                  khan1: KHAN, khan: KHAN, heidi1: HEIDI, heidi: HEIDI };
+  /* 프리셋별 화면 문구 — 시간표·도움말·안내 한 줄을 아이에 맞게 */
+  var PETCFG = {
+    roy1: {
+      note: '갑상선약은 아침·저녁 2회 · 영양제는 15:00에 한 번에 · FMT는 냉장 보관 · 먹인 뒤 □에 체크',
+      hero: '갑상선약은 아침·저녁 두 번, 영양제는 한 번에.<br>먹일 때마다 체크하면 가족끼리 중복 급여를 막을 수 있습니다.',
+      label: '<b>갑상선약은 하루 2회</b>로 시작해 1~2개월 뒤 하루 1회로 줄여도 됩니다(2026-12-09 원장님). 체중이 줄거나 설사가 생기면 약 조절이 필요하니 카톡으로 알려 주세요.',
+      help: ['<b>엑스토닌</b>은 신장·방광(요로결석) 보조제 — 츄르 1포, 하루 한 번',
+             '<b>아토카인 캡슐</b>은 장·면역(포스트바이오틱스) — 하루 한 번',
+             '<b>FMT 마이크로바이옴은 냉장 보관</b> — 하루 1캡슐, 아침 밥과 함께',
+             '<b>JBP플라센타 EQ리퀴드</b>는 2~3일에 1개 액상 — 시간표에 넣지 않았으니 처방대로 따로',
+             '<b>리브렐라 관절주사</b>는 병원에서 맞습니다 — 집 시간표와 무관합니다',
+             '기침·심장 약은 처방대로 드세요 — 이 시간표에는 영양제와 갑상선약만 담았습니다'],
+      gal: '로이의 제품 사진은 아직 없습니다 — <b>시간·약 바꾸기</b>에서 넣어 주세요',
+      galCap: '<b>로이</b>는 제품 이름(엑스토닌 · 아토카인 캡슐 · FMT 마이크로바이옴)으로 확인해 주세요. 사진을 보내주시면 여기에 함께 보입니다.'
+    },
+    yeonwoo1: {
+      note: '심장약은 아침·저녁 · 췌장 효소는 밥과 함께 · 영양제는 15:00에 한 번에 · 먹인 뒤 □에 체크',
+      hero: '심장약은 아침·저녁, 췌장 효소는 밥과 함께.<br>먹일 때마다 체크하면 가족끼리 중복 급여를 막을 수 있습니다.',
+      label: '<b>췌장 소화효소는 식사와 함께</b>가 가장 좋습니다. 고지혈·간 수치는 좋아지고 있고, 신장은 단백질 부담을 보는 단계라 저지방 식단을 이어가 주세요(2026-11-23·30 원장님).',
+      help: ['<b>췌장 소화효소(판크레딘·에피클)</b> — 아침·저녁 식사와 함께, 지금 쓰는 제품 하나만',
+             '<b>액티베이트XS</b> 눈·항산화, <b>마이다케어 M/D</b> 면역·항산화 — 하루 한 번',
+             '<b>레날AD</b> 신장 보조 — 하루 한 번',
+             '<b>아토카인 캡슐</b> 장·면역 — 하루 한 번',
+             '<b>심장약</b>은 12/14 처방 — 횟수·식전·식후는 원장님 처방대로, 이 화면 시간은 ⚙에서 맞춰 주세요',
+             '각막 궤양 안약·피부 연고는 처방 횟수대로 따로 넣어 주세요 — 이 시간표에는 경구 약만 담았습니다'],
+      gal: '연우의 제품 사진은 아직 없습니다 — <b>시간·약 바꾸기</b>에서 넣어 주세요',
+      galCap: '<b>연우</b>는 제품 이름(콤플리비트 · 액티베이트XS · 레날AD · 췌장 소화효소)으로 확인해 주세요. 사진을 보내주시면 여기에 함께 보입니다.'
+    },
+    khan1: {
+      note: '신경약은 아침·저녁 2회 · 영양제는 15:00에 한 번에 · FMT는 냉장 보관 · 먹인 뒤 □에 체크',
+      hero: '신경약은 아침·저녁 두 번, 신장·간 영양제는 한 번에.<br>먹일 때마다 체크하면 가족끼리 중복 급여를 막을 수 있습니다.',
+      label: '<b>신경약은 하루 2회</b>로 먹이고 3개월 같은 용량을 유지한 뒤 감량·중단을 상의합니다. <b>1달 반쯤 뒤 간 수치 검사</b>를 잊지 마세요(2026-10-26 원장님).',
+      help: ['<b>리버랄</b>(간) · <b>엑스토닌</b>(신장·방광) — 츄르 1포씩, 하루 한 번',
+             '<b>레날AD</b> 신장 유산균 · <b>알루액티브 D&C</b> 면역·항산화 · <b>알갈 오메가3</b> — 하루 한 번',
+             '<b>FMT 마이크로바이옴은 냉장 보관</b> — 하루 1캡슐, 아침 밥과 함께',
+             '간 보조제는 리버랄로 꾸준히 먹였고 11월부터 <b>새밀린</b>으로 바뀌었습니다 — 지금 먹는 것 하나만 챙겨 주세요',
+             '<b>JBP플라센타</b>는 2~3일에 1개 액상 — 시간표에 넣지 않았으니 처방대로 따로',
+             '<b>덴탈벡스 구강겔</b>은 처방대로, 짜고 기름진 음식은 피해 주세요'],
+      gal: '칸의 제품 사진은 아직 없습니다 — <b>시간·약 바꾸기</b>에서 넣어 주세요',
+      galCap: '<b>칸</b>은 제품 이름(리버랄 · 엑스토닌 · 레날AD · 알루액티브 D&C · 알갈 오메가3)으로 확인해 주세요. 사진을 보내주시면 여기에 함께 보입니다.'
+    },
+    heidi1: {
+      note: '영양제는 15:00에 한 번에 · FMT는 냉장 보관 · 인공누액은 따로 · 먹인 뒤 □에 체크',
+      hero: '관절·장·눈 영양제를 한 번에, 인공누액은 수시로.<br>먹일 때마다 체크하면 가족끼리 중복 급여를 막을 수 있습니다.',
+      label: '<b>런어게인·프로멕스S·콤플리비트·뉴키토펫</b>을 매일 챙기고, 왼쪽 눈 건조증은 <b>인공누액(아이드롭스벳)</b>으로 자주 닦아 주세요(2026-11-23 원장님).',
+      help: ['<b>런어게인</b>(관절·초록입홍합) · <b>뉴키토펫</b> · <b>액티베이트XS</b>(눈·항산화) — 하루 한 번',
+             '<b>프로멕스S는 냉장 보관</b> — 농축 유산균, 하루 한 번',
+             '<b>FMT 마이크로바이옴은 냉장 보관</b> — 하루 1캡슐, 아침 밥과 함께',
+             '<b>인공누액(아이드롭스벳)</b>은 눈이 건조할 때 수시로 — 시간표에 넣지 않았습니다',
+             '고관절 아탈구·퇴행성관절염이 있어 <b>온찜질과 연골 강화제</b>를 꾸준히 챙깁니다',
+             '중성화 수술 때 <b>남은 유치 발치</b>를 함께 하기로 했습니다'],
+      gal: '하이디의 제품 사진은 아직 없습니다 — <b>시간·약 바꾸기</b>에서 넣어 주세요',
+      galCap: '<b>하이디</b>는 제품 이름(런어게인 · 프로멕스S · 콤플리비트 · 뉴키토펫 · FMT)으로 확인해 주세요. 사진을 보내주시면 여기에 함께 보입니다.'
+    }
+  };
   var BLANK = {
     id: 'default', pet: '', owner: '',
     m1: '08:00', m2: '19:00', s1: '15:00', s2: '15:30', liver: 'both', hb: 60, allSup: 0,
@@ -796,7 +923,10 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   /* 쁘띠는 제품 이름·사진이 달라 제품명을 프리셋에 맞춰 보여 줍니다 */
   function isPetit() { return S.id === PETIT.id || S.pet === PETIT.pet; }
   function isHaneul() { return S.id === HANEUL.id || S.pet === HANEUL.pet; }
-  function kl(id) { var it = ITEMS[id]; if (!it) return ''; if (isHaneul() && HN_NAMES[id]) return HN_NAMES[id]; return (isPetit() && it.ko2) ? it.ko2 : it.ko; }
+  function pcfg() { var p = PETCFG[S.id]; if (p) return p; if (S.pet === '로이' && S.owner === '윤정인') return PETCFG.roy1; if (S.pet === '연우' && S.owner === '이솔내') return PETCFG.yeonwoo1; if (S.pet === '칸') return PETCFG.khan1; if (S.pet === '하이디' && S.owner === '박선미') return PETCFG.heidi1; return null; }
+  function prName(id) { var p = PRESETS[S.id]; return (p && p.names && p.names[id]) ? p.names[id] : ''; }
+  function prVal(k) { var p = PRESETS[S.id]; return p ? p[k] : null; }
+  function kl(id) { var it = ITEMS[id]; if (!it) return ''; var n = prName(id); if (n) return n; if (isHaneul() && HN_NAMES[id]) return HN_NAMES[id]; return (isPetit() && it.ko2) ? it.ko2 : it.ko; }
   function isHeartWithLiver() { return on('heart') && S.liver === 'heart'; }
 
   function buildRows() {
@@ -816,18 +946,24 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     var AM_SUP = ['balance', 'omega', 'lacto', 'joint'];
     /* 16:00 보조영양제 — 식사 사이에 따로 챙기는 4종 */
     var PM_SUP = ['renal', 'livsup', 'cardibex', 'eye', 'complivit'];
+    /* 프리셋이 자기 영양제 목록을 정하면 그 목록만 씁니다 */
+    var prSup = prVal('supIds'), prMeal = prVal('mealIds') || [];
+    if (prSup) { AM_SUP = []; PM_SUP = prSup.slice(); }
     /* 보호자님이 보조영양제를 한 시간(4시~4시30분)에 모아 주시면 전부 그때로 */
     var amSup = S.allSup ? [] : AM_SUP.filter(on);
     var pmAll = S.allSup ? AM_SUP.concat(PM_SUP) : PM_SUP;
-    /* 쁘띠·정하늘의 FMT는 1일 1캡슐 — 아침에만 넣습니다 */
-    var gutAm = on('gut'), gutPm = on('gut') && !isPetit() && !isHaneul();
-    var gutName = isPetit() ? 'FMT 엠바이옴 캡슐(냉장)' : (isHaneul() ? 'FMT 마이크로바이옴(냉장)' : '정장제');
+    pmAll = pmAll.filter(function (id) { return prMeal.indexOf(id) < 0; });
+    /* 쁘띠·정하늘·보조제 2~5위 아이의 FMT는 1일 1캡슐 — 아침에만 넣습니다 */
+    var oneCap = isPetit() || isHaneul() || !!prVal('gutName');
+    var gutAm = on('gut'), gutPm = on('gut') && !oneCap;
+    var gutName = prVal('gutName') || (isPetit() ? 'FMT 엠바이옴 캡슐(냉장)' : (isHaneul() ? 'FMT 마이크로바이옴(냉장)' : '정장제'));
     var m1 = ['rice']; if (gutAm) m1.push('gut');
     if (on('liver') && (S.liver === 'am' || S.liver === 'both')) m1.push('liver');
     amSup.forEach(function (id) { m1.push(id); });
+    prMeal.forEach(function (id) { if (on(id)) m1.push(id); });
     var amSub = [];
     if (gutAm) amSub.push('밥 먹고 바로 ' + gutName);
-    if (amSup.length) amSub.push('밥이나 약과 섞어 먹여도 됩니다');
+    if (amSup.length || prMeal.length) amSub.push('밥이나 약과 섞어 먹여도 됩니다');
     rows.push({ key: 'meal-am', min: t1, kind: 'meal', short: '아침 식사', title: '아침 식사',
       tag: (gutAm || amSup.length) ? '식후' : '', sub: amSub.join(' · '), items: m1 });
 
@@ -848,8 +984,19 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
 
     var m2 = ['rice']; if (gutPm) m2.push('gut');
     if (on('liver') && (S.liver === 'pm' || S.liver === 'both')) m2.push('liver');
+    prMeal.forEach(function (id) { if (on(id)) m2.push(id); });
     rows.push({ key: 'meal-pm', min: t2, kind: 'meal', short: '저녁 식사', title: '저녁 식사', tag: gutPm ? '식후' : '',
-      sub: gutPm ? '밥 먹고 바로 ' + gutName : '', items: m2 });
+      sub: gutPm ? '밥 먹고 바로 ' + gutName : (prMeal.length ? '밥과 함께 영양제' : ''), items: m2 });
+
+    /* 프리셋이 정한 하루 두 번 내복약(갑상선약·신경약·심장약) */
+    var prMeds = prVal('meds') || [];
+    prMeds.forEach(function (m) {
+      if (!on(m.id)) return;
+      rows.push({ key: m.id + '-am', min: t1, kind: 'heart', short: m.title, title: m.title,
+        tag: m.tag || '', tone: 'free', sub: m.sub || '', items: [m.id] });
+      rows.push({ key: m.id + '-pm', min: t2, kind: 'heart', short: m.title, title: m.title,
+        tag: m.tag || '', tone: 'free', sub: m.sub || '', items: [m.id] });
+    });
 
     if (on('heart')) {
       var gap = norm(H.pm - t2);
@@ -899,7 +1046,8 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
   function imgSrc(id) {
     if (S.photo === 'upload') return up[petKey()] || '';
     var it = ITEMS[id]; if (!it) return '';
-    var name = isHaneul() ? '' : ((isPetit() && it.img2 != null) ? it.img2 : it.img);
+    /* 정하늘·보조제 2~5위 아이는 실제 제품 사진이 없어 이름·아이콘으로 보여 줍니다(다른 제품 사진 오해 방지) */
+    var name = (isHaneul() || pcfg()) ? '' : ((isPetit() && it.img2 != null) ? it.img2 : it.img);
     if (!name) return '';
     return IMG + name + '.webp' + IMGV;
   }
@@ -962,15 +1110,16 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     $('#phTitle').textContent = pet + ' 하루 약·영양제 시간표';
     $('#phSub').textContent = (S.owner ? S.owner + ' 보호자님 · ' : '') + viewText() + ' · 음영 칸은 먹인 시간·사람';
     var HT0 = heartTimes();
-    $('#phNote').textContent = isHaneul()
+    var pc0 = pcfg();
+    $('#phNote').textContent = pc0 && pc0.note ? pc0.note : (isHaneul()
       ? '보조영양제는 한 번에 · FMT는 냉장 보관 · 먹인 뒤 □에 체크'
       : (isPetit()
       ? 'FMT 캡슐은 냉장 보관 · 밥은 저지방 처방식 · 보조영양제는 4시~4시30분 한 번에 · 먹인 뒤 □에 체크'
       : (isHeartWithLiver()
         ? '심장약+간약은 ' + hhmm(HT0.am) + '·' + hhmm(HT0.pm) + '에 함께 · 보조영양제 ' + (toMin(S.s1) != null ? S.s1 : '16:00') + (toMin(S.s2) != null ? '~' + S.s2 : '') + ' · 먹인 뒤 □에 체크'
-        : '심장약 식전 1시간 · 간약 식사 무관 · 보조영양제는 시간표대로 · 먹인 뒤 □에 체크'));
+        : '심장약 식전 1시간 · 간약 식사 무관 · 보조영양제는 시간표대로 · 먹인 뒤 □에 체크')));
     var hl = $('#heroLead');
-    if (hl) hl.innerHTML = isHaneul()
+    if (hl) hl.innerHTML = pc0 && pc0.hero ? pc0.hero : isHaneul()
       ? '락토벳 유산균·새밀린·코텍스 등 매일 챙기는 영양제를 한눈에.<br>먹일 때마다 체크하면 가족끼리 중복 급여를 막을 수 있습니다.'
       : (isPetit()
         ? '밥은 저지방 처방식, 보조영양제는 4시~4시30분에 한 번에.<br>먹일 때마다 체크하면 가족끼리 중복 급여를 막을 수 있습니다.'
@@ -979,10 +1128,15 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
           : '심장약은 식전 1시간, 간약은 식사와 상관없이.<br>먹일 때마다 체크하면 가족끼리 중복 급여를 막을 수 있습니다.'));
     var sh = $('#supHint');
     var pcEl = $('#photoCard');
-    if (pcEl) pcEl.classList.toggle('g3-noprint', S.photo === 'none' && (isPetit() || isHaneul()));   /* 사진이 없으면 인쇄에서 빠짐 */
+    if (pcEl) pcEl.classList.toggle('g3-noprint', S.photo === 'none' && (isPetit() || isHaneul() || !!pc0));   /* 사진이 없으면 인쇄에서 빠짐 */
     if (sh) sh.textContent = isPetit() ? '(4시~4시30분에 4종 한 번에)' : (S.allSup ? '(전부 보조영양제 시간에 한 번에)' : '(12:00 밥과 함께 4종 · 16:00 따로 4종)');
-    var hp = $('#helpPong'), he = $('#helpPetit'), hh = $('#helpHaneul');
-    if (hp) hp.hidden = isPetit() || isHaneul(); if (he) he.hidden = !isPetit(); if (hh) hh.hidden = !isHaneul();
+    var hp = $('#helpPong'), he = $('#helpPetit'), hh = $('#helpHaneul'), hx = $('#helpPet');
+    if (hp) hp.hidden = isPetit() || isHaneul() || !!pc0;
+    if (he) he.hidden = !isPetit(); if (hh) hh.hidden = !isHaneul();
+    if (hx) {
+      hx.hidden = !(pc0 && pc0.help);
+      if (pc0 && pc0.help) hx.innerHTML = pc0.help.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+    }
     markPreset();
 
     var L = issues(), al = $('#alertLine');
@@ -995,6 +1149,9 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
       ln.hidden = false;
     } else if (on('liver')) {
       ln.innerHTML = '약봉투에 <b>‘식후’</b>로 찍혀 있어도 <b>간약은 식사와 상관없이</b> 드셔도 됩니다. <b>심장약만</b> 식전 1시간(' + hhmm(HT.am) + '·' + hhmm(HT.pm) + ')을 지켜 주세요.';
+      ln.hidden = false;
+    } else if (pc0 && pc0.label) {
+      ln.innerHTML = pc0.label;
       ln.hidden = false;
     } else if (isPetit()) {
       ln.innerHTML = '<b>FMT 엠바이옴 캡슐은 냉장 보관</b>, 하루 1캡슐입니다. <b>밥은 저지방 처방식</b>으로 바꿔 주세요 — 간약·소화기약 조제약은 11/26에 소진되었습니다.';
@@ -1040,6 +1197,13 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
       host.style.gridTemplateColumns = '';
       host.innerHTML = '<button type="button" style="grid-column:1/-1;cursor:default;padding:22px 10px;font-size:12.5px;font-weight:800;color:var(--muted)">📷 정하늘 제품 사진은 아직 없습니다 — <b>시간·약 바꾸기</b>에서 넣어 주세요</button>';
       cap.innerHTML = '<b>정하늘</b>은 제품 이름(락토벳 유산균 · 새밀린 · 코텍스펌프 · 액티베이트XS · 런어게인 · 콤플리비트 · FMT 마이크로바이옴)으로 확인해 주세요. 사진을 보내주시면 여기에 함께 보입니다.';
+      return;
+    }
+    var pcx = pcfg();
+    if (pcx && pcx.gal) {
+      host.style.gridTemplateColumns = '';
+      host.innerHTML = '<button type="button" style="grid-column:1/-1;cursor:default;padding:22px 10px;font-size:12.5px;font-weight:800;color:var(--muted)">📷 ' + pcx.gal + '</button>';
+      cap.innerHTML = pcx.galCap || '';
       return;
     }
     host.style.gridTemplateColumns = '';
@@ -1849,6 +2013,10 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     G.toast('가족 코드를 만들었습니다: ' + S.fk);
   });
 
+  $('#presetRoy').addEventListener('click', function () { applyPreset(ROY); markPreset(); G.toast('윤정인님 · 로이 예시로 채웠습니다'); });
+  $('#presetYeonwoo').addEventListener('click', function () { applyPreset(YEONWOO); markPreset(); G.toast('이솔내님 · 연우 예시로 채웠습니다'); });
+  $('#presetKhan').addEventListener('click', function () { applyPreset(KHAN); markPreset(); G.toast('안경은·이용설님 · 칸 예시로 채웠습니다'); });
+  $('#presetHeidi').addEventListener('click', function () { applyPreset(HEIDI); markPreset(); G.toast('박선미님 · 하이디 예시로 채웠습니다'); });
   $('#preset').addEventListener('click', function () { applyPreset(PRESET); markPreset(); G.toast('진유정님 · 퐁이 예시로 채웠습니다'); });
   $('#presetPetit').addEventListener('click', function () { applyPreset(PETIT); markPreset(); G.toast('진유정님 · 쁘띠 예시로 채웠습니다'); });
   $('#presetHaneul').addEventListener('click', function () { applyPreset(HANEUL); markPreset(); G.toast('정은혜님 · 정하늘 예시로 채웠습니다'); });
@@ -2023,13 +2191,21 @@ details.g3-fold[open]>summary{border-bottom:1px solid var(--line)}
     if (pn === 'petit' || pn === 'petit1') pv = 'petit';
     if (pn === 'pong' || pn === 'pong2') pv = 'pong';
     if (pn === 'haneul' || pn === 'haneul1') pv = 'haneul';
+    if (pn === 'roy' || pn === 'roy1') pv = 'roy';
+    if (pn === 'yeonwoo' || pn === 'yeonwoo1') pv = 'yeonwoo';
+    if (pn === 'khan' || pn === 'khan1') pv = 'khan';
+    if (pn === 'heidi' || pn === 'heidi1') pv = 'heidi';
+    if (!pv && (pid === 'roy' || pid === 'roy1')) pv = 'roy';
+    if (!pv && (pid === 'yeonwoo' || pid === 'yeonwoo1')) pv = 'yeonwoo';
+    if (!pv && (pid === 'khan' || pid === 'khan1')) pv = 'khan';
+    if (!pv && (pid === 'heidi' || pid === 'heidi1')) pv = 'heidi';
     if (!pv && (pid === 'petit' || pid === 'petit1')) pv = 'petit';
     if (!pv && (pid === 'haneul' || pid === 'haneul1')) pv = 'haneul';
     if (!pv && pid === 'pong2' && !g('m1') && !g('it')) pv = 'pong';   /* 예전 전체 파라미터 링크는 그 값 그대로 */
     var pp = pv ? PRESETS[pv] : null;
     if (pp) { setPreset(pp); fromUrl = true; }
     if (g('id')) { S.id = g('id'); fromUrl = true; }
-    if (g('pet') && pn !== 'petit' && pn !== 'petit1' && pn !== 'pong' && pn !== 'pong2') { S.pet = g('pet'); fromUrl = true; }
+    if (g('pet') && pn !== 'petit' && pn !== 'petit1' && pn !== 'pong' && pn !== 'pong2' && pn !== 'haneul' && pn !== 'haneul1' && pn !== 'roy' && pn !== 'roy1' && pn !== 'yeonwoo' && pn !== 'yeonwoo1' && pn !== 'khan' && pn !== 'khan1' && pn !== 'heidi' && pn !== 'heidi1') { S.pet = g('pet'); fromUrl = true; }
     if (g('owner')) { S.owner = g('owner'); fromUrl = true; }
     if (toMin(g('m1')) != null) { S.m1 = g('m1'); fromUrl = true; }
     if (toMin(g('m2')) != null) { S.m2 = g('m2'); fromUrl = true; }
