@@ -1057,6 +1057,18 @@
 
   /* ================= 1번 '있어요' 안의 부위 그림 체크 ================= */
   var BODY_SRC = 'assets/ghn/body-ghn.png';
+  var BODY_SRC_CAT = 'assets/ghn/body-ghn-cat.png';
+  var BODY_VER = '20261218a';     /* 그림 파일 캐시 버전 — 동화풍 강아지·고양이 일러스트(2026-12-18) */
+  /* 환자 종 — 기록의 sp(종)·br(품종)에 고양이·cat·묘가 있으면 고양이 그림, 그 밖에는 강아지 그림.
+     보호자·직원이 그림 옆 작은 버튼으로 바꾸면 그 선택(ANS.bodySp)을 먼저 따릅니다. */
+  function bodySpecies() {
+    if (ANS.bodySp === 'dog' || ANS.bodySp === 'cat') return ANS.bodySp;
+    var t = String((REC && REC.sp) || '') + ' ' + String((REC && REC.br) || '');
+    return /고양|cat|feline|묘|야옹|냥/i.test(t) ? 'cat' : 'dog';
+  }
+  function bodySrc() {
+    return (bodySpecies() === 'cat' ? BODY_SRC_CAT : BODY_SRC) + '?v=' + BODY_VER;
+  }
   var NUMC = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩'];
   /* 그림 위 세로 위치 → 부위 이름 (등쪽·배쪽 따로) */
   var ZONE_D = [[13, '머리'], [22, '귀·목'], [32, '어깨'], [50, '등'], [66, '허리'], [80, '엉덩이'], [101, '뒷다리·꼬리']];
@@ -1083,12 +1095,34 @@
     wrap.appendChild(lbl);
     wrap.appendChild(el('div', 'bmhint', '아이 몸 그림을 누르면 ①②③ 번호가 찍혀요 · 다시 누르면 지워져요 · ' +
       MARK_MAX + '곳까지'));
+    /* 그림 종류(강아지·고양이) — 환자 종으로 자동으로 고르고, 다르면 작은 버튼으로 바로 바꿈 */
+    var spRow = el('div', 'bmspec');
+    spRow.setAttribute('role', 'group');
+    spRow.setAttribute('aria-label', '아이 그림 종류');
+    spRow.appendChild(el('span', 'bmspec-lbl', '그림'));
+    var img = el('img', 'bmimg');
+    [['dog', '🐶 강아지'], ['cat', '🐱 고양이']].forEach(function (it) {
+      var b = el('button', 'bmspec-btn', it[1]);
+      b.type = 'button'; b.dataset.sp = it[0];
+      b.setAttribute('aria-pressed', bodySpecies() === it[0] ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        if (bodySpecies() === it[0] && ANS.bodySp === it[0]) return;
+        ANS.bodySp = it[0];
+        MARKIMG = '';
+        save();
+        img.src = BASE + bodySrc();
+        [].forEach.call(spRow.querySelectorAll('button'), function (x) {
+          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+        });
+      });
+      spRow.appendChild(b);
+    });
+    wrap.appendChild(spRow);
     var cols = el('div', 'bmcols');
     cols.innerHTML = '<span>등쪽</span><span>배쪽</span>';
     wrap.appendChild(cols);
     var stage = el('div', 'bmstage'); stage.id = 'q1bmstage';
-    var img = el('img', 'bmimg');
-    img.src = BASE + BODY_SRC;
+    img.src = BASE + bodySrc();
     img.alt = '아이 몸 그림 — 등쪽과 배쪽';
     img.draggable = false;
     stage.appendChild(img);
@@ -1208,7 +1242,7 @@
         } catch (e) { res(''); }
       };
       img.onerror = function () { res(''); };
-      img.src = BASE + BODY_SRC;
+      img.src = BASE + bodySrc();
     });
   }
 

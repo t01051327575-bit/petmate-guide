@@ -113,6 +113,11 @@
   .bodymap { margin-top: 2px; }
   .bmhint { font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.5; margin: -2px 0 7px;
     word-break: keep-all; }
+  .bmspec { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; }
+  .bmspec .bmspec-lbl { font-size: 11.5px; font-weight: 800; color: var(--muted); margin-right: 2px; }
+  .bmspec .bmspec-btn { font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px;
+    border: 1px solid var(--line); background: #fff; color: var(--ink-soft); line-height: 1.25; }
+  .bmspec .bmspec-btn[aria-pressed="true"] { background: var(--soft); border-color: var(--brand); color: var(--brand-d); }
   .bmcols { display: flex; }
   .bmcols span { flex: 1 1 0; text-align: center; font-size: 12px; font-weight: 900; color: var(--brand-d); }
   .bmstage { position: relative; margin-top: 2px; border: 1px solid var(--line); border-radius: 14px;
@@ -558,7 +563,7 @@
   try { G.prefill(); } catch (e) {}
 })();
 </script>
-<script src="assets/ghn-pet.js?v=20261217a"></script>
+<script src="assets/ghn-pet.js?v=20261218a"></script>
 <script src="assets/g-practice.js?v=20261128c"></script>
 <script src="assets/pwa.js?v=20261128a"></script>
 <script src="assets/g-counter.js?v=20261208c" data-page="ghn"></script>
