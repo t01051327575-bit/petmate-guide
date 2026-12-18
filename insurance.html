@@ -51,13 +51,18 @@
 .tipq b{display:block;font-size:13.5px;letter-spacing:-.01em}
 .tipq span{display:block;font-size:12px;color:var(--muted);font-weight:700;line-height:1.55;margin-top:2px;word-break:keep-all}
 
-.quickgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.quickgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
 .quickgrid .btn{width:100%}
-/* 예시 12종 — 390px에서도 2열로 깨끗하게 (이름 한 줄 + 병명 한 줄) */
-.exgrid .btn{flex-direction:column;gap:1px;padding:9px 6px;min-height:54px;font-size:12.5px;line-height:1.3;letter-spacing:-.02em;word-break:keep-all}
-.exgrid .btn .exn{display:block;font-weight:900}
-.exgrid .btn .exd{display:block;font-size:10.8px;font-weight:800;opacity:.86;letter-spacing:-.01em}
-.exgrid .btn[aria-pressed="true"]{outline:2px solid var(--brand);outline-offset:1px}
+/* 예시 12종 — 흰 카드 타일(또렷한 테두리·그림자) + 진한 이름 + 선명한 질환명 + 아이콘 배지
+   (2026-12-18: 연한 파스텔 그라데이션·연한 1px 테두리·작은 분홍 글씨·흰 이모지가 흰 배경에 묻혀 안 보이던 것 수정) */
+.exgrid .btn{flex-direction:column;justify-content:center;gap:3px;padding:11px 8px;min-height:66px;font-size:13.5px;line-height:1.3;letter-spacing:-.02em;word-break:keep-all;background:var(--card);color:var(--ink);border:1.5px solid #5a9fc4;border-radius:14px;box-shadow:0 1px 2px rgba(23,58,72,.06),0 4px 12px rgba(23,58,72,.08)}
+.exgrid .btn:hover{border-color:var(--brand);box-shadow:0 4px 14px rgba(47,134,181,.16)}
+.exgrid .btn[aria-pressed="true"]{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand);background:var(--soft)}
+.exgrid .btn .exn{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:13.5px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
+.exgrid .btn .exi{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:8px;background:linear-gradient(135deg,#d8eefb,#fbe4ec);border:1px solid #bfe0f2;font-size:15px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.exgrid .btn .exi.w{background:linear-gradient(135deg,#2f86b5,#1f6f96);border-color:#1f6f96}
+.exgrid .btn .exd{display:block;font-size:11.5px;font-weight:800;color:var(--brand-d);opacity:1;letter-spacing:-.01em;line-height:1.35}
+@media (max-width:340px){.exgrid{grid-template-columns:1fr}}
 
 /* 최다 청구 근거 — 접어 둔 표 (기본은 닫힘) */
 .rankbox{margin-top:8px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
@@ -148,7 +153,9 @@
 @media (min-width:620px){.quickbar{grid-template-columns:1fr 1fr 1fr}}
 
 textarea.code{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace;font-size:12px;line-height:1.65;min-height:220px}
-.mini-note{font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.55;margin-top:6px;word-break:keep-all}
+.mini-note{font-size:12px;color:var(--ink-soft);font-weight:700;line-height:1.6;margin-top:6px;word-break:keep-all}
+/* 카드 경계 보강 — 흰 카드가 연한 페이지 바탕에 묻히지 않게 (DESIGN_SYSTEM §5.3 .card) */
+body[data-code="INS"] .card{border:1px solid #d5e6ef;box-shadow:0 1px 2px rgba(23,58,72,.05),0 8px 24px rgba(23,58,72,.08)}
 
 /* 소견서 미리보기 · 인쇄 */
 .paper{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 14px;margin-top:8px;box-shadow:0 1px 2px rgba(23,58,72,.04)}
@@ -303,22 +310,22 @@ input.datebad{border-color:var(--danger)!important;background:#fff8f7}
   </section>
 
   <section class="card">
-    <div class="sec-head"><span class="num">⚡</span><h2>빠른 시작<small>예시를 눌러 구조를 먼저 보세요 · 입력은 이 기기에만 저장됩니다</small></h2></div>
+    <div class="sec-head"><span class="num">⚡</span><h2>빠른 시작<small>예시 12개 중 하나를 누르면 구조가 한 번에 보입니다 · 입력은 이 기기에만 저장됩니다</small></h2></div>
     <div class="quickgrid exgrid" id="exGrid">
-      <button class="btn primary" type="button" data-ex="petit"><span class="exn">🐶 누아(유희진)</span><span class="exd">간·췌장·IBD</span></button>
-      <button class="btn primary" type="button" data-ex="pong"><span class="exn">🐕 누아(예시2)</span><span class="exd">심장(이첨판)·만성질환</span></button>
-      <button class="btn primary" type="button" data-ex="otitis"><span class="exn">👂 두부</span><span class="exd">외이염·피부 알러지</span></button>
-      <button class="btn primary" type="button" data-ex="gi"><span class="exn">🤢 치즈</span><span class="exd">급성 위장염·구토·설사</span></button>
-      <button class="btn primary" type="button" data-ex="fb"><span class="exn">🧦 뭉치</span><span class="exd">이물섭식·내시경·개복</span></button>
-      <button class="btn primary" type="button" data-ex="dental"><span class="exn">🦷 초코</span><span class="exd">치주염·스케일링·발치</span></button>
-      <button class="btn primary" type="button" data-ex="ortho"><span class="exn">🦴 콩이</span><span class="exd">슬개골·십자인대 수술</span></button>
-      <button class="btn primary" type="button" data-ex="joint"><span class="exn">🦵 보리</span><span class="exd">관절염·디스크(비수술)</span></button>
-      <button class="btn primary" type="button" data-ex="tumor"><span class="exn">🩺 모모</span><span class="exd">피부 종양 제거·조직검사</span></button>
-      <button class="btn primary" type="button" data-ex="eye"><span class="exn">👁 라떼</span><span class="exd">각막궤양·결막염</span></button>
-      <button class="btn primary" type="button" data-ex="flutd"><span class="exn">🐱 나비</span><span class="exd">고양이 방광염·결석</span></button>
-      <button class="btn primary" type="button" data-ex="ckd"><span class="exn">🐈 보라</span><span class="exd">고양이 신장(CKD)</span></button>
+      <button class="btn primary" type="button" data-ex="petit"><span class="exn"><span class="exi">🐶</span>누아(유희진)</span><span class="exd">간·췌장·IBD</span></button>
+      <button class="btn primary" type="button" data-ex="pong"><span class="exn"><span class="exi">🐕</span>누아(예시2)</span><span class="exd">심장(이첨판)·만성질환</span></button>
+      <button class="btn primary" type="button" data-ex="otitis"><span class="exn"><span class="exi">👂</span>두부</span><span class="exd">외이염·피부 알러지</span></button>
+      <button class="btn primary" type="button" data-ex="gi"><span class="exn"><span class="exi">🤢</span>치즈</span><span class="exd">급성 위장염·구토·설사</span></button>
+      <button class="btn primary" type="button" data-ex="fb"><span class="exn"><span class="exi">🧦</span>뭉치</span><span class="exd">이물섭식·내시경·개복</span></button>
+      <button class="btn primary" type="button" data-ex="dental"><span class="exn"><span class="exi w">🦷</span>초코</span><span class="exd">치주염·스케일링·발치</span></button>
+      <button class="btn primary" type="button" data-ex="ortho"><span class="exn"><span class="exi w">🦴</span>콩이</span><span class="exd">슬개골·십자인대 수술</span></button>
+      <button class="btn primary" type="button" data-ex="joint"><span class="exn"><span class="exi">🦵</span>보리</span><span class="exd">관절염·디스크(비수술)</span></button>
+      <button class="btn primary" type="button" data-ex="tumor"><span class="exn"><span class="exi">🩺</span>모모</span><span class="exd">피부 종양 제거·조직검사</span></button>
+      <button class="btn primary" type="button" data-ex="eye"><span class="exn"><span class="exi">👁️</span>라떼</span><span class="exd">각막궤양·결막염</span></button>
+      <button class="btn primary" type="button" data-ex="flutd"><span class="exn"><span class="exi">🐱</span>나비</span><span class="exd">고양이 방광염·결석</span></button>
+      <button class="btn primary" type="button" data-ex="ckd"><span class="exn"><span class="exi">🐈</span>보라</span><span class="exd">고양이 신장(CKD)</span></button>
     </div>
-    <p class="mini-note">열두 예시 모두 ‘직전 진료에서 소견 확인 → 추적 검진·수술 필요 기록 → 이번 검진·수술’ 흐름으로 맞춰 두었습니다. 첫 예시는 굿모닝펫 누아, 나머지는 국내에서 가장 많이 청구되는 질환을 타 병원에서도 그대로 쓸 수 있게 중립적으로 구성했습니다. 이름·금액은 가상 예시이니 실제 환자 것으로 바꿔 주세요.</p>
+    <p class="mini-note">예시는 모두 열두 개 — 첫 두 개는 굿모닝펫 누아(간·췌장·IBD / 심장·만성질환), 나머지 열 개는 국내에서 가장 많이 청구되는 질환을 타 병원에서도 그대로 쓸 수 있게 중립적으로 구성했습니다. 모두 ‘직전 진료에서 소견 확인 → 추적 검진·수술 필요 기록 → 이번 검진·수술’ 흐름입니다. 이름·금액은 가상 예시이니 실제 환자 것으로 바꿔 주세요.</p>
     <details class="rankbox">
       <summary>왜 이 12가지인가 — 국내 최다 청구 질환 근거</summary>
       <div class="rbody">
@@ -498,7 +505,7 @@ input.datebad{border-color:var(--danger)!important;background:#fff8f7}
     <div class="sec-head"><span class="num">③</span><h2>만들기 · 복사 · 인쇄<small>원장님 확인용 소견서 · 보호자 카톡 · 청구 문안 · GPT 프롬프트</small></h2></div>
 
     <div class="quickbar">
-      <button class="btn solid" id="qPrint" type="button">🖨 소견서 인쇄(PDF)</button>
+      <button class="btn solid" id="qPrint" type="button">🖨️ 소견서 인쇄(PDF)</button>
       <button class="btn primary" id="qKakao" type="button">📋 보호자 카톡 복사</button>
       <button class="btn primary" id="qPrompt" type="button">🤖 GPT 프롬프트 복사</button>
     </div>
@@ -524,7 +531,7 @@ input.datebad{border-color:var(--danger)!important;background:#fff8f7}
         <p class="pc-hint" id="pcHint" hidden>위 확인 사항을 체크해 주세요 — 엉뚱한 병원명·이전 환자 이름으로 인쇄되는 일을 막습니다.</p>
       </div>
       <div class="btns" style="margin-top:10px">
-        <button class="btn solid" id="docPrint" type="button">🖨 인쇄 / PDF 저장</button>
+        <button class="btn solid" id="docPrint" type="button">🖨️ 인쇄 / PDF 저장</button>
         <button class="btn ghost" id="docCopy" type="button">📋 전체 텍스트 복사</button>
       </div>
       <p class="mini-note">휴대폰은 인쇄 창에서 <b>‘PDF로 저장’</b>을 고르면 파일로 남습니다. 원장님 확인·서명 후 발급하세요.</p>
@@ -572,7 +579,7 @@ input.datebad{border-color:var(--danger)!important;background:#fff8f7}
 
   <!-- 감액 함정 -->
   <section class="card" id="traps">
-    <div class="sec-head"><span class="num">🛡</span><h2>보험금이 깎이는 6가지 이유<small>보호자분께 그대로 설명해 주세요</small></h2></div>
+    <div class="sec-head"><span class="num">🛡️</span><h2>보험금이 깎이는 6가지 이유<small>보호자분께 그대로 설명해 주세요</small></h2></div>
     <div class="tips3">
       <div class="tipq"><span class="e">1️⃣</span><span><b>가입 전에 있던 병(기왕증)</b><span>가입일보다 첫 진단일이 앞서면 보험사는 원래 있던 병으로 봅니다. 숨기지 말고 이전 진단서로 정확히 설명하세요.</span></span></div>
       <div class="tipq"><span class="e">2️⃣</span><span><b>가입 직후 대기(면책)기간</b><span>가입하고 며칠~몇 달은 보장이 시작되지 않습니다. 진료일이 그 안에 있으면 상품에 따라 지급되지 않아요.</span></span></div>
