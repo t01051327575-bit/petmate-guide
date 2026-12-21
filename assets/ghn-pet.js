@@ -124,7 +124,7 @@
         .then(function (slug) {
           if (!slug) return null;
           SLUG = slug;
-          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261217b');
+          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261221a');
         });
     });
   }
