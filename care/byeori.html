@@ -426,6 +426,15 @@ table.c30 tbody tr.done td:nth-child(even){background:#eefaf5}
 .c30-today .td-next{margin:10px 0 0;font-size:14px;color:#5a4650;line-height:1.6;word-break:keep-all}
 .c30-today .td-next b{color:#a8325a}
 @media print{.c30-today{display:none}}
+/* 📌 오늘 할 일 = 바로 체크 버튼 (12/21: 표까지 내려가지 않고 오늘 것만 바로 누르기) */
+.c30-today button.td-it{appearance:none;-webkit-appearance:none;font:inherit;cursor:pointer;position:relative;width:100%;-webkit-tap-highlight-color:transparent;transition:transform .08s,background .12s,border-color .12s}
+.c30-today button.td-it:active{transform:scale(.96)}
+.c30-today button.td-it[disabled]{cursor:default}
+.c30-today .td-it .td-ok{font-style:normal;font-size:13px;font-weight:900;color:#8a6a74;border:1.6px dashed #e7a3b8;border-radius:999px;padding:3px 10px;margin-top:2px}
+.c30-today .td-it.on{background:#e9f8f2;border:2px solid #0c8c6b}
+.c30-today .td-it.on .td-ok{color:#fff;background:linear-gradient(180deg,#18b58c,#0c8c6b);border:1.6px solid #0c8c6b}
+.c30-today .td-it.on img{opacity:.55}
+.c30-today .td-it.on::after{content:"✓";position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:#0c8c6b;color:#fff;font-size:18px;font-weight:900;line-height:30px;text-align:center;box-shadow:0 2px 6px rgba(12,140,107,.35)}
 .mno{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;margin-right:4px;padding:0 4px;border-radius:999px;background:#a8325a;color:#fff;font-style:normal;font-weight:900;font-size:13px;line-height:1;vertical-align:middle}
 th .mno{min-width:18px;height:18px;font-size:11px;margin:0 2px 0 0}
 .c30-today .td-it b .mno{min-width:26px;height:26px;font-size:15px}
@@ -939,10 +948,11 @@ th .mno{min-width:18px;height:18px;font-size:11px;margin:0 2px 0 0}
       for (var d = dd + 1; d <= 30; d++) if (isActive(it, d)) { later.push('<b>' + noTag(it) + it.ko + '</b> ' + md(d) + '부터'); break; }
     });
     var head = day < 1 ? ('📌 처치일(' + md(1) + ')부터 이렇게 해 주세요') : ('📌 오늘 ' + md(dd) + ' (Day ' + dd + ') ' + (function (nm) { nm = nm || ''; var c = nm.charCodeAt(nm.length - 1); return nm + ((c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28) ? '이가' : '가'); })(state.pet) + ' 할 것 — ' + today.length + '가지');
-    box.innerHTML = '<h4>' + head + '</h4><p class="td-sub">사진과 약봉투를 맞춰 보고 하나씩 챙겨 주세요 · 표에서 오늘 칸에 체크</p>' +
+    box.innerHTML = '<h4>' + head + '</h4><p class="td-sub">사진과 약봉투를 맞춰 보고 하나씩 챙겨 주세요 · <b>다 했으면 사진을 눌러 주세요</b> — 아래 표 오늘 칸에도 같이 체크됩니다</p>' +
       '<div class="td-grid">' + today.map(function (it) {
         var ph = it.photo ? '<img src="assets/meds/' + it.photo + '" alt="' + (it.alt || it.ko) + '" loading="lazy" onerror="this.outerHTML=&#39;<span class=td-noph>' + it.ko + '</span>&#39;">' : '<span class="td-noph">' + it.ko + '</span>';
-        return '<div class="td-it' + (it.tone ? ' key' : '') + '">' + ph + '<b>' + noTag(it) + it.ko + '</b><span>' + how(it) + '</span></div>';
+        var tk = 'd' + dd + '-' + it.id, ton = day >= 1 && !!state.checks[tk];
+        return '<button type="button" class="td-it' + (it.tone ? ' key' : '') + (ton ? ' on' : '') + '"' + (day >= 1 ? ' data-k="' + tk + '" aria-pressed="' + ton + '"' : ' disabled') + ' aria-label="오늘 ' + it.ko + ' 체크">' + ph + '<b>' + noTag(it) + it.ko + '</b><span>' + how(it) + '</span><i class="td-ok">' + (ton ? '✓ 했어요' : '누르면 체크') + '</i></button>';
       }).join('') + '</div>' +
       (later.length ? '<p class="td-next">📅 날짜 정해진 것 — ' + later.join(' · ') + '</p>' : '');
     box.hidden = false;
@@ -1154,6 +1164,21 @@ th .mno{min-width:18px;height:18px;font-size:11px;margin:0 2px 0 0}
   });
 
   /* ---------- 체크 ---------- */
+  $('#todayBox') && $('#todayBox').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button.td-it[data-k]') : null;
+    if (!b) return;
+    var k = b.getAttribute('data-k');
+    if (state.checks[k]) delete state.checks[k]; else state.checks[k] = 1;
+    var cell = $('#weeks button.c30-c[data-k="' + k + '"]');
+    if (cell) { cell.classList.toggle('on', !!state.checks[k]); cell.setAttribute('aria-pressed', state.checks[k] ? 'true' : 'false'); }
+    var ok = saveChecks();
+    var d = parseInt(String(k).replace(/^d/, '').split('-')[0], 10);
+    updateDayRow(d);
+    renderProgress();
+    markSaved(ok);
+    kit && kit.refresh();
+    renderToday();
+  });
   $('#weeks').addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('button.c30-c') : null;
     if (!b) return;
@@ -1167,6 +1192,7 @@ th .mno{min-width:18px;height:18px;font-size:11px;margin:0 2px 0 0}
     renderProgress();
     markSaved(ok);
     kit && kit.refresh();
+    renderToday();
   });
 
   $('#reset').addEventListener('click', function () {
