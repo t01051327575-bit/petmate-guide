@@ -109,13 +109,13 @@
   /* ================= 자료 찾기 ================= */
   function findRecord() {
     return keyOf(GUARD, PET).then(function (key) {
-      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261221c')
+      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261221d')
         .then(function (m) { return m[key] || null; })
         .catch(function () { return null; })
         .then(function (slug) {
           if (!slug && GUARD) {          /* 보호자 없이 아이 이름만 보낸 경우 */
             return keyOf('*', PET).then(function (k2) {
-              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261221c')
+              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261221d')
                 .then(function (m) { return m[k2] || null; }).catch(function () { return null; });
             });
           }
@@ -124,7 +124,7 @@
         .then(function (slug) {
           if (!slug) return null;
           SLUG = slug;
-          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261221c');
+          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261221d');
         });
     });
   }
