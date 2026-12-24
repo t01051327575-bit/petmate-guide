@@ -14,16 +14,16 @@
 <meta name="apple-mobile-web-app-title" content="CKD 신부전">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="굿모닝펫동물병원">
-<meta property="og:title" content="CKD · 신부전 관리포인트 | 굿모닝펫 G-시리즈">
+<meta property="og:title" content="신장 건강관리법 | 굿모닝펫동물병원">
 <meta property="og:description" content="IRIS 1~4단계 판정 + 원장님 코멘트 기반 관리포인트 + 보호자 카톡 400자 문구.">
 <meta property="og:url" content="https://t01051327575-bit.github.io/petmate-guide/ckd.html">
-<meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
+<meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-care-2027.png?v=2027">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CKD · 신부전 관리포인트">
+<meta name="twitter:title" content="신장 건강관리법 | 굿모닝펫동물병원">
 <meta name="twitter:description" content="Creatinine·SDMA만 넣으면 단계가 나오고, 그 단계에 맞는 원장님 관리포인트와 보호자 안내까지.">
-<meta name="twitter:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-g-net.png">
+<meta name="twitter:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-care-2027.png?v=2027">
 <link rel="stylesheet" href="assets/g-common.css?v=20261214n">
 <link rel="stylesheet" href="assets/g-care7.css?v=20261211b">
 <style>
@@ -86,15 +86,25 @@
     body:not(.staff-mode) .g-top-sub,
     body:not(.staff-mode) .g-foot { display: none !important; }
   </style>
+  <style>
+    /* 2027 보호자용 — 내부 메뉴 숨김 · 새해 인사 배너 */
+    .g-portal,.g-map-btn,.g-set-btn,#g-map,#g-panel{display:none !important}
+    .ny-banner{margin:12px 0 0;padding:11px 14px;border-radius:15px;border:1px solid #F0D7B5;
+      background:linear-gradient(135deg,#FFF8EC 0%,#FFEEDD 100%);color:#7C5B38;
+      font-size:13px;font-weight:800;line-height:1.55;text-align:center;letter-spacing:-.01em;
+      box-shadow:0 4px 14px rgba(188,90,60,.07)}
+  </style>
 </head>
 <body data-code="CKD">
 <div id="g-top"></div>
 
 <div class="wrap ckd">
 
+  <div class="ny-banner" role="note">🌅 2027년 새해에도 우리 아이와 건강하고 행복한 한 해 되세요. — 분당 굿모닝펫동물병원</div>
+
   <header class="page-hero">
     <div class="hero-top">
-      <span class="code-chip">7종 2/7 · G-CKD</span>
+      <span class="code-chip">우리 아이 건강관리법 2/7</span>
       <span class="eng-chip">Kidney · IRIS 1~4</span>
     </div>
     <h1>신장 <span class="em">건강관리법</span></h1>
@@ -188,8 +198,8 @@
       <button type="button" data-f="all" aria-pressed="false">전체 14개</button>
     </div>
     <div id="plist"></div>
-    <div class="btns staff-only"><button class="btn ghost wide" id="pcopy" type="button">📋 ■ 관리포인트 전체 복사 (직원 교육·시트용)</button></div>
-    <div class="callout staff-only"><b>쓰는 법:</b> 판정한 단계에서 <b>‘지금 단계만’</b>을 보면 오늘 보호자에게 말할 것만 남습니다. 체크한 순서대로 3번 카톡 문구가 자동으로 만들어집니다.</div>
+    <div class="btns staff-only"><button class="btn ghost wide" id="pcopy" type="button">📋 ■ 관리포인트 전체 복사</button></div>
+    <div class="callout staff-only"><b>보는 법:</b> 판정한 단계에서 <b>‘지금 단계만’</b>을 보면 오늘 챙길 것만 남습니다. 그 내용이 아래 카톡 안내 문구에 자동으로 반영됩니다.</div>
   </section>
 
   <!-- ============ 3. 보호자 정보 ============ -->
@@ -223,32 +233,25 @@
     <div class="callout warn staff-only"><b>주의:</b> 이 표는 원장님이 진료실에서 쓰는 기준표 그대로입니다. 실제 처방·용량·중단은 <b>원장님 판단</b>이 우선이고, 보호자에게는 표를 그대로 보여주지 않습니다.</div>
   </section>
 
-  <!-- ============ 6. 연결 ============ -->
-  <section class="card flat staff-only" id="staff-links">
-    <div class="sec-head"><span class="num">6</span><h2>이어서 쓰는 칸<small>신부전은 한 번 보고 끝나지 않습니다</small></h2></div>
+  <!-- ============ 6. 함께 기억해 주세요 ============ -->
+  <section class="card flat" id="ask">
+    <div class="sec-head"><span class="num">6</span><h2>함께 기억해 주세요<small>신부전은 한 번 보고 끝나지 않습니다</small></h2></div>
+    <div class="callout"><b>오늘 우리 아이 상태는 이 화면에서 확인하시고, 궁금한 점은 카톡으로 편하게 말씀해 주세요.</b> 집에서 기록해 주신 내용은 다음 진료 때 함께 살펴봅니다.</div>
     <div class="btns">
-      <a class="btn ghost" href="care.html">건강관리법 7종</a>
-      <a class="btn ghost" href="gcn.html">진료보드 (GCN)</a>
-      <a class="btn ghost" href="gdn.html">검사 해설 (GDN)</a>
-      <a class="btn ghost" href="ghn.html">건강관리표 (GHN)</a>
-      <a class="btn ghost" href="gtn.html">카톡 안내 (GTN)</a>
-      <a class="btn ghost" href="gwn.html">체중·만성질환 (GWN)</a>
-      <a class="btn ghost" href="rebuy.html">재구매 (GSN)</a>
-      <a class="btn ghost wide" href="net.html">🐝 A부터 Z까지 전체 보기 (포털)</a>
+      <a class="btn ghost wide" href="care.html">우리 아이 건강관리법 7종 전체 보기</a>
     </div>
-    <div class="callout"><b>그물망 연결:</b> 검사 결과는 <b>GDN</b>에서 보호자 말로 바꾸고, 오늘 할 일은 이 칸에서 <b>카톡 400자</b>로 보내고, 다음 재검은 <b>GHN</b>으로 날짜를 잡습니다. 이 세 칸이 이어져야 “2달 뒤 재검”이 실제로 지켜집니다.</div>
   </section>
 
-  <nav class="webnav staff-only" aria-label="그물망 이웃 칸">
-    <a class="prev" href="gcn.html"><span class="k">◀ 진료로 돌아가기 · GCN</span><span class="v">진료보드</span></a>
-    <a class="next" href="ghn.html"><span class="k">다음 · GHN ▶</span><span class="v">건강관리표</span></a>
+  <nav class="webnav" aria-label="건강관리법 이웃 칸">
+    <a class="prev" href="care-heart.html"><span class="k">◀ 이전 · HEART</span><span class="v">심장</span></a>
+    <a class="next" href="care-joint.html"><span class="k">다음 · JOINT ▶</span><span class="v">관절</span></a>
   </nav>
 
-  <div class="philo staff-only">
-    <div class="q">굿모닝펫 G-시리즈 · 신부전 관리포인트</div>
+  <div class="philo">
+    <div class="q">굿모닝펫동물병원 · 신장 건강관리법</div>
     <div class="d" style="font-weight:800;color:#2f6f7e;margin-top:-2px">굿모닝펫동물병원 유희진 진심경영멘토</div>
     <div class="d">신부전은 한 번의 처방으로 끝나지 않습니다. 매번 같은 말을 다시 하지 않아도 되도록, 단계와 할 일을 한 장에 모았습니다.</div>
-    <div class="three"><span>보호자가 덜 헷갈리고</span><span>원장님 설명이 짧아지고</span><span>근무자는 그대로 안내</span></div>
+    <div class="three"><span>보호자가 덜 헷갈리고</span><span>원장님 설명이 짧아지고</span><span>아이가 더 오래 건강하게</span></div>
   </div>
   <script>
     if (location.search.indexOf('staff=1') !== -1) document.body.classList.add('staff-mode');
@@ -258,6 +261,21 @@
 </div>
 
 <script src="assets/g-common.js?v=20261214q"></script>
+<script>
+/* 2027 보호자 화면 — 상단·꼬리말의 내부 이름을 보호자용 문구로 바꿉니다 */
+(function(){
+  function careChrome(){
+    var sub=document.querySelector('.g-brand .s');
+    if(sub) sub.textContent='평생 주치의와 함께 스무 살까지';
+    var q=document.querySelector('.philo .q');
+    if(q) q.textContent='굿모닝펫동물병원 · 신장 건강관리법';
+    var f=document.querySelector('#g-footer');
+    if(f) f.innerHTML='<div class="b">굿모닝펫동물병원 · 평생 주치의와 함께 스무 살까지</div>'+
+      '<span class="small">분당 굿모닝펫동물병원 · 2027년 새해에도 우리 아이와 건강하고 행복한 한 해 되세요.</span>';
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', careChrome); else careChrome();
+})();
+</script>
 <script>
 (function () {
   var $ = G.q, $$ = G.qa;
@@ -525,7 +543,7 @@
       stages: [1, 2, 3, 4],
       q: '차후 신장 재검사는 2달뒤에 이루어져야 하며 , 이때도 상승하게 되면 흡착제 성분의 신부전 약 급여가 진행되어야 합니다.',
       qd: '2024-11-19 · 증상 없으면 2개월 뒤 재검(2024-12-11)',
-      d: '재검은 크레아티닌+SDMA+인+UPC 세트로. 날짜는 GHN에 바로 잡습니다.'
+      d: '재검은 크레아티닌+SDMA+인+UPC 세트로. 다음 재검 날짜는 진료 때 함께 정합니다.'
     }
   ];
 
@@ -618,7 +636,7 @@
 
   var kit = G.outKit({
     num: 4,
-    title: '보호자에게 보낼 카톡 문구',
+    title: '보호자 안내 문구',
     sub: '400자 이내 · 앞뒤 따옴표 없이 · 문단마다 빈 줄',
     mount: '#out',
     noShort: true,
@@ -657,7 +675,7 @@
       if (G.count(text) > 400) text = G.cut(text, 400);
       return text;
     },
-    note: '앞뒤 따옴표 없이 그대로 붙여넣으면 됩니다. 병원 이름·카톡 주소는 위 <b>⚙ 세팅</b> 값을 따릅니다. 이 페이지에는 원장님용 표가 같이 있어서 <b>링크는 보내지 않습니다</b>.'
+    note: '앞뒤 따옴표 없이 그대로 붙여넣으면 됩니다. 병원 이름·카톡 주소는 병원 설정 값을 따릅니다. 이 페이지에는 원장님용 표가 같이 있어서 <b>링크는 보내지 않습니다</b>.'
   });
 
   ['guardian', 'pet', 'recheck'].forEach(function (id) {
@@ -665,7 +683,7 @@
   });
 
   /* ================= 시작 ================= */
-  /* 주소로 들어온 값 (?species=고양이, ?guardian=, ?pet=) 받기 — GCN 핸드오프와 연결 */
+  /* 주소로 들어온 값 (?species=고양이, ?guardian=, ?pet=) 받기 — 진료 화면에서 넘어온 값과 연결 */
   try {
     var sp0 = new URLSearchParams(window.location.search).get('species');
     if (sp0 && /고양이|cat|feline/i.test(sp0)) {
