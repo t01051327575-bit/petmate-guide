@@ -211,6 +211,51 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;c
   a{color:inherit;text-decoration:none}
   details>summary{list-style:none}
 }
+
+/* ── 장봉환 원장님 사진 · 서명 ─────────────────────────────── */
+.doc-strip{display:flex;align-items:center;gap:11px;margin-top:16px;padding-top:14px;border-top:1px dashed #E2CFB2;position:relative;z-index:1}
+.doc-strip img{flex:0 0 auto;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 16%;border:2px solid #fff;box-shadow:0 4px 12px rgba(94,67,39,.18);background:#fff}
+.doc-strip .dt{min-width:0}
+.doc-strip .dt b{display:block;font-size:14.5px;line-height:1.35;font-weight:900;color:var(--brown-d);letter-spacing:-.01em}
+.doc-strip .dt span{display:block;font-size:12.5px;line-height:1.45;margin-top:1px;color:var(--muted);font-weight:600}
+.philo .philo-by{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed #E1CDAE}
+.philo .philo-by img.pb-photo{flex:0 0 auto;width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 16%;border:2px solid #fff;background:#fff;box-shadow:0 3px 10px rgba(94,67,39,.15)}
+.philo .philo-by .pb-t{flex:1 1 auto;min-width:0;font-size:13.5px;line-height:1.4;font-weight:900;color:var(--brown-d)}
+.philo .philo-by .pb-t span{display:block;font-size:12px;line-height:1.4;color:var(--muted);font-weight:600;margin-top:1px}
+.philo .philo-by img.pb-sig{flex:0 0 auto;width:88px;height:auto;opacity:.85}
+
+/* ── 펫메이트 카드뉴스 갤러리 ─────────────────────────────── */
+.pm-gallery{margin-top:12px}
+.pm-group{margin-top:18px}
+.pm-group:first-child{margin-top:4px}
+.pm-gt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:0;font-size:15.5px;line-height:1.45;font-weight:900;letter-spacing:-.02em;color:var(--brown-d)}
+.pm-gt span{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:0}
+.pm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:9px}
+.pm-card{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;text-align:left;cursor:zoom-in;box-shadow:0 3px 10px rgba(94,67,39,.07);font-family:inherit}
+.pm-card:active{transform:scale(.99)}
+.pm-card img{display:block;width:100%;height:auto;aspect-ratio:674/1024;object-fit:cover;background:var(--cream)}
+.pm-card .pm-cap{display:block;padding:7px 9px 8px;font-size:12px;line-height:1.45;font-weight:800;color:var(--ink2);background:#FFFDF9}
+.pm-card:focus-visible{outline:3px solid rgba(188,90,60,.4);outline-offset:2px}
+.pm-src{margin:14px 2px 0;font-size:11.5px;line-height:1.6;color:var(--muted);font-weight:600}
+.pm-zoom{position:fixed;inset:0;z-index:99;background:rgba(28,22,16,.9);display:flex;align-items:center;justify-content:center;padding:14px}
+.pm-zoom[hidden]{display:none}
+.pm-zoom img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:12px;background:#fff}
+.pm-zoom .pm-x{position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:19px;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+@media (max-width:359px){
+  .doc-strip img{width:46px;height:46px}
+  .philo .philo-by img.pb-sig{width:70px}
+  .pm-grid{gap:7px}
+  .pm-card .pm-cap{font-size:11px;padding:6px 7px 7px}
+}
+@media (min-width:560px){
+  .pm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media print{
+  .pm-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .pm-card{box-shadow:none;cursor:auto;break-inside:avoid}
+  .pm-card .pm-cap{font-size:8.5pt;padding:4px 6px 5px}
+  .pm-zoom{display:none!important}
+}
 </style>
 </head>
 <body data-guide="skin">
@@ -226,6 +271,10 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;c
     <h1>피부 <span class="em">건강관리법</span></h1>
     <p class="lede">가려움은 <b>약으로 빨리 잡고, 재발은 피부장벽과 장에서</b> 막습니다. 지금 상태를 고르면 장봉환 원장님의 관리 포인트와 오늘 집에서 할 일이 정리됩니다.</p>
     <ul class="marks"><li>가려움 · 병변 · 귀</li><li>단계별 맞춤 관리</li><li>오늘 집에서 할 일</li></ul>
+    <div class="doc-strip">
+      <img src="assets/img/guide/doctor_jang.jpg" alt="굿모닝펫동물병원 장봉환 원장" width="52" height="52">
+      <div class="dt"><b>굿모닝펫동물병원 장봉환 원장</b><span>진료하며 나눈 기준을 그대로 담았습니다</span></div>
+    </div>
   </div>
 </header>
 <main class="wrap" id="main">
@@ -257,6 +306,52 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;c
   </section>
 
 
+  <section class="card" id="petmate" aria-labelledby="h-petmate">
+    <div class="sec-head"><span class="num">4</span><div><h2 id="h-petmate">펫메이트와 함께 보는 피부 관리법</h2><p class="sub">펫메이트 카드뉴스에서 아토피, 약욕, 귀청소, 겨울철 피부 관리를 모았습니다. 카드를 누르면 크게 볼 수 있어요.</p></div></div>
+    <div class="pm-gallery">
+      <div class="pm-group">
+        <h3 class="pm-gt">반려견 아토피 관리, 지금 바로 시작해요 <span>카드뉴스 6장</span></h3>
+        <div class="pm-grid">
+          <button class="pm-card" type="button" aria-label="표지 — 반려견 아토피 관리 크게 보기"><img src="assets/img/guide/pm-skin-01.jpg" alt="펫메이트 반려견 아토피 관리 지금 바로 시작해요 표지" loading="lazy" width="674" height="1024"><span class="pm-cap">표지 — 반려견 아토피 관리</span></button>
+          <button class="pm-card" type="button" aria-label="아토피는 왜 생기나요? 크게 보기"><img src="assets/img/guide/pm-skin-02.jpg" alt="펫메이트 반려견 아토피 피부 — 가려움과 긁음의 원인" loading="lazy" width="674" height="1024"><span class="pm-cap">아토피는 왜 생기나요?</span></button>
+          <button class="pm-card" type="button" aria-label="원인 — 유전과 환경 크게 보기"><img src="assets/img/guide/pm-skin-03.jpg" alt="펫메이트 아토피 원인 — 유전적 소인과 알레르기 유발 물질, 환경 요인" loading="lazy" width="674" height="1024"><span class="pm-cap">원인 — 유전과 환경</span></button>
+          <button class="pm-card" type="button" aria-label="증상과 부위별 확인 크게 보기"><img src="assets/img/guide/pm-skin-04.jpg" alt="펫메이트 아토피 증상 — 심한 가려움과 부위별 피부 변화 확인" loading="lazy" width="674" height="1024"><span class="pm-cap">증상과 부위별 확인</span></button>
+          <button class="pm-card" type="button" aria-label="진단이 먼저 크게 보기"><img src="assets/img/guide/pm-skin-05.jpg" alt="펫메이트 아토피 진단 — 가려움의 원인을 확인하고 정확한 진단을 받아요" loading="lazy" width="674" height="1024"><span class="pm-cap">진단이 먼저</span></button>
+          <button class="pm-card" type="button" aria-label="치료 5가지 크게 보기"><img src="assets/img/guide/pm-skin-06.jpg" alt="펫메이트 아토피 치료 — 가려움 완화 약물, 항생제, 샴푸, 사료 급여, 면역요법" loading="lazy" width="674" height="1024"><span class="pm-cap">치료 5가지</span></button>
+        </div>
+      </div>
+      <div class="pm-group">
+        <h3 class="pm-gt">가려움증 비켜! 반려동물 약욕 가이드 <span>카드뉴스 6장</span></h3>
+        <div class="pm-grid">
+          <button class="pm-card" type="button" aria-label="표지 — 반려동물 약욕 가이드 크게 보기"><img src="assets/img/guide/pm-skin-07.jpg" alt="펫메이트 가려움증 비켜 반려동물 약욕 가이드 표지" loading="lazy" width="674" height="1024"><span class="pm-cap">표지 — 반려동물 약욕 가이드</span></button>
+          <button class="pm-card" type="button" aria-label="약욕이란? 크게 보기"><img src="assets/img/guide/pm-skin-08.jpg" alt="펫메이트 약욕이란 — 약용샴푸로 피부를 건강하게 관리하는 방법" loading="lazy" width="674" height="1024"><span class="pm-cap">약욕이란?</span></button>
+          <button class="pm-card" type="button" aria-label="Step 1 일반샴푸로 가볍게 크게 보기"><img src="assets/img/guide/pm-skin-09.jpg" alt="펫메이트 약욕 1단계 — 일반샴푸로 가볍게 씻기" loading="lazy" width="674" height="1024"><span class="pm-cap">Step 1 일반샴푸로 가볍게</span></button>
+          <button class="pm-card" type="button" aria-label="Step 2 약용샴푸로 마사지 크게 보기"><img src="assets/img/guide/pm-skin-10.jpg" alt="펫메이트 약욕 2단계 — 약용샴푸를 전신에 도포하고 10~15분 마사지하기" loading="lazy" width="674" height="1024"><span class="pm-cap">Step 2 약용샴푸로 마사지</span></button>
+          <button class="pm-card" type="button" aria-label="Step 3 깨끗이 헹구기 크게 보기"><img src="assets/img/guide/pm-skin-11.jpg" alt="펫메이트 약욕 3단계 — 깨끗이 헹구고 충분히 말려 주세요" loading="lazy" width="674" height="1024"><span class="pm-cap">Step 3 깨끗이 헹구기</span></button>
+          <button class="pm-card" type="button" aria-label="약욕 후 신경 쓸 점 크게 보기"><img src="assets/img/guide/pm-skin-12.jpg" alt="펫메이트 약욕 후 신경 쓸 점 — 약용샴푸는 수의사와 상담해 선택해요" loading="lazy" width="674" height="1024"><span class="pm-cap">약욕 후 신경 쓸 점</span></button>
+        </div>
+      </div>
+      <div class="pm-group">
+        <h3 class="pm-gt">강아지 귀청소 가이드 <span>카드뉴스 3장</span></h3>
+        <div class="pm-grid">
+          <button class="pm-card" type="button" aria-label="표지 — 강아지 귀청소 가이드 크게 보기"><img src="assets/img/guide/pm-skin-13.jpg" alt="펫메이트 강아지 귀청소 가이드 표지 — 귀지 냄새가 나면 세척이 필요해요" loading="lazy" width="674" height="1024"><span class="pm-cap">표지 — 강아지 귀청소 가이드</span></button>
+          <button class="pm-card" type="button" aria-label="Step 2 귀지 마사지하기 크게 보기"><img src="assets/img/guide/pm-skin-14.jpg" alt="펫메이트 귀청소 2단계 — 귀 뿌리부터 천천히 마사지하기" loading="lazy" width="674" height="1024"><span class="pm-cap">Step 2 귀지 마사지하기</span></button>
+          <button class="pm-card" type="button" aria-label="면봉으로 닦으면 안 돼요 크게 보기"><img src="assets/img/guide/pm-skin-15.jpg" alt="펫메이트 귀청소 — 면봉으로 닦지 않기, 귀청소는 정기적으로 해 주세요" loading="lazy" width="674" height="1024"><span class="pm-cap">면봉으로 닦으면 안 돼요</span></button>
+        </div>
+      </div>
+      <div class="pm-group">
+        <h3 class="pm-gt">겨울철 강아지 피부 관리 <span>카드뉴스 4장</span></h3>
+        <div class="pm-grid">
+          <button class="pm-card" type="button" aria-label="표지 — 겨울철 피부 관리 크게 보기"><img src="assets/img/guide/pm-skin-16.jpg" alt="펫메이트 겨울철 강아지 피부 관리 표지 — 건조한 날씨 바싹 마른 피부" loading="lazy" width="674" height="1024"><span class="pm-cap">표지 — 겨울철 피부 관리</span></button>
+          <button class="pm-card" type="button" aria-label="영양과 습도 조절 크게 보기"><img src="assets/img/guide/pm-skin-17.jpg" alt="펫메이트 겨울철 피부 관리 — 피부에 좋은 영양식 제공과 적정 습도 유지" loading="lazy" width="674" height="1024"><span class="pm-cap">영양과 습도 조절</span></button>
+          <button class="pm-card" type="button" aria-label="음수량 늘리기 · 목욕 줄이기 크게 보기"><img src="assets/img/guide/pm-skin-18.jpg" alt="펫메이트 겨울철 피부 관리 — 음수량 늘리기와 잦은 목욕 줄이기" loading="lazy" width="674" height="1024"><span class="pm-cap">음수량 늘리기 · 목욕 줄이기</span></button>
+          <button class="pm-card" type="button" aria-label="동물병원에 가야 할 때 크게 보기"><img src="assets/img/guide/pm-skin-19.jpg" alt="펫메이트 겨울철 강아지 피부 — 기생충 감염이나 알레르기 등 이상 시 동물병원에 가세요" loading="lazy" width="674" height="1024"><span class="pm-cap">동물병원에 가야 할 때</span></button>
+        </div>
+      </div>
+    </div>
+    <p class="pm-src">이미지 출처: 펫메이트(pet-mate.net) 카드뉴스</p>
+  </section>
+
   <section class="urgent" aria-labelledby="h-urgent">
     <h2 id="h-urgent"><span aria-hidden="true">🚨</span><span>이럴 땐 기다리지 말고 병원에 연락하세요</span></h2>
     <p class="usub">아래 증상이 보이면 안내를 읽기보다 먼저 연락해 주세요.</p>
@@ -266,6 +361,11 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;c
   <section class="philo" aria-label="원장님의 한마디">
     <div class="qk">원장님의 한마디</div>
     <p>“피부는 약보다 환경이 오래 기억합니다. 집 안 습도와 한 가지 간식이 재발을 바꿉니다.”</p>
+    <div class="philo-by">
+      <img class="pb-photo" src="assets/img/guide/doctor_jang.jpg" alt="굿모닝펫동물병원 장봉환 원장" width="44" height="44" loading="lazy">
+      <div class="pb-t">굿모닝펫동물병원 장봉환 원장<span>원장님의 한마디</span></div>
+      <img class="pb-sig" src="assets/img/guide/sig_jang.png" alt="장봉환 원장 서명" width="88" height="39" loading="lazy">
+    </div>
   </section>
 
   <p class="notice">이 안내는 굿모닝펫동물병원이 보호자분께 드리는 건강관리 기준을 읽기 쉽게 정리한 것입니다. 진단과 처방은 진료 후 장봉환 원장님이 정하며, 같은 증상이라도 아이마다 원인이 다를 수 있습니다. 약 이름과 용량은 원장님 처방을 따릅니다. 상태가 갑자기 나빠지면 안내를 읽기보다 병원에 먼저 연락해 주세요.</p>
@@ -284,6 +384,27 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;c
   </footer>
 </main>
 <!-- TRACKER_SLOT -->
+<div class="pm-zoom" id="pmZoom" hidden role="dialog" aria-modal="true" aria-label="펫메이트 카드뉴스 크게 보기">
+  <img id="pmZoomImg" alt="">
+  <button class="pm-x" type="button" id="pmZoomX" aria-label="닫기">✕</button>
+</div>
+<script>
+(function(){
+  var z=document.getElementById('pmZoom'); if(!z) return;
+  var zi=document.getElementById('pmZoomImg'), last=null;
+  document.addEventListener('click', function(e){
+    var c=(e.target&&e.target.closest)?e.target.closest('.pm-card'):null;
+    if(!c) return;
+    var im=c.querySelector('img'); if(!im) return;
+    last=c; zi.src=im.getAttribute('src'); zi.alt=im.getAttribute('alt')||'';
+    z.hidden=false; document.body.style.overflow='hidden';
+    var x=document.getElementById('pmZoomX'); if(x) x.focus();
+  });
+  function close(){ z.hidden=true; document.body.style.overflow=''; if(last&&last.focus) last.focus(); }
+  z.addEventListener('click', function(e){ if(e.target===z || e.target.id==='pmZoomX') close(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !z.hidden) close(); });
+})();
+</script>
 <script>window.GUIDE = {"key":"skin","grades":[{"k":1,"label":"가려움 없음 · 관리 단계","note":"평소 긁지 않고 병변도 없음","check":"이 단계의 관리 대상은 <b>재발 방지<\/b>입니다. 보습과 식단이 중심입니다."},{"k":2,"label":"가끔 긁음 · 병변 없음","note":"밤에 자주 긁고, 털은 아직 정상","check":"병변이 없어도 가려움이 심하면 <b>아토피<\/b>일 수 있습니다. 보습부터 시작합니다."},{"k":3,"label":"자주 긁음 · 발진·각질","note":"발진·각질·색소침착이 보이고 긁는 시간이 늘어남","check":"2차 병변 단계입니다. 항생제가 필요할 수도, 아닐 수도 있어 진료로 구분합니다."},{"k":4,"label":"긁어서 상처 · 귀·발까지","note":"상처·진물, 귀를 터는 증상, 발가락 사이가 붉어짐","check":"외이염·농피증이 같이 있는 단계입니다. 귀와 피부를 함께 봐야 합니다."}],"points":[{"ic":"💧","nm":"보습이 먼저입니다","act":"샴푸 후 완전히 말리기 · 보습제 하루 1~2회 · 실내 습도 조절","q":"차고 건조한 계절이 오면서 나타나는 증상일 수 있어서 보습 관리 해주시는게 좋습니다.","qd":"2026-10-07","stages":[1,2,3,4],"d":"가려움의 절반은 건조에서 옵니다. 목욕은 미지근하게, 말린 뒤 5분 안에 보습이 핵심입니다."},{"ic":"🍽","nm":"음식 원료를 간소화합니다","act":"가려움이 잡힐 때까지 가수분해 처방식 · 간식도 같은 기준","q":"음식은 가려움이 잡힐때까지는 가수분해 사료를 급여하는게 좋을것 같습니다.","qd":"2026-01-07","stages":[2,3,4],"d":"밥만 바꾸고 간식을 그대로 두면 효과가 없습니다. 6~8주는 같은 기준으로 지켜야 판단할 수 있습니다."},{"ic":"👂","nm":"귀를 긁으면 외이염부터","act":"귀 세정 + 처방 적용 · 한 달 뒤 상태 확인","q":"우측 귀 말라세치아 증식에 의한 외이염입니다. 기름지고 자극적인 음식은 피하는게 좋습니다. 정기적으로 귀 세정하시고, 규칙적인 식단 관리 하시면 됩니다.","qd":"2026-12-08","stages":[3,4],"d":"귀는 피부의 일부입니다. 귀만 계속 치료하면 재발합니다. 음식과 장 관리가 같이 가야 합니다."},{"ic":"🧴","nm":"약용 샴푸는 기간을 정해서","act":"2개월 정도 주 1~2회 · 끝난 뒤 일반 샴푸로","q":"지간 발진, 외이염 등 알러지와 관련된 병변이 있으므로, 음식 관리는 꾸준히 해야 합니다. 당분간 (2개월 정도) 은 약용샴푸를 사용해서 세정 하시는게 좋습니다.","qd":"2026-12-07","stages":[3,4],"d":"약용 샴푸는 오래 쓸수록 피부장벽이 약해집니다. 기간을 정해 쓰고 보습으로 넘어갑니다."},{"ic":"💊","nm":"가려움이 심하면 주사·먹는 약","act":"먹는 약으로 조절 → 지속되면 주사 · 반드시 원장님 판단","q":"피부 병변이나 습진이 없는데 가려움이 심한 것으로 보아 아토피 가능성이 높아 보입니다. 알러지 상비약 급여 하시고, 가려움이 지속되면 2주뒤 사이토포인트 주사 처치를 위해 내원 예정입니다.","qd":"2026-09-15","stages":[2,3,4],"d":"가려움을 참게 두면 피부가 두꺼워지고 재발이 쉬워집니다. 약은 미루지 않습니다."},{"ic":"🧫","nm":"반복되면 장을 봅니다","act":"유산균·프리바이오틱스 · 분변 검사 후 FMT 검토","q":"현재 아포퀠 급여 중이므로 집에서 보습 관리 해주시고, 분변 정밀 검사 이후 fmt 처치 고려예정입니다.","qd":"2026-11-02","stages":[3,4],"d":"피부가 반복되는 아이는 장내 균총을 함께 봅니다. 원장님이 검사 후 FMT를 검토하는 이유입니다."}],"todo":{"1":["목욕 후 완전히 말리기","보습제 하루 1회","간식 원료 확인하기"],"2":["보습제 하루 2회로 늘리기","실내 습도 50% 근처 유지","긁는 시간대(밤·산책 후) 적어 두기"],"3":["가수분해 처방식으로 6~8주 지키기","간식도 같은 기준으로 바꾸기","목욕 미지근하게·말린 뒤 보습","긁은 부위 사진 남기기"],"4":["귀 세정은 처방대로만","상처 부위 물리지 않게 목넥카라","집 안 소파·침구 세탁","2주 안에 재진"]},"todoAll":["보습","원료 확인","습도 유지"],"recheck":{"1":"3개월 뒤 상태 확인","2":"2~4주 뒤 변화 확인","3":"2주 뒤 재진 · 6~8주 뒤 식단 평가","4":"1~2주 뒤 재진"},"recheckAll":"2~4주","redflag":["얼굴·입 주변이 붓는 급성 알러지","상처에서 진물·고름과 냄새","밤새 긁어 잠을 못 잠","귀에서 냄새 나는 귀지가 계속","피부가 검게 두꺼워짐"],"hint":"병변이 없는데 자꾸 긁으면 <b>2번<\/b>, 긁어서 털이 빠지고 상처가 생겼으면 <b>3번<\/b>입니다.","recheckLine":{}};</script>
 <script>
 (function(){

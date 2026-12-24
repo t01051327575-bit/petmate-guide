@@ -211,6 +211,51 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;c
   a{color:inherit;text-decoration:none}
   details>summary{list-style:none}
 }
+
+/* ── 장봉환 원장님 사진 · 서명 ─────────────────────────────── */
+.doc-strip{display:flex;align-items:center;gap:11px;margin-top:16px;padding-top:14px;border-top:1px dashed #E2CFB2;position:relative;z-index:1}
+.doc-strip img{flex:0 0 auto;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 16%;border:2px solid #fff;box-shadow:0 4px 12px rgba(94,67,39,.18);background:#fff}
+.doc-strip .dt{min-width:0}
+.doc-strip .dt b{display:block;font-size:14.5px;line-height:1.35;font-weight:900;color:var(--brown-d);letter-spacing:-.01em}
+.doc-strip .dt span{display:block;font-size:12.5px;line-height:1.45;margin-top:1px;color:var(--muted);font-weight:600}
+.philo .philo-by{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed #E1CDAE}
+.philo .philo-by img.pb-photo{flex:0 0 auto;width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 16%;border:2px solid #fff;background:#fff;box-shadow:0 3px 10px rgba(94,67,39,.15)}
+.philo .philo-by .pb-t{flex:1 1 auto;min-width:0;font-size:13.5px;line-height:1.4;font-weight:900;color:var(--brown-d)}
+.philo .philo-by .pb-t span{display:block;font-size:12px;line-height:1.4;color:var(--muted);font-weight:600;margin-top:1px}
+.philo .philo-by img.pb-sig{flex:0 0 auto;width:88px;height:auto;opacity:.85}
+
+/* ── 펫메이트 카드뉴스 갤러리 ─────────────────────────────── */
+.pm-gallery{margin-top:12px}
+.pm-group{margin-top:18px}
+.pm-group:first-child{margin-top:4px}
+.pm-gt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:0;font-size:15.5px;line-height:1.45;font-weight:900;letter-spacing:-.02em;color:var(--brown-d)}
+.pm-gt span{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:0}
+.pm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:9px}
+.pm-card{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;text-align:left;cursor:zoom-in;box-shadow:0 3px 10px rgba(94,67,39,.07);font-family:inherit}
+.pm-card:active{transform:scale(.99)}
+.pm-card img{display:block;width:100%;height:auto;aspect-ratio:674/1024;object-fit:cover;background:var(--cream)}
+.pm-card .pm-cap{display:block;padding:7px 9px 8px;font-size:12px;line-height:1.45;font-weight:800;color:var(--ink2);background:#FFFDF9}
+.pm-card:focus-visible{outline:3px solid rgba(188,90,60,.4);outline-offset:2px}
+.pm-src{margin:14px 2px 0;font-size:11.5px;line-height:1.6;color:var(--muted);font-weight:600}
+.pm-zoom{position:fixed;inset:0;z-index:99;background:rgba(28,22,16,.9);display:flex;align-items:center;justify-content:center;padding:14px}
+.pm-zoom[hidden]{display:none}
+.pm-zoom img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:12px;background:#fff}
+.pm-zoom .pm-x{position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:19px;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+@media (max-width:359px){
+  .doc-strip img{width:46px;height:46px}
+  .philo .philo-by img.pb-sig{width:70px}
+  .pm-grid{gap:7px}
+  .pm-card .pm-cap{font-size:11px;padding:6px 7px 7px}
+}
+@media (min-width:560px){
+  .pm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media print{
+  .pm-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .pm-card{box-shadow:none;cursor:auto;break-inside:avoid}
+  .pm-card .pm-cap{font-size:8.5pt;padding:4px 6px 5px}
+  .pm-zoom{display:none!important}
+}
 </style>
 </head>
 <body data-guide="weight">
@@ -226,6 +271,10 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;c
     <h1>체중 <span class="em">건강관리법</span></h1>
     <p class="lede">체중은 <b>칼로리 · 간식 · 관절</b> 세 가지로 결정됩니다. 지금 상태를 고르고 체중을 넣으면 하루 열량 기준까지 계산해 볼 수 있습니다.</p>
     <ul class="marks"><li>BCS 1~9</li><li>하루 열량 계산</li><li>오늘 집에서 할 일</li></ul>
+    <div class="doc-strip">
+      <img src="assets/img/guide/doctor_jang.jpg" alt="굿모닝펫동물병원 장봉환 원장" width="52" height="52">
+      <div class="dt"><b>굿모닝펫동물병원 장봉환 원장</b><span>진료하며 나눈 기준을 그대로 담았습니다</span></div>
+    </div>
   </div>
 </header>
 <main class="wrap" id="main">
@@ -267,6 +316,43 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;c
   </section>
 
 
+  <section class="card" id="petmate" aria-labelledby="h-petmate">
+    <div class="sec-head"><span class="num">4</span><div><h2 id="h-petmate">펫메이트와 함께 보는 체중 관리법</h2><p class="sub">펫메이트 카드뉴스에서 BCS(몸 상태 점수)와 비만이 건강에 미치는 위험을 모았습니다. 카드를 누르면 크게 볼 수 있어요.</p></div></div>
+    <div class="pm-gallery">
+      <div class="pm-group">
+        <h3 class="pm-gt">우리 강아지·고양이는 마른 걸까 뚱뚱한 걸까? <span>카드뉴스 6장</span></h3>
+        <div class="pm-grid">
+          <button class="pm-card" type="button" aria-label="표지 — 마른 걸까, 뚱뚱한 걸까? 크게 보기"><img src="assets/img/guide/pm-weight-01.jpg" alt="펫메이트 우리 강아지 고양이는 마른 걸까 뚱뚱한 걸까 표지" loading="lazy" width="674" height="1024"><span class="pm-cap">표지 — 마른 걸까, 뚱뚱한 걸까?</span></button>
+          <button class="pm-card" type="button" aria-label="BCS(몸 상태 점수)란? 크게 보기"><img src="assets/img/guide/pm-weight-02.jpg" alt="펫메이트 신체충실지수 BCS — 눈으로 보고 만지는 것으로 측정하는 비만도" loading="lazy" width="674" height="1024"><span class="pm-cap">BCS(몸 상태 점수)란?</span></button>
+          <button class="pm-card" type="button" aria-label="1~3단계 — 마른 편 크게 보기"><img src="assets/img/guide/pm-weight-03.jpg" alt="펫메이트 BCS 1~3단계 — 갈비뼈와 허리, 복부 모습 살펴보기" loading="lazy" width="674" height="1024"><span class="pm-cap">1~3단계 — 마른 편</span></button>
+          <button class="pm-card" type="button" aria-label="4~5단계 — 이상적인 단계 크게 보기"><img src="assets/img/guide/pm-weight-04.jpg" alt="펫메이트 BCS 4~5단계 — 이상적인 단계, 갈비뼈가 살짝 만져지는 상태" loading="lazy" width="674" height="1024"><span class="pm-cap">4~5단계 — 이상적인 단계</span></button>
+          <button class="pm-card" type="button" aria-label="6~9단계 — 과체중 · 비만 크게 보기"><img src="assets/img/guide/pm-weight-05.jpg" alt="펫메이트 BCS 6~9단계 — 과체중 단계와 비만 단계" loading="lazy" width="674" height="1024"><span class="pm-cap">6~9단계 — 과체중 · 비만</span></button>
+          <button class="pm-card" type="button" aria-label="BCS 단계와 적정 체중 계산법 크게 보기"><img src="assets/img/guide/pm-weight-06.jpg" alt="펫메이트 BCS 단계별 체지방률과 적정 체중 계산법" loading="lazy" width="674" height="1024"><span class="pm-cap">BCS 단계와 적정 체중 계산법</span></button>
+        </div>
+      </div>
+      <div class="pm-group">
+        <h3 class="pm-gt">반려동물 비만이 건강에 미치는 위험성 <span>카드뉴스 8장</span></h3>
+        <div class="pm-grid">
+          <button class="pm-card" type="button" aria-label="표지 — 비만의 위험성 크게 보기"><img src="assets/img/guide/pm-weight-07.jpg" alt="펫메이트 반려동물 비만이 건강에 미치는 위험성 표지" loading="lazy" width="674" height="1024"><span class="pm-cap">표지 — 비만의 위험성</span></button>
+          <button class="pm-card" type="button" aria-label="비만은 질병입니다 크게 보기"><img src="assets/img/guide/pm-weight-08.jpg" alt="펫메이트 반려동물 비만 — 질병으로 인식하고 적극적으로 관리해요" loading="lazy" width="674" height="1024"><span class="pm-cap">비만은 질병입니다</span></button>
+          <button class="pm-card" type="button" aria-label="관절염 크게 보기"><img src="assets/img/guide/pm-weight-09.jpg" alt="펫메이트 비만과 관절염 — 관절 부담 증가와 관절통의 악순환" loading="lazy" width="674" height="1024"><span class="pm-cap">관절염</span></button>
+          <button class="pm-card" type="button" aria-label="전방십자인대파열 크게 보기"><img src="assets/img/guide/pm-weight-10.jpg" alt="펫메이트 비만과 전방십자인대파열 — 비만견에서 발생률이 높아요" loading="lazy" width="674" height="1024"><span class="pm-cap">전방십자인대파열</span></button>
+          <button class="pm-card" type="button" aria-label="당뇨병 크게 보기"><img src="assets/img/guide/pm-weight-11.jpg" alt="펫메이트 비만과 당뇨병 — 인슐린 저항성과 당뇨병 발생" loading="lazy" width="674" height="1024"><span class="pm-cap">당뇨병</span></button>
+          <button class="pm-card" type="button" aria-label="호흡기 문제 크게 보기"><img src="assets/img/guide/pm-weight-12.jpg" alt="펫메이트 비만과 호흡기 문제 — 목과 가슴 지방이 기도를 압박해요" loading="lazy" width="674" height="1024"><span class="pm-cap">호흡기 문제</span></button>
+          <button class="pm-card" type="button" aria-label="비만과 관련된 기타 건강문제 크게 보기"><img src="assets/img/guide/pm-weight-13.jpg" alt="펫메이트 비만과 관련된 기타 건강문제 — 고혈압, 심장질환, 신장질환, 비뇨기질환" loading="lazy" width="674" height="1024"><span class="pm-cap">비만과 관련된 기타 건강문제</span></button>
+          <button class="pm-card" type="button" aria-label="비만은 치료받아야 할 질병 크게 보기"><img src="assets/img/guide/pm-weight-14.jpg" alt="펫메이트 비만은 기대수명을 단축하는 질병 — 수의사와 상담해 관리해요" loading="lazy" width="674" height="1024"><span class="pm-cap">비만은 치료받아야 할 질병</span></button>
+        </div>
+      </div>
+      <div class="pm-group">
+        <h3 class="pm-gt">반려동물도 비만은 만병의 근원입니다 <span>카드뉴스 1장</span></h3>
+        <div class="pm-grid">
+          <button class="pm-card" type="button" aria-label="비만이 부르는 질병 크게 보기"><img src="assets/img/guide/pm-weight-15.jpg" alt="펫메이트 반려동물도 비만은 만병의 근원 — 비만이 부르는 질병 인포그래픽" loading="lazy" width="674" height="1024"><span class="pm-cap">비만이 부르는 질병</span></button>
+        </div>
+      </div>
+    </div>
+    <p class="pm-src">이미지 출처: 펫메이트(pet-mate.net) 카드뉴스</p>
+  </section>
+
   <section class="urgent" aria-labelledby="h-urgent">
     <h2 id="h-urgent"><span aria-hidden="true">🚨</span><span>이럴 땐 기다리지 말고 병원에 연락하세요</span></h2>
     <p class="usub">아래 증상이 보이면 안내를 읽기보다 먼저 연락해 주세요.</p>
@@ -276,6 +362,11 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;c
   <section class="philo" aria-label="원장님의 한마디">
     <div class="qk">원장님의 한마디</div>
     <p>“체중은 숫자 하나로 심장·관절·피부가 함께 좋아지는 유일한 관리입니다.”</p>
+    <div class="philo-by">
+      <img class="pb-photo" src="assets/img/guide/doctor_jang.jpg" alt="굿모닝펫동물병원 장봉환 원장" width="44" height="44" loading="lazy">
+      <div class="pb-t">굿모닝펫동물병원 장봉환 원장<span>원장님의 한마디</span></div>
+      <img class="pb-sig" src="assets/img/guide/sig_jang.png" alt="장봉환 원장 서명" width="88" height="39" loading="lazy">
+    </div>
   </section>
 
   <p class="notice">이 안내는 굿모닝펫동물병원이 보호자분께 드리는 건강관리 기준을 읽기 쉽게 정리한 것입니다. 진단과 처방은 진료 후 장봉환 원장님이 정하며, 같은 증상이라도 아이마다 원인이 다를 수 있습니다. 약 이름과 용량은 원장님 처방을 따릅니다. 상태가 갑자기 나빠지면 안내를 읽기보다 병원에 먼저 연락해 주세요.</p>
@@ -294,6 +385,27 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;c
   </footer>
 </main>
 <!-- TRACKER_SLOT -->
+<div class="pm-zoom" id="pmZoom" hidden role="dialog" aria-modal="true" aria-label="펫메이트 카드뉴스 크게 보기">
+  <img id="pmZoomImg" alt="">
+  <button class="pm-x" type="button" id="pmZoomX" aria-label="닫기">✕</button>
+</div>
+<script>
+(function(){
+  var z=document.getElementById('pmZoom'); if(!z) return;
+  var zi=document.getElementById('pmZoomImg'), last=null;
+  document.addEventListener('click', function(e){
+    var c=(e.target&&e.target.closest)?e.target.closest('.pm-card'):null;
+    if(!c) return;
+    var im=c.querySelector('img'); if(!im) return;
+    last=c; zi.src=im.getAttribute('src'); zi.alt=im.getAttribute('alt')||'';
+    z.hidden=false; document.body.style.overflow='hidden';
+    var x=document.getElementById('pmZoomX'); if(x) x.focus();
+  });
+  function close(){ z.hidden=true; document.body.style.overflow=''; if(last&&last.focus) last.focus(); }
+  z.addEventListener('click', function(e){ if(e.target===z || e.target.id==='pmZoomX') close(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !z.hidden) close(); });
+})();
+</script>
 <script>window.GUIDE = {"key":"weight","grades":[{"k":1,"label":"마름 (BCS 3 이하)","note":"갈비뼈·척추가 만져지고 허리선이 깊게 들어감","check":"먹는 양이 충분한데도 마르면 <b>원인 검사<\/b>가 먼저입니다."},{"k":2,"label":"적정 (BCS 4~5)","note":"갈비뼈가 살짝 만져지고 허리선이 보임","check":"지금이 가장 좋은 상태입니다. <b>체중을 재는 습관<\/b>만으로도 유지됩니다."},{"k":3,"label":"조금 나감 (BCS 6~7)","note":"갈비뼈가 잘 안 만져지고 허리선이 흐려짐","check":"지금 5%만 줄여도 관절·심장 부담이 달라집니다."},{"k":4,"label":"많이 나감 (BCS 8~9)","note":"허리선이 없고 배가 처짐, 움직임이 줄어듦","check":"바로 감량이 필요한 단계입니다. 단식을 하지 말고 <b>급여량으로<\/b> 줄입니다."}],"points":[{"ic":"⚖️","nm":"칼로리는 급여량으로 조절합니다","act":"사료 계량컵·저울로 재서 주기 · 하루 양을 먼저 나누기","q":"잘먹으면서 살이 찌는 경우는 칼로리가 오버되는 경우므로 식사 량 조절이 필요 합니다.","qd":"2026-11-24","stages":[3,4],"d":"‘눈대중’이 가장 흔한 원인입니다. 같은 컵이라도 사료마다 무게가 다릅니다."},{"ic":"🍖","nm":"간식을 늘리면 밥을 줄입니다","act":"간식 칼로리를 하루 양에서 빼기 · 사람 음식 금지","q":"체중 증가→ 간식을 늘리면 사료량을 조금 줄이면서 칼로리 조절이 필요 합니다.","qd":"2026-12-01","stages":[3,4],"d":"간식은 하루 열량의 10% 안이 기준입니다. 훈련용 간식은 잘게 쪼개 쓰면 양이 줄어듭니다."},{"ic":"🦵","nm":"관절과 함께 봅니다","act":"감량 + 연골 강화제 · 미끄럼 방지","q":"체중 관리와 연골 강화제는 설사가 멎은뒤 꾸준히 급여하는게 좋습니다.","qd":"2026-12-02","stages":[3,4],"d":"체중이 줄면 관절 통증이 같이 줄어 활동이 늘고, 다시 감량이 쉬워집니다."},{"ic":"📉","nm":"줄일 때는 한 번에 5%씩","act":"목표를 5% 단위로 나누고 2주마다 체중 확인","qd":"장봉환 원장님 안내","stages":[2,3,4],"d":"큰 목표는 2주 만에 포기하게 됩니다. 5%를 한 번 달성하고 다음 목표를 잡습니다.","q":""},{"ic":"🩺","nm":"먹는데도 줄면 검사가 먼저","act":"갑상선·소화기 검사 · 먹는 양과 배변 기록","q":"병적으로 살이 찌는 경우는 갑상선 기능 저하증일 경우 입니다. 이때는 움직임 저하 식욕 저하 등이 동반 됩니다.","qd":"2026-11-24","stages":[1],"d":"살이 빠지는 것은 원인이 따로 있습니다. 감량보다 검사가 먼저인 경우가 많습니다."}],"todo":{"1":["먹는 양·배변 기록하기","체중 일주일에 한 번 재기","원인 검사 일정 잡기"],"2":["같은 체중계로 일주일에 한 번","간식 양 재서 주기","산책 시간 지키기"],"3":["하루 급여량을 저울로 재기","간식은 하루 열량 10% 안으로","2주마다 체중 확인","관절 아이면 산책은 평지로"],"4":["목표 체중 5%부터 시작","사람 음식 완전히 끊기","2주마다 체중 확인","관절·심장 상태 함께 확인"]},"todoAll":["급여량 재기","간식 10% 안","2주마다 체중"],"recheck":{"1":"2주 안에 원인 검사","2":"3개월 뒤 체중 확인","3":"2주마다 체중 · 1개월 뒤 상담","4":"2주마다 체중 · 1개월 뒤 혈액 확인"},"recheckAll":"2주~3개월","redflag":["먹는데도 계속 빠짐","물을 갑자기 많이 마심","배가 부풀고 토함","움직임이 갑자기 줄고 숨이 참","체중이 2주에 5% 이상 빠짐"],"hint":"잘 먹는데도 살이 빠지면 <b>4번<\/b>이 아니라 진료가 먼저입니다(갑상선·소화기 검사).","recheckLine":{}};</script>
 <script>
 (function(){

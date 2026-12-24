@@ -211,6 +211,51 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;c
   a{color:inherit;text-decoration:none}
   details>summary{list-style:none}
 }
+
+/* ── 장봉환 원장님 사진 · 서명 ─────────────────────────────── */
+.doc-strip{display:flex;align-items:center;gap:11px;margin-top:16px;padding-top:14px;border-top:1px dashed #E2CFB2;position:relative;z-index:1}
+.doc-strip img{flex:0 0 auto;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 16%;border:2px solid #fff;box-shadow:0 4px 12px rgba(94,67,39,.18);background:#fff}
+.doc-strip .dt{min-width:0}
+.doc-strip .dt b{display:block;font-size:14.5px;line-height:1.35;font-weight:900;color:var(--brown-d);letter-spacing:-.01em}
+.doc-strip .dt span{display:block;font-size:12.5px;line-height:1.45;margin-top:1px;color:var(--muted);font-weight:600}
+.philo .philo-by{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed #E1CDAE}
+.philo .philo-by img.pb-photo{flex:0 0 auto;width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 16%;border:2px solid #fff;background:#fff;box-shadow:0 3px 10px rgba(94,67,39,.15)}
+.philo .philo-by .pb-t{flex:1 1 auto;min-width:0;font-size:13.5px;line-height:1.4;font-weight:900;color:var(--brown-d)}
+.philo .philo-by .pb-t span{display:block;font-size:12px;line-height:1.4;color:var(--muted);font-weight:600;margin-top:1px}
+.philo .philo-by img.pb-sig{flex:0 0 auto;width:88px;height:auto;opacity:.85}
+
+/* ── 펫메이트 카드뉴스 갤러리 ─────────────────────────────── */
+.pm-gallery{margin-top:12px}
+.pm-group{margin-top:18px}
+.pm-group:first-child{margin-top:4px}
+.pm-gt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:0;font-size:15.5px;line-height:1.45;font-weight:900;letter-spacing:-.02em;color:var(--brown-d)}
+.pm-gt span{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:0}
+.pm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:9px}
+.pm-card{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;text-align:left;cursor:zoom-in;box-shadow:0 3px 10px rgba(94,67,39,.07);font-family:inherit}
+.pm-card:active{transform:scale(.99)}
+.pm-card img{display:block;width:100%;height:auto;aspect-ratio:674/1024;object-fit:cover;background:var(--cream)}
+.pm-card .pm-cap{display:block;padding:7px 9px 8px;font-size:12px;line-height:1.45;font-weight:800;color:var(--ink2);background:#FFFDF9}
+.pm-card:focus-visible{outline:3px solid rgba(188,90,60,.4);outline-offset:2px}
+.pm-src{margin:14px 2px 0;font-size:11.5px;line-height:1.6;color:var(--muted);font-weight:600}
+.pm-zoom{position:fixed;inset:0;z-index:99;background:rgba(28,22,16,.9);display:flex;align-items:center;justify-content:center;padding:14px}
+.pm-zoom[hidden]{display:none}
+.pm-zoom img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:12px;background:#fff}
+.pm-zoom .pm-x{position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:19px;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+@media (max-width:359px){
+  .doc-strip img{width:46px;height:46px}
+  .philo .philo-by img.pb-sig{width:70px}
+  .pm-grid{gap:7px}
+  .pm-card .pm-cap{font-size:11px;padding:6px 7px 7px}
+}
+@media (min-width:560px){
+  .pm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media print{
+  .pm-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .pm-card{box-shadow:none;cursor:auto;break-inside:avoid}
+  .pm-card .pm-cap{font-size:8.5pt;padding:4px 6px 5px}
+  .pm-zoom{display:none!important}
+}
 </style>
 </head>
 <body data-guide="heart">
@@ -226,6 +271,10 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;c
     <h1>심장 <span class="em">건강관리법</span></h1>
     <p class="lede">기침은 심장에서 오기도, 기관지에서 오기도 합니다. 장봉환 원장님이 진료실에서 나누는 기준으로 지금 상태를 고르면, <b>오늘 집에서 챙길 일</b>이 한눈에 정리됩니다.</p>
     <ul class="marks"><li>심잡음 · 기침 · 호흡수</li><li>단계별 맞춤 관리</li><li>오늘 집에서 할 일</li></ul>
+    <div class="doc-strip">
+      <img src="assets/img/guide/doctor_jang.jpg" alt="굿모닝펫동물병원 장봉환 원장" width="52" height="52">
+      <div class="dt"><b>굿모닝펫동물병원 장봉환 원장</b><span>진료하며 나눈 기준을 그대로 담았습니다</span></div>
+    </div>
   </div>
 </header>
 <main class="wrap" id="main">
@@ -257,6 +306,24 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;c
   </section>
 
 
+  <section class="card" id="petmate" aria-labelledby="h-petmate">
+    <div class="sec-head"><span class="num">4</span><div><h2 id="h-petmate">펫메이트와 함께 보는 심장 관리법</h2><p class="sub">펫메이트 〈반려동물 심장병 관리지침〉 6장입니다. 궁금한 카드를 누르면 크게 볼 수 있어요.</p></div></div>
+    <div class="pm-gallery">
+      <div class="pm-group">
+        <h3 class="pm-gt">반려동물 심장병 관리지침 <span>카드뉴스 6장</span></h3>
+        <div class="pm-grid">
+          <button class="pm-card" type="button" aria-label="표지 — 심장병 관리지침 크게 보기"><img src="assets/img/echo/petmate_heart_1.jpg" alt="펫메이트 반려동물 심장병 관리지침 표지 카드" loading="lazy" width="674" height="1024"><span class="pm-cap">표지 — 심장병 관리지침</span></button>
+          <button class="pm-card" type="button" aria-label="관리의 세 가지 박자 크게 보기"><img src="assets/img/echo/petmate_heart_2.jpg" alt="펫메이트 심장병 관리의 세 가지 박자 — 조기 발견, 약물치료, 보호자 관리" loading="lazy" width="674" height="1024"><span class="pm-cap">관리의 세 가지 박자</span></button>
+          <button class="pm-card" type="button" aria-label="매일 호흡수 측정 크게 보기"><img src="assets/img/echo/petmate_heart_3.jpg" alt="펫메이트 매일 호흡수 측정 — 1분에 30회 미만인지 확인해요" loading="lazy" width="674" height="1024"><span class="pm-cap">매일 호흡수 측정</span></button>
+          <button class="pm-card" type="button" aria-label="적당한 운동 크게 보기"><img src="assets/img/echo/petmate_heart_4.jpg" alt="펫메이트 적당한 운동 — 기온과 컨디션에 맞춰 움직여요" loading="lazy" width="674" height="1024"><span class="pm-cap">적당한 운동</span></button>
+          <button class="pm-card" type="button" aria-label="충분한 수분 · 체중관리 크게 보기"><img src="assets/img/echo/petmate_heart_5.jpg" alt="펫메이트 충분한 수분 섭취와 체중 관리" loading="lazy" width="674" height="1024"><span class="pm-cap">충분한 수분 · 체중관리</span></button>
+          <button class="pm-card" type="button" aria-label="스트레스 · 치아 관리 크게 보기"><img src="assets/img/echo/petmate_heart_6.jpg" alt="펫메이트 스트레스 금물과 치주질환 치료" loading="lazy" width="674" height="1024"><span class="pm-cap">스트레스 · 치아 관리</span></button>
+        </div>
+      </div>
+    </div>
+    <p class="pm-src">이미지 출처: 펫메이트(pet-mate.net) 카드뉴스</p>
+  </section>
+
   <section class="urgent" aria-labelledby="h-urgent">
     <h2 id="h-urgent"><span aria-hidden="true">🚨</span><span>이럴 땐 기다리지 말고 병원에 연락하세요</span></h2>
     <p class="usub">아래 증상이 보이면 안내를 읽기보다 먼저 연락해 주세요.</p>
@@ -266,6 +333,11 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;c
   <section class="philo" aria-label="원장님의 한마디">
     <div class="qk">원장님의 한마디</div>
     <p>“심장은 한 번 나빠지면 되돌리기 어렵습니다. 대신 기침 횟수와 호흡수라는 숫자로 아주 일찍 알아챌 수 있습니다.”</p>
+    <div class="philo-by">
+      <img class="pb-photo" src="assets/img/guide/doctor_jang.jpg" alt="굿모닝펫동물병원 장봉환 원장" width="44" height="44" loading="lazy">
+      <div class="pb-t">굿모닝펫동물병원 장봉환 원장<span>원장님의 한마디</span></div>
+      <img class="pb-sig" src="assets/img/guide/sig_jang.png" alt="장봉환 원장 서명" width="88" height="39" loading="lazy">
+    </div>
   </section>
 
   <p class="notice">이 안내는 굿모닝펫동물병원이 보호자분께 드리는 건강관리 기준을 읽기 쉽게 정리한 것입니다. 진단과 처방은 진료 후 장봉환 원장님이 정하며, 같은 증상이라도 아이마다 원인이 다를 수 있습니다. 약 이름과 용량은 원장님 처방을 따릅니다. 상태가 갑자기 나빠지면 안내를 읽기보다 병원에 먼저 연락해 주세요.</p>
@@ -284,6 +356,27 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;c
   </footer>
 </main>
 <!-- TRACKER_SLOT -->
+<div class="pm-zoom" id="pmZoom" hidden role="dialog" aria-modal="true" aria-label="펫메이트 카드뉴스 크게 보기">
+  <img id="pmZoomImg" alt="">
+  <button class="pm-x" type="button" id="pmZoomX" aria-label="닫기">✕</button>
+</div>
+<script>
+(function(){
+  var z=document.getElementById('pmZoom'); if(!z) return;
+  var zi=document.getElementById('pmZoomImg'), last=null;
+  document.addEventListener('click', function(e){
+    var c=(e.target&&e.target.closest)?e.target.closest('.pm-card'):null;
+    if(!c) return;
+    var im=c.querySelector('img'); if(!im) return;
+    last=c; zi.src=im.getAttribute('src'); zi.alt=im.getAttribute('alt')||'';
+    z.hidden=false; document.body.style.overflow='hidden';
+    var x=document.getElementById('pmZoomX'); if(x) x.focus();
+  });
+  function close(){ z.hidden=true; document.body.style.overflow=''; if(last&&last.focus) last.focus(); }
+  z.addEventListener('click', function(e){ if(e.target===z || e.target.id==='pmZoomX') close(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !z.hidden) close(); });
+})();
+</script>
 <script>window.GUIDE = {"key":"heart","grades":[{"k":1,"label":"기침이 가끔 · 아직 진단 전","note":"밤이나 새벽에 마른기침, 흥분하면 잠깐 켁켁거리는 정도","check":"이 단계에서 먼저 할 일은 <b>원인 나누기<\/b>입니다. 청진·엑스레이로 심장과 기관지를 구분합니다."},{"k":2,"label":"심잡음 있음 · 증상 없음","note":"청진에서 심잡음이 들리지만 기침·숨참은 아직 없음","check":"증상이 없어도 <b>짜고 기름진 음식·과격한 운동<\/b>은 지금부터 피합니다."},{"k":3,"label":"기침·운동 뒤 헐떡임","note":"산책·흥분 뒤 기침이 늘고, 밤에 숨소리가 거칠어짐","check":"이 단계부터는 <b>잠잘 때 1분 호흡수<\/b>를 재서 숫자로 남깁니다."},{"k":4,"label":"가만히 있어도 숨참 · 기절","note":"안정 때도 호흡이 거칠고, 쓰러지거나 기절한 적이 있음","check":"약 시간과 호흡수 기록이 가장 중요합니다. <b>기절은 바로 연락<\/b>입니다."}],"points":[{"ic":"💨","nm":"기침의 원인을 나눠 봅니다","act":"심장·기관지염·기관허탈을 검사로 구분 → 원인에 맞는 약","q":"엑스레이 영상에서 기관지염 패턴이 확인 됩니다. (기관지염, 천식 등의 염증 병변이 있을때 확인되는 엑스레이 패턴입니다.) 기침억제제와 염증약 처방 후 상태에 따라 약물 조절 진행 됩니다.","qd":"2026-11-24 · 기침이 심하면 기관지부터","stages":[1,2,3,4],"d":"같은 기침이라도 심장 때문에 오는 기침과 기관지 염증 때문에 오는 기침은 약이 다릅니다. 그래서 첫 검사에서 둘을 나눕니다."},{"ic":"🫀","nm":"심장 근육의 부담 줄이기","act":"짜고 기름진 음식·과격한 운동 금지, 코엔자임Q10·오메가3","q":"심장 근육에 무리가 갈 수 있는 과격한 운동이나 짠 음식의 급여는 주의해야 합니다. 코엔자임 Q10와 오메가3의 급여가 심장 근육회복에 도움이 됩니다.","qd":"2025-01-07","stages":[2,3,4],"d":"사람 음식·육포처럼 짠 간식이 가장 흔한 원인입니다. 산책은 하던 만큼만, 헐떡이면 바로 멈춥니다."},{"ic":"🍽","nm":"심장 처방식은 단계에 맞춰","act":"심비대가 시작되면 H/F 처방식 · 경미하면 체중·염분 관리부터","qd":"장봉환 원장님 안내","stages":[2,3,4],"d":"심잡음이 경미한 단계에서는 처방식보다 체중과 염분 관리가 먼저입니다. 심비대가 확인되면 그때 처방식으로 넘어갑니다.","q":""},{"ic":"🫁","nm":"기관허탈·기관지염이 같이 있을 때","act":"흥분·찬 공기·과한 운동 피하고 실내 습도 50% 전후","q":"기관허탈(trachea collapse) 의 경우는 흥분을 시키는게 제일 위험할 수 있고, 습도가 높을때 힘들 수 있습니다. 습도가 너무 높지 않게 50% 전후에서 유지 하는게 좋습니다.","qd":"2026-06-23","stages":[1,3,4],"d":"목줄을 당기는 산책보다 하네스가 낫습니다. 초인종·택배·손님처럼 흥분하는 상황을 먼저 줄입니다."},{"ic":"📐","nm":"3~6개월마다 크기 비교","act":"VHS·VLAS·ProBNP를 같은 기준으로 추적","q":"심장 사이즈가 VHS 기준 12에서 11 로 심장 사이즈가 개선 되었으며, VLAS 기준 2.5 많이 안정화되었습니다.","qd":"2026-10-07 · 좋아져도 재검은 계속","stages":[1,2,3,4],"d":"좋아진 아이도 재검을 끊지 않습니다. 숫자가 아니라 ‘지난 검사와 비교’가 판단 기준입니다."},{"ic":"💊","nm":"약은 시간을 지켜서","act":"식전 1시간 원칙 · 힘들면 음식에 섞어도 됨 · 임의 중단 금지","q":"식전 1시간 전에 급여하는게 좋지만 약먹이기 힘들면 음식에 섞어 주셔도됩니다.","qd":"2026-10-07","stages":[3,4],"d":"심장약은 한 번 끊으면 다시 맞추기 어렵습니다. 빠뜨렸을 때는 두 배로 먹이지 말고 병원에 먼저 물어보세요."}],"todo":{"1":["밤에 기침이 몇 번인지 아침에 메모하기","산책은 하던 만큼만, 헐떡이면 멈추기","찬 공기·연기·향 피하기"],"2":["체중과 잠잘 때 호흡수 기록하기","짠 간식·사람 음식 주지 않기","6개월 뒤 심장 검사 날짜 잡기"],"3":["자는 동안 1분 호흡수 세기 (30회 넘으면 연락)","기침 횟수를 아침·저녁으로 적기","약 시간 고정 (식전 1시간)","산책은 평지에서 짧게"],"4":["안정 시 호흡수 하루 두 번 기록","기절·쓰러짐은 바로 연락","계단·목욕·흥분 상황 피하기","처방식과 약 시간 지키기"]},"todoAll":["짠 음식·과격한 운동 피하기","체중과 호흡수 기록하기","기침이 늘면 원인 검사받기"],"recheck":{"1":"2~3개월 뒤 청진·엑스레이","2":"6개월 뒤 심장 검사","3":"3개월 뒤 심장 검사","4":"1개월 안에 약 조절 확인"},"recheckAll":"6개월","redflag":["기절하거나 쓰러짐","가만히 있어도 숨이 참 · 입을 벌리고 헐떡임","혀·잇몸이 파랗게 보임","밤새 기침이 멈추지 않음","약을 먹고도 30분 넘게 숨이 가빠짐"],"hint":"기침이 심한데 심장인지 기관지인지 모르겠으면 <b>1번<\/b>을 고르고, 원장님 기침 코멘트를 먼저 보세요.","recheckLine":{}};</script>
 <script>
 (function(){
