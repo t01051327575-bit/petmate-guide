@@ -110,13 +110,13 @@
   /* ================= 자료 찾기 ================= */
   function findRecord() {
     return keyOf(GUARD, PET).then(function (key) {
-      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261221d')
+      return jget(BASE + 'assets/ghn/i/' + key.slice(0, 2) + '.json?v=20261228a')
         .then(function (m) { return m[key] || null; })
         .catch(function () { return null; })
         .then(function (slug) {
           if (!slug && GUARD) {          /* 보호자 없이 아이 이름만 보낸 경우 */
             return keyOf('*', PET).then(function (k2) {
-              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261221d')
+              return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261228a')
                 .then(function (m) { return m[k2] || null; }).catch(function () { return null; });
             });
           }
@@ -127,14 +127,14 @@
           var sur = String(GUARD || '').trim().charAt(0);
           if (slug || !sur || String(PET).charAt(0) === sur) return slug;
           return keyOf(GUARD, sur + PET).then(function (k3) {
-            return jget(BASE + 'assets/ghn/i/' + k3.slice(0, 2) + '.json?v=20261221d')
+            return jget(BASE + 'assets/ghn/i/' + k3.slice(0, 2) + '.json?v=20261228a')
               .then(function (m) { return m[k3] || null; }).catch(function () { return null; });
           });
         })
         .then(function (slug) {
           if (!slug) return null;
           SLUG = slug;
-          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261221d');
+          return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261228a');
         });
     });
   }
@@ -345,22 +345,63 @@
     var d = new Date();
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
+  /* 한국시간 지금 {d:'YYYY-MM-DD', hm:'HH:MM'} — 예약 시각이 지났는지 판단용 */
+  function kstNow() {
+    try {
+      var p = {};
+      new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false })
+        .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+      var hh = String(p.hour === '24' ? '00' : (p.hour || ''));
+      if (/^\d{4}$/.test(p.year || '') && /^\d{2}$/.test(p.month || '') && /^\d{2}$/.test(p.day || '') && /^\d{2}$/.test(hh)) {
+        return { d: p.year + '-' + p.month + '-' + p.day, hm: hh + ':' + String(p.minute || '00').slice(-2) };
+      }
+    } catch (e) {}
+    var n = new Date();
+    return { d: todayStr(), hm: ('0' + n.getHours()).slice(-2) + ':' + ('0' + n.getMinutes()).slice(-2) };
+  }
   /* 한국시간 오늘 YYYY-MM-DD — 해외·기기 시간대와 무관하게 방어 코드가 같은 날을 보게 */
   function kstToday() {
-    try {
-      var s = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-    } catch (e) {}
-    return todayStr();
+    return kstNow().d;
   }
-  /* 다음 예약 — 동기화 사이 지난 날짜가 남아 있으면 내려보내지 않는다 (2026-12-16 방어 코드).
-     자료(na)는 한국시간 오늘 이후 예약일 때만 살아 있는 것으로 본다. */
+  /* 예약 1건이 지금(한국시간) 기준으로 아직 남았는가.
+     날짜가 지났으면 아니오. 오늘이면 예약 시각이 지나기 전이어야 보여 준다.
+     시각이 없는 당일 예약(비예약 대기 등)은 그날이 끝날 때까지 보여 준다. */
+  function naUpcoming(a, now) {
+    if (!a || !a.d) return false;
+    var d = String(a.d).slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
+    if (d !== now.d) return d > now.d;
+    var m = String(a.t || '').match(/^(\d{1,2}):(\d{2})/);
+    if (!m) return true;
+    return (('0' + m[1]).slice(-2) + ':' + m[2]) >= now.hm;
+  }
+  /* 다음 예약 — 동기화 사이 지난 날짜·시각이 남아 있으면 내려보내지 않는다.
+     자료의 naList(앞으로의 예약들) · na(그중 첫 1건)에서 한국시간 지금 이후에
+     남은 가장 가까운 1건을 고른다. 예약 시각이 지나면 다음 예약으로 저절로
+     넘어간다 (2026-12-16 날짜 방어 → 2026-12-28 시각까지 비교). */
   function liveNa(rec) {
-    var na = rec && rec.na;
-    if (!na || !na.d) return null;
-    var d = String(na.d).slice(0, 10);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < kstToday()) return null;
-    return na;
+    if (!rec) return null;
+    var now = kstNow(), list = [], seen = {};
+    function add(a) {
+      if (!a || !a.d) return;
+      var d = String(a.d).slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+      var t = String(a.t || '').trim();
+      var key = d + '|' + t;
+      if (seen[key]) return;
+      seen[key] = 1;
+      list.push({ d: d, t: t, w: a.w || '' });
+    }
+    if (Array.isArray(rec.naList)) rec.naList.forEach(add);
+    add(rec.na);
+    list.sort(function (x, y) {
+      var a = x.d + ' ' + (x.t || '99:99'), b = y.d + ' ' + (y.t || '99:99');
+      return a < b ? -1 : (a > b ? 1 : 0);
+    });
+    for (var i = 0; i < list.length; i++) {
+      if (naUpcoming(list[i], now)) return list[i];
+    }
+    return null;
   }
   /* '평생주치의와 함께 금동이 스무 살까지' — 받침 있으면 '이', 없으면 이름 그대로 */
   function petI(name) {
@@ -373,7 +414,7 @@
   /* 마지막 내원일 — 기록에 남은 날짜(lv·코멘트·구매·결과지·방문기록) 중
      오늘 이하 가장 최근 날짜. lv 가 오래된 경우(코멘트만 최신)도 바로잡습니다. */
   function lastVisitOf(rec) {
-    var t = todayStr(), c = [];
+    var t = kstToday(), c = [];
     function add(d) {
       d = String(d == null ? '' : d).slice(0, 10);
       if (/^\d{4}-\d{2}-\d{2}$/.test(d) && d <= t) c.push(d);
@@ -659,7 +700,8 @@
     var g2 = el('div', 'big2');
     g2.innerHTML = '<button type="button" data-v="no">없어요</button><button type="button" data-v="yes">있어요</button>';
     b2.appendChild(g2);
-    b2.insertBefore(mentorLine('곧 필요해요', recLine(rec, plan)), g2);
+    var m2 = mentorLine('곧 필요해요', recLine(rec, plan));
+    b2.insertBefore(m2, g2);
     var o2 = el('div', 'open'); o2.hidden = true;
 
     if (plan.now.length) {
@@ -799,6 +841,7 @@
           x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
         });
         o2.hidden = ANS.q2 !== 'yes';
+        if (m2) m2.hidden = ANS.q2 === 'no';   /* 없어요를 고르면 '곧 필요해요' 말풍선도 접는다 (2026-12-28) */
         save();
       });
     });
@@ -1064,6 +1107,7 @@
       b.setAttribute('aria-pressed', b.dataset.v === ANS.q2 ? 'true' : 'false');
     });
     o2.hidden = ANS.q2 !== 'yes';
+    if (m2) m2.hidden = ANS.q2 === 'no';
     if (ANS.q3) [].forEach.call(g3.querySelectorAll('button'), function (b) {
       b.setAttribute('aria-pressed', b.dataset.v === ANS.q3 ? 'true' : 'false');
     });
