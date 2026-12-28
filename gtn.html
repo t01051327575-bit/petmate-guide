@@ -164,8 +164,8 @@ body.hasbar{padding-bottom:78px}
   <section class="card">
     <div class="sec-head"><span class="num">1</span><h2>아이 정보<small>보호자·아이 이름은 문구 첫 줄에 들어갑니다</small></h2></div>
     <div class="grid2">
-      <div class="field"><label>보호자</label><input id="guardian" type="text" placeholder="예: 전희자" autocomplete="off"></div>
-      <div class="field"><label>아이</label><input id="pet" type="text" placeholder="예: 까미" autocomplete="off"></div>
+      <div class="field"><label>보호자</label><input id="guardian" type="text" placeholder="예: 홍길동" autocomplete="off"></div>
+      <div class="field"><label>아이</label><input id="pet" type="text" placeholder="예: 초코" autocomplete="off"></div>
     </div>
     <div class="grid3">
       <div class="field"><label>종</label><select id="species"><option value="개">강아지</option><option value="고양이">고양이</option></select></div>
@@ -539,7 +539,7 @@ body.hasbar{padding-bottom:78px}
       .replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n')
       .replace(/["“”]/g, '');
   }
-  /* 붙여넣은 코멘트 맨 윗줄의 '❤️ 까미 (전희자 님)' 은 우리가 다시 쓰므로 뺀다 */
+  /* 붙여넣은 코멘트 맨 윗줄의 '❤️ 초코 (홍길동 님)' 은 우리가 다시 쓰므로 뺀다 */
   function stripHead(c) {
     var lines = String(c || '').split('\n');
     var p = val('pet'), g = val('guardian');
