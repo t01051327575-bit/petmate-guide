@@ -260,6 +260,21 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;c
   .pm-card .pm-cap{font-size:8.5pt;padding:4px 6px 5px}
   .pm-zoom{display:none!important}
 }
+/* ── 건강관리법 8종 이동 탭 · 함께 읽는 글 (2026-12-28) ── */
+.gnav-wrap{max-width:600px;margin:0 auto;padding:10px 16px 0}
+.gnav{display:flex;gap:7px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 6px;scrollbar-width:none}
+.gnav::-webkit-scrollbar{display:none}
+.gnav a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink2);font-size:14px;font-weight:800;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;box-shadow:0 2px 8px rgba(94,67,39,.05)}
+.gnav a[aria-current="page"]{background:var(--brown);border-color:var(--brown);color:#fff;box-shadow:0 4px 12px rgba(94,67,39,.2)}
+.gnav a:focus-visible{outline:3px solid rgba(188,90,60,.4);outline-offset:2px}
+.more-list{display:grid;gap:9px;margin-top:13px}
+.more-item{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:15px;padding:12px 14px;background:#FFFDF9}
+.more-item:active{background:var(--cream)}
+.more-item:focus-visible{outline:3px solid rgba(188,90,60,.4);outline-offset:2px}
+.more-item .src{display:block;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--terracotta)}
+.more-item .ttl{display:block;font-size:15.5px;font-weight:800;line-height:1.5;letter-spacing:-.015em;color:var(--ink);margin-top:3px}
+.more-item .go{display:inline-block;font-size:12px;font-weight:700;color:var(--muted);margin-top:4px}
+@media print{.gnav-wrap{display:none!important}.more-item{break-inside:avoid}}
 </style>
 </head>
 <body data-guide="condition">
@@ -271,7 +286,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;c
   </div>
   <div class="hero-card">
     <div class="hero-emoji" aria-hidden="true">🌡</div>
-    <p class="kicker">원장님 건강관리법 7가지 · 7번째 이야기</p>
+    <p class="kicker">원장님 건강관리법 8가지 · 8번째 이야기</p>
     <h1>컨디션 <span class="em">건강관리법</span></h1>
     <p class="lede">아이들은 아픈 것을 말하지 않습니다. <b>먹는 양 · 물 · 배변 · 기력 · 수면</b> 다섯 가지가 먼저 달라집니다. 오늘 상태를 고르면 지켜볼 일과 바로 올 일이 나뉩니다.</p>
     <ul class="marks"><li>식욕 · 물 · 배변 · 기력</li><li>지금 · 당일 · 관찰</li><li>오늘 집에서 할 일</li></ul>
@@ -281,6 +296,19 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;c
     </div>
   </div>
 </header>
+<nav class="gnav-wrap" aria-label="우리 아이 건강관리법 8종">
+  <div class="gnav">
+    <a href="guide-heart.html">심장</a>
+    <a href="guide-kidney.html">신장</a>
+    <a href="guide-joint.html">관절</a>
+    <a href="guide-digest.html">소화</a>
+    <a href="guide-skin.html">피부</a>
+    <a href="guide-dental.html">치과</a>
+    <a href="guide-weight.html">체중</a>
+    <a href="guide-condition.html" aria-current="page">컨디션</a>
+  </div>
+</nav>
+<script>(function(){var n=document.querySelector('.gnav');if(!n)return;var a=n.querySelector('a[aria-current="page"]');if(!a)return;var r=a.getBoundingClientRect(),nr=n.getBoundingClientRect();if(r.right>nr.right||r.left<nr.left){n.scrollLeft+=(r.left-nr.left)-(nr.width-r.width)/2;}})();</script>
 <main class="wrap" id="main">
   <section class="card" id="step1" aria-labelledby="h-step1">
     <div class="sec-head"><span class="num">1</span><div><h2 id="h-step1">지금 상태 고르기</h2><p class="sub">평소와 비교해서 고르세요 · 하루 이틀인지, 사흘 넘었는지가 중요합니다</p></div></div>
@@ -350,6 +378,20 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;c
     <p class="pm-src">이미지 출처: 펫메이트(pet-mate.net) 카드뉴스</p>
   </section>
 
+
+  <section class="card" id="more" aria-labelledby="h-more">
+    <div class="sec-head"><span class="num">5</span><div><h2 id="h-more">함께 읽는 글</h2><p class="sub">장봉환 원장님이 쓴 헬스경향 칼럼과 굿모닝펫 발행 글 중 이 주제에 맞는 글을 모았습니다.</p></div></div>
+    <div class="more-list">
+      <a class="more-item" href="https://m.pet-mate.net/9u3w0tvd" target="_blank" rel="noopener"><span class="src">굿모닝펫 발행</span><span class="ttl">우리 아이 건강, 매일 이 3가지만 해도 달라집니다</span><span class="go">굿모닝펫 글 보기 ↗</span></a>
+      <a class="more-item" href="https://m.pet-mate.net/4ui1pgzl" target="_blank" rel="noopener"><span class="src">굿모닝펫 발행</span><span class="ttl">우리 아이 백신, 무조건 맞추면 위험할 수도 있습니다</span><span class="go">굿모닝펫 글 보기 ↗</span></a>
+      <a class="more-item" href="https://m.pet-mate.net/si1met67" target="_blank" rel="noopener"><span class="src">굿모닝펫 발행</span><span class="ttl">청년기 건강검진, 평생 기준수치를 잡는 가장 좋은 시기입니다</span><span class="go">굿모닝펫 글 보기 ↗</span></a>
+      <a class="more-item" href="https://www.k-health.com/news/articleView.html?idxno=91527" target="_blank" rel="noopener"><span class="src">헬스경향 칼럼 · 2026-04-14</span><span class="ttl">반려동물에게도 꼭 필요한 면역력, 어떻게 지켜야 할까</span><span class="go">헬스경향에서 보기 ↗</span></a>
+      <a class="more-item" href="https://www.k-health.com/news/articleView.html?idxno=90879" target="_blank" rel="noopener"><span class="src">헬스경향 칼럼 · 2026-03-24</span><span class="ttl">다가오는 봄…조심해야 하는 두 가지 질환은?</span><span class="go">헬스경향에서 보기 ↗</span></a>
+      <a class="more-item" href="https://www.k-health.com/news/articleView.html?idxno=88447" target="_blank" rel="noopener"><span class="src">헬스경향 칼럼 · 2025-12-30</span><span class="ttl">백신, 무조건 맞히기보다는 항체가검사로 똑똑하게!</span><span class="go">헬스경향에서 보기 ↗</span></a>
+      <a class="more-item" href="https://www.k-health.com/news/articleView.html?idxno=67043" target="_blank" rel="noopener"><span class="src">헬스경향 칼럼 · 2023-09-05</span><span class="ttl">가정 내에서도 쉽게 측정할 수 있는 반려동물 바이탈사인</span><span class="go">헬스경향에서 보기 ↗</span></a>
+    </div>
+  </section>
+
   <section class="urgent" aria-labelledby="h-urgent">
     <h2 id="h-urgent"><span aria-hidden="true">🚨</span><span>이럴 땐 기다리지 말고 병원에 연락하세요</span></h2>
     <p class="usub">아래 증상이 보이면 안내를 읽기보다 먼저 연락해 주세요.</p>
@@ -403,7 +445,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;c
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !z.hidden) close(); });
 })();
 </script>
-<script>window.GUIDE = {"key":"condition","grades":[{"k":1,"label":"평소와 같음","note":"밥·물·배변·산책 모두 평소와 같음","check":"이 단계의 목표는 <b>기록<\/b>입니다. 평소 숫자를 알아야 달라진 것을 알아챕니다."},{"k":2,"label":"조금 다름 (하루 이틀)","note":"밥을 조금 남기거나 잠을 더 잠","check":"하루 이틀은 지켜볼 수 있습니다. 다만 <b>물을 마시는지<\/b>는 꼭 확인하세요."},{"k":3,"label":"사흘 넘게 다름","note":"식욕·기력이 돌아오지 않고 배변도 달라짐","check":"사흘을 넘기면 지켜보는 단계가 아닙니다. 진료를 잡는 편이 안전합니다."},{"k":4,"label":"지금 바로 병원","note":"구토·설사 반복, 숨참, 쓰러짐, 피 섞인 변","check":"전화로 먼저 알려 주세요. 오는 길에 먹이거나 물을 억지로 주지 않습니다."}],"points":[{"ic":"🍚","nm":"먹고 기력이 돌아오면 지켜봅니다","act":"식욕·활력이 양호하면 수액 없이 경과 관찰","q":"식욕이 양호하고, 활력도가 개선되어 수액 처치는 하지 않고, 잘 먹이시면 됩니다.","qd":"2026-10-06","stages":[1,2],"d":"지켜볼 수 있는 조건은 ‘먹고, 마시고, 대소변을 본다’ 세 가지입니다. 하나라도 빠지면 연락하세요."},{"ic":"😴","nm":"기력 저하는 원인이 따로 있습니다","act":"약 부담·통증·소화기·빈혈 순으로 확인","q":"항생제 소염제 급여에 의한 간의 부담이 있었던 것으로 보이며, 이로 인해 기력 저하 및 식욕 부진이 동반된 것으로 보입니다.","qd":"2026-10-14","stages":[2,3],"d":"기력 저하는 병명이 아니라 신호입니다. 최근 먹인 약·예방접종·산책 변화를 함께 알려 주세요."},{"ic":"🌡","nm":"집에서 세 가지는 잴 수 있습니다","act":"잇몸 색(분홍) · 1분 호흡수 · 물 마신 양","qd":"장봉환 원장님 안내","stages":[1,2,3,4],"d":"잇몸이 창백하거나 보라색이면 바로 연락입니다. 호흡수는 잠잘 때 1분을 셉니다.","q":""},{"ic":"💧","nm":"물을 마시는지가 가장 중요합니다","act":"하루 물 양 확인 · 갑자기 많이 마시면 검사","q":"수분 공급은 충분히 해줘야 합니다.","qd":"2023-10-10 · 장봉환 원장님 안내","stages":[2,3,4],"d":"물을 갑자기 많이 마시는 것도 신호입니다(신장·내분비). 양이 달라지면 적어 두세요."},{"ic":"📝","nm":"사흘 규칙","act":"사흘 넘게 다르면 진료 · 이틀 안이면 기록하며 관찰","qd":"장봉환 원장님 진료 기준","stages":[2,3],"d":"‘좀 낫겠지’로 사흘이 지나면 치료가 길어집니다. 반대로 하루 이틀은 기록이 약입니다.","q":""},{"ic":"🚑","nm":"이 신호는 시간을 다툽니다","act":"호흡곤란·기절·혈변·반복 구토·소변 못 봄","qd":"장봉환 원장님 응급 기준","stages":[4],"d":"이 경우에는 집에서 약을 먼저 먹이지 말고 바로 연락해 주세요. 먹인 것은 무엇이든 알려 주시면 좋습니다.","q":""}],"todo":{"1":["오늘 먹은 양·물 양 적어 두기","배변 모양·횟수 확인","산책 후 기력 확인"],"2":["먹는 양을 평소와 비교해 메모","물그릇 양 재 두기","체온 대신 잇몸 색 확인","하루 뒤 다시 확인"],"3":["사흘 기록을 그대로 가져오기","먹인 약·간식 목록 정리","진료 예약 잡기","물은 억지로 주지 않기"],"4":["병원에 먼저 전화","오는 길에 먹이지 않기","구토·변 사진 남기기","쓰러졌다면 움직이지 않게"]},"todoAll":["먹는 양·물 양 기록","배변 확인","사흘 규칙"],"recheck":{"1":"3개월 뒤 건강검진","2":"하루 이틀 뒤 다시 확인","3":"2일 안에 진료","4":"지금 바로"},"recheckAll":"하루 이틀~3개월","redflag":["숨을 가쁘게 쉬거나 혀가 파래짐","쓰러지거나 경련","피 섞인 구토·변","하루에 3번 넘게 토함","소변을 12시간 넘게 못 봄","잇몸이 창백하거나 보라색"],"hint":"한두 번 토했지만 물을 마시고 기력이 돌아왔다면 <b>2번<\/b>입니다. 반복되면 <b>4번<\/b>입니다.","recheckLine":{"4":"지금 바로 병원에 연락해 주세요. 내원 시점을 함께 정하겠습니다."}};</script>
+<script>window.GUIDE = {"key":"condition","grades":[{"k":1,"label":"평소와 같음","note":"밥·물·배변·산책 모두 평소와 같음","check":"이 단계의 목표는 <b>기록<\/b>입니다. 평소 숫자를 알아야 달라진 것을 알아챕니다."},{"k":2,"label":"조금 다름 (하루 이틀)","note":"밥을 조금 남기거나 잠을 더 잠","check":"하루 이틀은 지켜볼 수 있습니다. 다만 <b>물을 마시는지<\/b>는 꼭 확인하세요."},{"k":3,"label":"사흘 넘게 다름","note":"식욕·기력이 돌아오지 않고 배변도 달라짐","check":"사흘을 넘기면 지켜보는 단계가 아닙니다. 진료를 잡는 편이 안전합니다."},{"k":4,"label":"지금 바로 병원","note":"구토·설사 반복, 숨참, 쓰러짐, 피 섞인 변","check":"전화로 먼저 알려 주세요. 오는 길에 먹이거나 물을 억지로 주지 않습니다."}],"points":[{"ic":"🍚","nm":"먹고 기력이 돌아오면 지켜봅니다","act":"식욕·활력이 양호하면 수액 없이 경과 관찰","q":"식욕이 양호하고, 활력도가 개선되어 수액 처치는 하지 않고, 잘 먹이시면 됩니다.","qd":"2026-10-06","stages":[1,2],"d":"지켜볼 수 있는 조건은 ‘먹고, 마시고, 대소변을 본다’ 세 가지입니다. 하나라도 빠지면 연락하세요."},{"ic":"😴","nm":"기력 저하는 원인이 따로 있습니다","act":"약 부담·통증·소화기·빈혈 순으로 확인","q":"항생제 소염제 급여에 의한 간의 부담이 있었던 것으로 보이며, 이로 인해 기력 저하 및 식욕 부진이 동반된 것으로 보입니다.","qd":"2026-10-14","stages":[2,3],"d":"기력 저하는 병명이 아니라 신호입니다. 최근 먹인 약·예방접종·산책 변화를 함께 알려 주세요."},{"ic":"🌡","nm":"집에서 세 가지는 잴 수 있습니다","act":"잇몸 색(분홍) · 1분 호흡수 · 물 마신 양","qd":"장봉환 원장님 안내","stages":[1,2,3,4],"d":"잇몸이 창백하거나 보라색이면 바로 연락입니다. 호흡수는 잠잘 때 1분을 셉니다.","q":""},{"ic":"💧","nm":"물을 마시는지가 가장 중요합니다","act":"하루 물 양 확인 · 갑자기 많이 마시면 검사","q":"수분 공급은 충분히 해줘야 합니다.","qd":"2023-10-10 · 장봉환 원장님 안내","stages":[2,3,4],"d":"물을 갑자기 많이 마시는 것도 신호입니다(신장·내분비). 양이 달라지면 적어 두세요."},{"ic":"📝","nm":"사흘 규칙","act":"사흘 넘게 다르면 진료 · 이틀 안이면 기록하며 관찰","qd":"장봉환 원장님 진료 기준","stages":[2,3],"d":"‘좀 낫겠지’로 사흘이 지나면 치료가 길어집니다. 반대로 하루 이틀은 기록이 약입니다.","q":""},{"ic":"🚑","nm":"이 신호는 시간을 다툽니다","act":"호흡곤란·기절·혈변·반복 구토·소변 못 봄","qd":"장봉환 원장님 응급 기준","stages":[4],"d":"이 경우에는 집에서 약을 먼저 먹이지 말고 바로 연락해 주세요. 먹인 것은 무엇이든 알려 주시면 좋습니다.","q":""},{"ic":"🗓","nm":"1년에 한 번 종합 건강검진","act":"증상 없어도 매년 1회 · 결과는 이전 검사와 비교","q":"1년에 한 번 종합 건강검진을 진행하시면 됩니다.","qd":"원장님 코멘트 정리 · 2026-12-28","stages":[1,2],"d":"증상이 없어도 건강검진으로 기준 수치를 잡아 두면 변화가 생겼을 때 빨리 알아챕니다."},{"ic":"🛡","nm":"항체 검사로 보강 접종을 정합니다","act":"항체 3.0 이상 안정 · 광견병 4점 이상 · 결과 보고 보강 결정","q":"항체 3.0 이상이면 안정적인 수치입니다. 2점 후반은 다음 검사 결과를 보고 보강을 결정합니다.","qd":"원장님 코멘트 정리 · 2026-12-28","stages":[1,2],"d":"모든 항체가 충분하면 이번 시즌 보강 접종이 필요하지 않습니다. 해외 검역 일정이 있으면 먼저 상의해 주세요."},{"ic":"📊","nm":"종양 수치가 높다고 바로 암이 아닙니다","act":"3구간은 경계 · 방사선·초음파로 확인 · 면역 낮으면 경계 상승","q":"종양 수치가 높게 나왔다고 바로 암이라고 단정하지 않습니다. 방사선과 초음파로 확인이 필요합니다.","qd":"원장님 코멘트 정리 · 2026-12-28","stages":[2,3],"d":"악성 종양은 500점 이상 높게 측정됩니다. 면역이 낮으면 경계 구간으로 올라갈 수 있어 면역 관리 후 재평가합니다."},{"ic":"🧪","nm":"염증·면역 수치도 함께 봅니다","act":"CRP 10 이하 · FSAA 5 이하 정상 · 면역글로불린 9~16 정상","q":"면역글로불린이 장기적으로 낮게 유지되면 면역력 저하가 발생할 수 있습니다. 대부분 간과 장에서 대사되므로 유산균과 간 보조제 등으로 관리합니다.","qd":"원장님 코멘트 정리 · 2026-12-28","stages":[2,3,4],"d":"염증 수치가 높으면 스트레스와 과격한 운동을 주의합니다. 빈혈 수치(HCT)는 30% 이하면 어지러움을 느낄 수 있습니다."}],"todo":{"1":["오늘 먹은 양·물 양 적어 두기","배변 모양·횟수 확인","산책 후 기력 확인"],"2":["먹는 양을 평소와 비교해 메모","물그릇 양 재 두기","체온 대신 잇몸 색 확인","하루 뒤 다시 확인"],"3":["사흘 기록을 그대로 가져오기","먹인 약·간식 목록 정리","진료 예약 잡기","물은 억지로 주지 않기"],"4":["병원에 먼저 전화","오는 길에 먹이지 않기","구토·변 사진 남기기","쓰러졌다면 움직이지 않게"]},"todoAll":["먹는 양·물 양 기록","배변 확인","사흘 규칙"],"recheck":{"1":"3개월 뒤 건강검진","2":"하루 이틀 뒤 다시 확인","3":"2일 안에 진료","4":"지금 바로"},"recheckAll":"하루 이틀~3개월","redflag":["숨을 가쁘게 쉬거나 혀가 파래짐","쓰러지거나 경련","피 섞인 구토·변","하루에 3번 넘게 토함","소변을 12시간 넘게 못 봄","잇몸이 창백하거나 보라색"],"hint":"한두 번 토했지만 물을 마시고 기력이 돌아왔다면 <b>2번<\/b>입니다. 반복되면 <b>4번<\/b>입니다.","recheckLine":{"4":"지금 바로 병원에 연락해 주세요. 내원 시점을 함께 정하겠습니다."}};</script>
 <script>
 (function(){
   'use strict';
