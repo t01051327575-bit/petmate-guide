@@ -123,6 +123,15 @@
           return slug;
         })
         .then(function (slug) {
+          /* 병원 기록은 '박희동'처럼 보호자 성이 붙어 있는 경우가 많아, 못 찾으면 성을 붙여 한 번 더 찾기 */
+          var sur = String(GUARD || '').trim().charAt(0);
+          if (slug || !sur || String(PET).charAt(0) === sur) return slug;
+          return keyOf(GUARD, sur + PET).then(function (k3) {
+            return jget(BASE + 'assets/ghn/i/' + k3.slice(0, 2) + '.json?v=20261221d')
+              .then(function (m) { return m[k3] || null; }).catch(function () { return null; });
+          });
+        })
+        .then(function (slug) {
           if (!slug) return null;
           SLUG = slug;
           return jget(BASE + 'assets/ghn/p/' + slug + '.json?v=20261221d');
