@@ -1,9 +1,10 @@
 /* =========================================================
    굿모닝펫 GHN · 보호자 화면 (내 아이 건강관리표)
    ---------------------------------------------------------
-   주소: ghn.html#guardian=박윤아&pet=타리  (또는 ?guardian=&pet=)
+   주소: ghn.html#guardian=홍길동&pet=초코  (또는 ?guardian=&pet=)
    자료: assets/ghn/p/<hash>.json  ← 아이별 기록(빌드로 생성)
         assets/ghn/i/<2>.json     ← 이름 → 기록 찾기(해시 인덱스)
+        시트 G-SOS 탭(gviz)        ← 보호자가 gsosn.html로 올린 최근 상태(7일)
    원칙: 없는 자료는 지어내지 않습니다. 확인된 숫자만 이유에 씁니다.
    ========================================================= */
 (function () {
@@ -1695,7 +1696,7 @@
     body.innerHTML =
       '<div class="qcard"><div class="qh"><span class="qn">?</span><h2>이름을 한 번만 확인해 주세요</h2></div>' +
       '<div class="empty" style="margin-top:8px">' +
-      '보호자 이름과 아이 이름이 병원 기록과 같아야 열립니다. (예: 보호자 <b>박윤아</b> · 아이 <b>타리</b>)<br>' +
+      '보호자 이름과 아이 이름이 병원 기록과 같아야 열립니다. (예: 보호자 <b>홍길동</b> · 아이 <b>초코</b>)<br>' +
       '계속 안 열리면 카톡 <b>goodpet</b>으로 알려주세요 — 바로 확인해 드리겠습니다.</div>' +
       '<div class="grid2" style="margin-top:10px">' +
       '<div class="field"><label>보호자</label><input id="nfG" type="text" value="' + esc(GUARD) + '"></div>' +
@@ -1709,7 +1710,144 @@
     });
   }
 
+  /* ================= 🆘 G-SOS-N — 보호자가 링크에서 올린 상태 (gsosn.html) =================
+     gsosn.html → Apps Script(G-SOS-N_보호자_접수) → 시트 GCN_실시간_데이터 › G-SOS 탭.
+     원장님 GCN 뷰가 읽는 것과 같은 gviz 주소를 읽어, 이 화면의 보호자·아이 이름과 맞는
+     최근 접수(GSOS_DAYS일)만 골라 이 아이 카드 맨 위에 보여 준다.
+     이름이 맞지 않는 다른 아이 접수는 화면에 그리지 않는다(전체 목록 비공개). */
+  var GSOS_GVIZ = 'https://docs.google.com/spreadsheets/d/1qBrHBcGRy0LDrCrj11HS5bZr3a-T1J32nFGZOF09dG8/gviz/tq?tqx=out:json&headers=1&sheet=G-SOS';
+  var GSOS_DAYS = 7;
+  function gvizRows(txt) {
+    var s = String(txt || '');
+    var a = s.indexOf('('), b = s.lastIndexOf(')');
+    if (a < 0 || b <= a) return [];
+    var j;
+    try { j = JSON.parse(s.slice(a + 1, b)); } catch (e) { return []; }
+    var t = j && j.table;
+    if (!t || !t.rows) return [];
+    var cols = (t.cols || []).map(function (c) { return String((c && c.label) || ''); });
+    return t.rows.map(function (r) {
+      var o = {};
+      (r.c || []).forEach(function (c, i) {
+        if (cols[i]) o[cols[i]] = (c && c.v != null) ? String(c.v) : '';
+      });
+      return o;
+    });
+  }
+  /* 접수일시 "2026-12-28(월) 09:37" 그대로. 없으면 접수시각(UTC Date)을 KST 날짜로. */
+  function sosWhen(r) {
+    var s = String((r && r['접수일시']) || '').trim();
+    if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s;
+    var m = String((r && r['접수시각']) || '').match(/^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+))?/);
+    if (!m) return '';
+    var d = new Date(Date.UTC(+m[1], +m[2], +m[3], +m[4] || 0, +m[5] || 0) + 9 * 3600 * 1000);
+    return d.toISOString().slice(0, 10);
+  }
+  function sosDayMinus(n) {
+    var dt = new Date(kstToday() + 'T00:00:00Z');
+    dt.setUTCDate(dt.getUTCDate() - n);
+    return dt.toISOString().slice(0, 10);
+  }
+  function sosRecent(r) {
+    var d = sosWhen(r).slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
+    return d >= sosDayMinus(GSOS_DAYS) && d <= kstToday();
+  }
+  function sosMatch(r) {
+    var rp = norm(r['아이']), rg = norm(r['보호자']);
+    var p = norm(PET), g = norm(GUARD);
+    if (!rp || !p) return false;
+    if (!(rp === p || rp.indexOf(p) === 0 || p.indexOf(rp) === 0)) return false;
+    if (g && rg) return rg === g || rg.indexOf(g) === 0 || g.indexOf(rg) === 0;
+    return true;                      /* 보호자 칸을 비워 보낸 접수는 아이 이름으로만 확인 */
+  }
+  function fetchSos() {
+    return fetch(GSOS_GVIZ, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(gvizRows)
+      .catch(function () { return []; })
+      .then(function (rows) {
+        return rows.filter(function (r) { return sosMatch(r) && sosRecent(r); })
+          .sort(function (a, b) { return sosWhen(b).localeCompare(sosWhen(a)); });
+      });
+  }
+  function sosTimeShort(r) {
+    var t = sosWhen(r);
+    var m = t.match(/^(\d{4})-(\d{2})-(\d{2})(?:\(([^)]+)\))?\s*(.*)$/);
+    if (!m) return t;
+    return m[2] + '/' + m[3] + (m[4] ? '(' + m[4] + ')' : '') + (m[5] ? ' ' + m[5] : '');
+  }
+  function driveLinks(txt) {
+    var out = [], seen = {};
+    String(txt || '').split(/\s+/).forEach(function (u) {
+      var m = String(u).match(/\/d\/([-\w]{20,})/);
+      if (!m || seen[m[1]]) return;
+      seen[m[1]] = 1;
+      out.push({ id: m[1], url: String(u) });
+    });
+    return out;
+  }
+  function sosCard(list) {
+    if (!list || !list.length) return null;
+    var s = list[0];
+    var d = el('div', 'qcard soscard anchor');
+    d.id = 'gsos';
+    var head = el('div', 'soshead');
+    head.innerHTML = '<span class="sosbadge">🆘 G-SOS</span><span>최근에 올려 주신 상태</span>' +
+      '<span class="sostime">' + esc(sosTimeShort(s)) + ' 접수</span>';
+    d.appendChild(head);
+    var line = String(s['한 줄 상태'] || '').trim();
+    if (line) d.appendChild(el('div', 'sosline', line));
+    var p = Number(s['사진 수'] || 0) || 0, v = Number(s['영상 수'] || 0) || 0;
+    var rows = [
+      ['①', '사진·영상', (p || v) ? ((p ? '사진 ' + p + '장' : '') + (v ? (p ? ' · ' : '') + '영상 ' + v + '개' : '')) : '없음'],
+      ['②', '먹는 것', String(s['먹는 것'] || '').trim() || '-'],
+      ['③', '약·최근 변화', String(s['약·최근 변화'] || '').trim() || '-'],
+      ['④', '배변·증상', String(s['배변·증상'] || '').trim() || '-']
+    ];
+    if (String(s['체크'] || '').trim()) rows.push(['✔', '체크', String(s['체크']).trim()]);
+    if (String(s['보호자 메모'] || '').trim()) rows.push(['📝', '메모', String(s['보호자 메모']).trim()]);
+    rows.forEach(function (L) {
+      var rw = el('div', 'sosrow');
+      rw.appendChild(el('span', 'k', L[0] + ' ' + L[1]));
+      rw.appendChild(el('span', 'v', L[2]));
+      d.appendChild(rw);
+    });
+    var media = el('div', 'sosmedia');
+    driveLinks(s['사진 링크']).slice(0, 4).forEach(function (ph) {
+      var a = document.createElement('a');
+      a.href = ph.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      var im = document.createElement('img');
+      im.src = 'https://drive.google.com/thumbnail?id=' + ph.id + '&sz=w320';
+      im.alt = (s['아이'] || PET) + ' 상태 사진'; im.loading = 'lazy';
+      im.addEventListener('error', function () { a.style.display = 'none'; });
+      a.appendChild(im); media.appendChild(a);
+    });
+    driveLinks(s['영상 링크']).slice(0, 2).forEach(function (vd, i) {
+      var a = document.createElement('a');
+      a.className = 'vid'; a.href = vd.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.textContent = '🎥 상태 영상' + (i ? ' ' + (i + 1) : '') + ' 보기';
+      media.appendChild(a);
+    });
+    if (media.childNodes.length) d.appendChild(media);
+    var id6 = String(s['접수ID'] || '').slice(0, 6).toUpperCase();
+    d.appendChild(el('div', 'sosfoot',
+      '병원에 전달되었습니다' + (id6 ? ' · 접수번호 ' + id6 : '') + ' · 병원에서 확인합니다'));
+    if (list.length > 1) {
+      d.appendChild(el('div', 'sosmore', '최근 ' + GSOS_DAYS + '일 접수 ' + list.length + '건 · 이전: ' +
+        list.slice(1, 4).map(function (x) { return sosTimeShort(x); }).join(' · ')));
+    }
+    return d;
+  }
+  function mountSos(list) {
+    if (!list || !list.length) return;
+    var body = document.getElementById('ghBody');
+    var card = sosCard(list);
+    if (body && card) body.insertBefore(card, body.firstChild);
+  }
+
   /* ================= 시작 ================= */
+  var SOSP = fetchSos();          /* 🆘 G-SOS-N — 올린 상태가 있으면 맨 위에 붙인다 */
   findRecord().then(function (rec) {
     if (!rec) { notFound(); return; }
     REC = rec;
@@ -1719,5 +1857,7 @@
     document.title = rec.p + ' 건강관리표 | 굿모닝펫';
   }).catch(function (e) {
     notFound();
-  });
+  }).then(function () {
+    return SOSP;
+  }).then(mountSos).catch(function () {});
 })();
