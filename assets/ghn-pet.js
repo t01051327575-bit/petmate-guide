@@ -939,6 +939,35 @@
       body.appendChild(dP);
     }
 
+    /* ---------- 심장초음파 관리평가 리포트 (G-ECHO · echo/pets.json에 있는 아이만) ---------- */
+    (function () {
+      var slot = el('div', 'qcard anchor');
+      slot.id = 'echo'; slot.hidden = true;
+      body.appendChild(slot);
+      jget(BASE + 'echo/pets.json').then(function (list) {
+        var np = norm(PET), ng = norm(GUARD);
+        var hit = (list || []).filter(function (p) {
+          var nn = norm(p.name);
+          var nameOk = nn === np || (np.length >= 2 && nn.slice(-np.length) === np) || (nn.length >= 2 && np.slice(-nn.length) === nn);
+          var ownOk = !ng || !p.owner || norm(p.owner) === ng;
+          return p.slug && nameOk && ownOk;
+        })[0];
+        if (!hit) return;
+        var last = (hit.recs || []).slice(-1)[0] || {};
+        var dt = last.date ? last.date.replace(/^20(\d\d)-(\d\d)-(\d\d)$/, '$1.$2.$3') : '';
+        slot.innerHTML = '<div class="qh"><span class="qn">🫀</span><h2>심장초음파 관리평가</h2></div>' +
+          '<div class="qsub">' + (dt ? dt + ' 검사 · ' : '') + '수치·실제 초음파 사진·원장님 편지가 함께 담겨 있어요</div>';
+        var a = el('a', 'pdfrow');
+        a.href = BASE + 'echo/' + encodeURIComponent(hit.slug) + '.html';
+        a.target = '_blank'; a.rel = 'noopener';
+        a.innerHTML = '<span class="pd">' + esc(dt || '최근') + '</span><span class="px">' +
+          esc((hit.name || PET) + ' 심장이야기 리포트') + '</span><span class="go">열기</span>';
+        var wrap = el('div', 'pdflist'); wrap.appendChild(a);
+        slot.appendChild(wrap);
+        slot.hidden = false;
+      }).catch(function () {});
+    })();
+
     /* ---------- 구매내역 ---------- */
     var d5 = el('div', 'qcard anchor');
     d5.id = 'buy';
