@@ -68,11 +68,20 @@
   };
 
   /* 공유 서버 (JSONP) */
+  /* 직원 키 — 이 기기에만 저장 (코드·저장소에는 없음) */
+  DIET.key = function () { try { return localStorage.getItem('gfnDietKey') || ''; } catch (e) { return ''; } };
+  DIET.askKey = function () {
+    var k = window.prompt('식이상담 직원 키를 넣어 주세요 (이 기기에 기억해요)', '');
+    if (k == null) return '';
+    k = String(k).trim(); try { localStorage.setItem('gfnDietKey', k); } catch (e) {}
+    return k;
+  };
   DIET.sv = function (params) {
     return new Promise(function (ok, no) {
       if (!DIET.SV) { ok(null); return; }
       var cb = '__diet' + Date.now() + Math.floor(Math.random() * 1000);
       var s = document.createElement('script');
+      if (DIET.key() && !params.k) params.k = DIET.key();
       var q = Object.keys(params).map(function (k) { return k + '=' + encodeURIComponent(params[k]); }).join('&');
       var t = setTimeout(function () { clean(); ok(null); }, 8000);
       function clean() { clearTimeout(t); try { delete w[cb]; } catch (e) { w[cb] = undefined; } s.remove(); }
@@ -85,7 +94,7 @@
   DIET.save = function (rec) {
     if (!DIET.SV) return Promise.resolve(false);
     return fetch(DIET.SV, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'diet_save', rec: rec }) }).then(function () { return true; }, function () { return false; });
+      body: JSON.stringify({ action: 'diet_save', k: DIET.key(), rec: rec }) }).then(function () { return true; }, function () { return false; });
   };
 
   /* 아이 한 마리의 면담 기록 모두 (최근 것이 먼저) */
