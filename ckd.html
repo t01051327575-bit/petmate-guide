@@ -269,9 +269,19 @@
     if(sub) sub.textContent='평생 주치의와 함께 스무 살까지';
     var q=document.querySelector('.philo .q');
     if(q) q.textContent='굿모닝펫동물병원 · 신장 건강관리법';
+    var isStaff=/[?&]staff=1(&|$)/.test(location.search);
+    function staffHref(on){var p=new URLSearchParams(location.search);if(on)p.set('staff','1');else p.delete('staff');var s=p.toString();return location.pathname+(s?'?'+s:'');}
     var f=document.querySelector('#g-footer');
     if(f) f.innerHTML='<div class="b">굿모닝펫동물병원 · 평생 주치의와 함께 스무 살까지</div>'+
-      '<span class="small">분당 굿모닝펫동물병원 · 2027년 새해에도 우리 아이와 건강하고 행복한 한 해 되세요.</span>';
+      '<span class="small">분당 굿모닝펫동물병원 · 2027년 새해에도 우리 아이와 건강하고 행복한 한 해 되세요.</span>'+
+      '<div style="margin-top:7px"><a href="'+staffHref(!isStaff)+'" style="font-size:10.5px;color:#a9b8bf;text-decoration:none;letter-spacing:.01em">'+(isStaff?'← 보호자 화면으로':'직원용 문구 생성기')+'</a></div>';
+    if(isStaff){
+      var wrap=document.querySelector('.wrap.ckd')||document.querySelector('.wrap'); var b=document.createElement('div');
+      b.setAttribute('role','note');
+      b.style.cssText='margin:10px 0 0;padding:8px 12px;border-radius:12px;background:#173240;color:#fff;font-size:12.5px;font-weight:800;text-align:center;line-height:1.5';
+      b.textContent='🔒 직원용 화면 — 보호자 안내 정보·보호자 안내 문구 생성기가 표시됩니다.';
+      if(wrap) wrap.insertBefore(b, wrap.firstChild);
+    }
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', careChrome); else careChrome();
 })();
