@@ -66,7 +66,8 @@
     if (!host) return;
     var g = grade();
     if (!g) {
-      host.innerHTML = '<div class="callout"><b>위에서 지금 상태를 하나 고르세요.</b> 고른 단계에 맞는 관리포인트·오늘 할 일·보호자 문구가 함께 바뀝니다. ' +
+      var staff = document.body.classList.contains('staff-mode');
+      host.innerHTML = '<div class="callout"><b>위에서 지금 상태를 하나 고르세요.</b> 고른 단계에 맞는 관리포인트·오늘 할 일' + (staff ? '·보호자 문구' : '') + '가 함께 바뀝니다. ' +
         (D.stageHint ? D.stageHint : '') + '</div>';
       return;
     }

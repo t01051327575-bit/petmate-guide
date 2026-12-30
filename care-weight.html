@@ -31,10 +31,13 @@
     background:linear-gradient(135deg,#FFF8EC 0%,#FFEEDD 100%);color:#7C5B38;
     font-size:13px;font-weight:800;line-height:1.55;text-align:center;letter-spacing:-.01em;
     box-shadow:0 4px 14px rgba(188,90,60,.07)}
+  /* 2027-12-31 — 직원용 문구 생성기(보호자 안내 정보·문구·복사)는 기본 보호자 화면에서 숨김 · ?staff=1 에서만 표시 */
+  body:not(.staff-mode) .staff-only{display:none !important}
 </style>
 </head>
 <body data-code="CARE" data-hc="weight">
 <div id="g-top"></div>
+<script>if(/[?&]staff=1(&|$)/.test(location.search))document.body.classList.add('staff-mode');</script>
 
 <div class="wrap hc">
 
@@ -47,7 +50,7 @@
     </div>
     <h1>체중 <span class="em">건강관리법</span></h1>
     <p>체중은 <b>칼로리 · 간식 · 관절</b> 세 가지로 결정됩니다. 지금 상태를 고르고 체중을 넣으면 하루 열량 기준까지 바로 계산됩니다.</p>
-    <div class="marks"><span>BCS 1~9</span><span>하루 열량 계산</span><span>카톡 400자</span></div>
+    <div class="marks"><span>BCS 1~9</span><span>하루 열량 계산</span><span class="staff-only">카톡 400자</span></div>
   </header>
 
   <nav class="hc-nav" id="hc-nav" aria-label="원장님 건강관리법 7종"></nav>
@@ -76,12 +79,12 @@
       <button type="button" data-f="all" aria-pressed="false">전체 보기</button>
     </div>
     <div id="hc-points"></div>
-    <div class="btns"><button class="btn ghost wide" id="hc-pcopy" type="button">📋 ■ 관리포인트 전체 복사</button></div>
-    <div class="callout"><b>보는 법:</b> 단계를 고른 뒤 <b>‘지금 단계만’</b>을 누르면 오늘 챙길 것만 남습니다. 그 내용 그대로 아래 카톡 안내 문구에 반영됩니다.</div>
+    <div class="btns staff-only"><button class="btn ghost wide" id="hc-pcopy" type="button">📋 ■ 관리포인트 전체 복사</button></div>
+    <div class="callout"><b>보는 법:</b> 단계를 고른 뒤 <b>‘지금 단계만’</b>을 누르면 오늘 챙길 것만 남습니다.<span class="staff-only"> 그 내용 그대로 아래 카톡 안내 문구에 반영됩니다.</span></div>
   </section>
 
   <!-- ============ 3. 보호자 정보 ============ -->
-  <section class="card" id="msgcard">
+  <section class="card staff-only" id="msgcard">
     <div class="sec-head"><span class="num">3</span><h2>보호자 안내 정보<small>이름만 넣으면 아래 카톡 문구가 바로 완성됩니다</small></h2></div>
     <div class="grid2">
       <div class="field"><label>보호자</label><input id="guardian" type="text" placeholder="예: 김민지" autocomplete="off"></div>
@@ -92,7 +95,7 @@
     <p class="note">수치를 그대로 나열하지 않고 <b>“지금 어느 단계이고, 오늘 무엇을 하면 되는지”</b>만 남깁니다. 보낸 뒤 고쳐도 됩니다.</p>
   </section>
 
-  <div id="out"></div>
+  <div id="out" class="staff-only"></div>
 
   <!-- ============ 5. 오늘 할 일 ============ -->
   <section class="card" id="today">
@@ -140,15 +143,29 @@
     if(sub) sub.textContent='평생 주치의와 함께 스무 살까지';
     var q=document.querySelector('.philo .q');
     if(q) q.textContent='굿모닝펫동물병원 · 우리 아이 건강관리법';
+    var isStaff=/[?&]staff=1(&|$)/.test(location.search);
+    function staffHref(on){var p=new URLSearchParams(location.search);if(on)p.set('staff','1');else p.delete('staff');var s=p.toString();return location.pathname+(s?'?'+s:'');}
     var f=document.querySelector('#g-footer');
     if(f) f.innerHTML='<div class="b">굿모닝펫동물병원 · 평생 주치의와 함께 스무 살까지</div>'+
-      '<span class="small">분당 굿모닝펫동물병원 · 2027년 새해에도 우리 아이와 건강하고 행복한 한 해 되세요.</span>';
+      '<span class="small">분당 굿모닝펫동물병원 · 2027년 새해에도 우리 아이와 건강하고 행복한 한 해 되세요.</span>'+
+      '<div style="margin-top:7px"><a href="'+staffHref(!isStaff)+'" style="font-size:10.5px;color:#a9b8bf;text-decoration:none;letter-spacing:.01em">'+(isStaff?'← 보호자 화면으로':'직원용 문구 생성기')+'</a></div>';
+    if(isStaff){
+      var wrap=document.querySelector('.wrap.hc'); var b=document.createElement('div');
+      b.setAttribute('role','note');
+      b.style.cssText='margin:10px 0 0;padding:8px 12px;border-radius:12px;background:#173240;color:#fff;font-size:12.5px;font-weight:800;text-align:center;line-height:1.5';
+      b.textContent='🔒 직원용 화면 — 보호자 안내 정보·보호자 안내 문구 생성기가 표시됩니다.';
+      if(wrap) wrap.insertBefore(b, wrap.firstChild);
+    }else{
+      /* 보호자 화면 — 숨긴 3·4번을 빼고 5→3, 6→4 로 번호를 이어 줍니다 */
+      var n3=document.querySelector('#today .sec-head .num'); if(n3) n3.textContent='3';
+      var n4=document.querySelector('#today ~ .card.flat .sec-head .num'); if(n4) n4.textContent='4';
+    }
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', careChrome); else careChrome();
 })();
 </script>
 <script>window.HC = {"key": "weight", "name": "체중", "h1": "체중 <span class=\"em\">건강관리법</span>", "eng": "Weight · BCS · 하루 열량", "desc": "체중과 몸 상태(BCS)로 지금 단계를 고르고, 하루 필요 열량·급여량 계산과 장봉환 원장님의 체중 관리 포인트, 보호자 카톡 400자를 한 번에 만듭니다.", "lede": "체중은 <b>칼로리 · 간식 · 관절</b> 세 가지로 결정됩니다. 지금 상태를 고르고 체중을 넣으면 하루 열량 기준까지 바로 계산됩니다.", "marks": ["<span>BCS 1~9</span>", "<span>하루 열량 계산</span>", "<span>카톡 400자</span>"], "step1": "지금 몸 상태(BCS) 고르기", "step1sub": "BCS는 갈비뼈·허리선을 손으로 만져 보는 1~9 단계입니다 (4~5가 적정)", "stageHint": "잘 먹는데도 살이 빠지면 <b>4번</b>이 아니라 진료가 먼저입니다(갑상선·소화기 검사).", "extra_stage": "    <div class=\"wcalc\">\n      <div class=\"row\">\n        <div class=\"f\"><label>지금 체중 (kg)</label><input id=\"hc-w\" type=\"text\" inputmode=\"decimal\" placeholder=\"예: 7.4\" autocomplete=\"off\"></div>\n        <div class=\"f\"><label>목표 체중 (kg · 선택)</label><input id=\"hc-wt\" type=\"text\" inputmode=\"decimal\" placeholder=\"예: 6.9\" autocomplete=\"off\"></div>\n      </div>\n      <div class=\"res\" id=\"hc-wres\"></div>\n      <p class=\"tiny\" style=\"margin:7px 2px 0\">하루 열량은 안정 시 필요량(RER, 70×체중^0.75)을 기준으로 계산합니다. 간식 양도 이 안에 포함해서 나눠 주세요. 실제 급여량은 사료 칼로리 표시를 보고 원장님과 한 번 맞춥니다.</p>\n    </div>", "points_lead": "원장님 코멘트에서 <b>체중·칼로리·식사량 관리 지시</b>만 뽑았습니다. 인용문은 실제 코멘트 문장 그대로입니다.", "grades": [{"k": 1, "label": "마름 (BCS 3 이하)", "note": "갈비뼈·척추가 만져지고 허리선이 깊게 들어감", "check": "먹는 양이 충분한데도 마르면 <b>원인 검사</b>가 먼저입니다."}, {"k": 2, "label": "적정 (BCS 4~5)", "note": "갈비뼈가 살짝 만져지고 허리선이 보임", "check": "지금이 가장 좋은 상태입니다. <b>체중을 재는 습관</b>만으로도 유지됩니다."}, {"k": 3, "label": "조금 나감 (BCS 6~7)", "note": "갈비뼈가 잘 안 만져지고 허리선이 흐려짐", "check": "지금 5%만 줄여도 관절·심장 부담이 달라집니다."}, {"k": 4, "label": "많이 나감 (BCS 8~9)", "note": "허리선이 없고 배가 처짐, 움직임이 줄어듦", "check": "바로 감량이 필요한 단계입니다. 단식을 하지 말고 <b>급여량으로</b> 줄입니다."}], "points": [{"ic": "⚖️", "nm": "칼로리는 급여량으로 조절합니다", "act": "사료 계량컵·저울로 재서 주기 · 하루 양을 먼저 나누기", "q": "잘먹으면서 살이 찌는 경우는 칼로리가 오버되는 경우므로 식사 량 조절이 필요 합니다.", "qd": "2026-11-24", "stages": [3, 4], "d": "‘눈대중’이 가장 흔한 원인입니다. 같은 컵이라도 사료마다 무게가 다릅니다."}, {"ic": "🍖", "nm": "간식을 늘리면 밥을 줄입니다", "act": "간식 칼로리를 하루 양에서 빼기 · 사람 음식 금지", "q": "체중 증가-> 간식을 늘리면 사료량을 조금 줄이면서 칼로리 조절이 필요 합니다.", "qd": "2026-12-01", "stages": [3, 4], "d": "간식은 하루 열량의 10% 안이 기준입니다. 훈련용 간식은 잘게 쪼개 쓰면 양이 줄어듭니다."}, {"ic": "🦵", "nm": "관절과 함께 봅니다", "act": "감량 + 연골 강화제 · 미끄럼 방지", "q": "체중 관리와 연골 강화제는 설사가 멎은뒤 꾸준히 급여하는게 좋습니다.", "qd": "2026-12-02", "stages": [3, 4], "d": "체중이 줄면 관절 통증이 같이 줄어 활동이 늘고, 다시 감량이 쉬워집니다."}, {"ic": "📉", "nm": "줄일 때는 한 번에 5%씩", "act": "목표를 5% 단위로 나누고 2주마다 체중 확인", "qd": "원장님 기준", "stages": [2, 3, 4], "d": "큰 목표는 2주 만에 포기하게 됩니다. 5%를 한 번 달성하고 다음 목표를 잡습니다."}, {"ic": "🩺", "nm": "먹는데도 줄면 검사가 먼저", "act": "갑상선·소화기 검사 · 먹는 양과 배변 기록", "q": "병적으로 살이 찌는 경우는 갑상선 기능 저하증일 경우 입니다. 이때는 움직임 저하 식욕 저하 등이 동반 됩니다.", "qd": "2026-11-24", "stages": [1], "d": "살이 빠지는 것은 원인이 따로 있습니다. 감량보다 검사가 먼저인 경우가 많습니다."}], "todo": {"1": ["먹는 양·배변 기록하기", "체중 일주일에 한 번 재기", "원인 검사 일정 잡기"], "2": ["같은 체중계로 일주일에 한 번", "간식 양 재서 주기", "산책 시간 지키기"], "3": ["하루 급여량을 저울로 재기", "간식은 하루 열량 10% 안으로", "2주마다 체중 확인", "관절 아이면 산책은 평지로"], "4": ["목표 체중 5%부터 시작", "사람 음식 완전히 끊기", "2주마다 체중 확인", "관절·심장 상태 함께 확인"]}, "todoAll": ["급여량 재기", "간식 10% 안", "2주마다 체중"], "recheck": {"1": "2주 안에 원인 검사", "2": "3개월 뒤 체중 확인", "3": "2주마다 체중 · 1개월 뒤 상담", "4": "2주마다 체중 · 1개월 뒤 혈액 확인"}, "recheckShort": {"1": "2주", "2": "3개월", "3": "2주", "4": "2주"}, "recheckAll": "2주~3개월", "redflag": ["먹는데도 계속 빠짐", "물을 갑자기 많이 마심", "배가 부풀고 토함", "움직임이 갑자기 줄고 숨이 참", "체중이 2주에 5% 이상 빠짐"], "kakao": {"title": "체중", "ready": "지금 체중과 목표 체중을 알려주시면 하루 열량과 관리 안내를 여기에 맞춰 만들어 드립니다.", "stage": {"1": "지금은 마른 상태입니다. 먹는 양을 늘리기 전에 원인을 먼저 확인하는 것이 좋습니다.", "2": "지금은 적정 체중입니다. 이 상태를 유지하는 것이 가장 좋은 관리입니다.", "3": "조금 나간 상태입니다. 급여량을 재는 것만으로도 5% 감량이 가능합니다.", "4": "많이 나간 상태입니다. 단식하지 말고 하루 급여량으로 천천히 줄입니다."}, "today": {"1": ["먹는 양 기록", "원인 검사 일정"], "2": ["일주일에 한 번 체중"], "3": ["급여량 저울로 재기", "간식 10% 안", "2주마다 체중"], "4": ["목표 5%부터 시작", "사람 음식 끊기", "2주마다 체중"]}}, "philo": "체중은 숫자 하나로 심장·관절·피부가 함께 좋아지는 유일한 관리입니다."};</script>
-<script src="assets/g-care7.js?v=20261225a"></script>
+<script src="assets/g-care7.js?v=20261231a"></script>
 <script src="assets/pwa.js?v=20261128a"></script>
 <script src="assets/g-counter.js?v=20261208c" data-page="weight"></script>
 <script src="assets/g-tip.js?v=20261216e" defer></script>
