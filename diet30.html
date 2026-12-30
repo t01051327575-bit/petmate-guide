@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>30일 식이표 | G-CARE 30 식이·영양 | 굿모닝펫동물병원</title>
+<meta name="description" content="식이 상담으로 정한 보조제·밥·간식을 30일 동안 하루씩 체크하는 식이표입니다.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fff3e6">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon/care30.svg?v=2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="굿모닝펫동물병원">
+<meta property="og:title" content="G-CARE 30 · 한 달 식이 관리">
+<meta property="og:description" content="보조제·밥·간식을 30일 동안 하루씩 체크해요">
+<meta property="og:image" content="https://t01051327575-bit.github.io/petmate-guide/assets/og-care-2027.png?v=2027">
+<link rel="stylesheet" href="assets/g-common.css?v=20261214n">
+<style>
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all}
+.d30-mode{display:flex;gap:8px;margin:0 0 12px}
+.d30-mode a{flex:1;text-align:center;text-decoration:none;font-weight:900;font-size:15px;padding:11px 8px;border-radius:14px;border:1.5px solid #dbe7ee;background:#fff;color:#33515e}
+.d30-mode a.on{background:#f08a24;border-color:#f08a24;color:#fff;box-shadow:0 3px 10px rgba(240,138,36,.25)}
+.d30-hero{background:linear-gradient(135deg,#fff3e6,#fffaf4);border:1.5px solid #f6d2ad;border-radius:20px;padding:18px 18px 16px;margin:0 0 14px}
+.d30-hero .chip{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.04em;color:#a8530b;background:#fff;border:1.5px solid #f3b27a;border-radius:20px;padding:2px 10px}
+.d30-hero h1{margin:8px 0 4px;font-size:23px;line-height:1.35;font-weight:900;color:#3b2a1c;letter-spacing:-.02em}
+.d30-hero p{margin:0;font-size:15px;color:#6b5a4c;font-weight:700;line-height:1.55}
+.d30-set{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 0}
+.d30-set label{font-weight:900;font-size:15px;color:#3b2a1c}
+.d30-set input{font:inherit;font-size:16px;font-weight:800;padding:8px 10px;border:1.5px solid #f3b27a;border-radius:10px;background:#fff;color:#3b2a1c}
+.d30-today{background:#fff;border:2px solid #f08a24;border-radius:18px;padding:14px 16px;margin:0 0 14px}
+.d30-today h2{margin:0 0 6px;font-size:19px;font-weight:900;color:#a8530b}
+.d30-today .tl{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #f0e0cf;font-size:16px;line-height:1.5}
+.d30-today .tl:last-child{border-bottom:0}
+.d30-today .ic{flex:0 0 30px;height:30px;border-radius:50%;background:#fff3e6;display:flex;align-items:center;justify-content:center;font-size:17px}
+.d30-today b{color:#3b2a1c}.d30-today .em{color:#a8530b;font-weight:900}
+.d30-stage{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.d30-stage span{font-size:13px;font-weight:900;border-radius:20px;padding:3px 10px}
+.st1{background:#fff7d6;color:#8a6400}.st2{background:#ffe9cc;color:#a8530b}.st3{background:#ffdcc0;color:#9a3f00}.st4{background:#e3f4e9;color:#2f7d5b}
+.d30-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;background:#fff;border:1.5px solid #eadfd3;border-radius:14px;overflow:hidden}
+.d30-tbl th{background:#fff3e6;color:#7a4a1c;font-weight:900;padding:8px 4px;font-size:13px;position:sticky;top:0}
+.d30-tbl td{padding:6px 4px;text-align:center;border-top:1px solid #f3eadf;vertical-align:middle}
+.d30-tbl td.dy{font-weight:900;color:#3b2a1c;white-space:nowrap;text-align:left;padding-left:8px}
+.d30-tbl td.dy small{display:block;font-size:11.5px;color:#8a7a6c;font-weight:700}
+.d30-tbl tr.is-today td{background:#fffbe9}
+.d30-tbl tr.is-today td.dy{box-shadow:inset 4px 0 0 #f08a24}
+.d30-c{appearance:none;-webkit-appearance:none;width:34px;height:30px;border:1.6px dashed #e7c7a6;border-radius:8px;background:#fffaf4;cursor:pointer;margin:0;position:relative}
+.d30-c:checked{background:#f08a24;border:1.6px solid #f08a24}
+.d30-c:checked::after{content:'✓';position:absolute;inset:0;color:#fff;font-weight:900;font-size:16px;line-height:28px}
+.d30-mix{display:inline-block;font-size:11.5px;font-weight:900;border-radius:8px;padding:1px 6px;margin-top:2px}
+.d30-prog{height:12px;background:#f3eadf;border-radius:8px;overflow:hidden;margin:6px 0 2px}.d30-prog i{display:block;height:100%;width:0;background:#f08a24;transition:.3s}
+.d30-note{font-size:13.5px;color:#6b5a4c;font-weight:700;line-height:1.6;margin:10px 2px}
+.d30-btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.d30-btns button,.d30-btns a{flex:1 1 140px;font:inherit;font-weight:900;font-size:15px;padding:11px 12px;border-radius:13px;border:0;background:#f08a24;color:#fff;cursor:pointer;text-align:center;text-decoration:none}
+.d30-btns .l{background:#fff;color:#a8530b;border:2px solid #f3b27a}
+.d30-empty{background:#fff;border:1.5px dashed #f3b27a;border-radius:16px;padding:18px;font-size:15px;line-height:1.65;color:#5b4636}
+.nua{display:flex;gap:12px;align-items:center;margin:18px 0 6px;padding:12px 14px;border-radius:20px;background:#eaf6fb;border:1.5px solid #cfe6f2;text-decoration:none;color:inherit}
+.nua img{width:58px;height:58px;border-radius:50%;object-fit:cover;flex:0 0 58px;border:2px solid #fff}
+.nua b{display:block;font-size:13px;color:#1f6f96}.nua span{font-size:14px;font-weight:800;color:#33515e;line-height:1.45}
+.foot{text-align:center;font-size:12.5px;color:#7a8a92;line-height:1.6;margin:16px 0 30px}
+@media print{.d30-mode,.d30-btns,.nua,.no-print{display:none!important}.d30-tbl{font-size:11px}.d30-c{width:22px;height:18px}body{background:#fff}}
+</style>
+</head>
+<body data-code="DIET30">
+<div class="wrap" style="max-width:760px">
+  <nav class="d30-mode" aria-label="G-CARE 30 모드">
+    <a href="care30.html" title="수술·처치 후 30일 복약·홈케어 체크표로 갑니다">💊 복약·홈케어</a>
+    <a class="on" href="#" aria-current="page" title="식이 상담으로 정한 보조제·밥·간식 30일 체크표입니다">🍚 식이·영양</a>
+  </nav>
+
+  <header class="d30-hero">
+    <span class="chip">G-CARE 30 · 식이·영양</span>
+    <h1 id="hTitle">한 달 식이 관리</h1>
+    <p id="hLead">식이 상담으로 정한 보조제·밥·간식을 하루씩 체크해요.</p>
+    <div class="d30-set no-print" id="setRow" hidden>
+      <label for="start">📅 시작일</label><input type="date" id="start">
+    </div>
+  </header>
+
+  <div id="main"><div class="d30-empty">식단을 불러오는 중이에요…</div></div>
+
+  <a class="nua" href="https://qr.kakao.com/talk/tnuityRjiEmc4cKmYpckF60vx_A-" target="_blank" rel="noopener" aria-label="굿모닝펫 카카오톡 친구 추가하고 문의하기">
+    <img src="assets/img/ghn/nua_mascot.jpg?v=20261214j" alt="굿모닝펫 마스코트 누아">
+    <div><b>굿모닝펫 마스코트 누아 🐾</b><span>아이와 보호자님의 편안하고 따뜻한 진료를 응원해요<br>💬 궁금한 점은 병원 카톡으로 →</span></div>
+  </a>
+  <div class="foot"><b>굿모닝펫동물병원</b> · 진심경영멘토 유희진<br>❤️ 평생 주치의와 함께 스무 살까지</div>
+</div>
+
+<script src="assets/diet-common.js?v=20261230a"></script>
+<script>
+(function () {
+  var D = window.DIET, $ = function (s) { return document.querySelector(s); };
+  var hs = new URLSearchParams(location.hash.replace(/^#/, '')), qs = new URLSearchParams(location.search);
+  var G = (hs.get('guardian') || qs.get('guardian') || '').trim(), P = (hs.get('pet') || qs.get('pet') || '').trim();
+  var main = $('#main');
+  if (!P) {
+    main.innerHTML = '<div class="d30-empty"><b>보호자에게 받은 링크로 열어 주세요.</b><br>직원은 GFN 식이·영양 면담에서 식단을 저장하면 아이별 30일 식이표 링크가 만들어집니다.<br><br><a href="gfn-diet.html">🍚 GFN 식이·영양 면담 열기 →</a></div>';
+    return;
+  }
+  var KEY = 'diet30_v1::' + D.pk(P, G);
+  function st() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+  function sv(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function dayDiff(a, b) { var x = a.split('-'), y = b.split('-'); return Math.round((new Date(+y[0], +y[1] - 1, +y[2]) - new Date(+x[0], +x[1] - 1, +x[2])) / 864e5); }
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  function wd(ymd) { var p = ymd.split('-'); return WD[new Date(+p[0], +p[1] - 1, +p[2]).getDay()]; }
+
+  D.load(G, P).then(function (list) {
+    if (!list.length) {
+      main.innerHTML = '<div class="d30-empty"><b>' + D.esc(D.call(P)) + '의 식이 상담 기록을 아직 찾지 못했어요.</b><br>병원에서 식단을 정리하면 이 화면에 30일 식이표가 나와요. 궁금한 점은 병원 카톡으로 문의해 주세요.</div>';
+      return;
+    }
+    var r = list[0], name = D.call(r.p || P), S = st();
+    var start = S.start || r.start || r.d;
+    document.title = name + ' 30일 식이표 | 굿모닝펫';
+    $('#hTitle').innerHTML = '소중한 ' + D.esc(r.g || G) + ' 님의<br>' + D.esc(name) + ' 한 달 식이 관리';
+    $('#hLead').textContent = D.ymd(r.d) + ' 식이 상담 · 보조제·밥·간식을 하루씩 체크해요';
+    $('#setRow').hidden = false; $('#start').value = start;
+    $('#start').onchange = function () { var s = st(); s.start = this.value; sv(s); location.reload(); };
+
+    var food = (r.food || [])[0] || null;
+    var sups = (r.sup || []).filter(function (x) { return x.a !== '쉬기'; });
+    var rests = (r.sup || []).filter(function (x) { return x.a === '쉬기'; }).concat((r.snack || []).filter(function (x) { return x.a === '빼기'; }));
+    var snacks = (r.snack || []).filter(function (x) { return x.a !== '빼기'; });
+    var n = dayDiff(start, today()) + 1;           /* 오늘이 몇째 날인지 */
+    var mealG = food ? D.mealG(food) : '';
+
+    function mixLine(day) {
+      if (!food) return '';
+      var m = D.mixOf(food, day);
+      if (m.pct >= 100) return D.esc(food.n) + (mealG ? ' 한 끼 <span class="em">' + mealG + '</span>' : '') + ' (전부 바꾼 뒤)';
+      return D.esc(food.n) + ' <span class="em">' + m.txt + '</span> + 기존 사료 ' + ['', '¾', '½', '¼'][m.pct / 25] + ' 섞기';
+    }
+    /* ---- 오늘 할 일 ---- */
+    var h = '';
+    var dn = Math.min(Math.max(n, 1), 30);
+    h += '<section class="d30-today"><h2>' + (n >= 1 && n <= 30 ? '오늘은 Day ' + n + ' · ' + D.md(today()) + '(' + wd(today()) + ')' : (n < 1 ? D.md(start) + '부터 시작해요' : '30일을 마쳤어요 🎉')) + '</h2>';
+    if (food) h += '<div class="tl"><div class="ic">🍚</div><div><b>밥</b> · 하루 ' + (food.times || 2) + '번<br>' + mixLine(dn) + (food.how ? '<br><small>' + D.esc(food.how) + '</small>' : '') + '</div></div>';
+    if (sups.length) h += '<div class="tl"><div class="ic">💊</div><div><b>보조제 ' + sups.length + '가지</b><br>' + sups.map(function (x) { return D.esc(x.n) + (x.a === '추가' ? ' <small class="em">새로</small>' : x.a === '바꾸기' ? ' <small class="em">바뀜</small>' : ''); }).join(' · ') + '<br><small>양은 병원에서 안내받은 대로 주세요</small></div></div>';
+    if (snacks.length) h += '<div class="tl"><div class="ic">🦴</div><div><b>간식</b><br>' + snacks.map(function (x) { return D.esc(x.n) + (x.why ? ' <small>(' + D.esc(x.why) + ')</small>' : ''); }).join(' · ') + '</div></div>';
+    if (rests.length) h += '<div class="tl"><div class="ic">⏸</div><div><b>쉬기 · 빼기</b><br>' + rests.map(function (x) { return D.esc(x.n); }).join(' · ') + '</div></div>';
+    if (r.tips && r.tips.length) h += '<div class="tl"><div class="ic">💧</div><div>' + r.tips.map(D.esc).join(' · ') + '</div></div>';
+    h += '</section>';
+
+    /* ---- 밥 바꾸기 단계 안내 ---- */
+    if (food && food.a === '바꾸기' && food.tr) {
+      var q = Math.ceil(food.tr / 4);
+      h += '<div class="d30-stage">' + [1, 2, 3, 4].map(function (s) {
+        var a = (s - 1) * q + 1, b = Math.min(s * q, food.tr);
+        return '<span class="st' + s + '">' + (s < 4 ? 'Day ' + a + '~' + b + ' · ' + ['', '¼', '½', '¾'][s] : 'Day ' + a + '~ · 전부') + '</span>';
+      }).join('') + '</div>';
+    }
+
+    /* ---- 30일 표 ---- */
+    var cols = [];
+    if (food) { for (var t = 1; t <= (food.times || 2); t++) cols.push({ k: 'f' + t, l: (food.times || 2) === 2 ? (t === 1 ? '🍚 아침' : '🍚 저녁') : '🍚 ' + t + '번째' }); }
+    if (sups.length) cols.push({ k: 's', l: '💊 보조제' });
+    if (snacks.length) cols.push({ k: 'n', l: '🦴 간식' });
+    cols.push({ k: 'w', l: '💧 물·컨디션' });
+    var done = S.c || {}, total = 0, got = 0;
+    h += '<div class="d30-prog"><i id="prog"></i></div><div class="d30-note" id="progTx"></div>';
+    h += '<div style="overflow-x:auto"><table class="d30-tbl"><thead><tr><th>날짜</th>' + (food && food.a === '바꾸기' ? '<th>밥 섞기</th>' : '') + cols.map(function (c) { return '<th>' + c.l + '</th>'; }).join('') + '</tr></thead><tbody>';
+    for (var d = 1; d <= 30; d++) {
+      var ymd = D.addDays(start, d - 1), m = food ? D.mixOf(food, d) : null;
+      h += '<tr class="' + (d === n ? 'is-today' : '') + '"><td class="dy">Day ' + d + '<small>' + D.md(ymd) + '(' + wd(ymd) + ')</small></td>';
+      if (food && food.a === '바꾸기') h += '<td><span class="d30-mix st' + (m.pct / 25) + '">' + (m.pct >= 100 ? '전부' : m.txt) + '</span></td>';
+      cols.forEach(function (c) {
+        var id = d + '_' + c.k; total++; if (done[id]) got++;
+        h += '<td><input type="checkbox" class="d30-c" data-id="' + id + '"' + (done[id] ? ' checked' : '') + ' aria-label="Day ' + d + ' ' + c.l + '"></td>';
+      });
+      h += '</tr>';
+    }
+    h += '</tbody></table></div>';
+    h += '<p class="d30-note">· 체크는 이 휴대폰에 저장돼요. 다음 진료 때 화면을 보여 주시면 원장님이 함께 확인해요.<br>· 밥을 바꾸는 동안 변이 무르거나 잘 안 먹으면 한 단계 천천히 가고, 병원 카톡으로 알려 주세요.</p>';
+    h += '<div class="d30-btns">' + (r.col && r.col.u ? '<a class="l" href="' + D.esc(r.col.u) + '" target="_blank" rel="noopener">📖 원장님 칼럼</a>' : '') +
+      (r.ghn ? '<a class="l" href="' + D.esc(r.ghn) + '">📋 건강관리표 보기</a>' : '') +
+      '<button type="button" onclick="window.print()">🖨 A4로 인쇄</button></div>';
+    main.innerHTML = h;
+    function prog() {
+      var c = (st().c) || {}, g2 = 0; Object.keys(c).forEach(function (k) { if (c[k]) g2++; });
+      $('#prog').style.width = Math.round(g2 / total * 100) + '%';
+      $('#progTx').textContent = '30일 체크 ' + g2 + ' / ' + total + '칸';
+    }
+    [].forEach.call(document.querySelectorAll('.d30-c'), function (b) {
+      b.addEventListener('change', function () { var s = st(); s.c = s.c || {}; s.c[b.dataset.id] = b.checked ? 1 : 0; sv(s); prog(); });
+    });
+    prog();
+  });
+})();
+</script>
+<script src="assets/g-counter.js?v=20261208c" data-page="diet30"></script>
+<script src="assets/g-tip.js?v=20261216e" defer></script>
+</body>
+</html>

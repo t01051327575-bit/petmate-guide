@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GFN 식이·영양 면담 | 굿모닝펫 G-시리즈</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2f7d5b">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192">
+<link rel="stylesheet" href="assets/g-common.css?v=20261214n">
+<style>
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;background:#f7f8f6}
+.gd-wrap{max-width:900px;margin:0 auto;padding:14px 14px 40px}
+.gd-top{background:#2f7d5b;color:#fff;border-radius:18px;padding:16px 18px;margin:0 0 14px}
+.gd-top h1{margin:0;font-size:22px;font-weight:900}.gd-top p{margin:3px 0 0;font-size:14px;opacity:.92;font-weight:700}
+.gd-card{background:#fff;border:1px solid #dfe6e2;border-radius:16px;padding:16px 16px 12px;margin:0 0 12px}
+.gd-card h2{margin:0 0 8px;font-size:18px;font-weight:900;color:#2f7d5b}
+.gd-card h2 small{font-size:13px;color:#6b7a73;font-weight:700;margin-left:6px}
+.gd-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.gd-f label{display:block;font-size:13.5px;font-weight:900;color:#33463e;margin:6px 0 3px}
+.gd-f input,.gd-f select,.gd-f textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:9px 10px;border:1.5px solid #dfe6e2;border-radius:10px;background:#fff;color:#1f2a25}
+.gd-f textarea{min-height:58px;resize:vertical}
+.gd-chk{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
+.gd-chk label{display:flex;gap:6px;align-items:center;font-weight:800;font-size:15px;background:#f3f7f5;border:1.5px solid #dfe6e2;border-radius:12px;padding:7px 11px;cursor:pointer}
+.gd-chk input{width:20px;height:20px;accent-color:#2f7d5b}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.chip{border:1.5px solid #dfe6e2;background:#fff;border-radius:20px;padding:6px 12px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;color:#1f2a25}
+.chip.on{background:#2f7d5b;border-color:#2f7d5b;color:#fff}
+.chip.h::after{content:' 🏥';font-size:12px}
+.gd-list .it{display:grid;grid-template-columns:2.2fr 1fr 1.4fr 34px;gap:6px;align-items:center;margin:5px 0}
+.gd-list .it.food{grid-template-columns:2fr 1fr .8fr .8fr .7fr .8fr 34px}
+.gd-list .it.snack{grid-template-columns:2.2fr 1fr 1.6fr 34px}
+.gd-list .it input,.gd-list .it select{font:inherit;font-size:15px;padding:8px;border:1.5px solid #dfe6e2;border-radius:9px;min-width:0}
+.gd-list .x{border:0;background:#fdecec;color:#c4372b;border-radius:9px;height:36px;font-weight:900;cursor:pointer}
+.gd-head{display:grid;gap:6px;font-size:12px;font-weight:900;color:#6b7a73;margin-top:4px}
+.btn{display:inline-block;border:0;background:#2f7d5b;color:#fff;font:inherit;font-weight:900;font-size:15.5px;padding:11px 16px;border-radius:12px;cursor:pointer;text-decoration:none}
+.btn.o{background:#f08a24}.btn.l{background:#fff;color:#2f7d5b;border:2px solid #2f7d5b}.btn.s{padding:7px 12px;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.hint{font-size:13px;color:#6b7a73;font-weight:600;line-height:1.55;margin:4px 0}
+.copy{background:#f3f5f4;border:1.5px dashed #2f7d5b;border-radius:12px;padding:12px;white-space:pre-wrap;font-size:15px;line-height:1.6}
+.cnt{font-weight:900}.cnt.over{color:#c4372b}
+.warn{background:#fff3e6;border-left:5px solid #f08a24;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:700;margin:8px 0}
+.prev{border:2px dashed #f3b27a;border-radius:16px;padding:10px;background:#fffaf4}
+.past details{border-top:1px solid #eee;padding:6px 0}.past summary{font-weight:800;cursor:pointer}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1f2a25;color:#fff;padding:11px 20px;border-radius:30px;font-size:15px;opacity:0;transition:.3s;z-index:90;pointer-events:none;max-width:90%;text-align:center}.toast.on{opacity:1}
+@media(max-width:640px){.gd-list .it,.gd-list .it.food,.gd-list .it.snack{grid-template-columns:1fr 1fr;}.gd-list .it input:first-child{grid-column:1/-1}.gd-head{display:none}}
+</style>
+</head>
+<body>
+<div class="gd-wrap">
+  <div class="gd-top">
+    <h1>🍚 GFN 식이·영양 면담</h1>
+    <p>면담 → 보호자 GHN · 원장님·근무자 GCN · 30일 식이표(G30N)로 이어집니다 · 진심경영멘토 유희진</p>
+  </div>
+
+  <section class="gd-card">
+    <h2>1. 아이 <small>보호자·아이 이름은 GHN 링크와 똑같이</small></h2>
+    <div class="gd-row gd-f">
+      <div><label>보호자</label><input id="g" placeholder="예: 윤지영"></div>
+      <div><label>아이</label><input id="p" placeholder="예: 백설"></div>
+      <div><label>종</label><select id="sp"><option>개</option><option>고양이</option></select></div>
+      <div><label>체중 (kg)</label><input id="kg" type="number" step="0.1" inputmode="decimal"></div>
+    </div>
+    <div class="btns"><button class="btn l s" id="btnLoad" type="button">📂 GHN 기록 · 지난 면담 불러오기</button></div>
+    <div id="ghnInfo" class="hint"></div>
+  </section>
+
+  <section class="gd-card">
+    <h2>2. 근거 확인 <small>① 원장님 코멘트 → ② 결과지 → ③ 구입 영수증</small></h2>
+    <div class="gd-chk">
+      <label><input type="checkbox" id="c1"> ① 원장님 코멘트 확인</label>
+      <label><input type="checkbox" id="c2"> ② 결과지·알러지 결과 확인</label>
+      <label><input type="checkbox" id="c3"> ③ 구입 영수증(수납·조제방) 확인</label>
+    </div>
+    <div class="gd-f"><label>원장님 코멘트 요지</label><textarea id="bCm" placeholder="예: 심장 리모델링 진행 — 이뇨제 없는 심장약, 식전 1시간 급여"></textarea></div>
+    <div class="gd-f"><label>결과지 요지 <span class="hint">(없으면 비워 두기)</span></label><input id="bLab" placeholder="예: ALT 상승 · 담낭 슬러지"></div>
+    <div class="gd-f"><label>관리할 것</label></div>
+    <div class="chips" id="whyC"></div>
+    <div class="gd-f"><input id="whyT" placeholder="직접 적기 (쉼표로 구분) 예: 오른쪽 신장 결석, 백내장"></div>
+  </section>
+
+  <section class="gd-card">
+    <h2>3. 보조제 <small>계속 · 바꾸기 · 추가 · 쉬기</small></h2>
+    <div class="hint">관리할 것에 맞는 병원 취급 보조제 (최근 1년 판매 많은 순) — 누르면 아래에 '추가'로 들어갑니다</div>
+    <div class="chips" id="supSug"></div>
+    <div class="gd-head" style="grid-template-columns:2.2fr 1fr 1.4fr 34px"><span>제품</span><span>할 일</span><span>바꾸기 전 제품</span><span></span></div>
+    <div class="gd-list" id="supL"></div>
+    <button class="btn l s" type="button" data-add="sup">＋ 보조제 줄 추가</button>
+  </section>
+
+  <section class="gd-card">
+    <h2>4. 밥 <small>하루 양 · 나눠 줄 횟수 · 바꾸는 기간</small></h2>
+    <div class="gd-head" style="grid-template-columns:2fr 1fr .8fr .8fr .7fr .8fr 34px"><span>사료</span><span>할 일</span><span>하루 최소 g</span><span>최대 g</span><span>횟수</span><span>바꾸는 날</span><span></span></div>
+    <div class="gd-list" id="foodL"></div>
+    <button class="btn l s" type="button" data-add="food">＋ 밥 줄 추가</button>
+    <div class="hint">하루 양은 GFN 사료 추천의 급여량 계산을 참고하세요. 바꾸는 날을 넣으면 30일 식이표에 ¼ → ½ → ¾ → 전부 단계가 그려집니다.</div>
+  </section>
+
+  <section class="gd-card">
+    <h2>5. 간식 <small>추천 · 빼기</small></h2>
+    <div class="gd-head" style="grid-template-columns:2.2fr 1fr 1.6fr 34px"><span>간식</span><span>할 일</span><span>이유</span><span></span></div>
+    <div class="gd-list" id="snackL"></div>
+    <button class="btn l s" type="button" data-add="snack">＋ 간식 줄 추가</button>
+  </section>
+
+  <section class="gd-card">
+    <h2>6. 마무리</h2>
+    <div class="gd-row gd-f">
+      <div><label>식이표 시작일</label><input id="start" type="date"></div>
+      <div><label>원장님 칼럼 제목</label><input id="colT" placeholder="예: 강아지 심장병 조기진단"></div>
+      <div><label>칼럼 링크 (헬스경향 · is.gd)</label><input id="colU" placeholder="https://is.gd/…"></div>
+    </div>
+    <div class="gd-f"><label>GHN 건강관리표 링크 <span class="hint">(g/ 짧은 주소 — 카톡에 들어갑니다)</span></label><input id="ghn" placeholder="https://t01051327575-bit.github.io/petmate-guide/g/…"></div>
+    <div class="gd-f"><label>당부 한 줄</label><input id="tips" value="물은 넉넉히, 약은 병원 처방약만 주세요"></div>
+  </section>
+
+  <section class="gd-card">
+    <h2>7. 결과 <small>보호자 화면 미리보기 · 카톡 · 저장</small></h2>
+    <div class="prev" id="prev"></div>
+    <h3 style="margin:14px 0 4px">💬 보호자 카톡 <span class="cnt" id="cnt"></span></h3>
+    <div class="copy" id="kakao"></div>
+    <div class="btns">
+      <button class="btn o" type="button" id="btnCopy">💬 카톡 문구 복사</button>
+      <a class="btn l" id="btn30" target="_blank" rel="noopener">📅 30일 식이표 미리 보기</a>
+    </div>
+    <div class="warn">보내기 전에 원장님 기준(밥 양·보조제)을 한 번 더 확인하세요. 카톡은 직접 붙여넣어 보내요.</div>
+    <h3 style="margin:14px 0 4px">📤 GCN·GHN에 올리기</h3>
+    <div class="btns">
+      <button class="btn" type="button" id="btnSave">💾 면담 저장 (GCN·GHN 반영)</button>
+      <button class="btn l" type="button" id="btnRec">📋 반영용 기록 복사</button>
+    </div>
+    <div class="hint" id="saveHint"></div>
+    <div class="past" id="past"></div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/diet-common.js?v=20261230a"></script>
+<script>
+(function () {
+  var D = window.DIET, $ = function (s) { return document.querySelector(s); };
+  var WHY = ['심장', '신장', '간', '담낭', '췌장', '장·소화', '피부·알러지', '관절', '눈', '호흡기', '결석·방광', '체중', '면역', '노령'];
+  var KW = { '심장': /심장|심혈관/, '신장': /신장/, '간': /간/, '담낭': /담낭|간/, '췌장': /췌장|소화효소/, '장·소화': /장|위장|유산균|소화/,
+    '피부·알러지': /피부|아토피|알러지|오메가/, '관절': /관절/, '눈': /눈|백내장/, '호흡기': /호흡|기관지/, '결석·방광': /결석|방광|요로|비뇨/,
+    '체중': /체중|비만/, '면역': /면역/, '노령': /인지|두뇌|항산화|종합비타민/ };
+  var PROD = [], WSEL = [];
+  var KEY = 'gfnDiet_v1';
+  function toast(m) { var e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(function () { e.classList.remove('on'); }, 2200); }
+  function copy(t, m) {
+    var ok = function () { toast(m || '복사했어요'); };
+    var fb = function () { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) { toast('길게 눌러 복사해 주세요'); } a.remove(); };
+    try { navigator.clipboard.writeText(t).then(ok, fb); } catch (e) { fb(); }
+  }
+  var OPT = { sup: ['계속', '바꾸기', '추가', '쉬기'], food: ['바꾸기', '계속', '추가'], snack: ['추천', '빼기'] };
+  function row(kind, x) {
+    x = x || {};
+    var d = document.createElement('div'); d.className = 'it ' + kind;
+    var sel = '<select>' + OPT[kind].map(function (o) { return '<option' + (x.a === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select>';
+    if (kind === 'sup') d.innerHTML = '<input list="dlSup" class="n" placeholder="제품" value="' + D.esc(x.n || '') + '">' + sel + '<input class="from" placeholder="(바꾸기) 전 제품" value="' + D.esc(x.from || '') + '"><button class="x" type="button">✕</button>';
+    if (kind === 'food') d.innerHTML = '<input list="dlFood" class="n" placeholder="사료" value="' + D.esc(x.n || '') + '">' + sel + '<input class="dmin" type="number" placeholder="45" value="' + (x.dmin || '') + '"><input class="dmax" type="number" placeholder="50" value="' + (x.dmax || '') + '"><input class="times" type="number" value="' + (x.times || 2) + '"><input class="tr" type="number" placeholder="10" value="' + (x.tr || '') + '"><button class="x" type="button">✕</button>';
+    if (kind === 'snack') d.innerHTML = '<input list="dlSnack" class="n" placeholder="간식" value="' + D.esc(x.n || '') + '">' + sel + '<input class="why" placeholder="예: 간·심장·신장용" value="' + D.esc(x.why || '') + '"><button class="x" type="button">✕</button>';
+    d.querySelector('.x').onclick = function () { d.remove(); upd(); };
+    d.addEventListener('input', upd); d.addEventListener('change', upd);
+    $('#' + kind + 'L').appendChild(d);
+  }
+  function isH(n) {
+    var k = D.norm(n).slice(0, 4); if (!k) return 0;
+    return PROD.some(function (p) { return D.norm(p.n).indexOf(k) >= 0; }) ? 1 : 0;
+  }
+  function list(kind) {
+    return [].map.call(document.querySelectorAll('#' + kind + 'L .it'), function (d) {
+      var n = (d.querySelector('.n').value || '').trim(); if (!n) return null;
+      var x = { n: n, a: d.querySelector('select').value };
+      if (isH(n)) x.h = 1;
+      if (kind === 'sup') { var f = d.querySelector('.from').value.trim(); if (f) x.from = f; }
+      if (kind === 'snack') { var w2 = d.querySelector('.why').value.trim(); if (w2) x.why = w2; }
+      if (kind === 'food') {
+        var a = +d.querySelector('.dmin').value || 0, b = +d.querySelector('.dmax').value || a, t = +d.querySelector('.times').value || 2, tr = +d.querySelector('.tr').value || 0;
+        if (a) { x.dmin = a; x.dmax = b; x.day = '하루 ' + (a === b ? a : a + '~' + b) + 'g'; }
+        x.times = t; if (tr && x.a === '바꾸기') { x.tr = tr; x.how = '기존 사료와 섞어 ' + (tr > 7 ? '7~' + tr : tr) + '일 천천히 바꾸기'; }
+      }
+      return x;
+    }).filter(Boolean);
+  }
+  function whys() {
+    var t = ($('#whyT').value || '').split(/[,·]/).map(function (s) { return s.trim(); }).filter(Boolean);
+    return WSEL.concat(t);
+  }
+  function rec() {
+    var g = $('#g').value.trim(), p = $('#p').value.trim(), today = new Date();
+    var d = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + ('0' + today.getDate()).slice(-2);
+    var r = { id: D.norm(p) + '-' + d.replace(/-/g, ''), d: d, by: '유희진 진심경영멘토', g: g, p: p, sp: $('#sp').value, kg: +$('#kg').value || undefined,
+      why: whys(), basis: [], sup: list('sup'), food: list('food'), snack: list('snack'),
+      tips: ($('#tips').value || '').split(/,\s*/).map(function (s) { return s.trim(); }).filter(Boolean),
+      start: $('#start').value || d, chk: { cm: $('#c1').checked, lab: $('#c2').checked, rcpt: $('#c3').checked } };
+    if ($('#bCm').value.trim()) r.basis.push({ k: '원장님 코멘트', t: $('#bCm').value.trim() });
+    if ($('#bLab').value.trim()) r.basis.push({ k: '결과지', t: $('#bLab').value.trim() });
+    if ($('#colU').value.trim()) r.col = { t: $('#colT').value.trim(), u: $('#colU').value.trim() };
+    if ($('#ghn').value.trim()) r.ghn = $('#ghn').value.trim();
+    return r;
+  }
+  function kakao(r) {
+    var nm = r.p || '아이', L = [];
+    L.push('(꽃)' + nm + '(꽃)보호자님', '진심경영멘토 유희진입니다.', '❤️ 꼼꼼히 챙겨 주셔서 ' + D.call(nm) + josa2(D.call(nm)) + ' 잘 지내고 있어요.', '');
+    if (r.sup.length) {
+      L.push('① 보조제');
+      ['계속', '바꾸기', '추가', '쉬기'].forEach(function (a) {
+        var xs = r.sup.filter(function (x) { return x.a === a; }); if (!xs.length) return;
+        L.push('· ' + a + ': ' + xs.map(function (x) { return (x.from ? x.from + ' → ' : '') + x.n; }).join(', '));
+      });
+      L.push('');
+    }
+    if (r.food.length) {
+      L.push('② 밥');
+      r.food.forEach(function (x) { L.push('· ' + x.n + (x.day ? ' ' + x.day : '') + ', ' + (x.times || 2) + '번 나눠' + (x.tr ? ' ' + (x.tr > 7 ? '7~' + x.tr : x.tr) + '일 천천히 바꿔요' : ' 주세요')); });
+      L.push('');
+    }
+    if (r.snack.length) {
+      L.push('③ 간식');
+      var ok = r.snack.filter(function (x) { return x.a === '추천'; }), no = r.snack.filter(function (x) { return x.a === '빼기'; });
+      if (ok.length) L.push('· 추천: ' + ok.map(function (x) { return x.n + (x.why ? ' (' + x.why + ')' : ''); }).join(', '));
+      if (no.length) L.push('· ' + no.map(function (x) { return x.n; }).join('·') + '는 빼 주세요');
+      L.push('');
+    }
+    if (r.tips.length) L.push(r.tips.join(', '), '');
+    if (r.col) L.push('📖 원장님 칼럼' + (r.col.t ? ' - ' + r.col.t : ''), r.col.u, '');
+    if (r.ghn) L.push('📋 ' + D.call(nm) + ' 식단·30일 식이표', r.ghn, '');
+    L.push('365일 24시간 병원 외부 키오스크를 통해 물품 구입가능합니다.', '❤️ 평생 주치의와 함께 스무 살까지');
+    return L.join('\n');
+  }
+  function josa2(w) { return D.josa(w, '이', '가') === '이' ? '이' : '가'; }
+  function upd() {
+    var r = rec();
+    try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {}
+    $('#prev').innerHTML = '<div class="dt-card" style="margin:0"><h2>🍚 ' + D.esc(D.call(r.p || '아이')) + ' 맞춤 식단</h2><p class="dt-sub">' + D.ymd(r.d) + ' 식이 상담 · 보호자 GHN에 이렇게 보입니다</p>' + D.planHtml(r, {}) + '</div>';
+    var k = kakao(r); $('#kakao').textContent = k;
+    var n = k.length; $('#cnt').textContent = n + '자' + (n > 400 ? ' · 400자를 넘었어요 (줄여 주세요)' : '');
+    $('#cnt').className = 'cnt' + (n > 400 ? ' over' : '');
+    $('#btn30').href = 'diet30.html#guardian=' + encodeURIComponent(r.g) + '&pet=' + encodeURIComponent(r.p);
+  }
+  function chips() {
+    var w = $('#whyC'); w.innerHTML = '';
+    WHY.forEach(function (o) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (WSEL.indexOf(o) >= 0 ? ' on' : ''); b.textContent = o;
+      b.onclick = function () { var i = WSEL.indexOf(o); i >= 0 ? WSEL.splice(i, 1) : WSEL.push(o); chips(); sug(); upd(); };
+      w.appendChild(b);
+    });
+  }
+  function sug() {
+    var w = $('#supSug'); w.innerHTML = '';
+    var sp = $('#sp').value === '고양이' ? '고양이' : '개';
+    var seen = {};
+    WSEL.forEach(function (k) {
+      PROD.filter(function (p) { return p.c === '보조제' && KW[k] && KW[k].test(p.f || '') && (sp === '고양이' ? p.sp === '고양이' : p.sp !== '고양이'); })
+        .slice(0, 4).forEach(function (p) {
+          if (seen[p.n]) return; seen[p.n] = 1;
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'chip h'; b.textContent = p.n;
+          b.title = (p.f || '') + (p.fm ? ' · ' + p.fm : '') + (p.how ? ' · ' + p.how : '');
+          b.onclick = function () { row('sup', { n: p.n, a: '추가' }); upd(); };
+          w.appendChild(b);
+        });
+    });
+    if (!w.children.length) w.innerHTML = '<span class="hint">관리할 것을 고르면 후보가 나와요</span>';
+  }
+  function datalists() {
+    function dl(id, f) {
+      var d = document.createElement('datalist'); d.id = id;
+      d.innerHTML = PROD.filter(f).map(function (p) { return '<option value="' + D.esc(p.n) + '">' + D.esc((p.f || '') + (p.fm ? ' · ' + p.fm : '')) + '</option>'; }).join('');
+      document.body.appendChild(d);
+    }
+    dl('dlSup', function (p) { return p.c === '보조제'; });
+    dl('dlFood', function (p) { return /처방식|일반식/.test(p.c); });
+    dl('dlSnack', function (p) { return p.c === '간식'; });
+  }
+  function fill(r) {
+    $('#g').value = r.g || ''; $('#p').value = r.p || ''; if (r.sp) $('#sp').value = r.sp; $('#kg').value = r.kg || '';
+    $('#start').value = r.start || ''; $('#tips').value = (r.tips || []).join(', ');
+    WSEL = (r.why || []).filter(function (x) { return WHY.indexOf(x) >= 0; });
+    $('#whyT').value = (r.why || []).filter(function (x) { return WHY.indexOf(x) < 0; }).join(', ');
+    (r.basis || []).forEach(function (b) { if (/원장님/.test(b.k)) $('#bCm').value = b.t; if (/결과/.test(b.k)) $('#bLab').value = b.t; });
+    if (r.col) { $('#colT').value = r.col.t || ''; $('#colU').value = r.col.u || ''; }
+    $('#ghn').value = r.ghn || '';
+    ['sup', 'food', 'snack'].forEach(function (k) { $('#' + k + 'L').innerHTML = ''; (r[k] || []).forEach(function (x) { row(k, x); }); });
+    chips(); sug(); upd();
+  }
+  $('#btnLoad').onclick = function () {
+    var g = $('#g').value.trim(), p = $('#p').value.trim();
+    if (!p) { toast('아이 이름을 넣어 주세요'); return; }
+    $('#ghnInfo').textContent = '불러오는 중…';
+    D.slugOf(g, p).then(function (slug) {
+      if (!slug) { $('#ghnInfo').textContent = 'GHN 기록을 찾지 못했어요 — 보호자·아이 이름을 GHN과 같게 적어 주세요.'; return null; }
+      if (!$('#ghn').value) $('#ghn').value = D.BASE + 'ghn.html#guardian=' + encodeURIComponent(g) + '&pet=' + encodeURIComponent(p);
+      return D.jget(D.BASE + 'assets/ghn/p/' + slug + '.json?v=20261228a').then(function (r) {
+        var h = '✅ GHN 기록 · ' + D.esc(r.br || '') + (r.cm && r.cm.t ? '<br><b>최근 원장님 코멘트(' + D.md(r.cm.d) + ')</b> ' + D.esc(r.cm.t.slice(0, 160)) : '');
+        var pu = (r.pu || []).filter(function (x) { return /보조제|간식|사료|처방/.test(x.k + x.n); }).slice(0, 6);
+        if (pu.length) h += '<br><b>최근 구입</b> ' + pu.map(function (x) { return D.md(x.d) + ' ' + D.esc(x.n.replace(/^[^·]*·\s*/, '').slice(0, 30)); }).join(' / ');
+        $('#ghnInfo').innerHTML = h;
+        if (!$('#bCm').value && r.cm && r.cm.t) $('#bCm').value = r.cm.t.slice(0, 200);
+        upd();
+      });
+    }).catch(function () { $('#ghnInfo').textContent = 'GHN 기록을 불러오지 못했어요.'; });
+    D.load(g, p).then(function (L) {
+      if (!L.length) { $('#past').innerHTML = ''; return; }
+      $('#past').innerHTML = '<h3 style="margin:12px 0 4px">🗂 지난 면담 ' + L.length + '건</h3>' + L.map(function (o, i) {
+        return '<details><summary>📅 ' + D.ymd(o.d) + ' · ' + D.esc(o.by || '') + '</summary>' + D.planHtml(o, { staff: true }) +
+          '<button class="btn l s" type="button" data-i="' + i + '">이 면담으로 채우기</button></details>';
+      }).join('');
+      [].forEach.call(document.querySelectorAll('#past [data-i]'), function (b) { b.onclick = function () { fill(L[+b.dataset.i]); toast('지난 면담 내용을 채웠어요'); }; });
+    });
+  };
+  [].forEach.call(document.querySelectorAll('[data-add]'), function (b) { b.onclick = function () { row(b.dataset.add); }; });
+  ['g', 'p', 'sp', 'kg', 'bCm', 'bLab', 'whyT', 'start', 'colT', 'colU', 'ghn', 'tips', 'c1', 'c2', 'c3'].forEach(function (id) { $('#' + id).addEventListener('input', upd); $('#' + id).addEventListener('change', function () { if (id === 'sp') sug(); upd(); }); });
+  $('#btnCopy').onclick = function () { copy($('#kakao').textContent, '카톡 문구를 복사했어요'); };
+  $('#btnRec').onclick = function () { copy('GFN식이면담 ' + JSON.stringify(rec()), '반영용 기록을 복사했어요 — Claude 대화에 붙여 넣으면 GCN·GHN에 올려요'); };
+  $('#btnSave').onclick = function () {
+    var r = rec();
+    if (!r.p || !r.g) { toast('보호자와 아이 이름을 넣어 주세요'); return; }
+    if (!(r.chk.cm && r.chk.lab && r.chk.rcpt)) { toast('근거 확인 3가지를 먼저 체크해 주세요'); return; }
+    if (!D.SV) {
+      copy('GFN식이면담 ' + JSON.stringify(r));
+      $('#saveHint').innerHTML = '공유 서버가 아직 연결되지 않아 <b>반영용 기록을 복사</b>했어요. Claude 대화에 붙여 넣으면 GCN·GHN에 올려 드려요.';
+      return;
+    }
+    D.save(r).then(function (ok) { $('#saveHint').textContent = ok ? '저장했어요 — GCN 🍚 식이상담과 보호자 GHN에 바로 보여요.' : '저장하지 못했어요. 반영용 기록 복사를 이용해 주세요.'; });
+  };
+  chips(); sug();
+  D.css();
+  D.jget(D.BASE + 'assets/diet/products.json?v=20261230a').then(function (x) { PROD = x.items || []; datalists(); sug(); upd(); }).catch(function () { upd(); });
+  try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.p) fill(s); else { ['sup', 'food', 'snack'].forEach(function (k) { row(k); }); upd(); } } catch (e) { upd(); }
+})();
+</script>
+<script src="assets/g-counter.js?v=20261208c" data-page="gfn-diet"></script>
+<script src="assets/g-tip.js?v=20261216e" defer></script>
+</body>
+</html>

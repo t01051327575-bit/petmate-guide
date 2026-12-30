@@ -1937,6 +1937,11 @@
     var plan = buildPlan(rec);
     renderQuestions(rec, plan);
     document.title = rec.p + ' 건강관리표 | 굿모닝펫';
+    /* 🍚 식이·영양 면담 기록이 있으면 assets/ghn-diet.js 가 맨 위에 식단을 붙인다 (12/30) */
+    try {
+      window.GHN_READY = { slug: SLUG, guardian: GUARD, pet: PET, rec: rec };
+      document.dispatchEvent(new CustomEvent('ghn:ready', { detail: window.GHN_READY }));
+    } catch (e) {}
   }).catch(function (e) {
     notFound();
   }).then(function () {
