@@ -29,6 +29,7 @@
       card.innerHTML = h;
       var body = document.getElementById('ghBody');
       if (body) body.insertBefore(card, body.firstChild);
+      if (/(^|[#&])diet=1/.test(location.hash)) setTimeout(function () { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 300);
     });
   }
   function go(e) {

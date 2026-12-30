@@ -136,7 +136,7 @@
     if (document.getElementById('diet-css')) return;
     var st = document.createElement('style'); st.id = 'diet-css';
     st.textContent =
-      '.dt-card{background:#fff;border:2px solid #f3b27a;border-radius:18px;padding:16px 16px 14px;margin:0 0 14px;box-shadow:0 4px 14px rgba(240,138,36,.12)}' +
+      '.dt-card{background:#fff;border:2px solid #f3b27a;border-radius:18px;padding:16px 16px 14px;margin:12px 0 14px;box-shadow:0 4px 14px rgba(240,138,36,.12)}' +
       '.dt-card h2{margin:0 0 2px;font-size:19px;font-weight:900;color:#a8530b;letter-spacing:-.02em}' +
       '.dt-card .dt-sub{font-size:13px;color:#7a6a5c;font-weight:700;margin:0 0 10px}' +
       '.dt-why2{font-size:13.5px;font-weight:800;color:#5b4636;background:#fff6ec;border-radius:10px;padding:7px 10px;margin:0 0 8px;line-height:1.5}' +
