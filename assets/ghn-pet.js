@@ -114,7 +114,7 @@
         .then(function (m) { return m[key] || null; })
         .catch(function () { return null; })
         .then(function (slug) {
-          if (!slug && GUARD) {          /* 보호자 없이 아이 이름만 보낸 경우 */
+          if (!slug && !GUARD) {         /* 보호자 없이 아이 이름만 보낸 경우에만 — 보호자 이름이 있는 링크는 다른 집 같은 이름 아이로 넘어가지 않는다 (0104-gomi 차단) */
             return keyOf('*', PET).then(function (k2) {
               return jget(BASE + 'assets/ghn/i/' + k2.slice(0, 2) + '.json?v=20261228a')
                 .then(function (m) { return m[k2] || null; }).catch(function () { return null; });
